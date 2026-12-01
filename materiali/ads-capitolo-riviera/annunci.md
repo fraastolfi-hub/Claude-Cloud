@@ -437,3 +437,17 @@ Annuncio diretto sul download. Le voci dell'indice sono quelle della sezione «N
 Dati a quel momento: hanno speso solo E1 (1,44 €, 104 impression, CTR 7,69%, 2 clic sul link) e T1 (1,57 €, 133 impression, CTR 7,52%, 1 clic sul link). T2 4 impression, tutti gli altri zero. Nessun lead registrato. Scelta quindi fatta su diversità degli angoli più che sui numeri.
 - **Attivi (5):** P1 (richiesto), E1, T1 (gli unici con dati, CTR buono), B1 (stesso messaggio del titolo della pagina /capitolo/: continuità), N6 (angolo AI, diverso dagli altri).
 - **In pausa:** C1, D2, T2, N2, N8, N9, N10, N11. Riattivabili per sostituire i più deboli dopo 4-5 giorni.
+
+### Campagna in pausa (1 dicembre 2026)
+Su richiesta di Francesco la campagna 120259342790360197 è in pausa (tutti gli annunci fermi). Totali dal 27 novembre:
+
+| Annuncio | Spesa | Impression | Clic sul link | CTR | Lead | Costo per lead |
+|---|---|---|---|---|---|---|
+| T1 · Il tappo di sughero | 28,21 € | 2.121 | 30 | 5,94% | 1 | 28,21 € |
+| B1 · Cinquanta rettangoli | 7,64 € | 601 | 11 | 5,32% | 1 | 7,64 € |
+| E1 · Ad agosto dici no | 4,14 € | 340 | 5 | 6,47% | 1 | 4,14 € |
+| P1 · Ti regalo il primo capitolo | 2,17 € | 176 | 2 | 1,70% | 0 | — |
+| N6 · Chi consiglia ChatGPT | 0,85 € | 63 | 0 | 4,76% | 0 | — |
+| **Totale cinque attivi** | **43,01 €** | **3.301** | **48** | | **3** | **14,34 €** |
+
+(Esclusa la spesa del primo giorno degli annunci poi messi in pausa, trascurabile.)
