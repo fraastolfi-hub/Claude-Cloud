@@ -43,3 +43,14 @@
   for = "/clienti/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# Anteprime per clienti: fuori dai motori di ricerca
+[[headers]]
+  for = "/anteprime/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+
+[[headers]]
+  for = "/assets/img/anteprime/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, noimageindex"
