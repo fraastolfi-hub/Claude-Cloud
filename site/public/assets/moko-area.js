@@ -541,3 +541,22 @@
   var saved = storeGet();
   if (saved) open(saved).catch(function () { storeDel(); });
 })();
+
+/* testata: il menu «Brand» si chiude toccando fuori o con Esc (3-12-2026) */
+(function () {
+  var d = document.querySelector(".hd-more");
+  if (!d) return;
+  document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+})();
+
+/* telefono: il foglio «Altro» si chiude toccando fuori */
+(function () {
+  var b = document.querySelector(".hd-alt"), sh = document.querySelector(".hd-sheet");
+  if (!b || !sh) return;
+  document.addEventListener("click", function (e) {
+    if (document.body.classList.contains("nav-open") && !sh.contains(e.target) && !b.contains(e.target)) {
+      document.body.classList.remove("nav-open"); b.setAttribute("aria-expanded", "false");
+    }
+  });
+})();
