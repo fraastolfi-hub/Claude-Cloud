@@ -125,8 +125,101 @@
     draw();
     load();
   }
+  /* «Da decidere»: Sì, No, Cambia o una risposta scritta, salvati su Netlify (funzione /api/moko-decisioni)
+     con lo stesso token del registro. «Cambia» e le risposte vogliono due righe di testo. */
+  async function decisioni(raw) {
+    var bar = main.querySelector("[data-decisioni]");
+    var status = bar.querySelector(".dd-status"), sel = bar.querySelector(".dd-chi");
+    var items = Array.prototype.slice.call(main.querySelectorAll("[data-dd]"));
+    var API = "/api/moko-decisioni";
+    var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
+    buf.set(pre); buf.set(raw, pre.length);
+    var tok = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    var H = { "x-registro": tok };
+    var NOMI = { si: "Sì", no: "No", cambia: "Da cambiare", risposta: "Risposto" };
+    var stati = {}, online = false;
+    try { var c = localStorage.getItem("mk-rg-chi"); if (c && Array.prototype.some.call(sel.options, function (o) { return o.value === c; })) sel.value = c; } catch (e) {}
+    sel.addEventListener("change", function () { try { localStorage.setItem("mk-rg-chi", sel.value); } catch (e) {} });
+    function quando(iso) { try { return new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long" }); } catch (e) { return ""; } }
+    function draw() {
+      var fatte = 0;
+      items.forEach(function (li) {
+        var st = stati[li.dataset.dd], s = st ? st.s : "", riunione = !s && li.dataset.ok === "1";
+        li.dataset.state = s || (riunione ? "si" : "");
+        li.querySelectorAll(".dd-act [data-s]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.dataset.s === s ? "true" : "false"); b.disabled = !online;
+        });
+        var ans = li.querySelector(".dd-ans"); if (ans) ans.textContent = s ? "Cambia la risposta" : "Rispondi";
+        var undo = li.querySelector(".dd-undo"); undo.hidden = !s || !online;
+        li.querySelector(".dd-who").textContent = s ? NOMI[s] + (st.chi ? " · " + st.chi : "") + (st.quando ? " · " + quando(st.quando) : "") : (riunione ? "Approvata in riunione" : "");
+        var nt = li.querySelector(".dd-nota"); nt.textContent = st && st.nota ? st.nota : ""; nt.hidden = !(st && st.nota);
+        if (s || riunione) fatte++;
+      });
+      bar.querySelector(".dd-n").textContent = fatte + " su " + items.length;
+    }
+    async function load() {
+      try {
+        var r = await fetch(API, { headers: H, cache: "no-store" });
+        if (!r.ok) throw new Error(r.status);
+        var j = await r.json(); stati = j.stati || {}; online = true;
+        status.textContent = "Collegato: quello che segni lo vedono tutti." + (j.aggiornato ? " Ultima risposta il " + quando(j.aggiornato) + "." : "");
+      } catch (e) {
+        online = false;
+        status.textContent = "Lista non raggiungibile: per non perdere le risposte, i bottoni restano fermi finché non torna. ";
+        var again = document.createElement("button");
+        again.type = "button"; again.className = "rg-again"; again.textContent = "Riprova";
+        again.addEventListener("click", function () { status.textContent = "Ricollegamento…"; load(); });
+        status.appendChild(again);
+      }
+      bar.classList.toggle("rg-off", !online);
+      draw();
+    }
+    async function salva(li, s, nota) {
+      var id = li.dataset.dd, prima = stati[id];
+      if (s) stati[id] = { s: s, nota: nota, chi: sel.value, quando: new Date().toISOString() }; else delete stati[id];
+      draw();
+      try {
+        var r = await fetch(API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify({ id: id, s: s, nota: nota, chi: sel.value }) });
+        if (!r.ok) throw new Error(r.status);
+        status.textContent = "Salvato.";
+        return true;
+      } catch (e) {
+        if (prima) stati[id] = prima; else delete stati[id];
+        draw();
+        status.textContent = "Non salvato: riprova tra poco.";
+        return false;
+      }
+    }
+    items.forEach(function (li) {
+      var form = li.querySelector(".dd-form"), ta = form.querySelector("textarea"), lab = form.querySelector(".dd-lab"), scelta = "";
+      var DOM = { no: "Perché no? Si può lasciare vuoto.", cambia: "Cosa cambiare? Due righe bastano.", risposta: "La risposta" };
+      function apri(s) {
+        scelta = s; lab.textContent = DOM[s]; form.hidden = false;
+        var st = stati[li.dataset.dd]; ta.value = st && st.s === s ? st.nota || "" : "";
+        ta.focus();
+      }
+      li.querySelectorAll("[data-s]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (!online) return;
+          var s = b.dataset.s;
+          if (s === "si" || s === "") { form.hidden = true; salva(li, s, ""); }
+          else apri(s);
+        });
+      });
+      form.querySelector(".dd-ok").addEventListener("click", async function () {
+        var v = ta.value.trim();
+        if (scelta !== "no" && !v) { status.textContent = "Scrivi due righe prima di salvare."; ta.focus(); return; }
+        if (await salva(li, scelta, v)) form.hidden = true;
+      });
+      form.querySelector(".dd-x").addEventListener("click", function () { form.hidden = true; });
+    });
+    draw();
+    load();
+  }
+
   function wire(raw) {
     if (main.querySelector("[data-registro]")) registro(raw).catch(function () {});
+    if (main.querySelector("[data-decisioni]")) decisioni(raw).catch(function () {});
     if (main.querySelector("[data-swipe]") && window.mkSwipe) window.mkSwipe(raw, main).catch(function () {});
     var cpN = 0;
     function addCopy(root) {

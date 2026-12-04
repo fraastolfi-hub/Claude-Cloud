@@ -1,18 +1,22 @@
-// Swipe file dell'area clienti Moko (/clienti/moko/swipe/): schede e decisioni. Vedi ../lib/moko-swipe.mjs.
+// Raccolta idee dell'area clienti Moko (/clienti/moko/raccolta/, prima «swipe file»): schede e decisioni. Vedi ../lib/moko-swipe.mjs.
 // Accesso con lo stesso token del registro (intestazione x-registro).
-//   GET                                   → { ok, voci[], oggi, limite } tutte le schede, le più recenti prima
+//   GET                                   → { ok, voci[], oggi, limite, leggibili[] } tutte le schede, le più recenti prima;
+//                                            leggibili = social letti con Apify (vuoto senza APIFY_TOKEN)
 //   GET ?id=<id>                          → { ok, voce }
 //   GET ?img=<id>                         → lo screenshot della scheda (immagine)
-//   POST { azione: 'nuova', link?, appunto?, img?: { tipo, dati(base64) }, chi } → { ok, voce } scheda «in lavorazione»;
-//                                            la pagina poi lancia moko-swipe-background con id e tentativo
-//   POST { azione: 'riprova', id, appunto? }          → { ok, voce } nuovo tentativo (dopo un errore o un lavoro fermo)
+//   POST { azione: 'nuova', link?, appunto?, img?: { tipo, dati(base64) }, chi, salva? } → { ok, voce } scheda «in lavorazione»;
+//                                            la pagina poi lancia moko-swipe-background con id e tentativo.
+//                                            Con salva: true, o con un link social che non si legge, senza appunto né screenshot, la scheda
+//                                            resta «salvata» (per dopo): niente Claude, non conta nel tetto del giorno.
+//   POST { azione: 'riprova', id, appunto?, img? }    → { ok, voce } nuovo tentativo (scheda salvata per dopo, dopo un errore
+//                                            o un lavoro fermo); appunto e screenshot si possono aggiungere qui
 //   POST { azione: 'idea', id, i, s, chi }            → s: '' (da verificare) | tieni | scarta, per l'idea numero i
 //   POST { azione: 'nota', id, testo, chi }           → nota di verifica sulla scheda (testo vuoto la toglie)
 //   POST { azione: 'elimina', id }                    → { ok }
 import { randomUUID } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { tokenValido } from '../lib/moko-registro.mjs';
-import { ID, LIMITE_GIORNO, MINUTI_LAVORO, STATI_IDEA, STORE, giorno, testo, unisci } from '../lib/moko-swipe.mjs';
+import { ID, LIMITE_GIORNO, MINUTI_LAVORO, STATI_IDEA, STORE, chiuso, giorno, leggibili, testo, unisci } from '../lib/moko-swipe.mjs';
 
 const TIPI_IMG = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_IMG = 2.5 * 1024 * 1024; // la pagina riduce lo screenshot prima di mandarlo
@@ -23,6 +27,15 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 
 class Rifiuto extends Error {
   constructor(status, errore) { super(errore); this.status = status; }
+}
+
+// screenshot mandato dalla pagina: null se non c'è, Rifiuto se non va bene
+function immagine(img) {
+  if (!img) return null;
+  if (!TIPI_IMG.has(img.tipo) || typeof img.dati !== 'string') throw new Rifiuto(400, 'immagine');
+  const buf = Buffer.from(img.dati, 'base64');
+  if (!buf.length || buf.length > MAX_IMG) throw new Rifiuto(413, 'immagine');
+  return buf;
 }
 
 async function leggiVoce(s, id) {
@@ -88,7 +101,7 @@ export default async (req) => {
         return voce ? json(200, { ok: true, voce }) : json(404, { ok: false });
       }
       const [voci, c] = await Promise.all([tutte(s), s.get(`conta/${giorno()}`, { type: 'json' })]);
-      return json(200, { ok: true, voci, oggi: c?.n || 0, limite: LIMITE_GIORNO });
+      return json(200, { ok: true, voci, oggi: c?.n || 0, limite: LIMITE_GIORNO, leggibili: leggibili() });
     }
     if (req.method !== 'POST') return json(405, { ok: false });
 
@@ -99,15 +112,12 @@ export default async (req) => {
 
     if (d?.azione === 'nuova') {
       const link = testo(d.link, 2000), appunto = testo(d.appunto, 3000);
-      let buf = null;
-      if (d.img) {
-        if (!TIPI_IMG.has(d.img.tipo) || typeof d.img.dati !== 'string') return json(400, { ok: false, errore: 'immagine' });
-        buf = Buffer.from(d.img.dati, 'base64');
-        if (!buf.length || buf.length > MAX_IMG) return json(413, { ok: false, errore: 'immagine' });
-      }
+      const buf = immagine(d.img);
       if (!link && !appunto && !buf) return json(400, { ok: false, errore: 'vuota' });
-      await contaLavoro(s);
-      const v = { id: randomUUID(), creato: ora, chi, link, appunto, img: buf ? d.img.tipo : '', tentativo: 1, avviata: ora, stati: {}, nota: null, aggiornato: ora };
+      // per dopo: chiesto da chi salva, o un link social da solo (Claude non avrebbe niente da leggere)
+      const perDopo = d.salva === true || Boolean(link && chiuso(link) && !appunto && !buf);
+      if (!perDopo) await contaLavoro(s);
+      const v = { id: randomUUID(), creato: ora, chi, link, appunto, img: buf ? d.img.tipo : '', tentativo: perDopo ? 0 : 1, avviata: perDopo ? null : ora, stati: {}, nota: null, aggiornato: ora };
       if (buf) await s.set(`img/${v.id}`, buf, { metadata: { tipo: d.img.tipo } });
       await s.setJSON(`voci/${v.id}`, v, { onlyIfNew: true });
       return json(200, { ok: true, voce: unisci(v, null) });
@@ -125,13 +135,18 @@ export default async (req) => {
       const prima = await leggiVoce(s, id);
       if (!prima) return json(404, { ok: false });
       const fermo = prima.stato === 'lavoro' && Date.now() - Date.parse(prima.avviata || prima.creato) > MINUTI_LAVORO * 60000;
-      if (prima.stato !== 'errore' && !fermo) return json(409, { ok: false, errore: 'in_corso' });
-      await contaLavoro(s);
+      if (prima.stato !== 'errore' && prima.stato !== 'salvata' && !fermo) return json(409, { ok: false, errore: 'in_corso' });
       const appunto = testo(d.appunto, 3000);
+      const buf = immagine(d.img);
+      // un link social senza niente da leggere: Claude non lavorerebbe, quindi non si spende un posto del tetto
+      if (prima.link && chiuso(prima.link) && !appunto && !buf && !prima.appunto && !prima.img) return json(400, { ok: false, errore: 'serve_appunto' });
+      await contaLavoro(s);
+      if (buf) await s.set(`img/${id}`, buf, { metadata: { tipo: d.img.tipo } });
       await modifica(s, id, (v) => {
-        v.tentativo = (v.tentativo || 1) + 1;
+        v.tentativo = (v.tentativo || 0) + 1;
         v.avviata = ora;
         if (appunto) v.appunto = appunto;
+        if (buf) v.img = d.img.tipo;
       });
       return json(200, { ok: true, voce: await leggiVoce(s, id) });
     }
