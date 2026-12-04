@@ -1602,3 +1602,58 @@ a.sw-src-l{text-decoration:underline;text-decoration-color:var(--hl);text-decora
   .dd-it{grid-template-columns:1fr}
   .dd-act{padding-top:4px}
 }
+
+/* «Il mese» (B2, 4-12-2026): la checklist del mese in tre elenchi nella scheda scura della Panoramica, come nell'app */
+.ml-anc{display:block;position:relative;top:-96px;height:0;visibility:hidden}
+.ml-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:0 0 16px;border-bottom:.5px solid rgba(242,234,231,.22)}
+.ml-sum{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:14px;color:rgba(242,234,231,.8)}
+.ml-sum b{font-size:22px;font-weight:600;color:var(--bg);margin-right:3px;font-variant-numeric:tabular-nums}
+.ml-late b{color:var(--hl)}
+.ml-now{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--hl);text-decoration:underline;text-underline-offset:3px}
+.ml-now:focus-visible{outline:2px solid var(--hl);outline-offset:3px}
+.ml-now[hidden]{display:none}
+.ml .rg-me{color:rgba(242,234,231,.8)}
+.ml .rg-me select{background:rgba(242,234,231,.08);color:var(--bg);border-color:rgba(242,234,231,.3)}
+.ml .rg-me select option{color:var(--ink)}
+.ml .rg-status{color:rgba(242,234,231,.65)}
+.ml.rg-off .rg-status{color:var(--hl)}
+.ml .rg-again{background:transparent;color:var(--hl);box-shadow:inset 0 0 0 1px rgba(242,234,231,.35);border:0}
+.ml-ls{display:grid;gap:4px 36px;margin-top:4px}
+@media(min-width:880px){.ml-ls{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+.ml-lh{margin:18px 0 2px;font-size:14px;font-weight:700;color:var(--bg)}
+.ml-lh span{color:var(--hl);margin-left:4px}
+.ml-lh:focus{outline:none}.ml-lh:focus-visible{outline:2px solid var(--hl);outline-offset:3px}
+.ml .rg-it{padding:12px 0;gap:14px;border-bottom:.5px solid rgba(242,234,231,.16)}
+.ml .rg-it:last-child{border-bottom:0}
+.ml .rg-k{color:rgba(242,234,231,.62);font-size:11.5px;letter-spacing:.05em}
+.ml .rg-t{margin:3px 0 2px;font-size:15px;line-height:1.4;color:var(--bg)}
+.ml .rg-it[data-state="fatto"] .rg-t,.ml .rg-it[data-state="saltato"] .rg-t{text-decoration:none;color:rgba(242,234,231,.72)}
+.ml .rg-lk{font-size:14px;font-weight:600;color:var(--hl);text-underline-offset:3px}
+.ml .rg-who{color:rgba(242,234,231,.62)}
+.ml .rg-late .rg-who{color:var(--hl);font-weight:600}
+.ml-side .rg-it{flex-direction:column;gap:8px}
+.ml-side .rg-k{display:none}
+.ml-side .rg-t{font-size:14px}
+.rg-act{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.rg-b{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:9px 15px;min-height:38px;cursor:pointer;white-space:nowrap;
+  transition:background-color .14s cubic-bezier(.25,.46,.45,.94),color .14s cubic-bezier(.25,.46,.45,.94)}
+.rg-fatto{background:var(--bg);color:var(--ink)}.rg-fatto:hover{background:var(--paper)}
+.rg-no,.rg-undo{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 1px rgba(242,234,231,.35)}
+.rg-no:hover,.rg-undo:hover{background:rgba(242,234,231,.1)}
+.rg-undo{padding:6px 12px;min-height:32px;font-size:12.5px}
+.rg-b:disabled{opacity:.4;cursor:default}
+.rg-b:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.rg-it:not([data-state=""]) .rg-fatto,.rg-it:not([data-state=""]) .rg-no,.rg-it[data-state=""] .rg-undo{display:none}
+.ml-vuoto{margin:8px 0 2px;font-size:14px;color:rgba(242,234,231,.6)}
+.ml-out{margin-top:6px}
+@media(max-width:720px){
+  .ml .ml-da .rg-it{flex-direction:column;gap:9px}
+  .ml-bar .rg-me{margin-left:0}
+}
+@media(max-width:420px){.ml .qm-top{gap:8px}.ml .qm-h{font-size:24px}.ml .qm-nav{width:40px;height:40px;flex:none}}
+/* ritorno all'app per telefono */
+.mk-app{position:fixed;z-index:60;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;
+  text-decoration:none;padding:10px 16px;border-radius:999px;box-shadow:0 2px 24px rgba(48,22,18,.25)}
+.mk-app:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+@media(max-width:1023px){.mk-app{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.ml-nome{white-space:nowrap}

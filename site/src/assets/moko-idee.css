@@ -1,4 +1,4 @@
-/* App delle idee Moko (/clienti/moko/idee/): pensata per il telefono. Colori e font del brand Moko. */
+/* App per telefono «Moko 2027» (/clienti/moko/idee/): Il mese, Social, Raccolta, Decidere. Colori e font del brand Moko. */
 @font-face{font-family:"Wix";src:url("/assets/fonts/WixMadeforText.ttf");font-weight:400 800;font-style:normal}
 @font-face{font-family:"Wix";src:url("/assets/fonts/WixMadeforText-Italic.ttf");font-weight:400 800;font-style:italic}
 :root{--bg:#F2EAE7;--ink:#301612;--hl:#E49B68;--cta:#BE3348;--cta-d:#A42B3E;--sand:#DCCFC9;--card:#FBF7F5;--mute:#735A54;--line:rgba(48,22,18,.12);
@@ -131,3 +131,36 @@ dl.rows{margin-top:8px}
 .tabs .bd{display:inline-block;min-width:19px;padding:1px 6px;border-radius:9px;background:var(--cta);color:#fff;font-size:11px;font-weight:700;margin-left:5px;vertical-align:1px}
 @media(min-width:620px){.dock,.tabs{position:sticky}.ia{display:flex;flex-direction:column}.ia>main{flex:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Il mese (B2, 4-12-2026): un mese alla volta, tre elenchi */
+.mn{display:flex;align-items:center;gap:8px;margin-top:4px}
+.mn>div{flex:1;min-width:0;text-align:center}
+.mn h1.t{margin:2px 0 0}
+.mn .eye{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.mn-b{flex:none;width:44px;height:44px;border-radius:999px;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);transition:background-color .14s var(--ease)}
+.mn-b:disabled{opacity:.3;cursor:default}
+.mn + .lead{text-align:center;margin-top:6px}
+.mn-now{display:block;margin:12px auto 0}
+h2.s .cnt{color:var(--ink);margin-left:4px}
+.rg small.k{margin:0 0 3px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.rg.tardi small.ok{color:var(--cta)}
+.rg.chiusa small.k{display:none}
+
+/* Decidere: la lista corta, una riga per decisione */
+.dd-sum{font-size:15px;color:var(--mute);margin-top:4px}.dd-sum b{font-size:22px;color:var(--ink);margin-right:2px}
+.dd-off{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.dd-t{font-size:16px;font-weight:700;line-height:1.3}
+.dd-s{font-size:14px;line-height:1.45;color:var(--mute);margin-top:4px}
+.dd-st{font-size:13px;font-weight:700;margin-top:8px}
+.dd-n{font-size:14px;line-height:1.45;margin-top:4px;padding:8px 10px;background:var(--card);border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);white-space:pre-wrap}
+.dd.chiusa .dd-t{color:var(--mute)}
+.dd-a{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.dd-l{font-size:14px;font-weight:600;margin-left:auto;padding:8px 2px;text-underline-offset:3px}
+.dd-f{margin-top:10px}
+.dd-f label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.dd-f textarea{width:100%;font:inherit;font-size:16px;line-height:1.4;padding:10px 12px;border-radius:10px;border:1px solid rgba(48,22,18,.25);background:#fff;color:var(--ink);resize:vertical}
+.dd-fb{display:flex;gap:6px;margin-top:8px}
+/* la barra in basso con quattro voci: etichetta e numero su una riga */
+.tabs button{white-space:nowrap;font-size:12.5px;padding-left:0;padding-right:0}
+.tabs .bd{min-width:16px;padding:1px 5px;font-size:10px;margin-left:4px;vertical-align:1px}

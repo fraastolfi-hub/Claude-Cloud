@@ -1,11 +1,11 @@
-/* App delle idee Moko (/clienti/moko/idee/).
+/* App per telefono «Moko 2027» (/clienti/moko/idee/, prima «app delle idee»): Il mese, Social, Raccolta, Decidere.
    Il contenuto (le idee) è cifrato con la password dell'area (PBKDF2-SHA256 + AES-GCM), come le altre pagine.
    Le decisioni stanno su Netlify (funzione /api/moko-idee), con lo stesso token del registro.
    In locale, senza la funzione, l'app va in «prova»: le decisioni restano solo in questo browser. */
 (function () {
   "use strict";
-  var KEY_S = "mk-moko-key", KEY_L = "mk-idee-key", PROVA = "mk-idee-prova", PROVA_RG = "mk-idee-prova-rg";
-  var API = "/api/moko-idee", RG_API = "/api/moko-registro";
+  var KEY_S = "mk-moko-key", KEY_L = "mk-idee-key", PROVA = "mk-idee-prova", PROVA_RG = "mk-idee-prova-rg", PROVA_DD = "mk-idee-prova-dd";
+  var API = "/api/moko-idee", RG_API = "/api/moko-registro", DD_API = "/api/moko-decisioni";
   var MAX_CODA = 10, SHOOTING = 8;
   var MOTIVI = { "non-moko": ["Non è Moko", "il tono o l'idea non ci somigliano"], "aggressiva": ["Troppo aggressiva", "punge troppo, anche se è vera"],
     "non-si-gira": ["Non si può fare", "mancano persone, spazi o permessi"], "gia-vista": ["Già vista", "l'abbiamo fatta o la fanno tutti"] };
@@ -32,7 +32,13 @@
 
   /* ---------- stato ---------- */
   var RAW, D, IDX = {}, PIDX = {}, FIL = {}, stati = {}, rgStati = {}, rgInviate = false, H = {}, prova = false, online = true;
-  var view = "oggi", coda = [], pos = 0, dettaglio = null, back = "oggi", lista = null;
+  var view = "mese", coda = [], pos = 0, dettaglio = null, back = "oggi", lista = null;
+  var ddStati = {}, ddOn = false, mv = null, ddForm = null;
+  var SOCIAL = { oggi: 1, fare: 1, filoni: 1, guarda: 1, lista: 1, dett: 1, post: 1 };
+  var TIPO_RG = { online: "Va online", prepara: "Da preparare", decide: "Da decidere", controlla: "Da controllare" };
+  var NOMI_DD = { si: "Sì", no: "No", cambia: "Da cambiare", risposta: "Risposto" };
+  // il nome di chi segna arriva dai dati cifrati (il file è pubblico)
+  function CHI() { return (D && D.chi) || "App"; }
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function minu(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
   function oggi() { return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }); }
@@ -60,8 +66,9 @@
 
   async function carica() {
     if (prova) {
-      try { stati = JSON.parse(localStorage.getItem(PROVA) || "{}"); rgStati = JSON.parse(localStorage.getItem(PROVA_RG) || "{}"); } catch (e) { stati = {}; rgStati = {}; }
-      return;
+      try { stati = JSON.parse(localStorage.getItem(PROVA) || "{}"); rgStati = JSON.parse(localStorage.getItem(PROVA_RG) || "{}"); ddStati = JSON.parse(localStorage.getItem(PROVA_DD) || "{}"); }
+      catch (e) { stati = {}; rgStati = {}; ddStati = {}; }
+      ddOn = true; return;
     }
     var r = await fetch(API, { headers: H, cache: "no-store" });
     if (r.status === 404 && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { prova = true; return carica(); }
@@ -70,13 +77,33 @@
     var g = await fetch(RG_API, { headers: H, cache: "no-store" });
     if (!g.ok) throw new Error(g.status);
     var gj = await g.json(); rgStati = gj.stati || {}; rgInviate = gj.voci >= D.rg.length;
+    try {
+      var dr = await fetch(DD_API, { headers: H, cache: "no-store" });
+      if (!dr.ok) throw new Error(dr.status);
+      ddStati = (await dr.json()).stati || {}; ddOn = true;
+    } catch (e) { ddOn = false; }
+  }
+  function dds(id) { return ddStati[id] ? ddStati[id].s : ""; }
+  function ddAperte() { return D.dd.filter(function (x) { return !dds(x.id) && !x.ok; }).length; }
+  async function salvaDd(id, s, nota) {
+    var prima = ddStati[id];
+    if (s) ddStati[id] = { s: s, nota: nota, chi: CHI(), quando: new Date().toISOString() }; else delete ddStati[id];
+    if (prova) { try { localStorage.setItem(PROVA_DD, JSON.stringify(ddStati)); } catch (e) {} return true; }
+    try {
+      var r = await fetch(DD_API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify({ id: id, s: s, nota: nota, chi: CHI() }) });
+      if (!r.ok) throw new Error(r.status);
+      ddOn = true; return true;
+    } catch (e) {
+      if (prima) ddStati[id] = prima; else delete ddStati[id];
+      toast("Non salvata: controlla la connessione e riprova"); return false;
+    }
   }
   async function salvaRg(id, s) {
     var prima = rgStati[id];
-    if (s) rgStati[id] = { s: s, chi: "Giulia", quando: new Date().toISOString() }; else delete rgStati[id];
+    if (s) rgStati[id] = { s: s, chi: CHI(), quando: new Date().toISOString() }; else delete rgStati[id];
     if (prova) { try { localStorage.setItem(PROVA_RG, JSON.stringify(rgStati)); } catch (e) {} return true; }
     try {
-      var body = { id: id, s: s, chi: "Giulia" };
+      var body = { id: id, s: s, chi: CHI() };
       if (!rgInviate) body.voci = D.rg;
       var r = await fetch(RG_API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify(body) });
       if (!r.ok) throw new Error(r.status);
@@ -163,29 +190,30 @@
   function render(focus) {
     var main = document.getElementById("main"), dock = document.getElementById("dock"), tabs = document.getElementById("tabs");
     var fila = inFila(), da = di("si"), fatte = di("fatta");
-    tabs.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-current", b.dataset.tab === view || ((view === "dett" || view === "post") && b.dataset.tab === back) ? "page" : "false"); });
-    var nb = da.length + postDaFare().length;
-    tabs.querySelector('[data-tab="fare"] .bd').textContent = nb || "";
-    tabs.querySelector('[data-tab="fare"] .bd').hidden = !nb;
+    tabs.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-current", b.dataset.tab === view || (b.dataset.tab === "oggi" && SOCIAL[view]) ? "page" : "false"); });
+    var nb = da.length + postDaFare().length, nd = ddAperte();
+    tabs.querySelector('[data-bd="oggi"]').textContent = nb || ""; tabs.querySelector('[data-bd="oggi"]').hidden = !nb;
+    tabs.querySelector('[data-bd="decidere"]').textContent = nd || ""; tabs.querySelector('[data-bd="decidere"]').hidden = !nd;
     dock.hidden = true; tabs.hidden = false; dock.className = "dock";
     var h = "";
 
     if (view === "oggi") {
       var n = Math.min(MAX_CODA, fila.length), pub = di("pubblicata").length, no = di("no").length, dopo = D.i.filter(function (x) { return stati[x.id] && stati[x.id].s === "dopo" && st(x.id) === "dopo"; }).length;
       var tel = da.filter(function (x) { return x.k === "telefono"; }).length, sho = da.filter(function (x) { return x.k === "shooting"; }).length, gra = da.length - tel - sho;
-      h = '<h1 class="t" tabindex="-1">Ciao Giulia</h1><p class="lead">Le idee per i social di Moko: scegli quelle che ti piacciono, falle, pubblicale.</p>'
+      h = '<h1 class="t" tabindex="-1">Social</h1><p class="lead">Le idee per i social di Moko: scegli quelle che ti piacciono, falle, pubblicale.</p>'
         + '<h2 class="s">Oggi</h2>'
         + (n ? '<button class="stat hot" data-go="guarda"><span><b>Da guardare</b><small>sì, no o non ora' + (fila.length > n ? " · altre " + (fila.length - n) + " in fila" : "") + '</small></span><span class="n">' + n + "</span></button>"
              : '<div class="stat quiet"><span><b>Niente da guardare</b><small>le idee nuove arrivano con la mail del lunedì</small></span></div>')
         + '<button class="stat" data-tab="fare"><span><b>Le tue idee da fare</b><small>' + tel + " col telefono · " + sho + " da shooting · " + gra + ' di grafica</small></span><span class="n">' + da.length + "</span></button>"
         + (function () { var pd = postDaFare().length, m = meseOra(), cl = D.rg.filter(function (v) { return v.mese <= m && rgs(v.id) === ""; }).length;
             return '<button class="stat" data-tab="fare"><span><b>Post del piano</b><small>quelli di ' + esc(D.mesi[m].split(" ")[0].toLowerCase()) + ' e quelli rimasti indietro</small></span><span class="n">' + pd + "</span></button>"
-              + '<button class="stat" data-tab="mese"><span><b>La checklist del mese</b><small>cosa va online, cosa preparare, cosa decidere</small></span><span class="n">' + cl + "</span></button>"; })()
+              ; })()
         + '<button class="stat" data-tab="fare"><span><b>Fatte, da pubblicare</b><small>pronte per uscire</small></span><span class="n">' + (fatte.length + D.post.filter(function (x) { return pst(x.id) === "fatta"; }).length) + "</span></button>"
         + '<h2 class="s">Finora</h2>'
         + '<button class="stat" data-lista="pubblicata"><span><b>Pubblicate</b></span><span class="n">' + pub + "</span></button>"
         + '<button class="stat" data-lista="no"><span><b>Scartate</b><small>puoi sempre riguardarle</small></span><span class="n">' + no + "</span></button>"
         + (dopo ? '<button class="stat" data-lista="dopo"><span><b>Messe da parte</b><small>tornano da sole tra quattro settimane</small></span><span class="n">' + dopo + "</span></button>" : "")
+        + '<button class="stat quiet" data-tab="filoni"><span><b>I tuoi filoni</b><small>quali temi prendono più sì</small></span><span class="n">' + D.f.length + "</span></button>"
         + '<div class="foot"><a href="' + esc(D.manuale) + '">Il manuale completo</a><button data-esci>Esci</button></div>';
     }
 
@@ -230,20 +258,59 @@
     }
 
     if (view === "mese") {
-      var mi = meseOra(), TIPI_RG = [["online", "Va online"], ["prepara", "Da preparare"], ["decide", "Da decidere"], ["controlla", "Da controllare"]];
-      var voce = function (v, conMese) {
-        var s = rgs(v.id), info = [v.entro ? "entro il " + v.entro : "", v.chi, conMese ? D.mesi[v.mese] : ""].filter(Boolean).join(" · ");
-        return '<div class="rg' + (s ? " chiusa" : "") + '"><p>' + esc(v.testo) + (info ? "<small>" + esc(info) + "</small>" : "")
-          + (s ? '<small class="ok">' + (s === "fatto" ? "Fatto" : "Non serve") + (rgStati[v.id].chi ? " · " + esc(rgStati[v.id].chi) : "") + "</small>" : "") + "</p>"
-          + '<div class="rg-b">' + (s ? '<button class="ck" data-rg="' + v.id + '" data-rgs="">Annulla</button>'
-            : '<button class="ck" data-rg="' + v.id + '" data-rgs="saltato">Non serve</button><button class="ck pri" data-rg="' + v.id + '" data-rgs="fatto">Fatto</button>') + "</div></div>";
+      // la checklist del mese in tre elenchi, uguale alla Panoramica dell'area; nel mese in corso, in Da fare, anche quello rimasto indietro
+      var now = meseOra(), mi = mv == null ? now : mv;
+      var mnome = function (m) { return D.mesi[m].split(" ")[0].toLowerCase(); };
+      var voce = function (v) {
+        var s = rgs(v.id), late = !s && v.mese < now, r = rgStati[v.id] || {};
+        var info = [TIPO_RG[v.tipo], v.entro ? "entro il " + v.entro : "", v.chi].filter(Boolean).join(" · ");
+        var stato = s ? (s === "fatto" ? "Fatto" : "Non si fa") + (r.chi ? " · " + r.chi : "") + (r.quando ? " · " + new Date(r.quando).toLocaleDateString("it-IT", { day: "numeric", month: "long" }) : "")
+          : late ? "Rimasta indietro" + (v.mese !== mi ? ", da " + mnome(v.mese) : "") : "";
+        return '<div class="rg' + (s ? " chiusa" : "") + (late ? " tardi" : "") + '"><p><small class="k">' + esc(info) + "</small>" + esc(v.testo)
+          + (stato ? '<small class="ok">' + esc(stato) + "</small>" : "") + "</p>"
+          + '<div class="rg-b">' + (s ? '<button class="ck" data-rg="' + v.id + '" data-rgs="">Rimetti da fare</button>'
+            : '<button class="ck pri" data-rg="' + v.id + '" data-rgs="fatto">Fatto</button><button class="ck" data-rg="' + v.id + '" data-rgs="saltato">Non si fa</button>') + "</div></div>";
       };
-      var del = D.rg.filter(function (v) { return v.mese === mi; }), ind = D.rg.filter(function (v) { return v.mese < mi && rgs(v.id) === ""; });
-      var fatte_n = del.filter(function (v) { return rgs(v.id); }).length;
-      h = '<h1 class="t" tabindex="-1">' + esc(D.mesi[mi]) + '</h1><p class="lead">' + esc(D.fasi[mi]) + ". " + fatte_n + " su " + del.length + " chiuse.</p>"
-        + (ind.length ? '<h2 class="s">Rimasto indietro</h2>' + ind.map(function (v) { return voce(v, true); }).join("") : "")
-        + TIPI_RG.map(function (tp) { var g = del.filter(function (v) { return v.tipo === tp[0]; }); return g.length ? '<h2 class="s">' + tp[1] + "</h2>" + g.map(function (v) { return voce(v, false); }).join("") : ""; }).join("")
-        + '<p class="note" style="margin-top:18px">È la stessa checklist dell\'area: quello che segni qui lo vedono tutti, e il primo del mese arriva il promemoria con quello che manca.</p>';
+      var daf = D.rg.filter(function (v) { return !rgs(v.id) && (v.mese === mi || (mi === now && v.mese < mi)); }).sort(function (x, y) { return x.mese - y.mese; });
+      var fat = D.rg.filter(function (v) { return v.mese === mi && rgs(v.id) === "fatto"; }), nsf = D.rg.filter(function (v) { return v.mese === mi && rgs(v.id) === "saltato"; });
+      var elRg = function (t, xs, vuoto) { return '<h2 class="s">' + t + ' <span class="cnt">' + xs.length + "</span></h2>" + (xs.length ? xs.map(voce).join("") : '<p class="empty-l">' + vuoto + "</p>"); };
+      h = '<div class="mn"><button class="mn-b" data-mv="-1" aria-label="Mese prima"' + (mi === 0 ? " disabled" : "") + ">‹</button>"
+        + '<div><p class="eye">' + (mi === now ? "Questo mese" : mi < now ? "Mese passato" : "Prossimamente") + '</p><h1 class="t" tabindex="-1">' + esc(D.mesi[mi]) + "</h1></div>"
+        + '<button class="mn-b" data-mv="1" aria-label="Mese dopo"' + (mi === D.mesi.length - 1 ? " disabled" : "") + ">›</button></div>"
+        + '<p class="lead">' + esc(D.fasi[mi]) + ".</p>"
+        + (mi !== now ? '<button class="ck mn-now" data-mv="0">Torna a questo mese</button>' : "")
+        + elRg("Da fare", daf, mi === now ? "Niente da fare: questo mese è chiuso." : "Niente da fare.")
+        + elRg("Fatto", fat, "Ancora niente.")
+        + elRg("Non si fa", nsf, "Niente.")
+        + '<p class="note" style="margin-top:18px">È la stessa lista della Panoramica dell\'area: quello che segni qui lo vedono tutti, e il primo del mese arriva il promemoria con quello che manca.</p>';
+    }
+
+    if (view === "decidere") {
+      // la lista corta «Da decidere», la stessa della pagina dell'area (/api/moko-decisioni)
+      var gruppi = [], perG = {};
+      D.dd.forEach(function (x) { if (!perG[x.g]) { perG[x.g] = []; gruppi.push(x.g); } perG[x.g].push(x); });
+      var decise = D.dd.length - ddAperte();
+      var riga = function (x) {
+        var s = dds(x.id), r = ddStati[x.id] || {}, riunione = !s && x.ok, f = ddForm && ddForm.id === x.id ? ddForm : null;
+        var stato = s ? NOMI_DD[s] + (r.chi ? " · " + r.chi : "") + (r.quando ? " · " + new Date(r.quando).toLocaleDateString("it-IT", { day: "numeric", month: "long" }) : "") : riunione ? "Approvata in riunione" : "";
+        var az = "";
+        if (!f && ddOn) {
+          if (s) az = (x.k !== "scelta" ? '<button class="ck" data-dd="' + x.id + '" data-dds="risposta">Cambia la risposta</button>' : "") + '<button class="ck" data-dd="' + x.id + '" data-dds="">Annulla</button>';
+          else if (x.k === "scelta") az = '<button class="ck pri" data-dd="' + x.id + '" data-dds="si">Sì</button><button class="ck" data-dd="' + x.id + '" data-dds="no">No</button><button class="ck" data-dd="' + x.id + '" data-dds="cambia">Cambia</button>';
+          else az = '<button class="ck pri" data-dd="' + x.id + '" data-dds="risposta">Rispondi</button>';
+        }
+        var lab = f ? { no: "Perché no? Si può lasciare vuoto.", cambia: "Cosa cambiare? Due righe bastano.", risposta: "La risposta" }[f.s] : "";
+        return '<div class="dd' + (s || riunione ? " chiusa" : "") + '" id="dd-' + x.id + '"><p class="dd-t">' + esc(x.t) + '</p><p class="dd-s">' + esc(x.s) + "</p>"
+          + (stato ? '<p class="dd-st">' + esc(stato) + "</p>" : "") + (r.nota ? '<p class="dd-n">' + esc(r.nota) + "</p>" : "")
+          + (f ? '<div class="dd-f"><label for="dd-ta">' + lab + '</label><textarea id="dd-ta" rows="4" maxlength="1500">' + esc(f.v || "") + "</textarea>"
+              + '<div class="dd-fb"><button class="ck pri" data-ddok="1">Salva</button><button class="ck" data-ddx="1">Annulla</button></div></div>' : "")
+          + '<div class="dd-a">' + az + '<a class="dd-l" href="' + esc(x.l) + '">Leggi</a></div></div>';
+      };
+      h = '<h1 class="t" tabindex="-1">Da decidere</h1><p class="lead">Le ' + D.dd.length + " cose che servono per partire. Per ogni idea basta un Sì, un No o un Cambia con due righe; per ogni fatto, una risposta.</p>"
+        + '<p class="dd-sum"><b>' + decise + "</b> su " + D.dd.length + " decise</p>"
+        + (ddOn ? "" : '<p class="note dd-off">La lista non risponde: per non perdere le risposte, i bottoni tornano quando è raggiungibile. <button class="ck" data-riprova>Riprova</button></p>')
+        + gruppi.map(function (g) { return '<h2 class="s">' + esc(g) + ' <span class="cnt">' + perG[g].length + "</span></h2>" + perG[g].map(riga).join(""); }).join("")
+        + '<p class="note" style="margin-top:18px">È la stessa lista della pagina «Da decidere» dell\'area: le risposte le vedono tutti, con il nome e la data.</p>';
     }
 
     if (view === "fare") {
@@ -287,7 +354,7 @@
     }
 
     main.innerHTML = h;
-    main.parentElement.scrollTop = 0; window.scrollTo(0, 0);
+    if (focus) { main.parentElement.scrollTop = 0; window.scrollTo(0, 0); } // un tocco su una voce non fa saltare la pagina in cima
     immagini();
     if (focus) { var f = main.querySelector("[tabindex='-1']"); if (f) f.focus({ preventScroll: true }); }
   }
@@ -312,14 +379,28 @@
 
   document.addEventListener("click", async function (e) {
     var t = e.target.closest("button,a"); if (!t || !RAW) return;
-    if (t.dataset.tab) { dettaglio = null; vai(t.dataset.tab); }
+    if (t.tagName === "A") { try { sessionStorage.setItem("mk-da-app", "1"); } catch (x) {} return; } // nell'area compare «Torna all'app»
+    if (t.dataset.tab === "raccolta") { try { sessionStorage.setItem("mk-da-app", "1"); } catch (x) {} location.href = "../raccolta/"; return; }
+    if (t.dataset.tab) { dettaglio = null; ddForm = null; if (t.dataset.tab === "mese") mv = null; vai(t.dataset.tab); }
+    else if (t.dataset.mv !== undefined) { var m0 = mv == null ? meseOra() : mv; mv = t.dataset.mv === "0" ? null : Math.max(0, Math.min(D.mesi.length - 1, m0 + (+t.dataset.mv))); render(true); }
+    else if (t.dataset.dd !== undefined) {
+      var dx = t.dataset.dds;
+      if (dx === "si" || dx === "") { if (await salvaDd(t.dataset.dd, dx, "")) { toast(dx ? "Segnata: sì" : "Di nuovo da decidere"); render(false); } }
+      else { var prec = ddStati[t.dataset.dd]; ddForm = { id: t.dataset.dd, s: dx, v: prec && prec.s === dx ? prec.nota || "" : "" }; render(false); var ta = document.getElementById("dd-ta"); if (ta) ta.focus(); }
+    }
+    else if (t.dataset.ddok) {
+      var tav = document.getElementById("dd-ta"), nv = tav ? tav.value.trim() : "";
+      if (ddForm.s !== "no" && !nv) { toast("Scrivi due righe prima di salvare"); if (tav) tav.focus(); return; }
+      if (await salvaDd(ddForm.id, ddForm.s, nv)) { toast({ no: "Segnata: no", cambia: "Segnata: da cambiare", risposta: "Risposta salvata" }[ddForm.s]); ddForm = null; render(false); }
+    }
+    else if (t.dataset.ddx) { ddForm = null; render(false); }
     else if (t.dataset.go) vai(t.dataset.go);
     else if (t.dataset.lista) { lista = t.dataset.lista; vai("lista"); }
     else if (t.dataset.dec) { if (t.dataset.dec === "no") chiediMotivo(); else decidi(t.dataset.dec); }
     else if (t.dataset.motivo) { veil.hidden = true; decidi("no", t.dataset.motivo); }
     else if (t.hasAttribute("data-annulla")) chiudiMotivo();
     else if (t.dataset.post) { back = view; dettaglio = t.dataset.post; view = "post"; render(true); }
-    else if (t.dataset.rg) { if (await salvaRg(t.dataset.rg, t.dataset.rgs)) { toast({ "": "Riaperta", fatto: "Segnata come fatta", saltato: "Segnata: non serve" }[t.dataset.rgs]); render(false); } }
+    else if (t.dataset.rg) { if (await salvaRg(t.dataset.rg, t.dataset.rgs)) { toast({ "": "Di nuovo da fare", fatto: "Segnata come fatta", saltato: "Segnata: non si fa" }[t.dataset.rgs]); render(false); } }
     else if (t.dataset.copia) {
       var tx = PIDX[t.dataset.copia].testo, gaps = (tx.match(/\[[^\]]*\]/g) || []).length;
       try { await navigator.clipboard.writeText(tx); toast(gaps ? "Copiato · " + gaps + (gaps > 1 ? " parti" : " parte") + " da completare" : "Copiato"); }
@@ -353,11 +434,12 @@
     var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
     buf.set(pre); buf.set(raw, pre.length);
     H = { "x-registro": Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("") };
+    put(sessionStorage, KEY_S, raw); // le pagine dell'area (Raccolta, Leggi) si aprono senza chiedere di nuovo la password
     lock.hidden = true; app.querySelector(".shell").hidden = false;
     try { await carica(); } catch (e) { setOnline(false); }
     document.getElementById("prova").hidden = !prova;
     var q = location.hash.slice(1);
-    vai(q === "guarda" || q === "fare" || q === "mese" || q === "filoni" ? q : "oggi", false);
+    vai(q === "guarda" || q === "fare" || q === "oggi" || q === "filoni" || q === "decidere" ? q : "mese", false);
   }
 
   lock.addEventListener("submit", async function (e) {

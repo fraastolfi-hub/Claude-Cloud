@@ -27,21 +27,25 @@
 
 
   /* Registro di marcia: stato condiviso su Netlify (funzione /api/moko-registro), accesso con un token tratto dalla chiave */
+  /* «Il mese» nella Panoramica (B2, 4-12-2026): la checklist del mese in tre elenchi, Da fare, Fatto e Non si fa.
+     Le voci stanno tutte nella pagina (.ml-pool) e si spostano nell'elenco giusto a ogni cambio; un mese alla volta. */
   async function registro(raw) {
-    var bar = main.querySelector("[data-registro]");
-    var status = bar.querySelector(".rg-status"), sel = bar.querySelector(".rg-chi");
-    var items = Array.prototype.slice.call(main.querySelectorAll("[data-rg]"));
+    var box = main.querySelector("[data-registro]");
+    var status = box.querySelector(".rg-status"), sel = box.querySelector(".rg-chi");
+    var items = Array.prototype.slice.call(box.querySelectorAll(".ml-pool [data-rg]"));
+    var mesi = Array.prototype.slice.call(box.querySelectorAll(".ml-mesi [data-m]"));
+    var L = {}; ["da", "fatto", "no"].forEach(function (k) { L[k] = box.querySelector('[data-l="' + k + '"]'); });
     var API = "/api/moko-registro";
     var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
     buf.set(pre); buf.set(raw, pre.length);
     var tok = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
     var H = { "x-registro": tok };
     var stati = {}, online = false, vociInviate = false;
-    try { var c = localStorage.getItem("mk-rg-chi"); if (c) sel.value = c; } catch (e) {}
+    try { var c = localStorage.getItem("mk-rg-chi"); if (c && Array.prototype.some.call(sel.options, function (o) { return o.value === c; })) sel.value = c; } catch (e) {}
     sel.addEventListener("change", function () { try { localStorage.setItem("mk-rg-chi", sel.value); } catch (e) {} });
-    var d = new Date(), adesso = (d.getFullYear() - 2026) * 12 + (d.getMonth() + 1 - 12);
-    var cur = main.querySelector("#rg-" + Math.max(0, Math.min(12, adesso)));
-    bar.querySelector(".rg-now").addEventListener("click", function (e) { e.preventDefault(); if (cur) cur.scrollIntoView({ behavior: "smooth" }); });
+    var d = new Date(), adesso = Math.max(0, Math.min(mesi.length - 1, (d.getFullYear() - 2026) * 12 + (d.getMonth() + 1 - 12))), vi = adesso;
+    var NOMI = { fatto: "Fatto", saltato: "Non si fa" };
+    function nomeMese(m) { return mesi[m].dataset.nome.split(" ")[0].toLowerCase(); }
     function voci() {
       return items.map(function (li) {
         return { id: li.dataset.rg, mese: +li.dataset.mese, tipo: li.dataset.tipo, testo: li.querySelector(".rg-t").textContent, chi: li.dataset.chi, entro: li.dataset.entro };
@@ -49,22 +53,43 @@
     }
     function quando(iso) { try { return new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long" }); } catch (e) { return ""; } }
     function draw() {
-      var fatte = 0, late = 0, perMese = {};
+      var per = { da: [], fatto: [], no: [] }, late = 0;
       items.forEach(function (li) {
-        var st = stati[li.dataset.rg] || {}, s = st.s || "", m = +li.dataset.mese;
-        li.querySelectorAll("[data-s]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.s === s ? "true" : "false"); b.disabled = !online; });
+        var st = stati[li.dataset.rg] || {}, s = st.s || "", m = +li.dataset.mese, isLate = !s && m < adesso;
         li.dataset.state = s;
-        var isLate = !s && m < adesso;
         li.classList.toggle("rg-late", isLate);
-        li.querySelector(".rg-who").textContent = s ? (s === "fatto" ? "Fatto" : "Non serve") + (st.chi ? " · " + st.chi : "") + (st.quando ? " · " + quando(st.quando) : "") : (isLate ? "Rimasta indietro" : "");
-        if (s === "fatto") fatte++;
+        li.querySelectorAll("[data-s]").forEach(function (b) { b.disabled = !online; });
+        li.querySelector(".rg-who").textContent = s ? NOMI[s] + (st.chi ? " · " + st.chi : "") + (st.quando ? " · " + quando(st.quando) : "")
+          : (isLate ? "Rimasta indietro" + (m !== vi ? ", da " + nomeMese(m) : "") : "");
         if (isLate) late++;
-        var pm = perMese[m] || (perMese[m] = [0, 0]); pm[1]++; if (s) pm[0]++;
+        var dove = m === vi ? (s === "fatto" ? "fatto" : s === "saltato" ? "no" : "da") : (!s && m < vi && vi === adesso ? "da" : "");
+        if (dove) per[dove].push(li);
       });
-      bar.querySelector(".rg-n-done").textContent = fatte + " su " + items.length;
-      bar.querySelector(".rg-n-late").textContent = late; bar.querySelector(".rg-sum-late").classList.toggle("on", late > 0);
-      main.querySelectorAll("[data-cnt]").forEach(function (el) { var pm = perMese[el.dataset.cnt] || [0, 0]; el.textContent = pm[0] + " su " + pm[1] + " chiuse."; });
+      per.da.sort(function (a, b) { return a.dataset.mese - b.dataset.mese; }); // prima quello rimasto indietro
+      Object.keys(L).forEach(function (k) {
+        var ul = L[k];
+        while (ul.firstChild) ul.removeChild(ul.firstChild);
+        per[k].forEach(function (li) { ul.appendChild(li); });
+        box.querySelector('[data-c="' + k + '"]').textContent = per[k].length || "";
+        box.querySelector('[data-n="' + k + '"]').textContent = per[k].length;
+        box.querySelector('[data-v="' + k + '"]').hidden = per[k].length > 0;
+      });
+      box.querySelector('[data-n="late"]').textContent = late;
+      box.querySelectorAll(".ml-sum [data-sg]").forEach(function (w) { w.textContent = +w.previousElementSibling.textContent === 1 ? w.dataset.sg : w.dataset.pl; });
+      box.querySelector(".ml-late").hidden = !late;
+      var mm = mesi[vi].dataset;
+      box.querySelector(".ml-nome").textContent = mm.nome;
+      box.querySelector(".ml-fase").textContent = mm.fase;
+      box.querySelector(".qm-eye").textContent = vi === adesso ? "Questo mese" : (vi < adesso ? "Mese passato" : "Prossimamente");
+      box.querySelector('[data-ml-go="-1"]').disabled = vi === 0;
+      box.querySelector('[data-ml-go="1"]').disabled = vi === mesi.length - 1;
+      box.querySelector(".ml-now").hidden = vi === adesso;
+      box.querySelectorAll("[data-out]").forEach(function (o) { o.hidden = +o.dataset.out !== vi; });
     }
+    box.querySelectorAll("[data-ml-go]").forEach(function (b) {
+      b.addEventListener("click", function () { vi = Math.max(0, Math.min(mesi.length - 1, vi + (+b.dataset.mlGo))); draw(); if (b.disabled) box.querySelector('[data-ml-go="' + (-b.dataset.mlGo) + '"]').focus(); });
+    });
+    box.querySelector(".ml-now").addEventListener("click", function () { vi = adesso; draw(); box.querySelector('[data-ml-go="1"]').focus(); });
     async function load() {
       try {
         var r = await fetch(API, { headers: H, cache: "no-store" });
@@ -74,21 +99,27 @@
         status.textContent = "Collegato: quello che segni lo vedono tutti." + (j.aggiornato ? " Ultima modifica il " + quando(j.aggiornato) + "." : "");
       } catch (e) {
         online = false;
-        status.textContent = "Checklist non raggiungibile: per non perdere quello che segni, i bottoni restano fermi finché non torna. ";
+        status.textContent = "Lista del mese non raggiungibile: per non perdere quello che segni, i bottoni restano fermi finché non torna. ";
         var again = document.createElement("button");
         again.type = "button"; again.className = "rg-again"; again.textContent = "Riprova";
         again.addEventListener("click", function () { status.textContent = "Ricollegamento…"; load(); });
         status.appendChild(again);
       }
-      bar.classList.toggle("rg-off", !online);
+      box.classList.toggle("rg-off", !online);
       draw();
+    }
+    // dopo un tocco la voce cambia elenco: il fuoco passa alla voce che ha preso il suo posto
+    function rifuoca(ul, i) {
+      var li = ul.children[Math.min(i, ul.children.length - 1)];
+      var b = li && Array.prototype.find.call(li.querySelectorAll("[data-s]"), function (x) { return x.offsetParent !== null; });
+      if (b) b.focus(); else ul.parentNode.querySelector(".ml-lh").focus();
     }
     items.forEach(function (li) {
       li.querySelectorAll("[data-s]").forEach(function (b) {
         b.addEventListener("click", async function () {
-          var id = li.dataset.rg, prima = stati[id], s = b.dataset.s;
+          var id = li.dataset.rg, prima = stati[id], s = b.dataset.s, ul = li.parentNode, i = Array.prototype.indexOf.call(ul.children, li);
           if (s) stati[id] = { s: s, chi: sel.value, quando: new Date().toISOString() }; else delete stati[id];
-          draw();
+          draw(); rifuoca(ul, i);
           if (!online) return;
           try {
             var body = { id: id, s: s, chi: sel.value };
@@ -96,7 +127,7 @@
             var r = await fetch(API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify(body) });
             if (!r.ok) throw new Error(r.status);
             vociInviate = true;
-            status.textContent = "Salvato.";
+            status.textContent = { "": "Di nuovo da fare.", fatto: "Segnata come fatta.", saltato: "Segnata: non si fa." }[s];
           } catch (e) {
             if (prima) stati[id] = prima; else delete stati[id];
             draw();
@@ -218,6 +249,13 @@
   }
 
   function wire(raw) {
+    // arrivati dall'app per telefono (Moko 2027): un bottone per tornarci, anche quando l'app è aperta dalla schermata Home e non c'è «indietro»
+    try {
+      if (sessionStorage.getItem("mk-da-app") === "1" && !document.querySelector(".mk-app")) {
+        var ap = document.createElement("a"); ap.className = "mk-app"; ap.href = "/clienti/moko/idee/"; ap.textContent = "‹ Torna all'app";
+        document.body.appendChild(ap);
+      }
+    } catch (e) {}
     if (main.querySelector("[data-registro]")) registro(raw).catch(function () {});
     if (main.querySelector("[data-decisioni]")) decisioni(raw).catch(function () {});
     if (main.querySelector("[data-swipe]") && window.mkSwipe) window.mkSwipe(raw, main).catch(function () {});
@@ -347,26 +385,6 @@
       var cm = cal.querySelector('[data-cal="' + ci + '"]');
       if (cm) { cm.classList.add("cal-now"); var lab = document.createElement("span"); lab.className = "cal-tag"; lab.textContent = "Adesso"; cm.prepend(lab);
         cal.parentNode.scrollLeft = Math.max(0, cm.offsetLeft - 16); }
-    }
-    /* «Questo mese» nella Panoramica: parte dal mese in corso, le frecce scorrono i mesi */
-    var qms = Array.prototype.slice.call(main.querySelectorAll("[data-qm]"));
-    if (qms.length) {
-      var qd = new Date(), qi = Math.max(0, Math.min(qms.length - 1, (qd.getFullYear() - 2026) * 12 + qd.getMonth() + 1 - 12)), qNow = qi;
-      function qShow(i) {
-        qi = i;
-        qms.forEach(function (b, k) {
-          b.hidden = k !== i;
-          b.querySelector('[data-qm-go="-1"]').disabled = k === 0;
-          b.querySelector('[data-qm-go="1"]').disabled = k === qms.length - 1;
-          var eye = b.querySelector(".qm-eye"); if (eye) eye.textContent = k === qNow ? "Questo mese" : (k < qNow ? "Mese passato" : "Prossimamente");
-        });
-      }
-      qms.forEach(function (b) {
-        b.querySelectorAll("[data-qm-go]").forEach(function (btn) {
-          btn.addEventListener("click", function () { qShow(qi + (+btn.dataset.qmGo)); var nb = qms[qi].querySelector('[data-qm-go="' + btn.dataset.qmGo + '"]'); if (nb && !nb.disabled) nb.focus(); });
-        });
-      });
-      qShow(qi);
     }
     main.querySelectorAll("[data-tabs]").forEach(function (bar) {
       var btns = bar.querySelectorAll("[data-tab]");
