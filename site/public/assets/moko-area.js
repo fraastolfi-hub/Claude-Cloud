@@ -581,3 +581,23 @@
     }
   });
 })();
+
+/* Calendario Instagram: anteprima del profilo «a fine mese» (4-12-2026) */
+(function () {
+  function wireIgp(root) {
+    root.querySelectorAll("[data-igp]").forEach(function (w) {
+      var btns = w.querySelectorAll("[data-ig-upto]"), tiles = w.querySelectorAll(".igp-t[data-mi]"), n = w.querySelector("[data-igp-n]");
+      function upto(mi) {
+        var c = 0;
+        tiles.forEach(function (t) { var on = +t.dataset.mi <= mi; t.hidden = !on; if (on) c++; });
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.igUpto === mi ? "true" : "false"); });
+        if (n) n.textContent = c;
+      }
+      btns.forEach(function (b) { b.addEventListener("click", function () { upto(+b.dataset.igUpto); }); });
+    });
+  }
+  var main = document.getElementById("mk-main");
+  if (!main) return;
+  if (main.querySelector("[data-igp]")) wireIgp(main);
+  else new MutationObserver(function (_, o) { if (main.querySelector("[data-igp]")) { o.disconnect(); wireIgp(main); } }).observe(main, { childList: true, subtree: true });
+})();
