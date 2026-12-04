@@ -97,10 +97,17 @@ Vedi [TONO.md](TONO.md), e prima di tutto gli aggiornamenti del 7 e 9 ottobre 20
 - `netlify/functions/moko-registro-mensile.mjs`: il primo del mese alle 7 UTC manda il promemoria via Brevo (voci del mese e voci passate non chiuse). Gira solo sul deploy di produzione.
 - Variabili: `MOKO_REGISTRO_TO` (destinataria), `MOKO_REGISTRO_CC` (copie, separate da virgola), più `BREVO_API_KEY` e `BREVO_SENDER_EMAIL` già usate dai moduli. Senza `MOKO_REGISTRO_TO` non parte niente.
 
-## Swipe file dell'area clienti Moko
-- Pagina cifrata `/clienti/moko/swipe/` (menu Idee, generata da `moko/sito/genera.py`, script `assets/moko-swipe.js`): si salva un link, un appunto o uno screenshot; Claude propone fino a tre idee, ognuna «da verificare» finché qualcuno non la tiene o la scarta.
+## «Da decidere» dell'area clienti Moko (/clienti/moko/decidere/)
+
+- Una lista corta (al massimo 25 righe) di idee da approvare e fatti da chiedere, scritta da genera.py nella pagina cifrata. Per le idee Sì, No o Cambia (con una nota); per i fatti una risposta scritta.
+- Le risposte stanno in Netlify Blobs (store `moko-decisioni`, chiave `stato`, con le ultime 300 modifiche in `storia`) tramite `netlify/functions/moko-decisioni.mjs` (`/api/moko-decisioni`). Stesso accesso del registro (`x-registro`). Nel repository solo id delle righe e codice: i testi restano nella pagina cifrata.
+- Le risposte non cambiano da sole lo stato delle approvazioni nel generatore: chi cura l'area le riporta a mano e rigenera.
+
+## Raccolta idee dell'area clienti Moko (prima «swipe file»)
+- Pagina cifrata `/clienti/moko/raccolta/` (il vecchio `/swipe/` rimanda lì; menu Idee, generata da `moko/sito/genera.py`, script `assets/moko-swipe.js`): si salva un link, un appunto o uno screenshot; Claude propone fino a tre idee, ognuna «da verificare» finché qualcuno non la tiene o la scarta.
 - `netlify/functions/moko-swipe.mjs` (`/api/moko-swipe`): schede, stato delle idee, note, screenshot. `netlify/functions/moko-swipe-background.mjs`: legge il link e chiede le idee a Claude (`claude-opus-5-5`), fino a 15 minuti. Codice comune in `netlify/lib/moko-swipe.mjs` e `moko-swipe-idee.mjs`.
 - Store Netlify Blobs `moko-swipe`: `voci/<id>` (scheda e decisioni), `risultati/<id>` (quello che scrive Claude), `img/<id>` (screenshot), `conta/<giorno>` (tetto di 40 schede al giorno).
 - Accesso con lo stesso token del registro (`x-registro`). Il contesto del brand viaggia nella pagina cifrata e arriva alla funzione a ogni richiesta: nel repository non c'è testo del cliente.
-- Lettura dei link: pagine web e YouTube (oEmbed). Instagram, TikTok e gli altri social non si leggono senza accesso: lì contano appunto e screenshot.
-- Variabile: `ANTHROPIC_API_KEY`, già usata da Tagliando e Idee.
+- Lettura dei link: pagine web e YouTube (oEmbed). Instagram e TikTok con Apify, se c'è la variabile `APIFY_TOKEN`: attori `apify/instagram-scraper` (didascalia, copertina, numeri) e `clockworks/tiktok-scraper` (didascalia, copertina, numeri, sottotitoli di TikTok quando ci sono; niente trascrizione a pagamento), una corsa sincrona per scheda con tetto di 0,05 $. Costo indicativo: Instagram circa 0,0023 $ a post, TikTok circa 0,003 $ + 0,001 $ di avvio. Il video non si vede. Senza la variabile, o se Apify sbaglia (credito finito, chiave non valida, post privato), il link resta non letto e servono appunto o screenshot; gli altri social non si leggono mai.
+- Salvare per dopo: con «Salva per dopo», o con un link social senza appunto né screenshot, la scheda nasce con `tentativo: 0` (stato «salvata», filtro «Da guardare»): niente Claude e niente posto nel tetto del giorno. Le idee partono con l'azione `riprova`, che accetta anche appunto e screenshot aggiunti sulla scheda; per un link social ne serve almeno uno.
+- Variabili: `ANTHROPIC_API_KEY`, già usata da Tagliando e Idee; `APIFY_TOKEN` (facoltativa) per leggere Instagram e TikTok. La lista delle schede dice alla pagina quali social si leggono (`leggibili`).

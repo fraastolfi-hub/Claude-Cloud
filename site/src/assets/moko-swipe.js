@@ -1,17 +1,23 @@
-/* Swipe file dell'area: un link, un appunto o uno screenshot diventano una scheda con idee da verificare.
+/* Raccolta idee dell'area (prima «swipe file»): un link, un appunto o uno screenshot diventano una scheda con idee da verificare.
+   Un link si può anche solo salvare «per dopo» (Instagram e TikTok non lasciano leggere i post: lì le idee partono quando
+   qualcuno aggiunge due righe o uno screenshot sulla scheda).
    Schede e decisioni su Netlify (funzione /api/moko-swipe), il lavoro con Claude in /.netlify/functions/moko-swipe-background.
    Accesso con lo stesso token del registro, tratto dalla chiave della password. Lo chiama moko-area.js dopo aver aperto la pagina. */
 (function () {
   "use strict";
   var API = "/api/moko-swipe", BG = "/.netlify/functions/moko-swipe-background";
   var MINUTI_FERMO = 6, MAX_LATO = 1600, MAX_BYTES = 1800000;
-  var FILTRI = { verificare: "Da verificare", tenute: "Si tengono", scartate: "Scartate", tutte: "Tutte" };
+  var FILTRI = { verificare: "Da verificare", guardare: "Da guardare", tenute: "Si tengono", scartate: "Scartate", tutte: "Tutte" };
+  var SOCIAL = { "instagram.com": "Instagram", "facebook.com": "Facebook", "fb.watch": "Facebook", "threads.net": "Threads", "threads.com": "Threads", "tiktok.com": "TikTok", "linkedin.com": "LinkedIn", "x.com": "X", "twitter.com": "X", "youtube.com": "YouTube", "youtu.be": "YouTube" };
+  var LEGGIBILI = { YouTube: true }; // più Instagram e TikTok quando il server li legge con Apify (risposta del GET)
+  var HINT_APIFY = "Da Instagram e TikTok basta il link: Claude legge la didascalia e guarda la copertina, e da TikTok anche i sottotitoli se ci sono. Il video non lo vede: se l'idea sta in quello che si vede, scrivi due righe o aggiungi uno screenshot. Dal computer lo screenshot si può anche incollare qui.";
   var STATI = [["", "Da verificare"], ["tieni", "Si tiene"], ["scarta", "Scartata"]];
   var VUOTO = {
     verificare: "Niente da verificare. Salva un link o un appunto qui sopra.",
+    guardare: "Niente da guardare. Qui finiscono i link salvati per dopo.",
     tenute: "Nessuna idea tenuta, per ora.",
     scartate: "Nessuna idea scartata.",
-    tutte: "Lo swipe file è vuoto. La prima scheda la salvi qui sopra."
+    tutte: "La raccolta è vuota. La prima scheda la salvi qui sopra."
   };
 
   function el(tag, cls, text) {
@@ -24,6 +30,24 @@
     try { return new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long" }); } catch (e) { return ""; }
   }
   function sicuro(u) { return /^https:\/\//i.test(String(u || "")) ? u : ""; }
+  function host(link) { try { return new URL(link).hostname.toLowerCase(); } catch (e) { return ""; } }
+  // il nome del social di un link ("" se è una pagina qualsiasi)
+  function piattaforma(link) {
+    var h = host(link), k = Object.keys(SOCIAL).find(function (d) { return h === d || h.slice(-d.length - 1) === "." + d; });
+    return k ? SOCIAL[k] : "";
+  }
+  // un social che il server non riesce a leggere: lì servono appunto o screenshot
+  function chiuso(link) { var p = piattaforma(link); return !!p && !LEGGIBILI[p]; }
+  // il primo indirizzo in un testo (le app spesso condividono testo + link); da Instagram e TikTok toglie i parametri di tracciamento
+  function estraiLink(t) {
+    var m = String(t || "").match(/https?:\/\/[^\s<>"]+/i), u = m ? m[0] : String(t || "").trim();
+    if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+    try {
+      var x = new URL(u);
+      if (/(^|\.)(instagram|tiktok)\.com$/i.test(x.hostname)) { x.search = ""; x.hash = ""; }
+      return x.href;
+    } catch (e) { return u; }
+  }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   window.mkSwipe = async function (raw, main) {
@@ -41,7 +65,8 @@
     var form = root.querySelector(".sw-add"), status = root.querySelector(".sw-status");
     var inLink = form.querySelector("#sw-link"), inApp = form.querySelector("#sw-app"), sel = form.querySelector(".sw-chi");
     var inFile = form.querySelector(".sw-in-file"), shotN = form.querySelector(".sw-shot-n"), shotX = form.querySelector(".sw-shot-x"), shotPre = form.querySelector(".sw-shot-pre");
-    var send = form.querySelector(".sw-send"), list = root.querySelector(".sw-list"), empty = root.querySelector(".sw-empty");
+    var send = form.querySelector(".sw-send"), later = form.querySelector(".sw-later"), incolla = form.querySelector(".sw-paste");
+    var list = root.querySelector(".sw-list"), empty = root.querySelector(".sw-empty");
     var tabs = Array.prototype.slice.call(root.querySelectorAll(".sw-tabs [data-f]")), cerca = root.querySelector(".sw-cerca input");
 
     var voci = [], online = false, filtro = store("mk-sw-f") || "verificare", testoCerca = "", timer = null, shot = null, imgUrl = {};
@@ -65,6 +90,7 @@
 
     // ---------- in che cassetto sta una scheda
     function cassetto(v) {
+      if (v.stato === "salvata") return "guardare";
       if (v.stato !== "pronta") return "verificare";
       var idee = v.idee || [], st = v.stati || {};
       if (!idee.length) return "scartate";
@@ -81,7 +107,7 @@
 
     // ---------- disegno
     function draw() {
-      var n = { verificare: 0, tenute: 0, scartate: 0, tutte: voci.length };
+      var n = { verificare: 0, guardare: 0, tenute: 0, scartate: 0, tutte: voci.length };
       voci.forEach(function (v) { n[cassetto(v)]++; });
       tabs.forEach(function (b) {
         b.setAttribute("aria-pressed", b.dataset.f === filtro ? "true" : "false");
@@ -100,10 +126,18 @@
     function testa(v) {
       var h = el("p", "sw-src");
       if (v.link) {
-        var tipo = v.fonte && v.fonte.tipo && v.fonte.tipo !== "Pagina web" ? v.fonte.tipo + " · " : "";
-        var dom = (v.fonte && v.fonte.dominio) || v.link.replace(/^https?:\/\/(www\.)?/i, "").split("/")[0];
+        var soc = piattaforma(v.link), etichetta;
+        if (soc) {
+          var chi = (v.link.match(/tiktok\.com\/(@[\w.]+)/i) || v.link.match(/instagram\.com\/(?!p\/|reels?\/|tv\/|stories\/)([\w.]+)\//i) || [])[1];
+          var cosa = /\/reels?\//i.test(v.link) ? "reel" : /\/p\//i.test(v.link) ? "post" : /\/video\/|vm\.tiktok|vt\.tiktok/i.test(v.link) ? "video" : "";
+          etichetta = v.fonte && v.fonte.letta && v.fonte.titolo ? soc + " · " + v.fonte.titolo
+            : soc + (chi ? " · " + (chi.charAt(0) === "@" ? chi : "@" + chi) : "") + (cosa ? " · " + cosa : "");
+        } else {
+          var tipo = v.fonte && v.fonte.tipo && v.fonte.tipo !== "Pagina web" ? v.fonte.tipo + " · " : "";
+          etichetta = tipo + ((v.fonte && v.fonte.dominio) || v.link.replace(/^https?:\/\/(www\.)?/i, "").split("/")[0]);
+        }
         var u = sicuro(v.link);
-        var a = el(u ? "a" : "span", "sw-src-l", tipo + dom);
+        var a = el(u ? "a" : "span", "sw-src-l", etichetta);
         if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; }
         h.appendChild(a);
       } else {
@@ -160,23 +194,25 @@
         }
         return li;
       }
+      if (v.stato === "salvata") {
+        var soc = piattaforma(v.link);
+        testo.appendChild(el("p", "sw-later-t", chiuso(v.link) && !v.appunto && !v.img
+          ? "Salvato per dopo. " + soc + " non lascia leggere i post: per le idee scrivi cosa ti ha colpito o aggiungi uno screenshot."
+          : "Salvato per dopo. Quando vuoi, chiedi le idee."));
+        testo.appendChild(completa(v, "Cosa ti ha colpito?", "Trova le idee", !!piattaforma(v.link)));
+        li.appendChild(piede(v, false));
+        return li;
+      }
       if (v.stato === "errore") {
         testo.appendChild(el("p", "sw-err", v.errore || "Qualcosa non ha funzionato."));
-        var box = el("div", "sw-fix");
-        var lab = el("label", null, "Aggiungi un appunto e riprova");
-        var ta = el("textarea");
-        ta.rows = 2;
-        var tid = "sw-fix-" + v.id;
-        ta.id = tid; lab.htmlFor = tid;
-        box.appendChild(lab); box.appendChild(ta);
-        box.appendChild(bottone("Riprova", "sw-again", function () { riprova(v, ta.value.trim()); }));
-        testo.appendChild(box);
+        testo.appendChild(completa(v, "Aggiungi un appunto e riprova", "Riprova", false));
         li.appendChild(piede(v, true));
         return li;
       }
 
       if (v.cosa) testo.appendChild(el("p", "sw-cosa", v.cosa));
       if (v.fonte && v.fonte.url && !v.fonte.letta) testo.appendChild(el("p", "sw-note", "Link non letto (" + (v.fonte.motivo || "nessun testo") + "): le idee partono dall'appunto" + (v.img ? " e dallo screenshot." : ".")));
+      else if (v.fonte && v.fonte.nota) testo.appendChild(el("p", "sw-note", v.fonte.nota + (v.img ? " Le idee tengono conto anche dello screenshot." : "")));
       if (v.perche) {
         var p = el("p", "sw-why");
         p.appendChild(el("b", null, "Perché funziona. "));
@@ -196,6 +232,57 @@
       }
       li.appendChild(piede(v, false));
       return li;
+    }
+
+    // appunto e screenshot aggiunti dopo, sulla scheda: poi Claude lavora
+    function completa(v, etichetta, azione, apri) {
+      var box = el("div", "sw-fix"), img = null;
+      var lab = el("label", null, etichetta);
+      var ta = el("textarea");
+      ta.rows = 2;
+      ta.placeholder = "Basta una riga";
+      var tid = "sw-fix-" + v.id;
+      ta.id = tid; lab.htmlFor = tid;
+      box.appendChild(lab); box.appendChild(ta);
+      var riga = el("div", "sw-shot");
+      var fl = el("label", "sw-file"), fi = el("input");
+      fi.type = "file"; fi.accept = "image/png,image/jpeg,image/webp";
+      fl.appendChild(fi); fl.appendChild(el("span", null, v.img ? "Cambia lo screenshot" : "Aggiungi uno screenshot"));
+      var nome = el("span", "sw-shot-n"), pre = el("img", "sw-shot-pre");
+      pre.alt = "Anteprima dello screenshot"; pre.hidden = true;
+      async function usa(f) {
+        var r = await riduci(f);
+        if (!r) return;
+        img = { tipo: r.tipo, dati: r.dati };
+        box.dataset.shot = "1";
+        if (pre.src) URL.revokeObjectURL(pre.src);
+        pre.src = URL.createObjectURL(r.blob); pre.hidden = false; nome.textContent = "Screenshot pronto";
+      }
+      fi.addEventListener("change", function () { usa(fi.files[0]); });
+      box.addEventListener("paste", function (e) {
+        var f = Array.prototype.find.call((e.clipboardData && e.clipboardData.files) || [], function (x) { return /^image\//.test(x.type); });
+        if (f) { e.preventDefault(); usa(f); }
+      });
+      riga.appendChild(fl); riga.appendChild(nome); riga.appendChild(pre);
+      box.appendChild(riga);
+      var go = el("div", "sw-row");
+      go.appendChild(bottone(azione, "sw-again", function () {
+        var t = ta.value.trim();
+        if (chiuso(v.link) && !t && !img && !v.appunto && !v.img) {
+          dire(piattaforma(v.link) + " non lascia leggere i post: scrivi una riga o aggiungi uno screenshot, poi " + azione.toLowerCase() + ".");
+          ta.focus();
+          return;
+        }
+        riprova(v, t, img);
+      }));
+      var u = sicuro(v.link);
+      if (apri && u) {
+        var a = el("a", "sw-open", "Apri il post");
+        a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
+        go.appendChild(a);
+      }
+      box.appendChild(go);
+      return box;
     }
 
     function bottone(t, cls, fn) {
@@ -312,34 +399,48 @@
       catch (e) { dire("Non eliminata: riprova tra poco."); }
       draw();
     }
-    async function riprova(v, appunto) {
+    async function riprova(v, appunto, img) {
+      var era = v.stato;
       try {
-        var voce = (await chiama("POST", { azione: "riprova", id: v.id, appunto: appunto })).voce;
-        sostituisci(voce); lancia(voce); dire("Rilanciata: le idee arrivano tra un minuto circa."); segui();
-      } catch (e) { dire(e.status === 429 ? "Raggiunto il limite di schede di oggi: riprova domani." : "Non riesco a rilanciarla: riprova tra poco."); }
+        var voce = (await chiama("POST", { azione: "riprova", id: v.id, appunto: appunto, img: img || undefined })).voce;
+        if (img) { if (imgUrl[v.id]) URL.revokeObjectURL(imgUrl[v.id]); delete imgUrl[v.id]; }
+        sostituisci(voce); lancia(voce); segui();
+        dire(era === "salvata" ? "Le idee arrivano tra un minuto circa, in «Da verificare»." : "Rilanciata: le idee arrivano tra un minuto circa.");
+      } catch (e) {
+        dire(e.status === 429 ? "Raggiunto il limite di schede di oggi: riprova domani."
+          : e.status === 413 ? "Lo screenshot è troppo pesante: prova a ritagliarlo."
+          : e.message === "serve_appunto" ? "Serve una riga o uno screenshot: il post da solo non si legge."
+          : "Non riesco a partire: riprova tra poco.");
+      }
       draw();
     }
 
     // ---------- lettura e aggiornamento
     // mentre qualcuno scrive una nota o conferma un'eliminazione, gli aggiornamenti automatici non ridisegnano le schede
     function occupato() {
-      if (list.querySelector(".sw-nota textarea, .sw-del-q")) return true;
+      if (list.querySelector(".sw-nota textarea, .sw-del-q, .sw-fix[data-shot]")) return true;
       return Array.prototype.some.call(list.querySelectorAll(".sw-fix textarea"), function (t) { return t.value.trim() || t === document.activeElement; });
     }
     async function load(auto) {
       try {
         var j = await chiama("GET");
         voci = j.voci || [];
+        LEGGIBILI = { YouTube: true };
+        (j.leggibili || []).forEach(function (x) { LEGGIBILI[x] = true; });
+        var hint = form.querySelector(".sw-hint");
+        if (!hint.dataset.base) hint.dataset.base = hint.textContent;
+        hint.textContent = LEGGIBILI.Instagram || LEGGIBILI.TikTok ? HINT_APIFY : hint.dataset.base;
+        modo();
         if (auto === true && online && occupato()) { segui(); return; }
         if (!online) dire("Collegato: quello che salvi e segni lo vedono tutti.");
         online = true;
       } catch (e) {
         online = false;
-        dire("Swipe file non raggiungibile in questo momento. ");
+        dire("Raccolta non raggiungibile in questo momento. ");
         var again = bottone("Riprova", "rg-again", function () { dire("Ricollegamento…"); load(); });
         status.appendChild(again);
       }
-      send.disabled = !online;
+      send.disabled = later.disabled = !online;
       draw();
       segui();
     }
@@ -350,8 +451,8 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden && online) load(true); });
 
     // ---------- screenshot: ridotto nel browser prima di partire
-    async function prepara(file) {
-      if (!file || !/^image\//.test(file.type)) { dire("Serve un'immagine: PNG, JPEG o WebP."); return; }
+    async function riduci(file) {
+      if (!file || !/^image\//.test(file.type)) { dire("Serve un'immagine: PNG, JPEG o WebP."); return null; }
       try {
         var bmp = await createImageBitmap(file);
         var k = Math.min(1, MAX_LATO / Math.max(bmp.width, bmp.height));
@@ -360,18 +461,45 @@
         c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
         var q = 0.85, blob;
         do { blob = await new Promise(function (ok) { c.toBlob(ok, "image/jpeg", q); }); q -= 0.15; } while (blob && blob.size > MAX_BYTES && q > 0.3);
-        if (!blob || blob.size > MAX_BYTES) { dire("Lo screenshot è troppo pesante: prova a ritagliarlo."); return; }
+        if (!blob || blob.size > MAX_BYTES) { dire("Lo screenshot è troppo pesante: prova a ritagliarlo."); return null; }
         var dati = await new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1]); }; r.readAsDataURL(blob); });
-        shot = { tipo: "image/jpeg", dati: dati };
-        if (shotPre.src) URL.revokeObjectURL(shotPre.src);
-        shotPre.src = URL.createObjectURL(blob); shotPre.hidden = false;
-        shotN.textContent = "Screenshot pronto"; shotX.hidden = false;
-      } catch (e) { dire("Non riesco ad aprire questa immagine."); }
+        return { tipo: "image/jpeg", dati: dati, blob: blob };
+      } catch (e) { dire("Non riesco ad aprire questa immagine."); return null; }
+    }
+    async function prepara(file) {
+      var r = await riduci(file);
+      if (!r) return;
+      shot = { tipo: r.tipo, dati: r.dati };
+      if (shotPre.src) URL.revokeObjectURL(shotPre.src);
+      shotPre.src = URL.createObjectURL(r.blob); shotPre.hidden = false;
+      shotN.textContent = "Screenshot pronto"; shotX.hidden = false;
+      modo();
     }
     function togliShot() {
       shot = null; inFile.value = ""; shotN.textContent = ""; shotX.hidden = true;
       if (shotPre.src) URL.revokeObjectURL(shotPre.src);
       shotPre.removeAttribute("src"); shotPre.hidden = true;
+      modo();
+    }
+    // con un link di Instagram o TikTok e nient'altro, il pulsante principale salva e basta
+    function soloSocial() { var l = inLink.value.trim(); return !!l && chiuso(estraiLink(l)) && !inApp.value.trim() && !shot; }
+    function modo() {
+      var solo = soloSocial();
+      send.textContent = solo ? "Salva il link" : "Trova le idee";
+      later.hidden = solo;
+    }
+    inLink.addEventListener("input", modo);
+    inApp.addEventListener("input", modo);
+    inLink.addEventListener("change", function () { var l = inLink.value.trim(); if (l) inLink.value = estraiLink(l); modo(); });
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      incolla.hidden = false;
+      incolla.addEventListener("click", async function () {
+        try {
+          var t = await navigator.clipboard.readText();
+          if (!/https?:\/\/|www\./i.test(t || "")) { dire("Negli appunti del telefono non c'è un link."); return; }
+          inLink.value = estraiLink(t); modo(); inApp.focus();
+        } catch (e) { dire("Da qui non riesco a incollare: tieni premuto nel campo Link e scegli Incolla."); inLink.focus(); }
+      });
     }
     inFile.addEventListener("change", function () { prepara(inFile.files[0]); });
     shotX.addEventListener("click", togliShot);
@@ -380,30 +508,36 @@
       if (f) { e.preventDefault(); prepara(f); }
     });
 
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
+    async function salva(perDopo) {
       var link = inLink.value.trim(), appunto = inApp.value.trim();
-      if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+      if (link) link = estraiLink(link);
       if (!link && !appunto && !shot) { dire("Serve almeno una cosa: un link, un appunto o uno screenshot."); inLink.focus(); return; }
-      send.disabled = true; dire("Salvo la scheda…");
+      send.disabled = later.disabled = true; dire("Salvo la scheda…");
       try {
-        var voce = (await chiama("POST", { azione: "nuova", link: link, appunto: appunto, chi: sel.value, img: shot || undefined })).voce;
-        voci.unshift(voce); lancia(voce);
+        var voce = (await chiama("POST", { azione: "nuova", link: link, appunto: appunto, chi: sel.value, img: shot || undefined, salva: perDopo || undefined })).voce;
+        voci.unshift(voce);
         inLink.value = ""; inApp.value = ""; togliShot();
-        if (filtro !== "verificare" && filtro !== "tutte") { filtro = "verificare"; store("mk-sw-f", filtro); }
-        dire("Salvata. Le idee arrivano tra un minuto circa: puoi restare qui o tornare dopo.");
+        var dove = voce.stato === "lavoro" ? "verificare" : "guardare";
+        if (filtro !== dove && filtro !== "tutte") { filtro = dove; store("mk-sw-f", filtro); }
+        if (voce.stato === "lavoro") { lancia(voce); dire("Salvata. Le idee arrivano tra un minuto circa: puoi restare qui o tornare dopo."); }
+        else dire(chiuso(voce.link) && !voce.appunto && !voce.img
+          ? "Link salvato in «Da guardare». Per le idee, sulla scheda scrivi una riga o aggiungi uno screenshot."
+          : "Salvata in «Da guardare». Le idee le chiedi dalla scheda, quando vuoi.");
         draw(); segui();
       } catch (err) {
-        dire(err.status === 429 ? "Raggiunto il limite di 40 schede di oggi: riprova domani." : err.status === 413 ? "Lo screenshot è troppo pesante: prova a ritagliarlo." : "Non salvata: riprova tra poco.");
+        dire(err.status === 429 ? "Raggiunto il limite di 40 schede di oggi: riprova domani, o salvala per dopo." : err.status === 413 ? "Lo screenshot è troppo pesante: prova a ritagliarlo." : "Non salvata: riprova tra poco.");
       }
-      send.disabled = !online;
-    });
+      send.disabled = later.disabled = !online;
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); salva(false); });
+    later.addEventListener("click", function () { salva(true); });
 
     tabs.forEach(function (b) { b.addEventListener("click", function () { filtro = b.dataset.f; store("mk-sw-f", filtro); draw(); }); });
     var tc = null;
     cerca.addEventListener("input", function () { clearTimeout(tc); tc = setTimeout(function () { testoCerca = cerca.value.trim().toLowerCase(); draw(); }, 150); });
 
-    send.disabled = true;
+    send.disabled = later.disabled = true;
+    modo();
     draw();
     await load();
   };
