@@ -1657,3 +1657,12 @@ a.sw-src-l{text-decoration:underline;text-decoration-color:var(--hl);text-decora
 .mk-app:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
 @media(max-width:1023px){.mk-app{bottom:calc(84px + env(safe-area-inset-bottom))}}
 .ml-nome{white-space:nowrap}
+
+/* Riga sotto «Il 2027 si scrive a inchiostro» (4-12-2026) */
+.nb-lede.mk-ink{font-weight:600!important;margin-bottom:12px}
+
+/* Menu semplificato (4-12-2026): sul computer il numero sta dentro la voce «Da decidere», la pillola resta solo sul telefono */
+.hd-nav .hd-n{display:inline-block;margin-left:6px;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--ink);color:#FFF0B8;font-size:12px;font-weight:700;line-height:1.45;text-align:center;vertical-align:1px}
+.hd-nav>a[aria-current] .hd-n{background:#FFF0B8;color:var(--ink)}
+@media(min-width:821px){.hd-l .hd-dv{display:none}}
+.hd-dv[hidden],.hd-nav .hd-n[hidden]{display:none!important}

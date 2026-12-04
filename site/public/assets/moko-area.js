@@ -156,6 +156,26 @@
     draw();
     load();
   }
+  /* Il numero di «Da decidere» nel menu (pillola sul telefono, voce del menu sul computer): parte dal numero
+     scritto al momento della generazione e scende con le risposte salvate. Le righe aperte arrivano nel
+     contenuto cifrato (data-dd-aperte); sulla pagina «Da decidere» lo aggiorna decisioni() a ogni risposta. */
+  function mostraConta(n) {
+    document.querySelectorAll(".hd-n").forEach(function (b) { if (b.firstChild) b.firstChild.nodeValue = n; b.hidden = !n; });
+    document.querySelectorAll(".hd-dv.hd-ap").forEach(function (a) { var b = a.querySelector("b"); if (b) b.textContent = n; a.hidden = !n; });
+  }
+  async function ddConta(raw) {
+    var el = main.querySelector("[data-dd-aperte]");
+    if (!el) return;
+    var ids = el.getAttribute("data-dd-aperte").split(" ").filter(Boolean);
+    var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
+    buf.set(pre); buf.set(raw, pre.length);
+    var tok = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    var r = await fetch("/api/moko-decisioni", { headers: { "x-registro": tok }, cache: "no-store" });
+    if (!r.ok) return; // senza collegamento resta il numero della generazione
+    var stati = (await r.json()).stati || {};
+    mostraConta(ids.filter(function (id) { return !(stati[id] && stati[id].s); }).length);
+  }
+
   /* «Da decidere»: Sì, No, Cambia o una risposta scritta, salvati su Netlify (funzione /api/moko-decisioni)
      con lo stesso token del registro. «Cambia» e le risposte vogliono due righe di testo. */
   async function decisioni(raw) {
@@ -187,6 +207,7 @@
         if (s || riunione) fatte++;
       });
       bar.querySelector(".dd-n").textContent = fatte + " su " + items.length;
+      if (online) mostraConta(items.length - fatte);
     }
     async function load() {
       try {
@@ -258,6 +279,7 @@
     } catch (e) {}
     if (main.querySelector("[data-registro]")) registro(raw).catch(function () {});
     if (main.querySelector("[data-decisioni]")) decisioni(raw).catch(function () {});
+    else ddConta(raw).catch(function () {});
     if (main.querySelector("[data-swipe]") && window.mkSwipe) window.mkSwipe(raw, main).catch(function () {});
     var cpN = 0;
     function addCopy(root) {
