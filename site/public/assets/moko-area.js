@@ -127,6 +127,7 @@
   }
   function wire(raw) {
     if (main.querySelector("[data-registro]")) registro(raw).catch(function () {});
+    if (main.querySelector("[data-swipe]") && window.mkSwipe) window.mkSwipe(raw, main).catch(function () {});
     var cpN = 0;
     function addCopy(root) {
       root.querySelectorAll(".copy").forEach(function (el) {
