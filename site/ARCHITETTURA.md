@@ -96,3 +96,11 @@ Vedi [TONO.md](TONO.md), e prima di tutto gli aggiornamenti del 7 e 9 ottobre 20
 - Stato condiviso in Netlify Blobs (store `moko-registro`) tramite `netlify/functions/moko-registro.mjs` (`/api/moko-registro`). Accesso solo con l'intestazione `x-registro`, ricavata nel browser dalla chiave della password; nel repository c'è solo l'impronta (`netlify/lib/moko-registro-token.mjs`, riscritta da genera.py). Nessun testo del cliente nel repository: le voci arrivano dalla pagina cifrata.
 - `netlify/functions/moko-registro-mensile.mjs`: il primo del mese alle 7 UTC manda il promemoria via Brevo (voci del mese e voci passate non chiuse). Gira solo sul deploy di produzione.
 - Variabili: `MOKO_REGISTRO_TO` (destinataria), `MOKO_REGISTRO_CC` (copie, separate da virgola), più `BREVO_API_KEY` e `BREVO_SENDER_EMAIL` già usate dai moduli. Senza `MOKO_REGISTRO_TO` non parte niente.
+
+## Swipe file dell'area clienti Moko
+- Pagina cifrata `/clienti/moko/swipe/` (menu Idee, generata da `moko/sito/genera.py`, script `assets/moko-swipe.js`): si salva un link, un appunto o uno screenshot; Claude propone fino a tre idee, ognuna «da verificare» finché qualcuno non la tiene o la scarta.
+- `netlify/functions/moko-swipe.mjs` (`/api/moko-swipe`): schede, stato delle idee, note, screenshot. `netlify/functions/moko-swipe-background.mjs`: legge il link e chiede le idee a Claude (`claude-opus-5-5`), fino a 15 minuti. Codice comune in `netlify/lib/moko-swipe.mjs` e `moko-swipe-idee.mjs`.
+- Store Netlify Blobs `moko-swipe`: `voci/<id>` (scheda e decisioni), `risultati/<id>` (quello che scrive Claude), `img/<id>` (screenshot), `conta/<giorno>` (tetto di 40 schede al giorno).
+- Accesso con lo stesso token del registro (`x-registro`). Il contesto del brand viaggia nella pagina cifrata e arriva alla funzione a ogni richiesta: nel repository non c'è testo del cliente.
+- Lettura dei link: pagine web e YouTube (oEmbed). Instagram, TikTok e gli altri social non si leggono senza accesso: lì contano appunto e screenshot.
+- Variabile: `ANTHROPIC_API_KEY`, già usata da Tagliando e Idee.
