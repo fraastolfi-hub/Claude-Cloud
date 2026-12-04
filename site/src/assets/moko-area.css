@@ -1423,3 +1423,43 @@ a.ap-s:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .dl-ap b{display:block;font-size:14px;margin-bottom:2px}
 .dl-ap a{color:var(--ink);font-weight:700}
 @media(prefers-reduced-motion:reduce){.ap-s{transition:none}}
+/* Inizia da qui (4-12-2026): sintesi del brand, opzioni delle stagionali, pacchetti */
+.ap-v-w{grid-column:1/-1}
+.ap-voci-brand{grid-template-columns:1fr 1fr}
+.ap-big{margin:0 0 10px;font-size:18px;line-height:1.45;font-weight:600;text-wrap:pretty;max-width:70ch}
+.ap-v p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.ap-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ap-two>div>b{display:block;font-size:14px;margin-bottom:4px}
+.ap-two ul{margin:0;font-size:14px}
+.ap-two .manif{margin:0;font-size:15px;line-height:1.55}
+.ap-crit{background:var(--paper);border-radius:8px;padding:10px 12px;font-size:14px!important}
+.ap-crit b{display:block;font-size:15px;margin-bottom:2px}
+.ap-val{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.ap-val li{background:var(--paper);border-radius:8px;padding:9px 12px;display:grid;gap:2px}
+.ap-val b{font-size:15px}.ap-val span{font-size:14px;font-weight:600}.ap-val small{font-size:13px;color:var(--ink-2);line-height:1.4}
+.ap-v ul.ticks{margin:0 0 10px;font-size:14px}
+.ap-ex{margin:0 0 10px;font-size:13px}
+.ap-app{margin:10px 0 0!important;font-size:13px!important;color:var(--ink-2)}
+.ap-app a{color:var(--ink);font-weight:700}
+.ap-vh h3 small{font-size:14px;font-weight:600;color:var(--ink-2)}
+.ap-ops{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ap-op{background:var(--paper);border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 .5px rgba(48,22,18,.14);display:flex;flex-direction:column}
+.ap-op-on{box-shadow:inset 0 0 0 2px var(--ink)}
+.ap-op-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px!important}
+.ap-op-h b{font-size:16px;line-height:1.3}
+.ap-op-l{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700}
+.ap-op p{font-size:14px}
+.ap-op-ex{margin-top:auto!important;margin-bottom:0!important;padding-top:8px;border-top:1px solid rgba(48,22,18,.1);font-weight:600}
+.ap-op-ex small{display:block;font-size:12px;font-weight:600;color:var(--ink-2)}
+.ap-cur{display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.ap-voci-pk{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.ap-pk-c{font-size:12px!important;font-weight:700;color:var(--ink-2);margin:-4px 0 6px!important}
+.ap-pk-f{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px!important;color:var(--ink-2)}
+.ap-pk ul{font-size:14px;margin:0}
+.ap-str{margin:8px 0 0}
+.ap-when{list-style:none;margin:14px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ap-when li{background:var(--band);border-radius:12px;padding:12px 14px;display:grid;gap:2px;box-shadow:inset 0 0 0 .5px rgba(48,22,18,.14)}
+.ap-when small{font-size:12px;color:var(--ink-2);font-weight:600}.ap-when b{font-size:15px;line-height:1.3}.ap-when span{font-size:13px}
+.ap-h2{margin-top:48px}
+@media(max-width:900px){.ap-ops,.ap-when{grid-template-columns:1fr 1fr}.ap-voci-brand{grid-template-columns:1fr}}
+@media(max-width:640px){.ap-ops,.ap-when,.ap-two{grid-template-columns:1fr}}
