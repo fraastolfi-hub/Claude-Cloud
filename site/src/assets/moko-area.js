@@ -65,7 +65,10 @@
         var dove = m === vi ? (s === "fatto" ? "fatto" : s === "saltato" ? "no" : "da") : (!s && m < vi && vi === adesso ? "da" : "");
         if (dove) per[dove].push(li);
       });
-      per.da.sort(function (a, b) { return a.dataset.mese - b.dataset.mese; }); // prima quello rimasto indietro
+      // prima quello rimasto indietro, poi per data: la prima voce è la prossima scadenza («La lineup», 6-12-2026)
+      per.da.sort(function (a, b) { return (a.dataset.mese - b.dataset.mese) || ((+a.dataset.g || 99) - (+b.dataset.g || 99)); });
+      // «Nel mese» si scrive una volta sola per gruppo, come il «idem» di una locandina
+      per.da.forEach(function (li, i) { var p = per.da[i - 1]; li.classList.toggle("rg-same", !!p && p.dataset.g === "99" && li.dataset.g === "99" && p.dataset.mese === li.dataset.mese); });
       Object.keys(L).forEach(function (k) {
         var ul = L[k];
         while (ul.firstChild) ul.removeChild(ul.firstChild);
@@ -78,7 +81,19 @@
       box.querySelectorAll(".ml-sum [data-sg]").forEach(function (w) { w.textContent = +w.previousElementSibling.textContent === 1 ? w.dataset.sg : w.dataset.pl; });
       box.querySelector(".ml-late").hidden = !late;
       var mm = mesi[vi].dataset;
-      box.querySelector(".ml-nome").textContent = mm.nome;
+      var nome = box.querySelector(".ml-nome"), parti = mm.nome.split(" ");
+      nome.textContent = parti[0] + " ";
+      var anno = document.createElement("span"); anno.className = "ml-y"; anno.textContent = parti[1] || ""; nome.appendChild(anno);
+      var aperte = {};
+      items.forEach(function (li) { var st = stati[li.dataset.rg]; if (!(st && st.s)) aperte[li.dataset.mese] = (aperte[li.dataset.mese] || 0) + 1; });
+      box.querySelectorAll("[data-ml-to]").forEach(function (b) {
+        var m = +b.dataset.mlTo, n = aperte[m] || 0;
+        b.setAttribute("aria-pressed", m === vi ? "true" : "false");
+        b.classList.toggle("ml-adesso", m === adesso);
+        b.querySelector("i").textContent = n ? n : "";
+        b.setAttribute("aria-label", mesi[m].dataset.nome + (n ? ", " + n + " da fare" : "") + (m === adesso ? ", questo mese" : ""));
+        if (m === vi) { var ms = b.parentNode; if (ms.scrollWidth > ms.clientWidth) ms.scrollLeft = b.offsetLeft - (ms.clientWidth - b.offsetWidth) / 2; }
+      });
       box.querySelector(".ml-fase").textContent = mm.fase;
       box.querySelector(".qm-eye").textContent = vi === adesso ? "Questo mese" : (vi < adesso ? "Mese passato" : "Prossimamente");
       box.querySelector('[data-ml-go="-1"]').disabled = vi === 0;
@@ -89,7 +104,10 @@
     box.querySelectorAll("[data-ml-go]").forEach(function (b) {
       b.addEventListener("click", function () { vi = Math.max(0, Math.min(mesi.length - 1, vi + (+b.dataset.mlGo))); draw(); if (b.disabled) box.querySelector('[data-ml-go="' + (-b.dataset.mlGo) + '"]').focus(); });
     });
-    box.querySelector(".ml-now").addEventListener("click", function () { vi = adesso; draw(); box.querySelector('[data-ml-go="1"]').focus(); });
+    box.querySelector(".ml-now").addEventListener("click", function () { vi = adesso; draw(); box.querySelector('[data-ml-to="' + adesso + '"]').focus(); });
+    box.querySelectorAll("[data-ml-to]").forEach(function (b) {
+      b.addEventListener("click", function () { vi = +b.dataset.mlTo; draw(); });
+    });
     async function load() {
       try {
         var r = await fetch(API, { headers: H, cache: "no-store" });
@@ -118,7 +136,12 @@
       li.querySelectorAll("[data-s]").forEach(function (b) {
         b.addEventListener("click", async function () {
           var id = li.dataset.rg, prima = stati[id], s = b.dataset.s, ul = li.parentNode, i = Array.prototype.indexOf.call(ul.children, li);
+          if (li.classList.contains("rg-ok")) return;
           if (s) stati[id] = { s: s, chi: sel.value, quando: new Date().toISOString() }; else delete stati[id];
+          // «La lineup»: la riga si accende un istante dove l'hai segnata, poi passa all'elenco giusto
+          li.classList.add("rg-ok");
+          await new Promise(function (ok) { setTimeout(ok, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 170); });
+          li.classList.remove("rg-ok");
           draw(); rifuoca(ul, i);
           if (!online) return;
           try {
@@ -544,6 +567,8 @@
         var r = grid.getBoundingClientRect(), h = window.innerHeight;
         var p = Math.min(1, Math.max(0, (h * 0.4 - r.top) / (r.height)));
         if (prog) { prog.style.width = (p * 100).toFixed(1) + "%"; prog.parentNode.classList.toggle("show", r.top < h * 0.5 && r.bottom > 0); }
+        // il bottone «Sezioni» compare quando le sezioni arrivano sullo schermo, non sopra la lista del mese
+        var fb = main.querySelector(".an-fab"); if (fb) fb.classList.toggle("an-fab-off", r.top > h * 0.85);
       }
       window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
       var fab = main.querySelector(".an-fab");
@@ -734,4 +759,16 @@
   if (!main) return;
   if (main.querySelector("[data-igp]")) wireIgp(main);
   else new MutationObserver(function (_, o) { if (main.querySelector("[data-igp]")) { o.disconnect(); wireIgp(main); } }).observe(main, { childList: true, subtree: true });
+})();
+/* Sottomenu della pagina sul telefono: se la riga scorre, la voce attiva si vede subito (centrata, senza muovere la pagina). */
+(function () {
+  function centra() {
+    var sub = document.querySelector(".hd .hd-sub"), cur = sub && sub.querySelector("a[aria-current]");
+    if (!cur || sub.scrollWidth <= sub.clientWidth) return;
+    sub.scrollLeft = Math.max(0, cur.offsetLeft - sub.offsetLeft - (sub.clientWidth - cur.offsetWidth) / 2);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", centra); else centra();
+  var mo = new MutationObserver(function () { if (document.querySelector(".hd .hd-sub a[aria-current]")) { mo.disconnect(); centra(); } });
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 5000);
 })();
