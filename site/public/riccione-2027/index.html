@@ -28,7 +28,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .lp-foot{padding:28px 0}.lp-foot .legal{border:0;padding:0;margin:0}
 
 .hero{padding-top:clamp(28px,4.5vw,64px)}
-.rc-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.rc-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:start}
 .rc-hero h1{margin:16px 0 18px;font-size:clamp(38px,5vw,66px);max-width:14ch}
 .rc-sub{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink-2);max-width:44ch}
 .rc-ev{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;color:var(--ink-2)}
@@ -79,10 +79,12 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .rc-me a{color:var(--ink);font-weight:700}
 @media (max-width:640px){.rc-me{grid-template-columns:1fr}.rc-me img{max-width:200px}}
 
-/* modulo */
-.rc-form{max-width:600px}
-.form h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:6px}
-.form .sub{font-size:16px;margin-bottom:20px;color:var(--muted)}
+/* modulo nell'apertura */
+.rc-hf{margin-top:22px;max-width:520px;padding:20px 22px!important}
+.rc-hf .form-head{margin-bottom:12px}
+.rc-hf .field{margin-bottom:10px}
+.rc-hf .btn[type=submit]{width:100%;justify-content:center}
+.rc-hf .form-foot{margin-top:8px}
 .gd-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface-cream);border-top:2px solid var(--inchiostro);transform:translateY(110%);transition:transform .25s}
 .gd-bar.on{transform:none}.gd-bar .btn{width:100%;justify-content:center}
 @media (min-width:861px){.gd-bar{display:none!important}}
@@ -105,7 +107,24 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <span class="eyebrow"><span class="dot"></span>Indagine Hotel Positioning · Riccione</span>
       <h1>Quali hotel consiglia <span class="hl in">l'AI</span> a Riccione?</h1>
       <p class="rc-sub">Abbiamo fatto a ChatGPT, Gemini, Google, Perplexity e Claude 147 domande che gli ospiti fanno su Riccione, più volte ciascuna. 2.059 risposte, 248 hotel nominati. Ecco chi compare, chi no, e perché.</p>
-      <div class="btn-row" style="justify-content:flex-start;margin-top:24px"><a href="#form" class="btn">Scarica l'indagine <span class="arr">→</span></a></div>
+      <form class="form rc-hf" id="form" name="riccione" action="/" method="post" data-hp-form data-netlify="true" netlify-honeypot="bot-field" data-next="/riccione-2027/grazie/" novalidate>
+      <input type="hidden" name="form-name" value="riccione"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
+      <p hidden><label>Non compilare: <input name="bot-field"></label></p>
+      <div class="fields">
+        <div class="form-head"><span>Indagine AI · Riccione · PDF</span><span>La apri subito</span></div>
+                <div class="field"><label for="r-nome">Nome</label><input id="r-nome" name="nome" autocomplete="given-name" required><span class="em">Mi serve per sapere a chi scrivo.</span></div>
+        <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: l'indagine arriva qui.</span></div>
+        <div class="field"><label for="r-hotel">Hotel o azienda</label><input id="r-hotel" name="hotel" autocomplete="organization" required><span class="em">Così so da dove parto se mi scrivi.</span></div>
+        <button class="btn dark" type="submit" style="margin-top:10px">Scarica l'indagine <span class="arr">→</span></button>
+        <p class="form-foot">Inviando il modulo dichiari di aver letto la <a href="/privacy-policy/">privacy policy</a>. Ti cancelli con un clic.</p>
+      </div>
+      <div class="ok" role="status">
+        <div class="tick">✓</div>
+        <p class="big">Fatto.</p>
+        <p>Ti porto all'indagine…</p>
+        <a href="/riccione-2027/grazie/" class="btn" style="margin-top:16px">Apri l'indagine <span class="arr">→</span></a>
+      </div>
+    </form>
       <p class="rc-ev"><i aria-hidden="true"></i><span>16 pagine in PDF, gratis. Per chi partecipa a <a href="https://start.hospitalitymarketing.it/riccione-2027/" rel="noopener" target="_blank">Riccione 2027</a>.</span></p>
     </div>
     <div class="rc-visual">
@@ -166,30 +185,6 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   </div>
 </section>
 
-<section class="sec alt" id="form">
-  <div class="wrap rc-form">
-    <form class="form rv" name="riccione" action="/" method="post" data-hp-form data-netlify="true" netlify-honeypot="bot-field" data-next="/riccione-2027/grazie/" novalidate>
-      <input type="hidden" name="form-name" value="riccione"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
-      <p hidden><label>Non compilare: <input name="bot-field"></label></p>
-      <div class="fields">
-        <div class="form-head"><span>Indagine AI · Riccione · PDF</span><span>Gratis</span></div>
-        <h2>Scarica l'indagine</h2>
-        <p class="sub">La apri subito, e te la mando anche per email.</p>
-        <div class="field"><label for="r-nome">Nome</label><input id="r-nome" name="nome" autocomplete="given-name" required><span class="em">Mi serve per sapere a chi scrivo.</span></div>
-        <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: l'indagine arriva qui.</span></div>
-        <div class="field"><label for="r-hotel">Hotel o azienda</label><input id="r-hotel" name="hotel" autocomplete="organization" required><span class="em">Così so da dove parto se mi scrivi.</span></div>
-        <button class="btn dark" type="submit" style="margin-top:10px">Scarica l'indagine <span class="arr">→</span></button>
-        <p class="form-foot">Inviando il modulo dichiari di aver letto la <a href="/privacy-policy/">privacy policy</a>. Ti cancelli con un clic.</p>
-      </div>
-      <div class="ok" role="status">
-        <div class="tick">✓</div>
-        <p class="big">Fatto.</p>
-        <p>Ti porto all'indagine…</p>
-        <a href="/riccione-2027/grazie/" class="btn" style="margin-top:16px">Apri l'indagine <span class="arr">→</span></a>
-      </div>
-    </form>
-  </div>
-</section>
 
 </main>
 
@@ -197,7 +192,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   <span>Francesco Astolfi · Hotel Positioning · Via Cupa 5, 47923 Rimini (RN) · P. IVA 04283940403</span>
   <span><a href="/privacy-policy/">Privacy policy</a> · <button type="button" class="cc-link" data-cookie-prefs>Preferenze cookie</button></span>
 </div></div></footer>
-<div class="gd-bar" id="gdBar" hidden><a href="#form" class="btn">Scarica l'indagine gratis <span class="arr">→</span></a></div>
+<div class="gd-bar" id="gdBar" hidden><a href="#main" class="btn">Scarica l'indagine gratis <span class="arr">→</span></a></div>
 <div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-t" hidden>
   <button type="button" class="cc-x" data-cc="reject" aria-label="Chiudi e rifiuta i cookie non necessari">✕</button>
   <p class="cc-t" id="cc-t">Cookie e privacy</p>
@@ -220,7 +215,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 <script>
 (function(){
   // barra fissa su telefono: dopo l'apertura, finché il modulo non è sullo schermo
-  var bar = document.getElementById('gdBar'), hero = document.querySelector('.hero'), form = document.getElementById('form');
+  var bar = document.getElementById('gdBar'), hero = document.getElementById('form'), form = document.getElementById('form');
   if (!bar || !('IntersectionObserver' in window)) return;
   bar.hidden = false;
   var pastHero = false, formIn = false;
