@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Veridia camere 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap">
+<style>
+/* VOICE calm proposal to a director, as few words as possible
+   IDEA the resort's own room list on brand.com, printed as a brochure page
+   PICTURE the room list itself: placeholder photo, name, distinctive line, description
+   COLOUR viridian #2E716B, sand ground, coral red and myrtle from the renders, orange for what is still to confirm
+   TYPE Cormorant Garamond (stand-in for F37 Britain Serif) + Lato, as in the brand manual
+   LAYOUT viridian header with the ask; room list straight under it; two short notes at the end */
+:root{color-scheme:light dark;--bg:light-dark(#F4EEE4,#14201F);--card:light-dark(#FFFDF9,#1C2B2A);--ink:light-dark(#1E2826,#EAE4D8);--mute:light-dark(#5E6764,#A9B2AE);--line:light-dark(#DDD3C3,#33423F);--vir:#2E716B;--turq:light-dark(#0F7F78,#4CC3B9);--warn:light-dark(#9A4A12,#E7A46B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+p{margin:0 0 10px}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.tbd{color:var(--warn);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--vir);color:#F4EEE4}
+.cover h1{font-size:clamp(36px,5vw,54px);font-weight:500}
+.cover .by{font-size:15px;opacity:.85;margin:8px 0 22px}
+.cover ul{margin:0;padding-left:20px;max-width:70ch;font-size:17.5px}
+.cover li{margin-bottom:8px}
+.cover b{font-weight:700}
+.stairs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:end;gap:6px;height:280px;margin-top:30px;border-bottom:1px solid rgba(244,238,228,.5)}
+.step{background:rgba(244,238,228,.12);border-top:2px solid #F4EEE4;height:var(--h);display:flex;flex-direction:column;padding:8px 6px}
+.step.flat{background:rgba(232,140,120,.22);border-top-color:#F2B8A8}
+.step b{font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:600;line-height:1.1}
+.step span{font-size:13px;line-height:1.3;opacity:.9;margin-top:4px}
+.legend{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;opacity:.9;margin-top:8px}
+.legend i{font-style:normal;color:#F2B8A8;font-weight:700}
+@media(max-width:760px){.stairs{grid-template-columns:minmax(0,1fr);height:auto;border:0;gap:4px}.step{height:auto!important;margin-left:var(--m);border-top:0;border-left:2px solid #F4EEE4}.step.flat{border-left-color:#F2B8A8}}
+</style>
+<header class="band cover">
+  <div class="wrap">
+    <h1>Veridia 2027: descrizioni delle camere</h1>
+    <p class="by">Per Gianluca Patruno · Francesco Astolfi · 3 dicembre 2026</p>
+    <ul>
+      <li><b>Il nodo:</b> le quattro Premium hanno stessa metratura (24-26 mq) e stesse dotazioni. Su brand.com l'ospite vedrebbe quattro schede con le stesse foto, gli stessi dati e la stessa descrizione: cambia solo il prezzo. Non capisce cosa paga in più, quindi sceglie la meno cara o va a confrontare altrove. E chi ha pagato di più rischia di accorgersene all'arrivo.</li>
+      <li><b>Le linee guida Radisson:</b> ogni gradino deve aggiungere qualcosa di visibile (spazio, terrazzo, vista, piano) e il nome può dirlo, per esempio «Premium Room – Terrace».</li>
+    </ul>
+    <div class="stairs" id="stairs" aria-label="Cosa aggiunge ogni categoria rispetto alla precedente"></div>
+    <div class="legend"><span>Ogni gradino: cosa aggiunge la categoria rispetto alla precedente.</span><span><i>In rosa</i>: le quattro Premium sullo stesso gradino.</span></div>
+  </div>
+</header>
+
+<style>
+.rooms{display:grid;gap:16px;margin-top:18px}
+.room{display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ph{position:relative;min-height:200px;background:linear-gradient(160deg,var(--c1),var(--c2));display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:13px}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 20px)}
+.ph span{position:relative;background:rgba(0,0,0,.28);padding:3px 8px;border-radius:3px}
+.info{padding:18px 20px}
+.info h3{font-size:26px}
+.sig{font-size:15px;color:var(--turq);font-weight:700;margin:4px 0 10px}
+.sig.tbd{color:var(--warn);font-weight:400}
+.loc{font-size:15px;color:var(--ink);margin:6px 0 2px}
+.loc b{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.txt{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.45;margin:0 0 10px}
+details{font-size:15px}
+summary{cursor:pointer;color:var(--mute);min-height:32px}
+details ul{margin:6px 0 0;padding:0;list-style:none}
+.copy{font:600 14px Lato,sans-serif;margin-top:10px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:4px;padding:0 14px;min-height:44px;cursor:pointer}
+.copy:focus-visible,summary:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:4px 0 4px;background:var(--card)}
+.lang button{font:600 15px Lato,sans-serif;border:0;background:none;color:var(--ink);padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--vir);color:#F4EEE4}
+.lang button:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:720px){.room{grid-template-columns:minmax(0,1fr)}.ph{min-height:140px}}
+</style>
+<section class="band" id="camere">
+  <div class="wrap">
+    <h2>Come apparirebbero su brand.com</h2>
+    <p>Foto segnaposto, circa 70-80 parole per camera. Su brand.com va la versione inglese; l'italiano è per la lettura. In arancio ciò che Pierandrea deve ancora confermare.</p>
+    <div class="lang" role="group" aria-label="Lingua delle descrizioni"><button id="l-it" aria-pressed="true">Italiano</button><button id="l-en" aria-pressed="false">English</button></div>
+    <div class="rooms" id="rooms"></div>
+    <p class="note">Metrature indicative, come da indicazione di Arianna. Le quattro Premium condividono la descrizione: a distinguerle è solo la riga sotto il nome.</p>
+  </div>
+</section>
+
+<style>
+.map figure{margin:18px 0 0}
+.map img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.map figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.zt{overflow-x:auto;margin-top:18px}
+.zt table{border-collapse:collapse;width:100%;font-size:15px}
+.zt th,.zt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.zt th{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.zt table{font-size:13px}.zt th,.zt td{padding:6px 4px}}
+</style>
+<section class="band map" id="mappa">
+  <div class="wrap">
+    <h2>Dove si trovano le camere</h2>
+    <p>Il resort è grande e la posizione conta: c'è chi vuole stare vicino alla piscina, chi vicino alla spiaggia. La mappa del pieghevole, incrociata con i numeri di camera del file Radisson, mostra dove sta ogni categoria. Dati provvisori, da confermare con Pierandrea dopo il rinnovo.</p>
+    <figure><img src="/assets/img/anteprime/veridia-camere-2027-mappa.jpg" alt="Mappa del resort con le zone delle camere: Albergo, Mirto, Luna, Bouganville, Torre, Residence, Oleandri, Ginepri" width="1600" height="1128"><figcaption>Mappa dal pieghevole Veridia. La prima cifra del numero di camera indica la zona.</figcaption></figure>
+    <div class="zt"><table>
+      <thead><tr><th>Zona</th><th>Vicino a</th><th>Categorie</th></tr></thead>
+      <tbody>
+        <tr><td>Ginepri (800)</td><td>Mare e spiaggia privata</td><td>Premium Deluxe, Junior Suite; anche alcune Collection, Standard e Suite</td></tr>
+        <tr><td>Oleandri (700)</td><td>Piscina, Alima, La Gardiana, Tanura</td><td>Premium Smart (21 su 34), Presidential; anche alcune Collection e Standard</td></tr>
+        <tr><td>Albergo (100)</td><td>Reception, fitness</td><td>Superior (13 su 21)</td></tr>
+        <tr><td>Luna, Bouganville, Mirto (300, 400, 200)</td><td>Area centrale, tra reception e Torre</td><td>Premium Collection, parte delle Smart, Suite; Aqua Suite in Mirto (da ridefinire)</td></tr>
+        <tr><td>Torre (500)</td><td>Lato interno</td><td>Standard (21 su 42), Superior (8)</td></tr>
+        <tr><td>Residence (600)</td><td>Lato interno</td><td>Premium Triple (tutte)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<style>
+.ana .box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,2.5vw,28px)}
+.ana table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:920px}
+.ana th,.ana td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ana th{font-size:13.5px;color:var(--mute);font-weight:700}
+.ana td.n{white-space:nowrap}
+.ana tbody tr:nth-child(3),.ana tbody tr:nth-child(4),.ana tbody tr:nth-child(5),.ana tbody tr:nth-child(6){background:color-mix(in srgb,#E88C78 10%,transparent)}
+.ana .foot{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<section class="band ana" id="riepilogo">
+  <div class="wrap">
+    <h2>Riepilogo delle tipologie</h2>
+    <div class="box">
+      <div class="zt"><table>
+        <thead><tr><th>Categoria</th><th>Camere</th><th>Mq indicativi</th><th>Ospiti</th><th>Spazio esterno</th><th>Bagno</th><th>In più rispetto alla precedente</th><th>Zona (provvisoria)</th><th>Elemento distintivo</th></tr></thead>
+        <tbody><tr><td><b>Standard Room – Garden View</b></td><td class="n">42</td><td class="n">~24</td><td>fino a 3</td><td>Terrazzino o patio</td><td>Doccia</td><td>Base: Nespresso, scrivania, minibar, cassaforte</td><td>Torre</td><td>Vista giardino</td></tr><tr><td><b>Superior Room</b></td><td class="n">21</td><td class="n">~25</td><td>2</td><td>Balcone o patio</td><td>Doccia</td><td>Camera accessibile disponibile</td><td>Albergo, Torre</td><td>Vicino alla reception</td></tr><tr><td><b>Premium Smart</b></td><td class="n">34</td><td class="n">~24</td><td>2</td><td>Balcone o terrazzo</td><td>Doccia a pioggia</td><td>Accappatoio e ciabatte, prese USB, specchio ingranditore</td><td>Oleandri</td><td>Vicino a piscina e ristoranti</td></tr><tr><td><b>Premium Collection</b></td><td class="n">44</td><td class="n">~26</td><td>2</td><td>Balcone o terrazzo</td><td>Doccia a pioggia</td><td>Come la Smart</td><td>5 zone</td><td>Nessuno: da valutare l'accorpamento</td></tr><tr><td><b>Premium Deluxe</b></td><td class="n">10</td><td class="n">~25</td><td>2</td><td>Balcone</td><td>Doccia a pioggia</td><td>Come la Smart, senza terrazzo</td><td>Ginepri</td><td>Vicino al mare</td></tr><tr><td><b>Premium Triple</b></td><td class="n">32</td><td class="n">~25</td><td>3</td><td>Balcone o terrazzo</td><td>Doccia a pioggia</td><td>Come la Smart, con terzo letto</td><td>Residence</td><td>Tre letti (categoria da confermare)</td></tr><tr><td><b>Junior Suite</b></td><td class="n">6</td><td class="n">~43</td><td>fino a 4</td><td>Terrazzo</td><td>Doccia a pioggia</td><td>Salotto separato, due TV</td><td>Ginepri</td><td>Vicino al mare, salotto</td></tr><tr><td><b>Suite</b></td><td class="n">16</td><td class="n">~50</td><td>fino a 4</td><td>Terrazzo</td><td>Doccia a pioggia</td><td>Soggiorno separato, divano letto, due TV</td><td>Diverse zone</td><td>Spazio, soggiorno</td></tr><tr><td><b>Aqua Suite</b></td><td class="n">4</td><td class="n">~43</td><td>fino a 4</td><td>Terrazzo</td><td>Doccia a pioggia</td><td>Elemento d'acqua da definire</td><td>Da definire</td><td>Da definire</td></tr><tr><td><b>Presidential Suite</b></td><td class="n">1</td><td class="n">~80</td><td>fino a 6</td><td>Terrazzo e giardino privato</td><td>Doccia a pioggia</td><td>Soggiorno separato, due TV</td><td>Oleandri</td><td>L'unica, la più grande</td></tr><tr><td><b>Totale</b></td><td class="n"><b>210</b></td><td colspan="7"></td></tr></tbody>
+      </table></div>
+      <p class="foot">In rosa le quattro Premium. Tutte le camere hanno aria condizionata regolabile, Wi-Fi, TV, Nespresso, minibar, cassaforte, kit bagno. Numero di camere dal file di Pierandrea, camera per camera: provvisorio, tranne Junior Suite e Presidential che Arianna indica come ufficiali (per le Suite il file riporta 16 camere nel dettaglio e 9 nel riepilogo). Metrature medie indicative; zone da confermare con Pierandrea dopo il rinnovo. Fonti: file Radisson CAGCA Worksheets V18, render del progetto, pieghevole del resort.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<script>
+{
+const R='#8E2A2E',M='#4A5A3C',S='#B89B78';
+const steps=[
+ {n:'Standard',a:'Base, già con Nespresso',h:22},
+ {n:'Superior',a:'+ arredi nuovi, camera accessibile',h:34},
+ {n:'Premium Smart',a:'+ doccia a pioggia, accappatoio',h:48,f:1},
+ {n:'Premium Collection',a:'uguale',h:48,f:1},
+ {n:'Premium Deluxe',a:'uguale, senza terrazzo',h:48,f:1},
+ {n:'Premium Triple',a:'uguale, 3 letti',h:48,f:1},
+ {n:'Junior Suite',a:'+ salotto, 2 TV, 43 mq',h:68},
+ {n:'Suite',a:'+ soggiorno, 50 mq',h:82},
+ {n:'Presidential',a:'80 mq, 6 ospiti',h:100}
+];
+document.getElementById('stairs').innerHTML=steps.map(s=>`<div class="step${s.f?' flat':''}" style="--h:${s.h}%;--m:${Math.round(s.h*.28)}%"><b>${s.n}</b><span>${s.a}</span></div>`).join('');
+const PL={en:['Approx. 24–26 m²','Up to 2 guests','Balcony or terrace','Walk-in rain shower','Bathrobe and slippers','Nespresso coffee machine and minibar'],
+ it:['Circa 24–26 mq','Fino a 2 ospiti','Balcone o terrazzo','Doccia a pioggia walk-in','Accappatoio e ciabatte','Macchina Nespresso e minibar']};
+const PC=(m)=>({en:['approx. '+m+' m²','2 guests','Rain shower'],it:['circa '+m+' mq','2 ospiti','Doccia a pioggia']});
+const TBD_EN='Distinctive feature to confirm: view, area or terrace',TBD_IT='Elemento distintivo da confermare: vista, zona o terrazzo';
+const rooms=[
+ {n:'Standard Room – Garden View',loc:{en:'Mostly in the Torre area, on the inland side of the resort',it:'Quasi tutte nella zona Torre, sul lato interno del resort'},c:['#5E7A55','#C9B89A'],sig:{en:'Garden view · Classic style',it:'Vista giardino · Stile classico'},
+  chips:{en:['approx. 24 m²','Up to 3 guests','Garden view'],it:['circa 24 mq','Fino a 3 ospiti','Vista giardino']},
+  d:{en:'The Standard Rooms rest among the resort\'s Mediterranean gardens, most of them in the Torre area, on its quieter, inland side. A classic, measured style of traditional furnishings and carefully chosen details. Wide windows let in light and greenery; outside, a small terrace or a patio for unhurried hours. The day begins with a Nespresso coffee; there is a writing desk, the air conditioning is set to your liking and, in the evening, the terrace or patio is the place for the last glass of the day.',
+     it:'Le camere Standard riposano tra i giardini mediterranei del resort, quasi tutte nella zona Torre, sul lato più raccolto. Uno stile classico e misurato, fatto di arredi tradizionali e dettagli scelti con cura. Le ampie finestre lasciano entrare la luce e il verde; fuori, un terrazzino o un patio per le ore lente. Il giorno comincia con un caffè Nespresso; c\'è una scrivania, il clima si regola a piacere e, la sera, il terrazzino o il patio accolgono l\'ultimo bicchiere della giornata.'},
+  l:{en:['Approx. 24 m²','Up to 3 guests · extra bed on request','Garden view','Small terrace or patio','Writing desk','Nespresso coffee machine, minibar and in-room safe'],
+     it:['Circa 24 mq','Fino a 3 ospiti · letto aggiuntivo su richiesta','Vista giardino','Terrazzino o patio','Scrivania','Macchina Nespresso, minibar e cassaforte']}},
+ {n:'Superior Room',loc:{en:'Main building near reception, or the Torre area',it:'Corpo principale vicino alla reception, o zona Torre'},c:[R,S],sig:{en:'Balcony or patio · Writing desk',it:'Balcone o patio · Scrivania'},
+  chips:{en:['approx. 25 m²','2 guests','Balcony or patio'],it:['circa 25 mq','2 ospiti','Balcone o patio']},
+  d:{en:'In the main building, a few steps from reception, or in the calm of the Torre area, the Superior Rooms are designed for two. Each has a private outdoor space, a balcony or a patio, where morning coffee comes with the gardens all around. Inside, Italian design that looks to Sardinia: plaster the colour of sand, wardrobe doors in woven fibre, a headboard printed in deep red or myrtle green. A writing desk, a minibar, a safe: everything in its place.',
+     it:'Nel corpo principale, a pochi passi dalla reception, o nella quiete della zona Torre, le Superior sono pensate per due. Ognuna ha uno spazio esterno privato, balcone o patio, dove il caffè del mattino si beve con i giardini intorno. All\'interno, un design italiano che guarda alla Sardegna: intonaco color sabbia, ante in fibra intrecciata, una testiera stampata in rosso profondo o verde mirto. Scrivania, minibar, cassaforte: ogni cosa al suo posto.'},
+  l:{en:['Approx. 25 m²','Up to 2 guests','Private balcony or patio','Writing desk','Nespresso coffee machine and minibar','Accessible room available'],
+     it:['Circa 25 mq','Fino a 2 ospiti','Balcone o patio privato','Scrivania','Macchina Nespresso e minibar','Disponibile camera accessibile']}},
+ {n:'Premium Smart Room',loc:{en:'Mostly in the Oleandri area, a few steps from the pool and from the Alima and La Gardiana restaurants',it:'Quasi tutte nella zona Oleandri, a pochi passi da piscina e dai ristoranti Alima e La Gardiana'},c:[M,S],sig:null,chips:PC(24),d:{en:'Brand new, the Premium Smart Rooms are mostly in the Oleandri area, a few steps from the pool and from the Alima and La Gardiana restaurants: for guests who like to have everything close at hand. Sand-coloured plaster holds the afternoon light, woven panels speak of craftsmanship, and woven-metal lamps cast soft shadows beside the bed. After the pool, the walk-in rain shower; then a bathrobe, slippers and a coffee on the balcony or terrace.',
+     it:'Nuovissime, le Premium Smart si trovano quasi tutte nella zona Oleandri, a pochi passi da piscina e dai ristoranti Alima e La Gardiana: per chi desidera avere tutto a portata di mano. L\'intonaco color sabbia trattiene la luce del pomeriggio, i pannelli intrecciati parlano di artigianato, le lampade in rete metallica disegnano ombre morbide accanto al letto. Dopo la piscina, la doccia a pioggia; poi accappatoio, ciabatte e un caffè sul balcone o sul terrazzo.'},l:PL},
+ {n:'Premium Collection Room',loc:{en:'Spread across five areas: Luna, Ginepri, Oleandri, Bouganville, Mirto',it:'Distribuite in cinque zone: Luna, Ginepri, Oleandri, Bouganville, Mirto'},c:[R,S],sig:null,chips:PC(26),d:{en:'Spread across five areas of the resort, from Ginepri to Luna, the brand-new Premium Collection Rooms share one idea: letting objects tell the story of Sardinia. Pieces made by local artisans, woven baskets on the walls, wool and bouclé, a headboard that draws the island\'s landscape in red or myrtle green. In the bathroom, stone in the tones of the beach and a rain shower. Outside, a balcony or a terrace looking onto the gardens.',
+     it:'Distribuite in cinque zone del resort, dai Ginepri alla Luna, le Premium Collection sono nuovissime e unite da un\'idea: lasciare che siano gli oggetti a raccontare la Sardegna. Pezzi realizzati da artigiani locali, cesti intrecciati alle pareti, lana e bouclé, una testiera che disegna il paesaggio dell\'isola in rosso o verde mirto. In bagno, pietra nei toni della spiaggia e doccia a pioggia. Fuori, un balcone o un terrazzo affacciato sui giardini.'},l:PL},
+ {n:'Premium Deluxe Room',loc:{en:'Ginepri area, the closest to the sea and the private beach',it:'Zona Ginepri, la più vicina al mare e alla spiaggia privata'},c:[M,S],sig:{en:'Balcony over the gardens',it:'Balcone sui giardini'},chips:PC(25),d:{en:'The Premium Deluxe Rooms are all in the Ginepri area, the closest to the sea and the private beach: a choice for those who want the water as near as possible. Brand new, they have a balcony over the gardens and warm interiors of woven fibre and wool. The bathroom is sand-coloured stone, with a ceiling in the colour of the room and a rain shower that rinses away the salt of the day. Bathrobe and slippers wait beside the softly lit mirror.',
+     it:'Le Premium Deluxe sono tutte nella zona Ginepri, la più vicina al mare e alla spiaggia privata: una scelta per chi desidera avere l\'acqua il più vicino possibile. Nuovissime, hanno un balcone sui giardini e interni dai toni caldi, tra fibra intrecciata e lana. Il bagno è pietra color sabbia, con un soffitto nel colore della camera e una doccia a pioggia che scioglie il sale della giornata. Accappatoio e ciabatte attendono accanto allo specchio illuminato.'},l:PL},
+ {n:'Premium Triple Room',loc:{en:'Residence area, on the inland side of the resort',it:'Zona Residence, sul lato interno del resort'},c:[R,S],sig:{en:'Three single beds, for families and friends',it:'Tre letti singoli, per famiglie e amici'},
+  chips:{en:['approx. 25 m²','3 guests','Rain shower'],it:['circa 25 mq','3 ospiti','Doccia a pioggia']},d:{en:'All in the Residence area, the Premium Triple Rooms welcome three guests in three single beds: families with one child, or friends travelling together. Brand new, they offer room for three with the same care as the other Premium rooms: sand-coloured plaster, woven panels, a rain shower, bathrobes and slippers for each guest. A balcony or a terrace over the greenery, and the calm of the inland side of the resort, away from the movement of the pool.',
+     it:'Tutte nella zona Residence, le Premium Triple accolgono tre ospiti in tre letti singoli: famiglie con un figlio, amici in viaggio insieme. Nuovissime, offrono lo spazio per tre con la stessa cura delle altre Premium: intonaco color sabbia, pannelli intrecciati, doccia a pioggia, accappatoi e ciabatte per ciascuno. Balcone o terrazzo sul verde, e la quiete del lato interno del resort, lontano dal movimento della piscina.'},
+  l:{en:['Approx. 25 m²','Three single beds','Up to 3 guests','Balcony or terrace','Walk-in rain shower','Bathrobe and slippers'],
+     it:['Circa 25 mq','Tre letti singoli','Fino a 3 ospiti','Balcone o terrazzo','Doccia a pioggia walk-in','Accappatoio e ciabatte']}},
+ {n:'Junior Suite',loc:{en:'Ginepri area, the closest to the sea',it:'Zona Ginepri, la più vicina al mare'},c:[R,'#C9A27A'],sig:{en:'Separate living area · Private terrace',it:'Salotto separato · Terrazzo privato'},
+  chips:{en:['approx. 43 m²','Up to 4 guests','Terrace'],it:['circa 43 mq','Fino a 4 ospiti','Terrazzo']},
+  d:{en:'The Junior Suites offer around 43 square metres, some eighteen more than a Premium room, between bedroom and living area: one person reads while another rests, children have a corner of their own, and no one has to give up space. All are in the Ginepri area, towards the sea. Wool, woven textures and accents of deep red. The private terrace extends the suite outdoors: breakfast in the first light, an aperitivo as the sun goes down. Two TVs, a Nespresso machine, bathrobes and slippers.',
+     it:'Le Junior Suite offrono circa quarantatré metri quadri, una ventina in più di una camera Premium, tra camera e salotto: uno legge mentre l\'altro riposa, i bambini hanno un angolo tutto loro e nessuno deve cedere spazio. Si trovano tutte nella zona Ginepri, verso il mare. Lana, trame intrecciate e accenti di rosso profondo. Il terrazzo privato prolunga la suite all\'aperto: la colazione alla prima luce, l\'aperitivo quando il sole scende. Due TV, Nespresso, accappatoi e ciabatte.'},
+  l:{en:['Approx. 43 m²','Separate living area','Private terrace','Up to 4 guests','Walk-in rain shower','Two TVs, bathrobe and slippers'],
+     it:['Circa 43 mq','Salotto separato','Terrazzo privato','Fino a 4 ospiti','Doccia a pioggia walk-in','Due TV, accappatoio e ciabatte']}},
+ {n:'Suite',loc:{en:'Several areas, some in Ginepri, close to the sea',it:'Diverse zone, alcune in Ginepri, vicino al mare'},c:[R,'#B5824A'],sig:{en:'Separate living room · Terrace · Sofa bed',it:'Soggiorno separato · Terrazzo · Divano letto'},
+  chips:{en:['approx. 50 m²','Up to 4 guests','Living room'],it:['circa 50 mq','Fino a 4 ospiti','Soggiorno']},
+  d:{en:'The Suites offer around fifty square metres and the ease of a small private home. The living room invites you to linger: a curved sofa the colour of honey, bouclé armchairs as soft as Sardinian wool, a lit bookcase, a large textile with traditional motifs. A sofa bed welcomes a family of four. The bedroom gathers around a wide headboard in red velvet; the bathroom is stone and warm light, with a walk-in rain shower. The Suites are in several areas, some in Ginepri towards the sea, and all open onto a terrace.',
+     it:'Le Suite offrono circa cinquanta metri quadri e l\'agio di una piccola dimora. Il soggiorno invita a fermarsi: un divano curvo color miele, poltrone in bouclé morbide come la lana sarda, una libreria illuminata, un grande tessuto con motivi della tradizione. Il divano letto accoglie una famiglia di quattro. La camera si raccoglie attorno a un\'ampia testiera in velluto rosso; il bagno è pietra e luce calda, con la doccia a pioggia. Le Suite si trovano in diverse zone, alcune in Ginepri verso il mare, e si aprono tutte su un terrazzo.'},
+  l:{en:['Approx. 50 m²','Separate living room with sofa bed','Private terrace','Up to 4 guests','Walk-in rain shower','Two TVs, bathrobe and slippers'],
+     it:['Circa 50 mq','Soggiorno separato con divano letto','Terrazzo privato','Fino a 4 ospiti','Doccia a pioggia walk-in','Due TV, accappatoio e ciabatte']}},
+ {n:'Aqua Suite',loc:{en:'To be defined',it:'Da definire'},c:['#1E6E7A',S],sig:null,
+  chips:{en:['approx. 43 m²','Up to 4 guests','Terrace'],it:['circa 43 mq','Fino a 4 ospiti','Terrazzo']},
+  d:{en:'[The water feature, to confirm] gives the Aqua Suites their name and sets the rhythm of their days. Around 43 square metres, a separate living room with a sofa bed and a private terrace for four guests, among sand, wool and woven textures. Water returns in the rain shower and, a little further on, in the sea of the Capo Spartivento Marine Protected Area, closed to motorboats. Bathrobes, slippers, a Nespresso machine and a TV in each room.',
+     it:'[L\'elemento d\'acqua, da confermare] dà il nome alle Aqua Suite e ne scandisce le giornate. Circa quarantatré metri quadri, un soggiorno separato con divano letto e un terrazzo privato per quattro ospiti, tra sabbia, lana e trame intrecciate. L\'acqua ritorna nella doccia a pioggia e, poco oltre, nel mare dell\'Area Marina Protetta di Capo Spartivento, chiuso alle barche a motore. Accappatoi, ciabatte, Nespresso e una TV in ogni ambiente.'},
+  l:{en:['Approx. 43 m²','Water feature (to confirm)','Separate living room with sofa bed','Private terrace','Up to 4 guests','Walk-in rain shower, two TVs'],
+     it:['Circa 43 mq','Elemento d\'acqua (da confermare)','Soggiorno separato con divano letto','Terrazzo privato','Fino a 4 ospiti','Doccia a pioggia walk-in, due TV']}},
+ {n:'Presidential Suite Veridia Garden',loc:{en:'Oleandri area, close to the pool and the restaurants',it:'Zona Oleandri, vicino a piscina e ristoranti'},c:[M,'#C9A27A'],sig:{en:'The only one · Private garden · Up to six guests',it:'L\'unica · Giardino privato · Fino a sei ospiti'},
+  chips:{en:['approx. 80 m²','Up to 6 guests','Private garden'],it:['circa 80 mq','Fino a 6 ospiti','Giardino privato']},
+  d:{en:'There is only one Presidential Suite at Veridia: around eighty square metres on the ground floor, in the Oleandri area, close to the pool and the restaurants. A separate living room, a terrace, a private garden and room for six: family and friends together, each with a space of their own. Pieces by local artisans and a honey-coloured sofa to gather around. Long lunches in the garden, evenings under the Sardinian sky, a rain shower to close the day.',
+     it:'A Veridia esiste una sola Presidential Suite: circa ottanta metri quadri al piano terra, nella zona Oleandri, vicino alla piscina e ai ristoranti. Un soggiorno separato, un terrazzo, un giardino privato e spazio per sei ospiti: famiglia e amici insieme, ciascuno con i propri spazi. Pezzi di artigiani locali e un divano color miele attorno a cui ritrovarsi. Pranzi lunghi in giardino, sere sotto il cielo sardo, la doccia a pioggia a chiudere la giornata.'},
+  l:{en:['Approx. 80 m²','Ground floor, terrace and private garden','Separate living room with sofa bed','Up to 6 guests','Walk-in rain shower, two TVs','Bathrobe and slippers'],
+     it:['Circa 80 mq','Piano terra, terrazzo e giardino privato','Soggiorno separato con divano letto','Fino a 6 ospiti','Doccia a pioggia walk-in, due TV','Accappatoio e ciabatte']}}
+];
+const UI={it:{loc:'Posizione (provvisoria):',det:'Dettagli camera',copy:'Copia testo e righe',ok:'Copiato',ko:'Copia non riuscita',ph:'Foto'},en:{loc:'Location (provisional):',det:'Room details',copy:'Copy text and lines',ok:'Copied',ko:'Copy failed',ph:'Photo'}};
+let lang='it';
+const el=document.getElementById('rooms');
+const render=()=>{const u=UI[lang];el.innerHTML=rooms.map((r,i)=>`<article class="room"><div class="ph" style="--c1:${r.c[0]};--c2:${r.c[1]}"><span>${u.ph} · ${r.n}</span></div><div class="info"><h3>${r.n}</h3><div class="loc"><b>${u.loc}</b> ${r.loc[lang]}</div>${r.sig?`<div class="sig">${r.sig[lang]}</div>`:''}<div class="chips">${r.chips[lang].map(c=>`<span>${c}</span>`).join('')}</div><p class="txt">${r.d[lang].replace(/\[([^\]]+)\]/g,'<span class="tbd">[$1]</span>')}</p><details><summary>${u.det}</summary><ul>${r.l[lang].map(x=>`<li>- ${x}</li>`).join('')}</ul></details></div></article>`).join('')};
+const bIt=document.getElementById('l-it'),bEn=document.getElementById('l-en');
+const setL=l=>{lang=l;bIt.setAttribute('aria-pressed',l==='it');bEn.setAttribute('aria-pressed',l==='en');render()};
+bIt.addEventListener('click',()=>setL('it'));bEn.addEventListener('click',()=>setL('en'));
+setL('it');
+el.addEventListener('click',e=>{
+ const b=e.target.closest('.copy');if(!b)return;
+ const r=rooms[+b.dataset.i],u=UI[lang];
+ const txt=r.n+'\n'+r.d[lang]+'\n\n'+r.l[lang].map(x=>'- '+x).join('\n');
+ const done=ok=>{b.textContent=ok?u.ok:u.ko;setTimeout(()=>b.textContent=u.copy,1800)};
+ try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}catch(err){done(false)}
+});
+}
+</script>
+</body>
+</html>

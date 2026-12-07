@@ -1,0 +1,4370 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lancio RESET inverno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;510;590;650&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: un piano di lancio da leggere e passare al team
+   IDEA la cartella di lancio di un'agenzia: calendario, creatività appese, copioni
+   PICTURE la linea del tempo 10 dic–21 feb in scala vera, con le tre finestre e gli obiettivi
+   COLOUR fondo quasi nero leggermente freddo, testo chiaro, colore solo per lo stato delle finestre
+   TYPE Inter in due registri: titoli stretti 48–64, UI e testo 12–15
+   LAYOUT titolo e cifre in alto, linea del tempo a tutta larghezza; sezioni con gallerie orizzontali e testo sotto */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFBFC,#08090A);--surf:light-dark(#F3F4F6,#0F1011);--raised:light-dark(#FFFFFF,#161718);
+--line:light-dark(#E2E4E8,#23252A);--hair:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08));
+--ink:light-dark(#0F1011,#F7F8F8);--ink2:light-dark(#2B2F36,#D0D6E0);--ink3:light-dark(#5E636B,#8A8F98);--mute:light-dark(#7A7F87,#62666D);
+--cta:light-dark(#0F1011,#E2E4E7);--ctaInk:light-dark(#FFFFFF,#08090A);
+--nat:light-dark(#B4232F,#E5484D);--gen:light-dark(#1D6FD8,#4C8DFF);--sv:light-dark(#B4237A,#E05BA8);--pausa:light-dark(#9AA0A8,#3A3D44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink2);font:15px/24px Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{padding:56px 0 24px}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1;letter-spacing:-.022em;font-weight:510;color:var(--ink);margin:0;text-wrap:balance;max-width:16ch}
+.lede{font-size:17px;line-height:26px;color:var(--ink2);max-width:62ch;margin:20px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--hair);border-radius:12px;overflow:hidden;margin-top:32px;box-shadow:inset 0 0 0 .5px var(--hair)}
+.figs div{background:var(--surf);padding:16px 18px}
+.figs b{display:block;font-size:28px;line-height:32px;font-weight:590;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.figs span{font-size:13px;color:var(--ink3)}
+.tl{margin:32px 0 8px;background:var(--surf);border-radius:12px;padding:20px 20px 44px;box-shadow:inset 0 0 0 .5px var(--hair)}
+.lane{position:relative;height:84px}
+.win{position:absolute;top:0;bottom:0;border-radius:8px;padding:10px clamp(4px,1vw,12px);display:flex;flex-direction:column;gap:2px;overflow:hidden;background:color-mix(in srgb,var(--c) 18%,var(--raised));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.win b{font-size:14px;font-weight:590;color:var(--ink);white-space:nowrap}
+.win span{font-size:12px;line-height:16px;color:var(--ink2)}
+.win.nat{--c:var(--nat)}.win.gen{--c:var(--gen)}.win.sv{--c:var(--sv)}.win.pausa{--c:var(--pausa)}
+.win.pausa b{font-weight:510;color:var(--ink3)}
+.ticks{position:relative;height:1px;background:var(--line);margin-top:12px}
+.ticks i{position:absolute;top:0;width:1px;height:8px;background:var(--line)}
+.ticks em{position:absolute;top:12px;left:0;transform:translateX(-50%);font:12px/16px Inter;font-style:normal;color:var(--ink3);white-space:nowrap}
+.ticks i:first-child em{transform:none}.ticks i:last-child em{transform:translateX(-100%)}
+nav.sec{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:.5px solid var(--hair)}
+nav.sec .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav.sec a{flex:none;text-decoration:none;font-size:13px;font-weight:510;color:var(--ink2);padding:8px 14px;border-radius:9999px;background:var(--raised);box-shadow:inset 0 0 0 .5px var(--hair);transition:background-color .12s cubic-bezier(.25,.46,.45,.94),color .12s}
+nav.sec a:hover{background:var(--cta);color:var(--ctaInk)}
+a:focus-visible,.rail:focus-visible,button:focus-visible{outline:2px solid var(--ink3);outline-offset:2px}
+section{padding:56px 0 24px;border-top:.5px solid var(--hair)}
+section>.wrap>h2{font-size:clamp(30px,4vw,48px);line-height:1.02;letter-spacing:-.022em;font-weight:510;color:var(--ink);margin:0 0 8px}
+.sub{color:var(--ink3);margin:0 0 24px;max-width:70ch}
+.pill{display:inline-block;font-size:12px;font-weight:510;padding:2px 10px;border-radius:9999px;margin-right:6px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink)}
+.rail{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-bottom:8px}
+.ad{flex:none;scroll-snap-align:start;margin:0;background:var(--surf);border-radius:12px;padding:10px;box-shadow:inset 0 0 0 .5px var(--hair)}
+.ad img{display:block;width:100%;height:auto;border-radius:6px;background:var(--raised)}
+.ad.f{width:272px}.ad.s{width:216px}.ad.q{width:272px}.ad.v{width:min(520px,82vw)}
+.ad figcaption{padding:10px 4px 2px;display:flex;flex-direction:column;gap:2px}
+.ad figcaption b{font-size:14px;font-weight:590;color:var(--ink)}
+.ad figcaption span{font-size:12px;line-height:16px;color:var(--ink3)}
+.railnav{display:flex;gap:8px;margin:-4px 0 24px}
+button{font:510 13px Inter;border:0;border-radius:9999px;padding:10px 16px;min-height:40px;cursor:pointer;background:var(--raised);color:var(--ink);box-shadow:inset 0 0 0 .5px var(--hair);transition:background-color .12s cubic-bezier(.25,.46,.45,.94)}
+button:hover{background:var(--line)}
+.doc{max-width:820px}
+.doc h2,.doc h3{color:var(--ink);letter-spacing:-.01em}
+.doc h2{font-size:20px;line-height:28px;font-weight:590;margin:40px 0 8px}
+.doc h3{font-size:16px;line-height:24px;font-weight:590;margin:28px 0 6px}
+.doc h4,.doc h5{font-size:15px;font-weight:590;color:var(--ink);margin:20px 0 4px}
+.doc p,.doc li{max-width:70ch}
+.doc strong{color:var(--ink);font-weight:590}
+.doc blockquote{margin:12px 0;padding:8px 16px;background:var(--surf);border-radius:8px;box-shadow:inset 0 0 0 .5px var(--hair)}
+.doc hr{border:0;border-top:.5px solid var(--hair);margin:32px 0}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}
+th{text-align:left;font-weight:590;color:var(--ink);background:var(--surf)}
+th,td{padding:8px 10px;border-bottom:.5px solid var(--line);vertical-align:top}
+.nw{white-space:nowrap}
+details.part{background:var(--surf);border-radius:12px;padding:4px 20px;margin:16px 0;box-shadow:inset 0 0 0 .5px var(--hair)}
+details.part>summary{cursor:pointer;list-style:none;padding:14px 0;font-size:16px;font-weight:590;color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+details.part>summary::after{content:"Apri";font-size:13px;font-weight:510;color:var(--ink3)}
+details.part[open]>summary::after{content:"Chiudi"}
+details.part>summary::-webkit-details-marker{display:none}
+.miss{color:var(--nat)}
+.note{font-size:13px;color:var(--ink3)}
+footer{padding:40px 0 64px;color:var(--mute);font-size:13px;border-top:.5px solid var(--hair)}
+@media(max-width:600px){
+ .lane{height:auto;display:grid;gap:6px}.win{position:static;width:auto!important}.ticks{display:none}.tl{padding-bottom:20px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:.5px solid var(--line)}.stack td{border:0;padding:2px 0}
+ .ad.f,.ad.q{width:78vw}.ad.s{width:62vw}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="top"><div class="wrap">
+<h1>RESET · Rifugio d'Inverno, il lancio</h1>
+<p class="lede">Tre lanci, una pagina di vendita, un volto: Raz invita in prima persona. Natale vende il regalo, gennaio il cambiamento, San Valentino la coppia e il tempo per sé. Si vende sempre la trasformazione (corpo, mente, emozioni, da soli o in due), mai i servizi dell'hotel.</p>
+<div class="figs">
+ <div><b>150</b><span>iscritti obiettivo, circa 100 dalle ads</span></div>
+ <div><b>18–21 feb</b><span>2027 · Radisson Blu Bergamo ChorusLife</span></div>
+ <div><b>16</b><span>ads video con Raz, copioni pronti</span></div>
+ <div><b>24</b><span>statiche approvate il 3 dicembre</span></div>
+ <div><b>10 dic</b><span>prima uscita, niente prima</span></div>
+</div>
+<div class='tl'><div class='lane'><div class='win nat' style='left:0.00%;width:21.43%'><b>Natale</b><span>30–40 · 20% budget</span></div><div class='win pausa' style='left:21.43%;width:18.57%'><b>Pausa feste</b><span>solo retargeting</span></div><div class='win gen' style='left:40.00%;width:35.71%'><b>Inizio anno</b><span>60–70 · 55% budget</span></div><div class='win sv' style='left:75.71%;width:20.00%'><b>San Valentino</b><span>40–50 · 25% budget</span></div><div class='win pausa' style='left:95.71%;width:4.29%'><b>15–17</b></div></div><div class='ticks'><i style='left:0.00%'><em>10 dic</em></i><i style='left:21.43%'><em>25 dic</em></i><i style='left:40.00%'><em>7 gen</em></i><i style='left:75.71%'><em>1 feb</em></i><i style='left:100.00%'><em>18–21 feb evento</em></i></div></div>
+<p class="note">Obiettivo iscritti e quota del budget per finestra, dal piano. Prezzi (coppia €830 a persona, singola €1.100) non ancora definitivi.</p>
+</div></header>
+<nav class="sec" aria-label="Sezioni"><div class="wrap"><a href='#strategia'>Strategia</a><a href='#natale'>Natale</a><a href='#gennaio'>Gennaio</a><a href='#sanvalentino'>San Valentino</a><a href='#buono'>Buono regalo</a><a href='#google'>Google Search</a><a href='#manca'>Cosa manca</a></div></nav>
+
+<section id="strategia"><div class="wrap"><h2>Strategia</h2><p class="sub">Pubblici, campagne, offerta e ads di ogni lancio, budget e cosa serve da Raz.</p>
+<div class="doc"><p>Dec 3, 2026 · @Francesco</p>
+<p>Tre lanci stagionali, una sola pagina di vendita, un solo volto: Raz
+invita in prima persona dal suo profilo Instagram. Natale vende il
+regalo, inizio anno il cambiamento, San Valentino la coppia e il tempo
+per sé. Obiettivo 150 partecipanti: circa 50 dal pubblico di Raz, circa
+100 dalle ads.</p>
+<h3 id="il-principio-creativo">Il principio creativo</h3>
+<p>Ogni ad è Raz che parla a una persona, non un hotel che vende un
+pacchetto. Le ads girano come <strong>partnership ads</strong>: escono
+con il nome e la foto di Raz in testa, dall’account pubblicitario del
+progetto, con i dati di acquisto che tornano tutti allo stesso
+Pixel.</p>
+<ul>
+<li><strong>Formato base</strong>: Reel verticale 9:16 di 20–40 secondi,
+Raz che parla in camera, girato con il telefono. Funziona meglio della
+produzione patinata perché il suo pubblico lo conosce così.</li>
+<li><strong>Le prime parole decidono</strong>: ogni video apre con una
+frase di Raz che si capisce anche senza audio (sottotitoli sempre), mai
+con il logo o con l’hotel.</li>
+<li><strong>Hotel e Bergamo come prova, non come protagonisti</strong>:
+si vende la trasformazione, da soli o in due: corpo, mente, emozioni. La
+SPA, le cene e la montagna non sono il messaggio. Nelle immagini niente
+mare né spiaggia: è l’edizione invernale.</li>
+<li><strong>Tre varianti per ogni ad</strong>: Reel, Stories con adesivo
+link, e carosello di 5 immagini per il retargeting.</li>
+<li><strong>Una sola destinazione</strong>: la pagina di vendita, con il
+codice della finestra già applicato (Natale, Inizio anno, San
+Valentino). Il pubblico freddo di gennaio passa prima dal webinar, se si
+farà (non ancora deciso); altrimenti va direttamente alla pagina di
+vendita.</li>
+</ul>
+<p><strong>Regole Meta da rispettare</strong> (il digiuno è un tema
+sanitario sensibile): niente promesse di dimagrimento o di guarigione,
+niente “prima e dopo”, niente frasi che presumono un problema di chi
+guarda (“Sei stressato?”, “Hai chili in più?”). Si parla di esperienza,
+energia, ripartenza. Nei testi il digiuno compare solo se il programma
+di Bergamo lo conferma.</p>
+<p><strong>Linguaggio</strong>: dopo luglio si è deciso di passare da
+“calma e riposo” a “forza e rilancio” per un pubblico intorno ai 50
+anni. Le ads seguono questa linea.</p>
+<h3 id="pubblici-e-struttura-delle-campagne">Pubblici e struttura delle
+campagne</h3>
+<p>Ogni lancio ha la stessa architettura: prima Raz avvisa il suo
+pubblico in organico, poi le ads aprono ai pubblici freddi e il
+retargeting chiude le vendite. Cambiano solo il messaggio e il peso del
+budget.</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Livello</th>
+<th>Chi</th>
+<th>Come lo raggiungiamo</th>
+<th>Destinazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caldissimo</td>
+<td>Ex partecipanti di Veridia, community detox.guru</td>
+<td>Email, WhatsApp, Stories di Raz</td>
+<td>Pagina di vendita con accesso anticipato di 48 ore</td>
+</tr>
+<tr>
+<td>Caldo</td>
+<td>Follower e chi interagisce con Raz su Instagram e Facebook,
+visitatori di reset.detox.guru</td>
+<td>Post e Reel di Raz + partnership ads su pubblico personalizzato</td>
+<td>Pagina di vendita</td>
+</tr>
+<tr>
+<td>Freddo</td>
+<td>Lookalike degli acquirenti di Veridia, interessi benessere, digiuno,
+meditazione, SPA, viaggi esperienziali; 40–65 anni; Lombardia e Nord
+Italia, poi Italia</td>
+<td>Partnership ads di Raz (Meta), Google Search sul nome di Raz e su
+“retreat” e “detox”</td>
+<td>Natale e San Valentino: pagina di vendita. Gennaio: webinar</td>
+</tr>
+<tr>
+<td>Retargeting</td>
+<td>Chi ha visto il 50% di un video, visitato la pagina, iniziato il
+checkout, partecipato al webinar</td>
+<td>Ads con testimonianze, FAQ, scadenze</td>
+<td>Pagina di vendita con il codice della finestra</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Campagne Meta</strong>: una campagna Vendite per finestra
+(Advantage+ con i pubblici sopra come segnale), una campagna Contatti
+solo a gennaio per le iscrizioni al webinar, e un retargeting sempre
+attivo dal 10 dicembre al 17 febbraio. <strong>Google</strong>: una
+campagna Search sul nome “Raz Degan” e su retreat e detox, sempre
+attiva, perché chi vede le ads di Raz spesso lo cerca.</p>
+<h3 id="lancio-1--natale-il-regalo">Lancio 1 · Natale, il regalo</h3>
+<p><strong>10–24 dicembre, obiettivo 30–40 iscritti.</strong> Si vende
+RESET come regalo: per sé, per il partner, per un amico. Si parte
+giovedì 10 dicembre, il giorno dopo la configurazione dei link Stripe:
+prima non esce nulla, né vendite né lista d’attesa. I primi due giorni
+sono riservati al pubblico caldo.</p>
+<p><strong>L’offerta</strong></p>
+<ul>
+<li>Prezzo di lancio, il più basso della stagione, valido fino al 24
+dicembre (sconto da fissare con il revenue).</li>
+<li><strong>Buono regalo</strong> in PDF, con il nome di chi riceve e
+una frase di Raz, inviato subito dopo il pagamento: si stampa e si mette
+sotto l’albero.</li>
+<li>10–11 dicembre: 48 ore di accesso anticipato per ex partecipanti e
+community detox.guru, con codice dedicato. Dal 12 dicembre vendite
+aperte a tutti e ads sui pubblici freddi.</li>
+</ul>
+<p><strong>Organico di Raz</strong>: 10 dicembre Reel di annuncio e
+Stories con il codice di accesso anticipato; 12 dicembre Stories “da
+oggi aperto a tutti”; 17 dicembre post sul regalo; 22–23 dicembre
+Stories di ultima chiamata.</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Ad</th>
+<th>Pubblico</th>
+<th>Formato</th>
+<th>Apertura di Raz (prime parole)</th>
+<th>Cosa dice</th>
+<th>Invito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1 · Ve lo dico prima</td>
+<td>Caldissimo</td>
+<td>Stories, 15–20 s</td>
+<td>“Chi era con me a Veridia sa di cosa parlo.”</td>
+<td>Torna RESET, edizione invernale: dal 18 al 21 febbraio, a Bergamo.
+Per voi apro 48 ore prima.</td>
+<td>Usa il tuo codice</td>
+</tr>
+<tr>
+<td>N2 · Il regalo che non si scarta</td>
+<td>Caldo e freddo</td>
+<td>Reel, 25–30 s</td>
+<td>“Quest’anno non regalare un oggetto.”</td>
+<td>Regala una trasformazione: tre giorni con me su corpo, mente ed
+emozioni. Ricevi subito il buono da mettere sotto l’albero.</td>
+<td>Regala RESET</td>
+</tr>
+<tr>
+<td>N3 · Da vivere in due</td>
+<td>Caldo e freddo, coppie</td>
+<td>Reel, 25–30 s</td>
+<td>“Voi due. Tre giorni per ripartire insieme.”</td>
+<td>Pacchetto coppia, €830 a persona: ognuno ci arriva con il suo
+perché, si riparte in due. A un’ora da Milano.</td>
+<td>Scegli il pacchetto coppia</td>
+</tr>
+<tr>
+<td>N4 · Cosa c’è dentro</td>
+<td>Retargeting</td>
+<td>Carosello, 5 card</td>
+<td>“Tre giorni per cambiare direzione.”</td>
+<td>Una card per piano del percorso: il corpo, la mente, le emozioni.
+L’ultima: torni a casa e riparti, da solo o in due.</td>
+<td>Scopri il programma</td>
+</tr>
+<tr>
+<td>N5 · Sotto l’albero in tempo</td>
+<td>Retargeting</td>
+<td>Stories, 15 s</td>
+<td>“Sei ancora in tempo.”</td>
+<td>Il buono arriva via email in un minuto; il prezzo di lancio finisce
+il 24.</td>
+<td>Regala RESET entro il 24</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tra il 25 dicembre e il 6 gennaio le ads si fermano o restano solo in
+retargeting: i costi sono alti e l’attenzione è altrove. Si usa la pausa
+per raccogliere iscrizioni al webinar di gennaio dal pubblico caldo.</p>
+<p>Copioni completi delle cinque ads: Copioni Natale</p>
+<h3 id="lancio-2--inizio-anno-il-cambiamento">Lancio 2 · Inizio anno, il
+cambiamento</h3>
+<p><strong>7–31 gennaio, obiettivo 60–70 iscritti: è la spinta
+principale e prende circa metà del budget.</strong> Gennaio è il mese in
+cui le persone decidono di cambiare qualcosa e i costi pubblicitari
+scendono dopo le feste. Il pubblico freddo non compra un ritiro da €830
+a freddo: passa prima da un webinar gratuito con Raz (non ancora
+confermato).</p>
+<p><strong>Il webinar</strong> (non confermato: non è deciso se si farà;
+proposta di formato: una sera a metà gennaio, 45 minuti + domande): Raz
+racconta perché i buoni propositi di gennaio non reggono e cosa succede
+al corpo e alla testa quando ci si ferma davvero. Chiude presentando
+RESET a Bergamo. Replica disponibile 48 ore, poi una sequenza di 5 email
+e 3 messaggi WhatsApp fino al 25 gennaio.</p>
+<p><strong>L’offerta</strong></p>
+<ul>
+<li>Prezzo pieno, pagamento a rate.</li>
+<li>Bonus per chi acquista entro 48 ore dal webinar (proposta: una
+sessione di gruppo online con Raz prima dell’evento, per preparare il
+corpo).</li>
+<li>Scadenza vera il 31 gennaio, poi parte San Valentino.</li>
+</ul>
+<p><strong>Organico di Raz</strong>: dal 2 gennaio Reel e Stories sul
+“ricominciare”, invito al webinar in bio e nelle Stories ogni giorno
+fino al giorno del webinar, se si farà.</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Ad</th>
+<th>Pubblico</th>
+<th>Formato</th>
+<th>Apertura di Raz (prime parole)</th>
+<th>Cosa dice</th>
+<th>Invito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 · I buoni propositi</td>
+<td>Freddo</td>
+<td>Reel, 30 s</td>
+<td>“Ogni gennaio ci promettiamo di cambiare. E a febbraio?”</td>
+<td>Il [DATA] ti spiego perché non funziona e cosa fare invece. Gratis,
+online, con me.</td>
+<td>Iscriviti al webinar</td>
+</tr>
+<tr>
+<td>A2 · Prima il corpo</td>
+<td>Freddo</td>
+<td>Reel, 30–40 s, Raz all’aperto in inverno</td>
+<td>“Io il cambiamento non l’ho trovato in un’agenda.”</td>
+<td>Il suo reset personale in tre frasi, poi l’invito al webinar.</td>
+<td>Iscriviti al webinar</td>
+</tr>
+<tr>
+<td>A3 · Chi c’era</td>
+<td>Caldo e retargeting</td>
+<td>Reel con 2–3 testimonianze di Veridia</td>
+<td>“Lascio la parola a chi c’era.”</td>
+<td>Partecipanti veri di Veridia, con il loro consenso: cosa è cambiato
+dopo.</td>
+<td>Scopri RESET Bergamo</td>
+</tr>
+<tr>
+<td>A4 · Hai visto il webinar</td>
+<td>Iscritti al webinar</td>
+<td>Stories, 15 s</td>
+<td>“Grazie per essere stato con me.”</td>
+<td>La replica scade, il bonus vale 48 ore.</td>
+<td>Prenota il tuo posto</td>
+</tr>
+<tr>
+<td>A5 · A un’ora da Milano</td>
+<td>Freddo e retargeting</td>
+<td>Carosello, 5 card</td>
+<td>“Per fermarti tre giorni non serve prendere un aereo.”</td>
+<td>Torna RESET, edizione invernale, a un’ora da Milano: tre giorni su
+corpo, mente ed emozioni. Poi torni a casa e riparti.</td>
+<td>Scopri il programma</td>
+</tr>
+<tr>
+<td>A6 · Ultimi giorni</td>
+<td>Retargeting</td>
+<td>Stories, 15 s</td>
+<td>“Il 31 chiudo questa fase.”</td>
+<td>Scadenza del prezzo e del bonus, camere che restano.</td>
+<td>Prenota entro il 31</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verifica del 15 gennaio</strong>: se le vendite totali sono
+sotto 50, si alza il budget sulle ads che portano iscritti al webinar al
+costo più basso e si anticipa il pacchetto senza camera.</p>
+<h3 id="lancio-3--san-valentino-in-due-o-per-sé">Lancio 3 · San
+Valentino, in due o per sé</h3>
+<p><strong>1–14 febbraio, obiettivo 40–50 iscritti.</strong> L’evento
+parte quattro giorni dopo San Valentino: si vende un regalo che si vive
+subito. Due messaggi in parallelo, perché a Veridia 19 camere su 26
+erano singole: il pubblico di RESET viene spesso da solo.</p>
+<ul>
+<li><strong>In due</strong>: il pacchetto coppia come regalo di San
+Valentino.</li>
+<li><strong>Per sé</strong>: San Valentino come occasione per prendersi
+cura di sé, per chi viene da solo.</li>
+</ul>
+<p><strong>L’offerta</strong></p>
+<ul>
+<li>Pacchetto coppia in evidenza; scarsità vera sulle camere rimaste,
+con il numero aggiornato a mano ogni due giorni (mai un contatore
+finto).</li>
+<li>Buono regalo in PDF anche per San Valentino.</li>
+<li>Dal 15 al 17 febbraio, solo se restano posti: pacchetto senza camera
+e streaming delle sessioni principali.</li>
+</ul>
+<p><strong>Organico di Raz</strong>: 1 febbraio Reel di apertura,
+Stories con il conteggio delle camere, 13 febbraio ultima chiamata,
+16–17 febbraio dietro le quinte della preparazione a Bergamo.</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Ad</th>
+<th>Pubblico</th>
+<th>Formato</th>
+<th>Apertura di Raz (prime parole)</th>
+<th>Cosa dice</th>
+<th>Invito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1 · Non la solita cena</td>
+<td>Caldo e freddo, coppie</td>
+<td>Reel, 25–30 s</td>
+<td>“Quest’anno a San Valentino non prenotate un ristorante.”</td>
+<td>Regalatevi una trasformazione, insieme, quattro giorni dopo: corpo,
+mente ed emozioni. Ognuno con il suo perché, si riparte in due.</td>
+<td>Scegli il pacchetto coppia</td>
+</tr>
+<tr>
+<td>V2 · Anche per te</td>
+<td>Caldo e freddo</td>
+<td>Reel, 25–30 s</td>
+<td>“San Valentino è anche il giorno giusto per volerti bene.”</td>
+<td>Molti vengono da soli e se ne vanno con un gruppo. Tre giorni per
+te.</td>
+<td>Prenota il tuo posto</td>
+</tr>
+<tr>
+<td>V3 · Una coppia di Veridia</td>
+<td>Retargeting</td>
+<td>Reel con testimonianza</td>
+<td>La coppia racconta, Raz chiude: “Vi aspetto a Bergamo.”</td>
+<td>Coppia vera di Veridia, con consenso: cosa vuol dire vivere RESET in
+due.</td>
+<td>Scegli il pacchetto coppia</td>
+</tr>
+<tr>
+<td>V4 · Restano poche camere</td>
+<td>Retargeting</td>
+<td>Stories, 15 s</td>
+<td>“Vi dico quante camere restano.”</td>
+<td>Numero reale di camere libere, data dell’evento.</td>
+<td>Prenota ora</td>
+</tr>
+<tr>
+<td>V5 · Ultima chiamata</td>
+<td>Retargeting</td>
+<td>Stories, 15 s</td>
+<td>“Tra quattro giorni ci vediamo a Bergamo.”</td>
+<td>Dal 15 al 17: senza camera o in streaming, se restano posti.</td>
+<td>Ultimi posti</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="budget-numeri-e-controlli">Budget, numeri e controlli</h3>
+<p>Il budget non è ancora deciso e a Veridia non c’erano ads, quindi il
+costo per iscritto si misura nella prima settimana di Natale. Come
+ordine di grandezza: per circa 100 iscritti dalle ads, con un costo per
+iscritto tra €80 e €160 (ipotesi da verificare), servono tra €8.000 e
+€16.000, contro un ricavo indicativo di circa €135.000.</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Finestra</th>
+<th>Quota del budget</th>
+<th>Obiettivo iscritti</th>
+<th>Controllo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natale, 10–24 dic</td>
+<td>20%</td>
+<td>30–40</td>
+<td>17 dic: costo per iscritto della prima settimana, si tengono le 2
+ads migliori</td>
+</tr>
+<tr>
+<td>Inizio anno, 7–31 gen</td>
+<td>55%</td>
+<td>60–70</td>
+<td>15 gen: sotto 50 vendite totali si alza il budget e si anticipa il
+senza camera</td>
+</tr>
+<tr>
+<td>San Valentino, 1–14 feb</td>
+<td>25%</td>
+<td>40–50</td>
+<td>10 feb: camere libere e decisione su senza camera e streaming</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Da guardare ogni settimana</strong>: costo per iscritto al
+webinar e quota di chi lo segue dal vivo, costo per vendita per ogni ad,
+vendite per tipo di pacchetto (coppia, singolo, senza camera) rispetto
+alle 107 camere. Ogni pagamento Stripe deve tornare a Meta tramite Pixel
+e Conversions API: senza questo le ads non imparano e i numeri sopra non
+si possono leggere.</p>
+<h3 id="cosa-serve-da-raz">Cosa serve da Raz</h3>
+<p>Il collo di bottiglia è il tempo di Raz: le 16 ads si coprono con due
+sessioni di riprese al telefono, una per Natale e una per gennaio e San
+Valentino.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Autorizzare le partnership ads dal
+suo profilo Instagram verso l’account pubblicitario del progetto (entro
+il 9 dicembre)</label></li>
+<li><label><input type="checkbox" />Riprese 1, entro il 9 dicembre:
+N1–N5 e il Reel di annuncio, 3 versioni dell’apertura per ogni
+ad</label></li>
+<li><label><input type="checkbox" />Riprese 2, entro il 3 gennaio: A1–A6
+e V1–V5, in esterno invernale per A2</label></li>
+<li><label><input type="checkbox" />Approvare il testo del buono regalo
+e la sua frase personale</label></li>
+<li><label><input type="checkbox" />Decidere se fare il webinar; se sì,
+data, ora e bonus per chi acquista entro 48 ore</label></li>
+<li><label><input type="checkbox" />Confermare se a Bergamo c’è un
+digiuno: cambia testi, FAQ e tutele legali</label></li>
+<li><label><input type="checkbox" />Contattare 3–4 ex partecipanti di
+Veridia, almeno una coppia, per testimonianze video con consenso
+scritto</label></li>
+</ul>
+<p><strong>Da decidere con Fattore Italia</strong>: budget ads e account
+pubblicitario, sconto del prezzo di lancio di Natale, codici promo delle
+tre finestre, tetto ai pacchetti singoli rispetto alle 107 camere, foto
+professionali di hotel, rooftop e SPA per caroselli e pagina.</p>
+<h3 id="calendario">Calendario</h3>
+<p>[Calendario: vedi grafico nel documento]</p>
+<p>Gennaio dura il doppio di Natale e San Valentino e porta quasi metà
+degli iscritti; la verifica del 15 gennaio (e il webinar, se si farà) è
+il punto in cui si decide se alzare il budget.</p>
+</div></div></section>
+
+<section id="natale"><div class="wrap"><h2>Natale, il regalo</h2><p class="sub"><span class="pill" style="--c:var(--nat)">10–24 dicembre</span>Undici statiche approvate e i cinque copioni video N1–N5.</p>
+<div class='rail' tabindex='0'><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/c5_invito_feed.jpg' alt='Raz ti invita' loading='lazy'><figcaption><b>Raz ti invita</b><span>Feed 4:5 · caldo · 12–24 dic</span></figcaption></figure><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/c5_invito_codice_feed.jpg' alt='Raz ti invita, accesso anticipato' loading='lazy'><figcaption><b>Raz ti invita, accesso anticipato</b><span>Feed 4:5 · ex partecipanti · 10–11 dic</span></figcaption></figure><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/c1_buono_feed.jpg' alt='Il buono' loading='lazy'><figcaption><b>Il buono</b><span>Feed 4:5 · caldo e freddo</span></figcaption></figure><figure class='ad s'><img src='/assets/anteprime/reset-inverno-2027/c1_buono_story.jpg' alt='Il buono' loading='lazy'><figcaption><b>Il buono</b><span>Story 9:16</span></figcaption></figure><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/c2_voidue_feed.jpg' alt='Voi due' loading='lazy'><figcaption><b>Voi due</b><span>Feed 4:5 · coppie</span></figcaption></figure><figure class='ad s'><img src='/assets/anteprime/reset-inverno-2027/c4_arrivasubito_story.jpg' alt='Arriva subito' loading='lazy'><figcaption><b>Arriva subito</b><span>Story 9:16 · retargeting 21–24 dic</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/c3_card1.jpg' alt='Carosello 1/5' loading='lazy'><figcaption><b>Carosello 1/5</b><span>Tre giorni per cambiare direzione</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/c3_card2.jpg' alt='Carosello 2/5' loading='lazy'><figcaption><b>Carosello 2/5</b><span>Il corpo</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/c3_card3.jpg' alt='Carosello 3/5' loading='lazy'><figcaption><b>Carosello 3/5</b><span>La mente</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/c3_card4.jpg' alt='Carosello 4/5' loading='lazy'><figcaption><b>Carosello 4/5</b><span>Le emozioni</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/c3_card5.jpg' alt='Carosello 5/5' loading='lazy'><figcaption><b>Carosello 5/5</b><span>Torni a casa e riparti</span></figcaption></figure></div>
+<details class="part" open><summary>Copioni video di Natale</summary><div class="doc"><p>Cinque ads, tutte con Raz che parla in camera in prima persona,
+girate con il telefono entro il 9 dicembre. Ogni ad ha due aperture
+diverse sullo stesso video e due testi principali: Meta prova le
+combinazioni e tiene quella che vende.</p>
+<h3 id="come-usarli">Come usarli</h3>
+<ul>
+<li><strong>Riprese</strong>: 9:16 verticale, luce naturale, sottotitoli
+sempre. Raz gira una volta il corpo del video e poi le due aperture (A e
+B) separate, 3 take ciascuna. Montaggio: apertura A + corpo, apertura B
++ corpo.</li>
+<li><strong>In Ads Manager</strong>: per ogni ad due testi principali,
+due titoli, due descrizioni, un pulsante. Disattivare i miglioramenti
+automatici che riscrivono il testo, altrimenti il test tra le due
+aperture non si legge.</li>
+<li><strong>Materiali da preparare</strong>: il buono regalo stampato
+(serve la grafica) come oggetto in mano a Raz in N2 e N5; foto e video
+di Raz e delle edizioni precedenti dalla cartella Drive, solo interni e
+verde, niente mare né spiaggia (è l’edizione invernale); consenso
+scritto per la testimonianza di N4 e per le persone riconoscibili nelle
+foto.</li>
+<li><strong>Da confermare prima di girare</strong>: prezzo di lancio
+(sconto), prezzi coppia e singola, codice di accesso anticipato,
+programma (SPA, montagna, rooftop sono ancora in bozza), invio
+automatico del buono dopo il pagamento, pagamento a rate.</li>
+<li><strong>Il digiuno non compare</strong>: a Bergamo non è ancora
+confermato.</li>
+<li><strong>Si vende la trasformazione, non l’hotel</strong>: niente
+SPA, cene o piscina come argomento. Ogni ad parla di cosa cambia in chi
+partecipa, da solo o in due (corpo, mente, emozioni), con Raz al
+centro.</li>
+</ul>
+<h3 id="n1--ve-lo-dico-prima">N1 · Ve lo dico prima</h3>
+<p>Stories 9:16, 15–20 secondi · ex partecipanti e community detox.guru
+· 10–11 dicembre. Lo stesso video va anche via email e WhatsApp.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Primo piano, in casa, telefono in mano. Testo: “Prima di tutti, solo
+per voi”</td>
+<td>A: “Chi era con me a Veridia lo sa.” B: “Ve lo dico prima che lo
+sappiano tutti.”</td>
+</tr>
+<tr>
+<td>3–10 s</td>
+<td>Testo: “Torna RESET · Edizione invernale · 18–21 febbraio ·
+Bergamo”</td>
+<td>“Torna RESET, in edizione invernale. Dal 18 al 21 febbraio, a
+Bergamo.”</td>
+</tr>
+<tr>
+<td>10–16 s</td>
+<td>Testo: “Codice [CODICE] · fino all’11 dicembre”</td>
+<td>“Per voi apro due giorni prima. Il codice è qui sotto.”</td>
+</tr>
+<tr>
+<td>16–20 s</td>
+<td>Pulsante Prenota ora</td>
+<td>“Ci rivediamo nel cerchio.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura racconto)</p>
+<p>Chi era con me a Veridia sa cosa succede in quei giorni.</p>
+<p>Torna RESET, in edizione invernale: dal 18 al 21 febbraio, a Bergamo,
+tre notti con me. Il 10 e l’11 dicembre prenoti prima di tutti, con il
+codice [CODICE]. Dal 12 apre a tutti.</p>
+<p><strong>Testo principale 2</strong> (apertura offerta)</p>
+<p>Due giorni di anticipo, per chi c’era e per chi mi segue: il 10 e
+l’11 dicembre.</p>
+<p>Torna RESET, in edizione invernale: dal 18 al 21 febbraio, a Bergamo,
+tre notti con me. Il 10 e l’11 dicembre prenoti prima di tutti, con il
+codice [CODICE]. Dal 12 apre a tutti.</p>
+<p><strong>Titoli</strong>: Per voi: 48 ore prima · Torna RESET,
+edizione invernale <strong>Descrizioni</strong>: 18–21 febbraio ·
+Bergamo · Codice valido fino all’11/12 <strong>Pulsante</strong>:
+Prenota ora</p>
+<h3 id="n2--il-regalo-che-non-si-scarta">N2 · Il regalo che non si
+scarta</h3>
+<p>Reel 9:16, 25–30 secondi · pubblico caldo e freddo · 12–24 dicembre.
+È l’ad principale del lancio.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera, luce calda. Testo: “Il regalo che non finisce in un
+cassetto”</td>
+<td>A: “Quest’anno non regalare un oggetto. Regala una trasformazione.”
+B: “Pensa all’ultimo regalo che hai ricevuto. Sai ancora dov’è?”</td>
+</tr>
+<tr>
+<td>3–10 s</td>
+<td>Raz in camera</td>
+<td>“Regala una trasformazione. Tre notti a febbraio, con me, per uscire
+dal pilota automatico e ripartire.”</td>
+</tr>
+<tr>
+<td>10–20 s</td>
+<td>B-roll dalle edizioni precedenti (solo interni e verde, niente
+mare): Raz che si allena, Raz che medita, Raz in sessione con il gruppo,
+un abbraccio nel cerchio</td>
+<td>Fuori campo: “Il corpo, da rimettere in movimento. La mente, da
+togliere dal pilota automatico. Le emozioni, da lasciare uscire, dentro
+il cerchio. Tre giorni con me, e torni a casa con una direzione
+nuova.”</td>
+</tr>
+<tr>
+<td>20–27 s</td>
+<td>Raz in camera con il buono stampato in mano</td>
+<td>“Prenoti oggi e ti arriva subito il buono da mettere sotto
+l’albero.”</td>
+</tr>
+<tr>
+<td>27–30 s</td>
+<td>Testo: “RESET · Rifugio d’Inverno · 18–21 febbraio · Bergamo”</td>
+<td>“Dal 18 al 21 febbraio, a Bergamo. Il link è qui sotto.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura proclama)</p>
+<p>Quest’anno non regalare un oggetto. Regala una trasformazione.</p>
+<p>Dal 18 al 21 febbraio ti porto a Bergamo per RESET · Rifugio
+d’Inverno: tre notti per uscire dal pilota automatico e cambiare
+direzione. → Il corpo: rimetterlo in movimento → La mente: spegnere il
+pilota automatico → Le emozioni: lasciarle uscire, dentro il cerchio</p>
+<p>Prenoti entro il 24 dicembre al prezzo di lancio e ricevi subito il
+buono regalo da stampare, con il nome di chi lo riceve.</p>
+<p>Respira. Ricalibra. Vai oltre.</p>
+<p><strong>Testo principale 2</strong> (apertura domanda)</p>
+<p>Pensa all’ultimo regalo che hai ricevuto. Sai ancora dov’è?</p>
+<p>Dal 18 al 21 febbraio ti porto a Bergamo per RESET · Rifugio
+d’Inverno: tre notti per uscire dal pilota automatico e cambiare
+direzione. → Il corpo: rimetterlo in movimento → La mente: spegnere il
+pilota automatico → Le emozioni: lasciarle uscire, dentro il cerchio</p>
+<p>Prenoti entro il 24 dicembre al prezzo di lancio e ricevi subito il
+buono regalo da stampare, con il nome di chi lo riceve.</p>
+<p>Respira. Ricalibra. Vai oltre.</p>
+<p><strong>Titoli</strong>: Regala una trasformazione · Tre notti con
+Raz, a febbraio <strong>Descrizioni</strong>: Buono regalo subito via
+email · Prezzo di lancio fino al 24/12 <strong>Pulsante</strong>:
+Prenota ora</p>
+<h3 id="n3--da-vivere-in-due">N3 · Da vivere in due</h3>
+<p>Reel 9:16, 25–30 secondi · coppie, pubblico caldo e freddo · 12–24
+dicembre.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera. Testo: “Voi due. Tre giorni per ripartire
+insieme.”</td>
+<td>A: “Quand’è l’ultima volta che avete fatto una cosa nuova, voi due?”
+B: “Due persone, tre notti con me a febbraio: 830 euro a testa.”</td>
+</tr>
+<tr>
+<td>3–12 s</td>
+<td>Raz in camera</td>
+<td>“Regalatevi RESET. Dal 18 al 21 febbraio, a Bergamo. Ognuno ci
+arriva con il suo perché. Si riparte in due.”</td>
+</tr>
+<tr>
+<td>12–22 s</td>
+<td>B-roll dalle edizioni precedenti (solo interni e verde): un
+abbraccio, il cerchio, Raz che guida il gruppo</td>
+<td>Fuori campo: “Tre giorni in cui ognuno fa il suo lavoro: corpo,
+mente, emozioni. Poi vi raccontate cosa avete scoperto. E ripartite
+insieme, nella stessa direzione.”</td>
+</tr>
+<tr>
+<td>22–30 s</td>
+<td>Testo: “Pacchetto coppia · €830 a persona”</td>
+<td>“Il pacchetto coppia è 830 euro a persona. E il buono per voi due lo
+mettete sotto l’albero.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura domanda)</p>
+<p>Quand’è l’ultima volta che avete fatto una cosa nuova, voi due?</p>
+<p>Regalatevi RESET · Rifugio d’Inverno: dal 18 al 21 febbraio, a
+Bergamo, tre notti con me, in camera insieme. → Ognuno ci arriva con il
+suo perché → Si lavora su corpo, mente ed emozioni, ognuno al suo ritmo
+→ Si riparte in due, nella stessa direzione</p>
+<p>Pacchetto coppia: €830 a persona. Prenoti entro il 24 dicembre e
+ricevi subito il buono regalo per due, da mettere sotto l’albero.</p>
+<p><strong>Testo principale 2</strong> (apertura offerta)</p>
+<p>Due persone, tre notti con me a febbraio: €830 a testa.</p>
+<p>Regalatevi RESET · Rifugio d’Inverno: dal 18 al 21 febbraio, a
+Bergamo, tre notti con me, in camera insieme. → Ognuno ci arriva con il
+suo perché → Si lavora su corpo, mente ed emozioni, ognuno al suo ritmo
+→ Si riparte in due, nella stessa direzione</p>
+<p>Pacchetto coppia: €830 a persona. Prenoti entro il 24 dicembre e
+ricevi subito il buono regalo per due, da mettere sotto l’albero.</p>
+<p><strong>Titoli</strong>: Ripartire insieme · Coppia: €830 a persona
+<strong>Descrizioni</strong>: 18–21 febbraio · Bergamo · Buono regalo
+per due, subito <strong>Pulsante</strong>: Prenota ora</p>
+<h3 id="n4--cosa-cè-dentro">N4 · Cosa c’è dentro</h3>
+<p>Carosello di 5 card 1:1 · retargeting (chi ha visto i video o
+visitato la pagina) · 14–24 dicembre.</p>
+<p><strong>Card</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Foto</th>
+<th>Testo sull’immagine</th>
+<th>Titolo della card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ritratto di Raz</td>
+<td>Tre giorni per cambiare direzione.</td>
+<td>RESET · Rifugio d’Inverno</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Raz che si allena, al chiuso</td>
+<td>Il corpo · Rimetterlo in movimento.</td>
+<td>Il corpo</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Raz che medita in giardino</td>
+<td>La mente · Spegnere il pilota automatico.</td>
+<td>La mente</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Raz che abbraccia una partecipante</td>
+<td>Le emozioni · Lasciarle uscire, dentro il cerchio.</td>
+<td>Le emozioni</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fondo scuro, solo testo</td>
+<td>Torni a casa e riparti. Da solo o in due. + “Ho scoperto di essere
+più forte, nel corpo e nella mente, di quanto credessi.” Lisa Z.</td>
+<td>Regalalo entro il 24/12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura prova)</p>
+<p>“Ho scoperto di essere più forte, nel corpo e nella mente, di quanto
+credessi.” Lo ha scritto Lisa dopo RESET.</p>
+<p>Dal 18 al 21 febbraio, a Bergamo, tre notti con me. Scorri le card:
+il corpo da rimettere in movimento, la mente da togliere dal pilota
+automatico, le emozioni da lasciare uscire. Poi torni a casa e riparti,
+da solo o in due. Coppia €830 a persona, singola €1.100. Fino al 24
+dicembre c’è il prezzo di lancio e il buono regalo ti arriva subito.</p>
+<p><strong>Testo principale 2</strong> (apertura offerta)</p>
+<p>Prima di decidere, guarda cosa c’è dentro i tre giorni di RESET.</p>
+<p>Dal 18 al 21 febbraio, a Bergamo, tre notti con me. Scorri le card:
+il corpo da rimettere in movimento, la mente da togliere dal pilota
+automatico, le emozioni da lasciare uscire. Poi torni a casa e riparti,
+da solo o in due. Coppia €830 a persona, singola €1.100. Fino al 24
+dicembre c’è il prezzo di lancio e il buono regalo ti arriva subito.</p>
+<p><strong>Titoli</strong>: Tre giorni per cambiare direzione · Prezzo
+di lancio fino al 24/12 <strong>Descrizioni</strong>: Coppia o singola,
+anche a rate · 18–21 febbraio · Bergamo <strong>Pulsante</strong>:
+Prenota ora</p>
+<h3 id="n5--sotto-lalbero-in-tempo">N5 · Sotto l’albero in tempo</h3>
+<p>Stories 9:16, 15 secondi · retargeting · 21–24 dicembre.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz all’aperto, sciarpa. Testo: “Manca un regalo?”</td>
+<td>A: “Ti manca ancora un regalo? Questo arriva via email, subito.” B:
+“Il 24 dicembre finisce il prezzo di lancio di RESET.”</td>
+</tr>
+<tr>
+<td>3–10 s</td>
+<td>Raz in camera</td>
+<td>“Prenoti RESET e ti arriva subito il buono da stampare. Tre notti
+con me, dal 18 al 21 febbraio, a Bergamo.”</td>
+</tr>
+<tr>
+<td>10–15 s</td>
+<td>Testo: “Prezzo di lancio fino al 24 dicembre” · pulsante Prenota
+ora</td>
+<td>“Il prezzo di lancio finisce il 24. Il link è qui.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura problema)</p>
+<p>Ti manca ancora un regalo? Questo arriva via email, subito.</p>
+<p>Tre notti con me a Bergamo, dal 18 al 21 febbraio. Prenoti e ricevi
+il buono regalo da stampare, con il nome di chi lo riceve. Ce la fai
+anche la vigilia.</p>
+<p><strong>Testo principale 2</strong> (apertura scadenza)</p>
+<p>Il 24 dicembre finisce il prezzo di lancio di RESET.</p>
+<p>Tre notti con me a Bergamo, dal 18 al 21 febbraio. Prenoti e ricevi
+il buono regalo da stampare, con il nome di chi lo riceve. Ce la fai
+anche la vigilia.</p>
+<p><strong>Titoli</strong>: Il regalo che arriva subito · Prezzo di
+lancio: fino al 24/12 <strong>Descrizioni</strong>: Buono via email, da
+stampare · 18–21 febbraio · Bergamo <strong>Pulsante</strong>: Prenota
+ora</p>
+</div></details>
+</div></section>
+
+<section id="gennaio"><div class="wrap"><h2>Inizio anno, il cambiamento</h2><p class="sub"><span class="pill" style="--c:var(--gen)">7–31 gennaio</span>Il pubblico freddo passa da un webinar gratuito con Raz, <b>non ancora confermato</b>: se non si fa, le ads portano direttamente alla pagina di vendita. Nove statiche, sei copioni, la scaletta del webinar e la sequenza email e WhatsApp.</p>
+<div class='rail' tabindex='0'><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/g1_webinar_feed.jpg' alt='Incontro online (webinar da confermare)' loading='lazy'><figcaption><b>Incontro online (webinar da confermare)</b><span>Feed 4:5 · freddo · solo se si fa il webinar</span></figcaption></figure><figure class='ad s'><img src='/assets/anteprime/reset-inverno-2027/g1_webinar_story.jpg' alt='Incontro online (webinar da confermare)' loading='lazy'><figcaption><b>Incontro online (webinar da confermare)</b><span>Story 9:16</span></figcaption></figure><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/g3_chicera_feed.jpg' alt='Chi c&#x27;era' loading='lazy'><figcaption><b>Chi c&#x27;era</b><span>Feed 4:5 · caldo e retargeting</span></figcaption></figure><figure class='ad s'><img src='/assets/anteprime/reset-inverno-2027/g4_replica_story.jpg' alt='La replica' loading='lazy'><figcaption><b>La replica</b><span>Story 9:16 · solo se si fa il webinar</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/g5_card1.jpg' alt='Carosello 1/5' loading='lazy'><figcaption><b>Carosello 1/5</b><span>A un&#x27;ora da Milano</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/g5_card2.jpg' alt='Carosello 2/5' loading='lazy'><figcaption><b>Carosello 2/5</b><span>Il corpo</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/g5_card3.jpg' alt='Carosello 3/5' loading='lazy'><figcaption><b>Carosello 3/5</b><span>La mente</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/g5_card4.jpg' alt='Carosello 4/5' loading='lazy'><figcaption><b>Carosello 4/5</b><span>Le emozioni</span></figcaption></figure><figure class='ad q'><img src='/assets/anteprime/reset-inverno-2027/g5_card5.jpg' alt='Carosello 5/5' loading='lazy'><figcaption><b>Carosello 5/5</b><span>Torni a casa e riparti</span></figcaption></figure></div>
+<details class="part" open><summary>Copioni video di gennaio</summary><div class="doc"><blockquote>
+<p><strong>Webinar non confermato (3 dicembre 2026).</strong> Non è
+ancora deciso se il webinar si farà. La data di giovedì 14 gennaio era
+solo una proposta: dove compare, leggila come [DATA]. Se il webinar non
+si fa, le ads di gennaio portano direttamente alla pagina di vendita e
+le parti che parlano del webinar vanno riscritte.</p>
+</blockquote>
+<p>Sei ads costruite intorno al webinar gratuito di giovedì 14 gennaio:
+A1, A2 e A5 portano il pubblico freddo a iscriversi, A3, A4 e A6
+chiudono le vendite in retargeting. Stesso formato di Natale: due
+aperture per video, due testi principali, due titoli, due
+descrizioni.</p>
+<h3 id="come-funziona-gennaio">Come funziona gennaio</h3>
+<ul>
+<li><strong>Riprese</strong>: nella seconda sessione, entro il 3
+gennaio, insieme alle ads di San Valentino. A1 e A2 in esterno,
+d’inverno. A4 va girata subito dopo il webinar, con la stessa luce.</li>
+<li><strong>Campagne</strong>: A1 e A2 nella campagna Contatti
+(obiettivo iscrizioni al webinar) dal 2 al 14 gennaio; A5 sia sul freddo
+sia in retargeting; A3, A4 e A6 solo in retargeting e verso gli
+iscritti.</li>
+<li><strong>Da decidere prima di girare</strong>: l’ora del webinar, il
+bonus per chi prenota entro 48 ore, cosa scade davvero il 31 gennaio
+(senza un vantaggio vero, A6 non va), il racconto personale di Raz per
+A2, le clip delle testimonianze per A3.</li>
+</ul>
+<h3 id="a1--i-buoni-propositi">A1 · I buoni propositi</h3>
+<p>Reel 9:16, 30 secondi · pubblico freddo · 2–14 gennaio · obiettivo
+iscrizioni al webinar.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz all’aperto, inverno. Testo: “I buoni propositi, a febbraio”</td>
+<td>A: “Ogni gennaio ci promettiamo di cambiare. A febbraio dove sono
+finiti?” B: “Giovedì 14 gennaio ti spiego perché i buoni propositi non
+reggono.”</td>
+</tr>
+<tr>
+<td>3–12 s</td>
+<td>Raz in camera</td>
+<td>“La volontà c’è. Il problema è che proviamo a cambiare dentro la
+stessa routine, con lo stesso rumore intorno.”</td>
+</tr>
+<tr>
+<td>12–22 s</td>
+<td>Raz in camera</td>
+<td>“Giovedì 14, la sera, ci vediamo online, gratis: 45 minuti, poi le
+tue domande. Ti racconto cosa succede quando ti fermi davvero, e da dove
+si riparte.”</td>
+</tr>
+<tr>
+<td>22–30 s</td>
+<td>Testo: “Webinar gratuito con Raz · giovedì 14 gennaio · ore
+[ORA]”</td>
+<td>“Il link per iscriverti è qui sotto. Ci vediamo il 14.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura problema)</p>
+<p>Ogni gennaio ci promettiamo di cambiare. A febbraio dove sono finiti
+i buoni propositi?</p>
+<p>Giovedì 14 gennaio, alle [ORA], ti aspetto online: 45 minuti con me,
+poi le tue domande. Gratis. → Perché cambiare dentro la stessa routine
+non funziona → Cosa succede a corpo e testa quando ti fermi davvero → Da
+dove si riparte, in pratica Alla fine ti racconto RESET, tre notti con
+me a Bergamo a febbraio. Iscriviti: ti mando il link e, se non ci sei,
+la replica.</p>
+<p><strong>Testo principale 2</strong> (apertura rivelazione)</p>
+<p>Giovedì 14 gennaio ti spiego perché i buoni propositi non reggono, e
+cosa fare invece.</p>
+<p>Giovedì 14 gennaio, alle [ORA], ti aspetto online: 45 minuti con me,
+poi le tue domande. Gratis. → Perché cambiare dentro la stessa routine
+non funziona → Cosa succede a corpo e testa quando ti fermi davvero → Da
+dove si riparte, in pratica Alla fine ti racconto RESET, tre notti con
+me a Bergamo a febbraio. Iscriviti: ti mando il link e, se non ci sei,
+la replica.</p>
+<p><strong>Titoli</strong>: Webinar gratuito con Raz, il 14/1 · Perché i
+propositi non reggono <strong>Descrizioni</strong>: Online, gratis, 45
+minuti + domande · Replica per 48 ore <strong>Pulsante</strong>:
+Iscriviti</p>
+<h3 id="a2--prima-il-corpo">A2 · Prima il corpo</h3>
+<p>Reel 9:16, 30–40 secondi · pubblico freddo · 2–14 gennaio ·
+iscrizioni al webinar. Il racconto lo scrive Raz con le sue parole: qui
+c’è solo lo spazio.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz cammina all’aperto, inverno, poi si ferma in camera. Testo: “Da
+dove si riparte”</td>
+<td>A: “Io il cambiamento non l’ho trovato in un’agenda.” B: “Ti
+racconto il momento in cui ho cambiato direzione.”</td>
+</tr>
+<tr>
+<td>3–20 s</td>
+<td>Raz in camera</td>
+<td>[LA SUA STORIA: il momento in cui ha cambiato direzione, in tre
+frasi, con le sue parole]</td>
+</tr>
+<tr>
+<td>20–30 s</td>
+<td>Raz in camera</td>
+<td>“Da lì è nato RESET. Giovedì 14 gennaio, la sera, ne parliamo
+online, gratis: 45 minuti, poi le tue domande.”</td>
+</tr>
+<tr>
+<td>30–35 s</td>
+<td>Testo: “Webinar gratuito · giovedì 14 gennaio · ore [ORA]”</td>
+<td>“Iscriviti dal link qui sotto.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura racconto)</p>
+<p>Io il cambiamento non l’ho trovato in un’agenda.</p>
+<p>[LA STORIA DI RAZ, due o tre frasi] Giovedì 14 gennaio, alle [ORA],
+ne parliamo online, gratis: 45 minuti su cosa succede quando ti fermi
+davvero e da dove si riparte, poi le tue domande. Alla fine ti parlo di
+RESET, tre notti con me a Bergamo a febbraio. Iscriviti qui sotto.</p>
+<p><strong>Testo principale 2</strong> (apertura proclama)</p>
+<p>Ti racconto il momento in cui ho cambiato direzione.</p>
+<p>[LA STORIA DI RAZ, due o tre frasi] Giovedì 14 gennaio, alle [ORA],
+ne parliamo online, gratis: 45 minuti su cosa succede quando ti fermi
+davvero e da dove si riparte, poi le tue domande. Alla fine ti parlo di
+RESET, tre notti con me a Bergamo a febbraio. Iscriviti qui sotto.</p>
+<p><strong>Titoli</strong>: Giovedì 14/1, online con Raz · Da dove si
+riparte <strong>Descrizioni</strong>: Webinar online gratuito · Replica
+per 48 ore <strong>Pulsante</strong>: Iscriviti</p>
+<h3 id="a3--chi-cera">A3 · Chi c’era</h3>
+<p>Reel 9:16, 30–40 secondi · pubblico caldo e retargeting · 15–31
+gennaio · pagina di vendita.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Chi parla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera. Testo: “RESET, raccontato da chi c’era”</td>
+<td>Raz. A: “Lascio la parola a chi c’era.” B: “L’estate scorsa, a
+Veridia, più di settanta persone hanno fatto RESET con me.”</td>
+</tr>
+<tr>
+<td>3–28 s</td>
+<td>Clip di partecipanti di Veridia, con il loro consenso: [CLIP 1],
+[CLIP 2], [CLIP 3]. Se le clip non ci sono: due frasi pubblicate, una
+per volta, su immagini di Veridia</td>
+<td>“Ogni tanto è necessario scombinare la propria routine per vedere e
+sentire ciò che non va.” Emanuela C. / “Ho scoperto di essere più forte,
+nel corpo e nella mente, di quanto credessi.” Lisa Z.</td>
+</tr>
+<tr>
+<td>28–35 s</td>
+<td>Testo: “RESET · Rifugio d’Inverno · 18–21 febbraio · Bergamo”</td>
+<td>Raz: “A febbraio torna RESET, in edizione invernale. Dal 18 al 21, a
+Bergamo. Ti aspetto.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura prova)</p>
+<p>“Ogni tanto è necessario scombinare la propria routine per vedere e
+sentire ciò che non va.” Emanuela, dopo RESET a Veridia.</p>
+<p>L’estate scorsa, a Veridia, più di settanta persone hanno fatto RESET
+con me. Dal 18 al 21 febbraio torna RESET, in edizione invernale, a
+Bergamo: tre notti con me, a un’ora da Milano. → Il corpo: rimetterlo in
+movimento → La mente: spegnere il pilota automatico → Le emozioni:
+lasciarle uscire, dentro il cerchio Poi torni a casa e riparti, da solo
+o in due. Coppia €830 a persona, singola €1.100, anche a rate.</p>
+<p><strong>Testo principale 2</strong> (apertura racconto)</p>
+<p>Lascio la parola a chi c’era.</p>
+<p>L’estate scorsa, a Veridia, più di settanta persone hanno fatto RESET
+con me. Dal 18 al 21 febbraio torna RESET, in edizione invernale, a
+Bergamo: tre notti con me, a un’ora da Milano. → Il corpo: rimetterlo in
+movimento → La mente: spegnere il pilota automatico → Le emozioni:
+lasciarle uscire, dentro il cerchio Poi torni a casa e riparti, da solo
+o in due. Coppia €830 a persona, singola €1.100, anche a rate.</p>
+<p><strong>Titoli</strong>: RESET, raccontato da chi c’era · 18–21
+febbraio, a Bergamo <strong>Descrizioni</strong>: Coppia o singola,
+anche a rate · Tre notti con Raz Degan <strong>Pulsante</strong>:
+Prenota ora</p>
+<h3 id="a4--hai-visto-il-webinar">A4 · Hai visto il webinar</h3>
+<p>Stories 9:16, 15 secondi · iscritti al webinar · 15–16 gennaio. Si
+gira subito dopo il webinar.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera, stessa luce del webinar. Testo: “Per chi era con me
+giovedì”</td>
+<td>A: “Grazie per giovedì sera.” B: “Se giovedì non ce l’hai fatta, la
+replica è qui fino a sabato.”</td>
+</tr>
+<tr>
+<td>3–10 s</td>
+<td>Raz in camera</td>
+<td>“Chi prenota RESET entro sabato sera riceve anche [BONUS].”</td>
+</tr>
+<tr>
+<td>10–15 s</td>
+<td>Testo: “Replica e bonus fino a sabato 16 gennaio, ore [ORA]” ·
+pulsante Prenota ora</td>
+<td>“Il link è qui. Ci vediamo a Bergamo.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura racconto)</p>
+<p>Grazie per giovedì sera.</p>
+<p>La replica resta online fino a sabato 16 gennaio, alle [ORA]. Fino a
+quell’ora, chi prenota RESET riceve anche [BONUS]. Dal 18 al 21
+febbraio, tre notti con me a Bergamo.</p>
+<p><strong>Testo principale 2</strong> (apertura offerta)</p>
+<p>Fino a sabato sera, chi prenota RESET riceve anche [BONUS].</p>
+<p>La replica resta online fino a sabato 16 gennaio, alle [ORA]. Fino a
+quell’ora, chi prenota RESET riceve anche [BONUS]. Dal 18 al 21
+febbraio, tre notti con me a Bergamo.</p>
+<p><strong>Titoli</strong>: La replica, fino a sabato · Bonus per chi
+prenota entro il 16/1 <strong>Descrizioni</strong>: 18–21 febbraio ·
+Bergamo · Coppia o singola, anche a rate <strong>Pulsante</strong>:
+Prenota ora</p>
+<h3 id="a5--a-unora-da-milano">A5 · A un’ora da Milano</h3>
+<p>Carosello di 5 card 1:1 · pubblico freddo e retargeting · 7–31
+gennaio.</p>
+<p><strong>Card</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Foto</th>
+<th>Testo sull’immagine</th>
+<th>Titolo della card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Raz all’aperto, inverno</td>
+<td>A un’ora da Milano. Tre notti con me.</td>
+<td>RESET · Rifugio d’Inverno</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Raz che si allena, al chiuso</td>
+<td>Il corpo · Rimetterlo in movimento.</td>
+<td>Il corpo</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Raz che medita in giardino</td>
+<td>La mente · Spegnere il pilota automatico.</td>
+<td>La mente</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Raz che abbraccia una partecipante</td>
+<td>Le emozioni · Lasciarle uscire, dentro il cerchio.</td>
+<td>Le emozioni</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Raz con il gruppo</td>
+<td>Torni a casa e riparti. Da solo o in due.</td>
+<td>Prenota il tuo posto</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura proclama)</p>
+<p>Per fermarti tre giorni non serve prendere un aereo.</p>
+<p>Dal 18 al 21 febbraio torna RESET, in edizione invernale, a Bergamo,
+a un’ora da Milano. Tre giorni per cambiare direzione: il corpo da
+rimettere in movimento, la mente da togliere dal pilota automatico, le
+emozioni da lasciare uscire. Poi torni a casa e riparti, da solo o in
+due. A Veridia l’hanno già fatto in più di settanta. Coppia €830 a
+persona, singola €1.100, anche a rate.</p>
+<p><strong>Testo principale 2</strong> (apertura offerta)</p>
+<p>Tre notti con me a Bergamo, dal 18 al 21 febbraio. Scorri: ecco cosa
+cambia in quei tre giorni.</p>
+<p>Dal 18 al 21 febbraio torna RESET, in edizione invernale, a Bergamo,
+a un’ora da Milano. Tre giorni per cambiare direzione: il corpo da
+rimettere in movimento, la mente da togliere dal pilota automatico, le
+emozioni da lasciare uscire. Poi torni a casa e riparti, da solo o in
+due. A Veridia l’hanno già fatto in più di settanta. Coppia €830 a
+persona, singola €1.100, anche a rate.</p>
+<p><strong>Titoli</strong>: Tre notti con Raz, a un’ora da Milano ·
+Niente aereo: si va a Bergamo <strong>Descrizioni</strong>: Coppia o
+singola, anche a rate · 18–21 febbraio <strong>Pulsante</strong>:
+Prenota ora</p>
+<h3 id="a6--ultimi-giorni">A6 · Ultimi giorni</h3>
+<p>Stories 9:16, 15 secondi · retargeting · 27–31 gennaio. Va in onda
+solo se il 31 scade davvero qualcosa.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera. Testo: “Fino al 31 gennaio”</td>
+<td>A: “Gennaio finisce domenica. E con lui [VANTAGGIO DI GENNAIO].” B:
+“Avevi detto: «a gennaio lo faccio». Gennaio finisce domenica.”</td>
+</tr>
+<tr>
+<td>3–10 s</td>
+<td>Raz in camera</td>
+<td>“Fino a domenica 31, chi prenota RESET ha [VANTAGGIO DI GENNAIO].
+Dal primo febbraio no.”</td>
+</tr>
+<tr>
+<td>10–15 s</td>
+<td>Testo: “[VANTAGGIO DI GENNAIO] · fino al 31 gennaio” · pulsante
+Prenota ora</td>
+<td>“Dal 18 al 21 febbraio, a Bergamo. Il link è qui.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura scadenza)</p>
+<p>Gennaio finisce domenica, e con lui [VANTAGGIO DI GENNAIO].</p>
+<p>Chi prenota RESET entro domenica 31 ce l’ha. Dal primo febbraio non
+c’è più. Tre notti con me a Bergamo, dal 18 al 21 febbraio: il proposito
+di gennaio, mantenuto a febbraio.</p>
+<p><strong>Testo principale 2</strong> (apertura problema)</p>
+<p>Avevi detto: «a gennaio lo faccio». Gennaio finisce domenica.</p>
+<p>Chi prenota RESET entro domenica 31 ha [VANTAGGIO DI GENNAIO]. Dal
+primo febbraio non c’è più. Tre notti con me a Bergamo, dal 18 al 21
+febbraio: il proposito di gennaio, mantenuto a febbraio.</p>
+<p><strong>Titoli</strong>: Fino al 31 gennaio · RESET, 18–21 febbraio
+<strong>Descrizioni</strong>: [VANTAGGIO DI GENNAIO] · Coppia o singola,
+anche a rate <strong>Pulsante</strong>: Prenota ora</p>
+</div></details>
+<details class="part"><summary>Scaletta del webinar (da confermare)</summary><div class="doc"><blockquote>
+<p><strong>Webinar non confermato (3 dicembre 2026).</strong> Non è
+ancora deciso se il webinar si farà. La data di giovedì 14 gennaio era
+solo una proposta: dove compare, leggila come [DATA]. Se il webinar non
+si fa, le ads di gennaio portano direttamente alla pagina di vendita e
+le parti che parlano del webinar vanno riscritte.</p>
+</blockquote>
+<p><strong>RESET · Rifugio d'Inverno</strong> (lancio di gennaio)
+Giovedì 14 gennaio 2027, ore [ORA] · online · gratis · 45 minuti +
+domande Evento: 18–21 febbraio 2027, 3 notti (giovedì–domenica),
+Radisson Blu Hotel Bergamo ChorusLife, a circa un'ora da Milano.</p>
+<p>Regole per chi parla e per chi scrive le slide (valgono per tutto il
+documento):</p>
+<ul>
+<li>Si parla di cosa cambia nella persona: corpo, mente, emozioni, da
+soli o in due. Non si elencano i servizi dell'hotel.</li>
+<li>Non si parla di regimi alimentari: il programma di Bergamo non è
+confermato.</li>
+<li>Niente promesse di dimagrimento o guarigione, niente prima/dopo.
+Niente domande che presumono un problema di chi ascolta.</li>
+<li>Registro: forza e rilancio. Frasi brevi. Nessun numero, studio o
+aneddoto che non sia in questo documento.</li>
+</ul>
+<hr />
+<h3 id="1-obiettivo-del-webinar-e-numeri-da-guardare">1. Obiettivo del
+webinar e numeri da guardare</h3>
+<p><strong>Obiettivo.</strong> Portare chi arriva freddo da "ci penso a
+gennaio" a "a febbraio riparto". In 45 minuti Raz dà qualcosa di utile
+anche a chi non prenoterà, poi presenta RESET come il passo successivo
+per chi vuole farlo sul serio.</p>
+<p><strong>Il numero che conta:</strong> prenotazioni entro 48 ore dalla
+fine del webinar (finestra del bonus e della replica).</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Numero</th>
+<th>Dove si legge</th>
+<th>Obiettivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iscritti</td>
+<td>piattaforma / form di iscrizione</td>
+<td>[OBIETTIVO ISCRITTI]</td>
+</tr>
+<tr>
+<td>Presenti in diretta (e % sugli iscritti)</td>
+<td>report piattaforma</td>
+<td>[OBIETTIVO PRESENTI]</td>
+</tr>
+<tr>
+<td>Presenti al minuto 35 (inizio offerta)</td>
+<td>report piattaforma, curva di permanenza</td>
+<td>da registrare: dice se il contenuto tiene</td>
+</tr>
+<tr>
+<td>Click sul link di prenotazione in chat</td>
+<td>link tracciato</td>
+<td>da registrare</td>
+</tr>
+<tr>
+<td>Visualizzazioni della replica</td>
+<td>report piattaforma</td>
+<td>da registrare</td>
+</tr>
+<tr>
+<td><strong>Prenotazioni entro 48 ore</strong></td>
+<td>Stripe</td>
+<td><strong>[OBIETTIVO PRENOTAZIONI 48H]</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Da segnare a parte: quante prenotazioni sono coppia e quante singole,
+e quante arrivano dalla diretta rispetto alla replica.</p>
+<hr />
+<h3 id="2-scaletta-minuto-per-minuto">2. Scaletta minuto per minuto</h3>
+<p>Le frasi tra virgolette sono frasi chiave nella voce di Raz, non un
+copione: Raz le dice a modo suo.</p>
+<h4 id="03--apertura">0–3 · Apertura</h4>
+<p><strong>Scopo:</strong> far restare. Dire subito cosa si porta a casa
+e che c'è spazio per le domande. <strong>Raz dice:</strong></p>
+<ul>
+<li>Saluta chi è collegato, chiede di scrivere in chat da dove si
+collega.</li>
+<li>Promessa della serata in tre punti: perché i propositi di gennaio
+non reggono; cosa succede al corpo e alla testa quando ti fermi davvero;
+da dove si riparte.</li>
+<li>"Alla fine vi racconto cosa facciamo a febbraio. Prima vi do quello
+che serve, anche se a febbraio non venite."</li>
+<li>"Le domande le scrivete in chat. Le teniamo tutte per la fine."
+<strong>Slide:</strong> <em>Gennaio: da dove si riparte davvero</em> (6
+parole)</li>
+</ul>
+<h4 id="38--chi-è-raz-e-perché-parla-di-questo">3–8 · Chi è Raz e perché
+parla di questo</h4>
+<p><strong>Scopo:</strong> dare a Raz il diritto di parlare del tema,
+con un fatto vero della sua vita. <strong>Raz dice:</strong></p>
+<ul>
+<li>[LA STORIA DI RAZ: un momento reale in cui si è fermato e ha
+cambiato direzione. Serve: quando (anno o età), cosa stava facendo, cosa
+lo ha fatto fermare, cosa ha cambiato dopo. 60–90 secondi. Niente numeri
+o dettagli che Raz non confermi.]</li>
+<li>Ponte: "Da lì è nato RESET. Due edizioni in Sardegna, a luglio e a
+settembre. Più di 70 persone."</li>
+<li>"Ognuno ha il suo perché. Stasera vi chiedo di trovare il vostro."
+<strong>Slide:</strong> <em>Ognuno ha il suo perché</em> (5 parole) ·
+foto di Raz [FOTO RAZ]</li>
+</ul>
+<h4
+id="816--blocco-1-perché-i-buoni-propositi-di-gennaio-non-reggono">8–16
+· Blocco 1: perché i buoni propositi di gennaio non reggono</h4>
+<p><strong>Scopo:</strong> dare un nome a quello che chi ascolta ha già
+visto succedere, senza colpe e senza dati inventati. <strong>Raz
+dice:</strong></p>
+<ul>
+<li>"A gennaio facciamo una lista. A febbraio la lista è ancora lì. Noi
+siamo tornati come prima."</li>
+<li>"Il proposito si aggiunge sopra la stessa vita. Stessi orari, stesse
+abitudini, stesso rumore."</li>
+<li>"Gran parte di quello che facciamo in un giorno va col pilota
+automatico. Il pilota automatico non legge le liste."</li>
+<li>"Non serve un'altra regola. Serve cambiare direzione. E per cambiare
+direzione, prima ti devi fermare."</li>
+<li>Chiede in chat: "Scrivete un proposito che avete fatto un anno e che
+non ha retto. Solo una parola." (Raz legge qualche risposta ad alta
+voce.) <strong>Slide 1:</strong> <em>La lista non cambia la
+direzione</em> (6 parole) <strong>Slide 2:</strong> <em>Pilota
+automatico, automatismi, rumore</em> (4 parole)</li>
+</ul>
+<h4
+id="1626--blocco-2-cosa-succede-al-corpo-e-alla-testa-quando-ti-fermi-davvero">16–26
+· Blocco 2: cosa succede al corpo e alla testa quando ti fermi
+davvero</h4>
+<p><strong>Scopo:</strong> far capire che fermarsi non è mollare: è il
+punto da cui prendi forza. Solo esperienza di Raz e parole dei
+partecipanti, niente scienza citata. <strong>Raz dice:</strong></p>
+<ul>
+<li>"Fermarsi non vuol dire riposare. Vuol dire spegnere il pilota
+automatico per un momento. E guardare."</li>
+<li>"I primi momenti il rumore sale. Poi scende. E lì senti cose che nel
+traffico di tutti i giorni non senti."</li>
+<li>[OSSERVAZIONE DI RAZ DALLE EDIZIONI DI VERIDIA: cosa ha visto lui
+succedere ai partecipanti nei giorni del RESET, nel corpo e nella testa.
+Solo osservazioni sue, nessun dato medico.]</li>
+<li>Legge le parole di chi c'era:
+<ul>
+<li>Keti K.: "Mi sono sentita meglio quando il corpo ha iniziato a
+rallentare e la mente si è fatta più silenziosa."</li>
+<li>Emanuela C.: "Ogni tanto è necessario scombinare la propria routine
+per vedere e sentire ciò che non va."</li>
+<li>Lisa Z.: "Ho scoperto di essere più forte, nel corpo e nella mente,
+di quanto credessi."</li>
+</ul></li>
+<li>"Avete sentito Lisa? Più forte. Non più stanca, non più calma. Più
+forte. Fermarsi serve a questo." <strong>Slide 1:</strong> <em>Fermarsi
+non è riposare</em> (4 parole) <strong>Slide 2:</strong> <em>Le loro
+parole</em> (3 parole) · le tre testimonianze, una per volta, con
+nome</li>
+</ul>
+<h4 id="2633--blocco-3-da-dove-si-riparte">26–33 · Blocco 3: da dove si
+riparte</h4>
+<p><strong>Scopo:</strong> dare un metodo semplice e un'esperienza da
+fare subito, così il webinar vale anche per chi non prenota. <strong>Raz
+dice:</strong></p>
+<ul>
+<li>"Si riparte da tre piani: corpo, mente, emozioni. Se ne muovi uno
+solo, gli altri due ti riportano indietro."</li>
+<li>Corpo: "Prima rimetti in movimento il corpo. La testa segue."</li>
+<li>Mente: "Togli rumore. Meno input, più spazio."</li>
+<li>Emozioni: "Guarda cosa ti muove davvero. È lì il tuo perché."</li>
+<li><strong>Esercizio dal vivo (2–3 minuti):</strong> "Adesso. Chiudete
+gli occhi. Respirate con me." [ESERCIZIO DI RESPIRO: Raz conferma quale
+usa e la durata.] Poi: "Scrivete in chat il vostro perché. Una
+riga."</li>
+<li>Legge alcune risposte. "Ecco. Questa è la direzione. Non la lista."
+<strong>Slide 1:</strong> <em>Corpo. Mente. Emozioni.</em> (3 parole)
+<strong>Slide 2:</strong> <em>Respira. Ricalibra. Vai oltre.</em> (4
+parole) · durante l'esercizio <strong>Slide 3:</strong> <em>Scrivi in
+chat il tuo perché</em> (6 parole)</li>
+</ul>
+<h4 id="3335--ponte-verso-reset">33–35 · Ponte verso RESET</h4>
+<p><strong>Scopo:</strong> passare dal contenuto all'offerta senza
+strappo: da soli si può, nel cerchio è più facile. <strong>Raz
+dice:</strong></p>
+<ul>
+<li>"Potete fare tutto questo da soli, a casa. Davvero."</li>
+<li>"Ma a casa il rumore torna in fretta. Per questo noi lo facciamo
+insieme, per qualche giorno, lontano dalla routine."</li>
+<li>Konrad K.: "È incredibile lo spirito di comunità che si è creato
+durante il RESET."</li>
+<li>"Il cerchio fa questo. Ti tiene in movimento quando da solo ti
+fermeresti." <strong>Slide:</strong> <em>Da soli si può. Nel cerchio si
+riparte.</em> (8 parole)</li>
+</ul>
+<h4 id="3543--reset--rifugio-dinverno-e-lofferta">35–43 · RESET ·
+Rifugio d'Inverno e l'offerta</h4>
+<p><strong>Scopo:</strong> presentare RESET e l'offerta con tutti i
+fatti, chiari, una volta sola. Testo completo nella sezione 3.
+<strong>Slide 1:</strong> <em>RESET · Rifugio d'Inverno, 18–21
+febbraio</em> (5 parole) <strong>Slide 2:</strong> <em>Tre notti per
+cambiare direzione</em> (5 parole) <strong>Slide 3:</strong> <em>Da soli
+o in due</em> (5 parole) · prezzi <strong>Slide 4:</strong> <em>Chi
+prenota entro 48 ore</em> (5 parole) · [BONUS] <strong>Slide 5:</strong>
+<em>Prenota qui</em> (2 parole) · [LINK PRENOTAZIONE] + QR code</p>
+<h4 id="4345--chiusura">43–45 · Chiusura</h4>
+<p><strong>Scopo:</strong> chiudere sul perché di chi ascolta, non sul
+prezzo. <strong>Raz dice:</strong></p>
+<ul>
+<li>"Tornate a quella riga che avete scritto in chat. Quello è il vostro
+perché."</li>
+<li>"Se volete partire da lì a febbraio, il link è in chat. Il bonus
+resta aperto 48 ore. La replica pure."</li>
+<li>"Respira. Ricalibra. Vai oltre."</li>
+<li>"Ti aspettiamo." <strong>Slide:</strong> <em>Ti aspettiamo</em> (2
+parole) · date, luogo, [LINK PRENOTAZIONE]</li>
+</ul>
+<h4 id="4560-circa--domande">45–60 circa · Domande</h4>
+<p><strong>Scopo:</strong> sciogliere i dubbi pratici. Il moderatore
+legge le domande raggruppate (vedi sezione 4). Il link resta fisso in
+chat. <strong>Raz dice in chiusura delle domande:</strong> "Grazie. Chi
+vuole riguardare la serata ha la replica per 48 ore. Ci vediamo a
+Bergamo." <strong>Slide:</strong> <em>Le vostre domande</em> (3 parole)
+· link sempre visibile in basso</p>
+<hr />
+<h3 id="3-il-passaggio-allofferta-minuti-3543">3. Il passaggio
+all'offerta (minuti 35–43)</h3>
+<p>Raz parla in prima persona, con calma e numeri chiari. Una sola
+scadenza vera (le 48 ore del bonus). Niente "ultimi posti", niente conto
+alla rovescia inventato.</p>
+<p><strong>1. Cos'è RESET (2 minuti)</strong></p>
+<ul>
+<li>"Si chiama RESET · Rifugio d'Inverno. È la terza edizione. Le prime
+due le abbiamo fatte a Veridia, in Sardegna, a luglio e a settembre
+2026. Più di 70 persone."</li>
+<li>"Questa volta siamo a Bergamo, al Radisson Blu Hotel Bergamo
+ChorusLife. A circa un'ora da Milano. Dal 18 al 21 febbraio. Tre notti,
+da giovedì a domenica."</li>
+<li>"Tre giorni per fare quello di cui abbiamo parlato stasera:
+fermarsi, ricalibrare, ripartire. Corpo, mente, emozioni. Con me e con
+il cerchio."</li>
+<li>[PROGRAMMA DA CONFERMARE: cosa si fa nei tre giorni con Raz, detto
+come esperienza (sessioni, lavoro sui tre piani), senza elenco di
+servizi dell'hotel.]</li>
+</ul>
+<p><strong>2. Per chi è (1 minuto)</strong></p>
+<ul>
+<li>"Molti arrivano da soli. Altri vengono in due. Va bene in tutti e
+due i modi."</li>
+<li>"Ognuno ha il suo perché. Non serve averlo già chiaro. Serve voler
+cambiare direzione."</li>
+</ul>
+<p><strong>3. Prezzo e rate (2 minuti)</strong></p>
+<ul>
+<li>"In due: [PREZZO COPPIA, oggi €830] a persona."</li>
+<li>"Da soli: [PREZZO SINGOLA, oggi €1.100]."</li>
+<li>"Si può pagare a rate: [RATE: numero, importo e date]."</li>
+<li>"Si prenota online, dal link in chat. [COSA È INCLUSO NEL PREZZO: da
+confermare.]"</li>
+</ul>
+<p><strong>4. Il bonus e le 48 ore (1–2 minuti)</strong></p>
+<ul>
+<li>"Per chi prenota entro 48 ore da stasera, cioè entro sabato 16
+gennaio alle [ORA], c'è [BONUS]."</li>
+<li>"Perché 48 ore? Perché è il tempo in cui la serata è ancora viva.
+Dopo, il pilota automatico si riprende tutto. Lo sapete meglio di
+me."</li>
+<li>"Il prezzo resta quello. Dopo 48 ore cambia solo una cosa: il bonus
+non c'è più." [DA CONFERMARE: vero solo se il prezzo di gennaio non
+cambia prima del 31 gennaio.]</li>
+<li>"Chi stasera non è riuscito a restare fino in fondo ha la replica,
+per 48 ore. Stessa scadenza."</li>
+</ul>
+<p><strong>5. Il link (1 minuto)</strong></p>
+<ul>
+<li>"Il link è in chat adesso: [LINK PRENOTAZIONE]. Lo trovate anche
+nella mail che vi arriva stanotte."</li>
+<li>"Se avete un dubbio pratico, scrivetelo ora. Tra poco rispondo a
+tutto."</li>
+<li>Il moderatore incolla il link in chat in quel momento e lo ripete
+ogni 5 minuti fino alla fine.</li>
+</ul>
+<p><strong>Cosa Raz non dice:</strong> non dice che i posti stanno
+finendo, non dice che il prezzo sale se non è deciso, non dice cosa
+succederà al corpo di chi viene, non elenca SPA, cene o altri
+servizi.</p>
+<hr />
+<h3 id="4-domande-probabili-e-risposte-brevi">4. Domande probabili e
+risposte brevi</h3>
+<p>Il moderatore raggruppa le domande simili. Dove c'è [DA CONFERMARE],
+la risposta va decisa prima del 14 gennaio; se in diretta non è ancora
+decisa, Raz dice: "Ve lo scriviamo nella mail di domani."</p>
+<ol type="1">
+<li><p><strong>Posso venire da solo/a?</strong> Sì. Molti arrivano da
+soli: c'è il prezzo per la camera singola, [PREZZO SINGOLA].</p></li>
+<li><p><strong>Quanto costa e cosa è incluso?</strong> In due [PREZZO
+COPPIA] a persona, da soli [PREZZO SINGOLA]. Cosa è incluso: [DA
+CONFERMARE].</p></li>
+<li><p><strong>Si può pagare a rate?</strong> Sì, [RATE: numero e
+importo] [DA CONFERMARE]. Si paga online dal link.</p></li>
+<li><p><strong>Cosa si fa nei tre giorni?</strong> Si lavora su corpo,
+mente ed emozioni, con Raz e con il gruppo. Programma giorno per giorno:
+[DA CONFERMARE].</p></li>
+<li><p><strong>Devo essere allenato/a o avere esperienza di
+meditazione?</strong> [DA CONFERMARE] (serve una risposta di Raz su chi
+può partecipare e cosa serve sapere prima).</p></li>
+<li><p><strong>Come arrivo? Che orari ci sono il primo e l'ultimo
+giorno?</strong> Radisson Blu Hotel Bergamo ChorusLife, a circa un'ora
+da Milano. Si arriva giovedì 18 e si riparte domenica 21 febbraio. Orari
+e indicazioni: [DA CONFERMARE].</p></li>
+<li><p><strong>Cosa c'è di diverso dalle edizioni in Sardegna?</strong>
+Il luogo e la stagione: è la prima edizione d'inverno. Il lavoro su
+corpo, mente ed emozioni [DA CONFERMARE: cosa resta uguale e cosa cambia
+nel programma].</p></li>
+<li><p><strong>Cosa si mangia? C'è un regime particolare?</strong> [DA
+CONFERMARE]. (Nota per Raz e moderatore: non descrivere i regimi
+alimentari delle edizioni passate finché il programma di Bergamo non è
+confermato.)</p></li>
+<li><p><strong>Se prenoto e poi non posso più venire?</strong> [DA
+CONFERMARE: condizioni di cancellazione e rimborso.]</p></li>
+<li><p><strong>Il bonus vale anche se prenoto dalla replica?</strong>
+Sì, se prenoti entro le 48 ore, cioè entro sabato 16 gennaio alle [ORA].
+[DA CONFERMARE che il bonus valga anche per chi guarda la
+replica.]</p></li>
+</ol>
+<hr />
+<h3 id="5-checklist-tecnica">5. Checklist tecnica</h3>
+<p><strong>Prima (entro [DATA PROVA])</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Piattaforma scelta: [PIATTAFORMA].
+Capienza adatta a [OBIETTIVO ISCRITTI].</label></li>
+<li><label><input type="checkbox" />Pagina di iscrizione attiva, con
+data, [ORA] e fuso orario italiano.</label></li>
+<li><label><input type="checkbox" />Email di conferma iscrizione +
+promemoria (giorno prima, un'ora prima, all'inizio) con il link di
+accesso.</label></li>
+<li><label><input type="checkbox" />Link di prenotazione [LINK
+PRENOTAZIONE] testato fino al pagamento Stripe, anche con le
+rate.</label></li>
+<li><label><input type="checkbox" />Link tracciato (UTM) per distinguere
+diretta e replica.</label></li>
+<li><label><input type="checkbox" />QR code del link sulla slide
+dell'offerta, provato da telefono.</label></li>
+<li><label><input type="checkbox" />Slide finali approvate: nessun nome
+di servizio dell'hotel, nessun regime alimentare, testimonianze verbatim
+con nome.</label></li>
+<li><label><input type="checkbox" />Prova completa con Raz: audio, luce,
+inquadratura, condivisione slide, esercizio di respiro
+cronometrato.</label></li>
+<li><label><input type="checkbox" />Connessione di riserva per Raz
+(secondo dispositivo o hotspot) e numero di telefono del
+tecnico.</label></li>
+</ul>
+<p><strong>Durante</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Registrazione avviata all'inizio (e
+controllata al minuto 2) per la replica.</label></li>
+<li><label><input type="checkbox" />Moderatore in chat: [NOME
+MODERATORE]. Compiti:</label>
+<ul>
+<li>accoglie, chiede da dove ci si collega;</li>
+<li>raccoglie le domande in un documento condiviso, raggruppate per tema
+(prezzo, programma, logistica, altro);</li>
+<li>incolla [LINK PRENOTAZIONE] al minuto 35 e poi ogni 5 minuti;</li>
+<li>segnala a Raz il tempo (cartello o messaggio privato al minuto 33 e
+al 43);</li>
+<li>legge a Raz 6–8 domande nella sessione finale, partendo dalle più
+chieste.</li>
+</ul></li>
+<li><label><input type="checkbox" />Una persona segna presenti al minuto
+0, 20, 35 e 45.</label></li>
+</ul>
+<p><strong>Dopo (entro 2 ore)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Replica online, visibile per 48 ore
+(fino a sabato 16 gennaio alle [ORA]), poi chiusa.</label></li>
+<li><label><input type="checkbox" />Email a tutti gli iscritti: replica,
+link di prenotazione, bonus e scadenza.</label></li>
+<li><label><input type="checkbox" />Risposte scritte alle domande
+rimaste aperte e ai [DA CONFERMARE] chiesti in diretta.</label></li>
+<li><label><input type="checkbox" />Togliere il bonus dalla pagina e dal
+checkout allo scadere delle 48 ore.</label></li>
+<li><label><input type="checkbox" />Report: iscritti, presenti,
+permanenza al minuto 35, click, prenotazioni a 48 ore (coppia/singola,
+diretta/replica).</label></li>
+</ul>
+<hr />
+<h3 id="6-segnaposto-da-riempire">6. Segnaposto da riempire</h3>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Segnaposto</th>
+<th>Cosa serve</th>
+<th>Chi decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[ORA]</td>
+<td>ora d'inizio del webinar (e quindi della scadenza di sabato 16)</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[LA STORIA DI RAZ: ...]</td>
+<td>un momento reale in cui Raz si è fermato e ha cambiato direzione,
+60–90 secondi</td>
+<td>Raz</td>
+</tr>
+<tr>
+<td>[OSSERVAZIONE DI RAZ DALLE EDIZIONI DI VERIDIA]</td>
+<td>cosa ha visto succedere ai partecipanti, solo esperienza sua</td>
+<td>Raz</td>
+</tr>
+<tr>
+<td>[ESERCIZIO DI RESPIRO]</td>
+<td>quale esercizio e quanto dura</td>
+<td>Raz</td>
+</tr>
+<tr>
+<td>[PROGRAMMA DA CONFERMARE]</td>
+<td>cosa si fa nei tre giorni, detto come esperienza</td>
+<td>Raz + hotel</td>
+</tr>
+<tr>
+<td>[PREZZO COPPIA] / [PREZZO SINGOLA]</td>
+<td>prezzi definitivi (oggi in discussione €830 a persona e €1.100)</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[RATE]</td>
+<td>numero di rate, importi, date</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[COSA È INCLUSO NEL PREZZO]</td>
+<td>inclusioni del pacchetto</td>
+<td>team + hotel</td>
+</tr>
+<tr>
+<td>[BONUS]</td>
+<td>bonus per chi prenota entro 48 ore (non confermato)</td>
+<td>Raz + team</td>
+</tr>
+<tr>
+<td>[LINK PRENOTAZIONE]</td>
+<td>link di pagamento Stripe, tracciato</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[FOTO RAZ]</td>
+<td>foto per la slide di apertura</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[PIATTAFORMA]</td>
+<td>piattaforma del webinar</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[NOME MODERATORE]</td>
+<td>chi gestisce chat e domande</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[DATA PROVA]</td>
+<td>data della prova tecnica con Raz</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[OBIETTIVO ISCRITTI] / [OBIETTIVO PRESENTI] / [OBIETTIVO
+PRENOTAZIONI 48H]</td>
+<td>numeri obiettivo</td>
+<td>team</td>
+</tr>
+<tr>
+<td>[DA CONFERMARE] nelle domande</td>
+<td>requisiti per partecipare, orari e trasporto, differenze con la
+Sardegna, alimentazione, cancellazioni, bonus valido dalla replica</td>
+<td>team + hotel</td>
+</tr>
+<tr>
+<td>[DA CONFERMARE] sul prezzo</td>
+<td>se il prezzo resta uguale per tutto gennaio (frase "Il prezzo resta
+quello")</td>
+<td>team</td>
+</tr>
+</tbody>
+</table></div>
+</div></details>
+<details class="part"><summary>5 email e 3 WhatsApp dopo il webinar (da confermare)</summary><div class="doc"><p>5 email + 3 WhatsApp · firmati Raz Degan · destinatari: iscritti al
+webinar del 14 gennaio 2027</p>
+<blockquote>
+<p><strong>Webinar non confermato (3 dicembre 2026).</strong> Non è
+ancora deciso se il webinar si farà. La data di giovedì 14 gennaio era
+solo una proposta: dove compare, leggila come [DATA]. Se il webinar non
+si fa, le ads di gennaio portano direttamente alla pagina di vendita e
+le parti che parlano del webinar vanno riscritte.</p>
+</blockquote>
+<p>Stato: BOZZA. Nulla è stato inviato né caricato in Brevo, Gmail o
+altri servizi.</p>
+<h3 id="calendario">Calendario</h3>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Canale</th>
+<th>Quando</th>
+<th>Lavoro del messaggio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Email</td>
+<td>gio 14 gen, entro 30 min dalla fine del webinar</td>
+<td>Replica + offerta + bonus 48h</td>
+</tr>
+<tr>
+<td>W1</td>
+<td>WhatsApp</td>
+<td>ven 15 gen, 9:30</td>
+<td>Replica disponibile</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Email</td>
+<td>ven 15 gen, 19:00</td>
+<td>Perché RESET: corpo, mente, emozioni</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Email</td>
+<td>sab 16 gen, 10:00</td>
+<td>Ultime ore del bonus (e della replica)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>WhatsApp</td>
+<td>sab 16 gen, 3 ore prima di [ORA]</td>
+<td>Il bonus chiude stasera</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Email</td>
+<td>mar 19 gen, 18:30</td>
+<td>Parole di chi c'era + da solo / in coppia / a rate</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Email</td>
+<td>dom 24 gen, 18:00</td>
+<td>Chiusura della sequenza</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>WhatsApp</td>
+<td>lun 25 gen, 12:30</td>
+<td>Ultimo richiamo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modifiche rispetto al calendario proposto:</p>
+<ul>
+<li>Email 3 spostata a sabato mattina e WhatsApp 2 al pomeriggio:
+l'email dà il riepilogo completo con ore di margine, il WhatsApp arriva
+per ultimo, quando mancano 3 ore alla chiusura.</li>
+<li>Email 5 fissata a domenica 24 sera e WhatsApp 3 a lunedì 25 a
+pranzo, così i due richiami finali non arrivano lo stesso giorno.</li>
+</ul>
+<hr />
+<h3
+id="email-1--giovedì-14-gennaio-entro-30-minuti-dalla-fine-del-webinar">EMAIL
+1 — giovedì 14 gennaio, entro 30 minuti dalla fine del webinar</h3>
+<p><strong>Oggetto A:</strong> La replica è online. Resta 48 ore.
+<strong>Oggetto B:</strong> Stasera ho detto dove si va. Ecco i
+dettagli. <strong>Anteprima:</strong> Torna RESET. Edizione invernale. E
+fino a sabato c'è una cosa in più.</p>
+<p>Ciao [NOME],</p>
+<p>il webinar di stasera è finito. Se c'eri, grazie.</p>
+<p>Se ti sei perso un pezzo, o tutto, la replica resta online 48 ore.
+Fino a sabato 16 gennaio alle [ORA]. Poi la tolgo.</p>
+<p><strong>[Guarda la replica]</strong> → [LINK REPLICA]</p>
+<p>Abbiamo parlato di gennaio. Dei buoni propositi che a febbraio sono
+già spariti. E di cosa succede al corpo e alla testa quando ti fermi
+davvero.</p>
+<p>Alla fine ho detto dove si va da qui.</p>
+<p><strong>Torna RESET. Edizione invernale.</strong></p>
+<p>Dal 18 al 21 febbraio. Tre notti a Bergamo, al Radisson Blu Hotel
+Bergamo ChorusLife, a circa un'ora da Milano.</p>
+<p>È la terza edizione. Le prime due le abbiamo fatte in Sardegna, a
+Veridia, nel 2026. Più di 70 persone sono entrate nel cerchio.</p>
+<p>Tre giorni per lavorare su tre piani: corpo, mente, emozioni. Da solo
+o in due.</p>
+<p>Il prezzo: €830 a persona in coppia, €1.100 in camera singola. [RATE:
+se confermate, numero e importo delle rate].</p>
+<p>Per chi prenota entro 48 ore dal webinar, cioè entro sabato 16
+gennaio alle [ORA], c'è una cosa in più: [BONUS].</p>
+<p><strong>[Prenota il tuo posto a RESET]</strong> → [LINK PAGINA]</p>
+<p>Ognuno ha il suo perché. Se stasera il tuo si è fatto sentire, dagli
+retta.</p>
+<p>Ti aspettiamo. Raz</p>
+<p>P.S. Sabato alle [ORA] chiude solo il bonus. RESET resta aperto, allo
+stesso prezzo.</p>
+<hr />
+<h3 id="whatsapp-1--venerdì-15-gennaio-930">WHATSAPP 1 — venerdì 15
+gennaio, 9:30</h3>
+<p>Ciao [NOME], sono Raz. La replica di ieri sera resta online fino a
+domani, sabato, alle [ORA]. 45 minuti più le domande, se oggi trovi un
+buco: [LINK REPLICA]</p>
+<hr />
+<h3 id="email-2--venerdì-15-gennaio-1900">EMAIL 2 — venerdì 15 gennaio,
+19:00</h3>
+<p><strong>Oggetto A:</strong> Perché si chiama RESET <strong>Oggetto
+B:</strong> Tre giorni. Tre piani. <strong>Anteprima:</strong> Corpo,
+mente, emozioni. Cosa succede a Bergamo dal 18 al 21 febbraio.</p>
+<p>[NOME],</p>
+<p>ti dico perché si chiama RESET.</p>
+<p>Per cambiare direzione, prima ti devi fermare. Uscire dal rumore.
+Spegnere il pilota automatico. Guardare gli automatismi da fuori.</p>
+<p>[STORIA DI RAZ: il momento in cui Raz si è fermato e ha cambiato
+direzione. 3–4 frasi brevi, da scrivere con lui. Non inventare.]</p>
+<p>Poi ripartire. Con più forza di prima.</p>
+<p>A RESET si lavora su tre piani.</p>
+<p><strong>Corpo.</strong> [PROGRAMMA – CORPO: cosa si fa, dal programma
+definitivo.] Rimetterti in movimento e sentire quanta forza hai.</p>
+<p><strong>Mente.</strong> Le sessioni con me. [PROGRAMMA – MENTE:
+quante sessioni e su cosa, dal programma definitivo.] Abbassare il
+rumore e vedere chiaro dove stai andando.</p>
+<p><strong>Emozioni.</strong> Il cerchio. [PROGRAMMA – EMOZIONI: come
+funziona il lavoro in gruppo.] Persone diverse, ognuna con il suo
+perché, nella stessa stanza per tre giorni.</p>
+<p>Lisa era a Veridia. L'ha detta così:</p>
+<p><em>"Ho scoperto di essere più forte, nel corpo e nella mente, di
+quanto credessi."</em></p>
+<p>Tre notti. Dal 18 al 21 febbraio, a Bergamo. Da solo o in due.</p>
+<p><strong>[Prenota RESET]</strong> → [LINK PAGINA]</p>
+<p>Respira. Ricalibra. Vai oltre. Raz</p>
+<p>P.S. Se prenoti entro domani, sabato, alle [ORA], c'è anche
+[BONUS].</p>
+<hr />
+<h3 id="email-3--sabato-16-gennaio-1000">EMAIL 3 — sabato 16 gennaio,
+10:00</h3>
+<p><strong>Oggetto A:</strong> Stasera alle [ORA] chiude il bonus
+<strong>Oggetto B:</strong> Ultime ore per il bonus di RESET
+<strong>Anteprima:</strong> Date, prezzo, bonus. Tutto in cinque
+righe.</p>
+<p>[NOME], te la faccio breve.</p>
+<p>Stasera alle [ORA] succedono due cose. La replica del webinar va
+offline. E chiude il bonus per chi prenota RESET: [BONUS].</p>
+<p>Tutto in cinque righe:</p>
+<ul>
+<li>RESET · Rifugio d'Inverno, 18–21 febbraio 2027</li>
+<li>Tre notti a Bergamo, Radisson Blu Hotel Bergamo ChorusLife, a circa
+un'ora da Milano</li>
+<li>Corpo, mente, emozioni. Da solo o in due.</li>
+<li>€830 a persona in coppia, €1.100 in singola. [RATE]</li>
+<li>Entro stasera alle [ORA]: [BONUS]</li>
+</ul>
+<p>Da domani RESET resta aperto. Stesso prezzo, stesse date. Il bonus
+no.</p>
+<p><strong>[Prenota entro le [ORA]]</strong> → [LINK PAGINA]</p>
+<p>La replica non l'hai ancora vista? Hai tempo fino alle [ORA]: [LINK
+REPLICA]</p>
+<p>Ti aspettiamo. Raz</p>
+<hr />
+<h3 id="whatsapp-2--sabato-16-gennaio-3-ore-prima-di-ora">WHATSAPP 2 —
+sabato 16 gennaio, 3 ore prima di [ORA]</h3>
+<p>[NOME], Raz. Stasera alle [ORA] chiude il bonus per chi prenota
+RESET: [BONUS]. Da domani RESET resta aperto allo stesso prezzo, senza
+bonus. Qui: [LINK PAGINA]</p>
+<hr />
+<h3 id="email-4--martedì-19-gennaio-1830">EMAIL 4 — martedì 19 gennaio,
+18:30</h3>
+<p><strong>Oggetto A:</strong> Da solo? In coppia? A rate?
+<strong>Oggetto B:</strong> Tre frasi di chi c'era a Veridia
+<strong>Anteprima:</strong> Prima le parole di chi c'era. Poi quattro
+domande, con le risposte.</p>
+<p>[NOME],</p>
+<p>a Veridia, nel 2026, l'età media nel cerchio era 53 anni.</p>
+<p>Ecco cosa hanno scritto tre persone che c'erano.</p>
+<p><em>"È incredibile lo spirito di comunità che si è creato durante il
+RESET."</em> — Konrad K.</p>
+<p><em>"Ogni tanto è necessario scombinare la propria routine per vedere
+e sentire ciò che non va."</em> — Emanuela C.</p>
+<p><em>"Mi sono sentita meglio quando il corpo ha iniziato a rallentare
+e la mente si è fatta più silenziosa."</em> — Keti K.</p>
+<p>Ora le domande.</p>
+<p><strong>Posso venire da solo?</strong> Sì. A settembre, a Veridia, su
+26 camere 19 erano singole. Arrivi da solo, il cerchio fa il resto.</p>
+<p><strong>E in coppia?</strong> Sì. In coppia sono €830 a persona.
+Arrivate insieme, ripartite insieme.</p>
+<p><strong>Posso pagare a rate?</strong> [RATE: sì/no, numero delle
+rate, importo di ciascuna — da confermare prima dell'invio.] Il prezzo:
+€1.100 in singola, €830 a persona in coppia.</p>
+<p><strong>Quanto è lontano?</strong> Bergamo, a circa un'ora da Milano.
+Si arriva giovedì 18 febbraio, si riparte domenica 21.</p>
+<p><strong>[Prenota RESET]</strong> → [LINK PAGINA]</p>
+<p>Ti aspettiamo. Raz</p>
+<p>P.S. Hai una domanda che qui non c'è? Rispondi a questa email.
+[VERIFICARE: chi legge e risponde alle email di risposta.]</p>
+<hr />
+<h3 id="email-5--domenica-24-gennaio-1800">EMAIL 5 — domenica 24
+gennaio, 18:00</h3>
+<p><strong>Oggetto A:</strong> L'ultima email di gennaio su RESET
+<strong>Oggetto B:</strong> Fra 25 giorni siamo a Bergamo
+<strong>Anteprima:</strong> Il 14 abbiamo parlato di gennaio. Oggi è il
+24.</p>
+<p>[NOME],</p>
+<p>questa è l'ultima email che ti scrivo su RESET a gennaio.</p>
+<p>Il 14 abbiamo parlato dei buoni propositi. Di come gennaio parte
+forte e poi si spegne.</p>
+<p>Oggi è il 24. È un buon giorno per guardare a che punto sei.</p>
+<p>Fra 25 giorni, giovedì 18 febbraio, ci troviamo a Bergamo. Tre notti.
+Corpo, mente, emozioni. Il cerchio. E da lì si riparte.</p>
+<blockquote>
+<p><strong>Versione A — se esiste [VANTAGGIO DI GENNAIO]:</strong> Fino
+a domenica 31 gennaio, [VANTAGGIO DI GENNAIO]. Dal primo febbraio non
+c'è più.</p>
+<p><strong>Versione B — se non esiste:</strong> Questa email non ha
+scadenze. Te la mando oggi perché gennaio sta finendo, e il 14 si
+parlava proprio di questo.</p>
+</blockquote>
+<p><strong>[Prenota il tuo posto]</strong> → [LINK PAGINA]</p>
+<p>Respira. Ricalibra. Vai oltre. Ti aspettiamo. Raz</p>
+<hr />
+<h3 id="whatsapp-3--lunedì-25-gennaio-1230">WHATSAPP 3 — lunedì 25
+gennaio, 12:30</h3>
+<p><strong>Versione A — se esiste [VANTAGGIO DI GENNAIO]:</strong>
+[NOME], Raz. RESET, 18–21 febbraio a Bergamo, da solo o in due. Fino al
+31 gennaio: [VANTAGGIO DI GENNAIO]. Qui: [LINK PAGINA]</p>
+<p><strong>Versione B — se non esiste:</strong> [NOME], Raz. RESET,
+18–21 febbraio a Bergamo, da solo o in due. Se è il momento di
+ripartire, ti aspettiamo: [LINK PAGINA]</p>
+<hr />
+<h3 id="segnaposto-da-riempire">Segnaposto da riempire</h3>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Segnaposto</th>
+<th>Dove</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[NOME]</td>
+<td>tutti</td>
+<td>campo di personalizzazione della lista</td>
+</tr>
+<tr>
+<td>[ORA]</td>
+<td>E1, W1, E2, E3, W2</td>
+<td>ora del webinar del 14 gen e ora di chiusura replica/bonus del 16
+gen (stessa ora, 48 ore dopo)</td>
+</tr>
+<tr>
+<td>[LINK REPLICA]</td>
+<td>E1, W1, E3</td>
+<td></td>
+</tr>
+<tr>
+<td>[LINK PAGINA]</td>
+<td>E1, E2, E3, W2, E4, E5, W3</td>
+<td>pagina di prenotazione RESET Bergamo</td>
+</tr>
+<tr>
+<td>[BONUS]</td>
+<td>E1, E2, E3, W2</td>
+<td>NON confermato (proposta: sessione di gruppo online con Raz prima
+dell'evento)</td>
+</tr>
+<tr>
+<td>[RATE]</td>
+<td>E1, E3, E4</td>
+<td>pagamento a rate da confermare: numero e importo</td>
+</tr>
+<tr>
+<td>[VANTAGGIO DI GENNAIO]</td>
+<td>E5, W3</td>
+<td>cosa scade il 31 gennaio: non deciso. Se non esiste, usare le
+Versioni B</td>
+</tr>
+<tr>
+<td>[STORIA DI RAZ]</td>
+<td>E2</td>
+<td>da scrivere con Raz, 3–4 frasi</td>
+</tr>
+<tr>
+<td>[PROGRAMMA – CORPO / MENTE / EMOZIONI]</td>
+<td>E2</td>
+<td>dal programma definitivo; quello attuale è provvisorio</td>
+</tr>
+<tr>
+<td>[VERIFICARE: chi risponde]</td>
+<td>E4</td>
+<td>chi legge le risposte alle email</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="assunzioni">Assunzioni</h3>
+<ul>
+<li>Prezzi €830 a persona in coppia e €1.100 in singola usati come da
+brief, ma NON definitivi: verificarli prima dell'invio.</li>
+<li>Bonus 48h e replica scadono alla stessa ora (sabato 16 gennaio,
+[ORA]).</li>
+<li>Un'unica versione per presenti e assenti al webinar: E1 funziona per
+entrambi. Se Brevo permette di separarli, si può fare un oggetto diverso
+per chi non c'era.</li>
+<li>E5 dice "l'ultima email su RESET a gennaio": vale perché W3 del 25 è
+un WhatsApp. Se W3 diventa un'email, cambiare l'oggetto A e la prima
+riga di E5.</li>
+<li>"Ti aspettiamo" al plurale (Raz + squadra), "ti scrivo" al
+singolare.</li>
+<li>Il dato "a settembre su 26 camere 19 erano singole" e "età media 53"
+vengono dal brief (fatti di Veridia).</li>
+<li>WhatsApp: si assume consenso esplicito degli iscritti e invio
+tramite canale/template approvato (WhatsApp Business).</li>
+<li>Nessun riferimento a digiuno, servizi dell'hotel (SPA, cene,
+rooftop, montagna, falò), dimagrimento o guarigione. Le testimonianze
+sono le quattro autorizzate, verbatim.</li>
+</ul>
+</div></details>
+</div></section>
+
+<section id="sanvalentino"><div class="wrap"><h2>San Valentino, in due o per sé</h2><p class="sub"><span class="pill" style="--c:var(--sv)">1–17 febbraio</span>Quattro statiche e i cinque copioni V1–V5.</p>
+<div class='rail' tabindex='0'><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/v1_buonodue_feed.jpg' alt='Il buono per due' loading='lazy'><figcaption><b>Il buono per due</b><span>Feed 4:5 · coppie · 1–14 feb</span></figcaption></figure><figure class='ad s'><img src='/assets/anteprime/reset-inverno-2027/v1_buonodue_story.jpg' alt='Il buono per due' loading='lazy'><figcaption><b>Il buono per due</b><span>Story 9:16</span></figcaption></figure><figure class='ad f'><img src='/assets/anteprime/reset-inverno-2027/v2_perte_feed.jpg' alt='Anche per te' loading='lazy'><figcaption><b>Anche per te</b><span>Feed 4:5 · chi viene da solo</span></figcaption></figure><figure class='ad s'><img src='/assets/anteprime/reset-inverno-2027/v4_camere_story.jpg' alt='Restano [N] camere' loading='lazy'><figcaption><b>Restano [N] camere</b><span>Story 9:16 · numero reale, aggiornato a mano</span></figcaption></figure></div>
+<details class="part" open><summary>Copioni video di San Valentino</summary><div class="doc"><p>Cinque ads con due messaggi in parallelo: il regalo per la coppia
+(V1, V3) e San Valentino per sé, per chi viene da solo (V2). V4 e V5
+chiudono con numeri veri: camere libere e posti senza camera.</p>
+<h3 id="come-funziona-san-valentino">Come funziona San Valentino</h3>
+<ul>
+<li><strong>Riprese</strong>: nella seconda sessione, entro il 3
+gennaio. V3 è un’intervista a una coppia di Veridia, da organizzare a
+parte. V4 si rigira ogni due giorni con il numero aggiornato (30 secondi
+al telefono). V5 si gira a Bergamo tra il 14 e il 15 febbraio.</li>
+<li><strong>Campagne</strong>: V1 e V2 sul pubblico caldo e freddo dal
+1° febbraio; V3 e V4 in retargeting; V5 solo dal 15 al 17 febbraio e
+solo se restano posti.</li>
+<li><strong>Regola sulla scarsità</strong>: il numero di camere in V4 è
+quello reale del giorno, mai arrotondato.</li>
+<li><strong>Da decidere</strong>: prezzo e modalità dello streaming, la
+coppia da intervistare e il suo consenso scritto.</li>
+</ul>
+<h3 id="v1--non-la-solita-cena">V1 · Non la solita cena</h3>
+<p>Reel 9:16, 25–30 secondi · coppie, pubblico caldo e freddo · 1–14
+febbraio.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera. Testo: “San Valentino, quattro giorni dopo”</td>
+<td>A: “Quest’anno a San Valentino non prenotate un ristorante.” B: “San
+Valentino cade quattro giorni prima di RESET.”</td>
+</tr>
+<tr>
+<td>3–12 s</td>
+<td>Raz in camera</td>
+<td>“Regalatevi una trasformazione, insieme. Tre notti con me, dal 18 al
+21 febbraio, a Bergamo. Il regalo lo aprite il 14, lo vivete il
+18.”</td>
+</tr>
+<tr>
+<td>12–22 s</td>
+<td>B-roll: una coppia seduta vicina nel cerchio, durante una sessione
+con Raz, poi un abbraccio. Niente mare né spiaggia</td>
+<td>Fuori campo: “Tre giorni su corpo, mente ed emozioni. Ognuno ci
+arriva con il suo perché. Si riparte in due.”</td>
+</tr>
+<tr>
+<td>22–30 s</td>
+<td>Testo: “Pacchetto coppia · €830 a persona”</td>
+<td>“Il pacchetto coppia è 830 euro a persona. Il buono arriva
+subito.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura proclama)</p>
+<p>Quest’anno a San Valentino non prenotate un ristorante.</p>
+<p>Regalatevi RESET · Rifugio d’Inverno, l’edizione invernale: tre notti
+insieme, dal 18 al 21 febbraio, a Bergamo. Il regalo lo aprite il 14, lo
+vivete il 18. → Il corpo, da rimettere in movimento → La mente, fuori
+dal pilota automatico → Le emozioni, da lasciare uscire, uno accanto
+all’altro Ognuno ci arriva con il suo perché. Si riparte in due.
+Pacchetto coppia €830 a persona. Il buono regalo arriva subito via
+email, da stampare.</p>
+<p><strong>Testo principale 2</strong> (apertura offerta)</p>
+<p>San Valentino cade quattro giorni prima di RESET: il regalo lo aprite
+il 14, lo vivete il 18.</p>
+<p>Regalatevi RESET · Rifugio d’Inverno, l’edizione invernale: tre notti
+insieme, dal 18 al 21 febbraio, a Bergamo. → Il corpo, da rimettere in
+movimento → La mente, fuori dal pilota automatico → Le emozioni, da
+lasciare uscire, uno accanto all’altro Ognuno ci arriva con il suo
+perché. Si riparte in due. Pacchetto coppia €830 a persona. Il buono
+regalo arriva subito via email, da stampare.</p>
+<p><strong>Titoli</strong>: Lo aprite il 14, lo vivete il 18 · Coppia:
+€830 a persona <strong>Descrizioni</strong>: Buono regalo subito via
+email · 18–21 febbraio · Bergamo <strong>Pulsante</strong>: Prenota
+ora</p>
+<h3 id="v2--anche-per-te">V2 · Anche per te</h3>
+<p>Reel 9:16, 25–30 secondi · pubblico caldo e freddo · 1–14
+febbraio.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera. Testo: “San Valentino, per te”</td>
+<td>A: “San Valentino è anche il giorno giusto per volerti bene.” B: “A
+Veridia, 19 camere su 26 erano singole.”</td>
+</tr>
+<tr>
+<td>3–12 s</td>
+<td>Raz in camera</td>
+<td>“A RESET in tanti arrivano da soli. E dopo tre giorni non lo sono
+più.”</td>
+</tr>
+<tr>
+<td>12–22 s</td>
+<td>B-roll: il cerchio durante una sessione, Raz che abbraccia un
+partecipante. Testo: “È incredibile lo spirito di comunità che si è
+creato durante il RESET.” Konrad K.</td>
+<td>Fuori campo: “Tre notti per te. Il corpo, la mente, le emozioni, e
+un cerchio che ti accoglie.”</td>
+</tr>
+<tr>
+<td>22–30 s</td>
+<td>Testo: “Camera singola · €1.100”</td>
+<td>“Dal 18 al 21 febbraio, a Bergamo. Regalatelo.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura proclama)</p>
+<p>San Valentino è anche il giorno giusto per volerti bene.</p>
+<p>A RESET in tanti arrivano da soli: a Veridia, a settembre, 19 camere
+su 26 erano singole. Dopo tre giorni, nel cerchio, nessuno è più solo.
+Dal 18 al 21 febbraio, a Bergamo, tre notti con me per rimettere in
+movimento il corpo, spegnere il pilota automatico e lasciare uscire le
+emozioni. Poi torni a casa e riparti. Camera singola €1.100, anche a
+rate.</p>
+<p><strong>Testo principale 2</strong> (apertura prova)</p>
+<p>A Veridia, 19 camere su 26 erano singole.</p>
+<p>A RESET in tanti arrivano da soli. Dopo tre giorni, nel cerchio,
+nessuno è più solo. Dal 18 al 21 febbraio, a Bergamo, tre notti con me
+per rimettere in movimento il corpo, spegnere il pilota automatico e
+lasciare uscire le emozioni. Poi torni a casa e riparti. Camera singola
+€1.100, anche a rate.</p>
+<p><strong>Titoli</strong>: San Valentino, per te · A Veridia, 19
+singole su 26 <strong>Descrizioni</strong>: Camera singola, anche a rate
+· 18–21 febbraio · Bergamo <strong>Pulsante</strong>: Prenota ora</p>
+<h3 id="v3--una-coppia-di-veridia">V3 · Una coppia di Veridia</h3>
+<p>Reel 9:16, 30–40 secondi · retargeting · 4–14 febbraio. È
+un’intervista: le parole sono della coppia, con il loro consenso
+scritto.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Chi parla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>La coppia in camera, seduti vicini. Testo: “[NOMI], RESET a
+Veridia”</td>
+<td>A: [la loro frase più forte, dal girato]. B: Raz: “Loro due c’erano.
+Ascoltateli.”</td>
+</tr>
+<tr>
+<td>3–28 s</td>
+<td>La coppia racconta</td>
+<td>[cosa li ha portati lì, cosa hanno vissuto in due, cosa è cambiato
+dopo]</td>
+</tr>
+<tr>
+<td>28–35 s</td>
+<td>Testo: “Pacchetto coppia · €830 a persona”</td>
+<td>Raz: “Vi aspetto a Bergamo, dal 18 al 21 febbraio.”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Domande da fare durante l’intervista: “Perché ci siete andati
+insieme?”, “Qual è il momento che vi ricordate?”, “Cosa fate diverso da
+allora?”</p>
+<p><strong>Testo principale 1</strong> (apertura prova)</p>
+<p>[La frase della coppia, tra virgolette.] [NOMI] hanno fatto RESET
+insieme a Veridia.</p>
+<p>Dal 18 al 21 febbraio torna RESET, in edizione invernale, a Bergamo:
+tre notti in camera insieme, con me. Tre giorni su corpo, mente ed
+emozioni: ognuno ci arriva con il suo perché, si riparte in due.
+Pacchetto coppia €830 a persona. Il buono regalo arriva subito.</p>
+<p><strong>Testo principale 2</strong> (apertura racconto)</p>
+<p>Loro due a Veridia c’erano, insieme. Lascio parlare loro.</p>
+<p>Dal 18 al 21 febbraio torna RESET, in edizione invernale, a Bergamo:
+tre notti in camera insieme, con me. Tre giorni su corpo, mente ed
+emozioni: ognuno ci arriva con il suo perché, si riparte in due.
+Pacchetto coppia €830 a persona. Il buono regalo arriva subito.</p>
+<p><strong>Titoli</strong>: Una coppia che c’era · Coppia: €830 a
+persona <strong>Descrizioni</strong>: 18–21 febbraio · Bergamo · Buono
+regalo subito via email <strong>Pulsante</strong>: Prenota ora</p>
+<h3 id="v4--restano-n-camere">V4 · Restano [N] camere</h3>
+<p>Stories 9:16, 15 secondi · retargeting · 7–14 febbraio · si rigira
+ogni due giorni con il numero reale.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz in camera. Testo: “Ad oggi: [N CAMERE] camere”</td>
+<td>A: “Ti dico quante camere restano: [N CAMERE].” B: “Il 18 ci vediamo
+a Bergamo. Le camere libere oggi sono [N CAMERE].”</td>
+</tr>
+<tr>
+<td>3–10 s</td>
+<td>Raz in camera</td>
+<td>“Quando finiscono, restano solo i posti senza camera.”</td>
+</tr>
+<tr>
+<td>10–15 s</td>
+<td>Testo: “[N CAMERE] camere · 18–21 febbraio” · pulsante Prenota
+ora</td>
+<td>“Dal 18 al 21 febbraio. Il link è qui.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura offerta)</p>
+<p>Ad oggi restano [N CAMERE] camere per RESET · Rifugio d’Inverno.</p>
+<p>Dal 18 al 21 febbraio, tre notti con me a Bergamo. Quando le camere
+finiscono, restano solo i posti senza camera. Coppia €830 a persona,
+singola €1.100.</p>
+<p><strong>Testo principale 2</strong> (apertura racconto)</p>
+<p>Il 18 ci vediamo a Bergamo. Le camere libere oggi sono [N
+CAMERE].</p>
+<p>Dal 18 al 21 febbraio, tre notti con me a Bergamo. Quando le camere
+finiscono, restano solo i posti senza camera. Coppia €830 a persona,
+singola €1.100.</p>
+<p><strong>Titoli</strong>: Restano [N CAMERE] camere · RESET, dal 18
+febbraio <strong>Descrizioni</strong>: Coppia o singola, anche a rate ·
+18–21 febbraio · Bergamo <strong>Pulsante</strong>: Prenota ora</p>
+<h3 id="v5--ultima-chiamata">V5 · Ultima chiamata</h3>
+<p>Stories 9:16, 15 secondi · retargeting · 15–17 febbraio · solo se
+restano posti. L’apertura B e il testo 2 solo se le camere sono davvero
+esaurite.</p>
+<p><strong>Copione video</strong></p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Immagine e testo a schermo</th>
+<th>Raz dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>Raz a Bergamo, in preparazione. Testo: “Giovedì si parte”</td>
+<td>A: “Giovedì ci vediamo a Bergamo.” B (solo a camere esaurite): “Le
+camere sono finite. Puoi ancora esserci.”</td>
+</tr>
+<tr>
+<td>3–10 s</td>
+<td>Raz in camera</td>
+<td>“Puoi venire senza camera, o seguire le sessioni principali da casa,
+in streaming.”</td>
+</tr>
+<tr>
+<td>10–15 s</td>
+<td>Testo: “Senza camera o in streaming · fino al 17 febbraio” ·
+pulsante Prenota ora</td>
+<td>“Fino a mercoledì 17. Il link è qui.”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testo principale 1</strong> (apertura racconto)</p>
+<p>Giovedì ci vediamo a Bergamo.</p>
+<p>Fino a mercoledì 17 febbraio puoi ancora esserci: senza camera, a
+circa €600, oppure in streaming per le sessioni principali, a [PREZZO
+STREAMING].</p>
+<p><strong>Testo principale 2</strong> (apertura offerta, solo a camere
+esaurite)</p>
+<p>Le camere sono finite, ma c’è ancora un modo per venire.</p>
+<p>Fino a mercoledì 17 febbraio puoi ancora esserci: senza camera, a
+circa €600, oppure in streaming per le sessioni principali, a [PREZZO
+STREAMING].</p>
+<p><strong>Titoli</strong>: Puoi ancora esserci, fino al 17/2 · Senza
+camera o in streaming <strong>Descrizioni</strong>: 18–21 febbraio ·
+Bergamo · Sessioni anche da casa <strong>Pulsante</strong>: Prenota
+ora</p>
+</div></details>
+</div></section>
+
+<section id="buono"><div class="wrap"><h2>Buono regalo</h2><p class="sub">PDF A5 orizzontale, inviato subito dopo il pagamento. Fronte con nomi, codice e frase di Raz; retro con cosa ti aspetta e come si usa. I campi tra parentesi quadre si riempiono in automatico.</p>
+<div class='rail' tabindex='0'><figure class='ad v'><img src='/assets/anteprime/reset-inverno-2027/buono_natale_anteprima.jpg' alt='Buono regalo · Natale' loading='lazy'><figcaption><b>Buono regalo · Natale</b><span>PDF A5 orizzontale, fronte e retro</span></figcaption></figure><figure class='ad v'><img src='/assets/anteprime/reset-inverno-2027/buono_sanvalentino_anteprima.jpg' alt='Buono regalo per due · San Valentino' loading='lazy'><figcaption><b>Buono regalo per due · San Valentino</b><span>PDF A5 orizzontale, fronte e retro</span></figcaption></figure></div>
+</div></section>
+
+<section id="google"><div class="wrap"><h2>Google Search</h2><p class="sub">Piano della campagna, non ancora creata in nessun account. Brand sempre attiva, Ritiro e Regalo nelle loro finestre.</p>
+<details class="part"><summary>Piano completo: conversioni, struttura, parole chiave, annunci</summary><div class="doc"><blockquote>
+<p><strong>Webinar non confermato (3 dicembre 2026).</strong> Non è
+ancora deciso se il webinar si farà. La data di giovedì 14 gennaio era
+solo una proposta: dove compare, leggila come [DATA]. Se il webinar non
+si fa, il gruppo di annunci sul webinar non parte e restano quelli sul
+nome di Raz, su retreat e detox.</p>
+</blockquote>
+<p>Versione: 3 dicembre 2026. Solo piano: nessuna campagna è stata
+creata, modificata o pubblicata in alcun account Google Ads. Fonte dei
+fatti: brief verificato (Detox.Guru / Raz Degan con Fattore Italia,
+Radisson Blu Hotel Bergamo ChorusLife, 18–21 febbraio 2027). Testi RSA
+controllati con lo strumento di verifica locale
+<code>check_rsa_text</code>: nessun errore, nessun avviso, tutti nei
+limiti (titoli ≤ 30, descrizioni ≤ 90).</p>
+<p>Ruolo della Search nel lancio: raccogliere la domanda che le
+partnership ads Meta di Raz creano ("chi vede le ads di Raz spesso lo
+cerca") e intercettare una piccola domanda generica di ritiri nel Nord
+Italia. Non è il canale che crea domanda: è il canale che non la lascia
+andare persa.</p>
+<p>Regole di copy applicate a tutti gli annunci:</p>
+<ul>
+<li>Si vende la trasformazione (corpo, mente, emozioni; da soli o in
+due). Niente SPA, cene, rooftop, montagna: il programma è provvisorio e
+non è ciò che si vende.</li>
+<li>Formula "Torna RESET. Edizione invernale." presente in ogni gruppo
+(spezzata in due titoli dove i 30 caratteri non bastano, intera nelle
+descrizioni).</li>
+<li>La parola "digiuno" non compare in nessun annuncio, asset o URL
+visibile.</li>
+<li>Norme Google su salute: nessuna promessa su peso, guarigione,
+disintossicazione del corpo, prima/dopo. "Detox" compare solo come nome
+del brand Detox.Guru.</li>
+<li>Nessuna frase che presume uno stato di chi legge ("Sei
+stressato?").</li>
+<li>Solo fatti del brief: terza edizione, due edizioni a Veridia
+(Sardegna) nel 2026 con più di 70 partecipanti in tutto, 3 notti, 18–21
+febbraio 2027, a circa un'ora da Milano. Nessun numero, premio o
+recensione inventati.</li>
+<li>Prezzi non definitivi: nessun prezzo negli annunci finché non è
+confermato (si aggiunge poi con un asset prezzo).</li>
+<li>Niente scarsità a Natale. Scarsità solo dal 15 febbraio e solo con
+il numero reale di camere libere [N CAMERE].</li>
+</ul>
+<hr />
+<h3 id="1-obiettivo-e-conversioni">1. Obiettivo e conversioni</h3>
+<h4 id="obiettivo">Obiettivo</h4>
+<p>Vendite di RESET (posti singoli, pacchetto coppia, buoni regalo) dal
+10 dicembre 2026 al 17 febbraio 2027, al costo per acquisto più basso
+possibile, senza disperdere budget su chi cerca Raz Degan per
+curiosità.</p>
+<h4 id="conversioni-da-impostare">Conversioni da impostare</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Azione di conversione</th>
+<th>Tipo in Google Ads</th>
+<th>Ruolo</th>
+<th>Valore</th>
+<th>Conteggio</th>
+<th>Finestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acquisto RESET (Stripe)</td>
+<td>Acquisto</td>
+<td>Principale (si ottimizza su questa)</td>
+<td>Importo reale pagato, dinamico (vedi sotto)</td>
+<td>Una</td>
+<td>30 giorni clic, 1 giorno view (n/a in Search)</td>
+</tr>
+<tr>
+<td>Iscrizione webinar 14 gennaio</td>
+<td>Iscrizione</td>
+<td>Secondaria (solo osservazione); vedi opzione gennaio</td>
+<td>Valore fisso ipotetico [VALORE ISCRIZIONE], es. €20</td>
+<td>Una</td>
+<td>30 giorni</td>
+</tr>
+<tr>
+<td>Inizio checkout (clic su "Acquista" verso Stripe)</td>
+<td>Inizio pagamento</td>
+<td>Secondaria (solo diagnostica)</td>
+<td>Nessuno</td>
+<td>Una</td>
+<td>30 giorni</td>
+</tr>
+</tbody>
+</table></div>
+<p>Opzione gennaio (decisione aperta): se a fine dicembre gli acquisti
+da Search sono meno di 10, per la sola campagna Ritiro e solo dal 7 al
+31 gennaio si può impostare l'iscrizione al webinar come obiettivo di
+conversione a livello di campagna, così l'offerta automatica ha
+abbastanza segnali. Gli acquisti restano principali; il valore più basso
+dell'iscrizione evita che l'algoritmo preferisca le iscrizioni agli
+acquisti. Senza questa scelta l'iscrizione resta secondaria, come da
+brief.</p>
+<h4 id="cosa-serve-tecnicamente-in-questordine-entro-l8-dicembre">Cosa
+serve tecnicamente (in quest'ordine, entro l'8 dicembre)</h4>
+<ol type="1">
+<li><strong>Accesso all'account Google Ads</strong> [ACCOUNT GOOGLE
+ADS]: quale account (Detox.Guru, Fattore Italia o nuovo), chi è il
+titolare della fatturazione, accesso amministratore per chi
+gestisce.</li>
+<li><strong>Google tag sul dominio della pagina di vendita</strong> [URL
+PAGINA DI VENDITA] e della landing webinar [URL WEBINAR], direttamente o
+con Google Tag Manager. Se esiste già GA4, collegare GA4 e Google
+Ads.</li>
+<li><strong>Banner cookie con Consent Mode v2</strong> (obbligatorio per
+il traffico dallo Spazio economico europeo; senza, le conversioni non
+vengono misurate per chi non dà il consenso e il remarketing non è
+disponibile).</li>
+<li><strong>Pagina di ringraziamento sul proprio dominio dopo
+Stripe</strong>: in Stripe Checkout o nel Payment Link impostare l'URL
+di ritorno dopo il pagamento su una pagina del sito (es. [URL PAGINA DI
+VENDITA]/grazie?session_id={CHECKOUT_SESSION_ID}). Su quella pagina
+scatta la conversione "Acquisto RESET" con:
+<ul>
+<li><code>value</code> = importo pagato (per il pagamento a rate: valore
+totale del pacchetto, non la prima rata; da decidere e tenere
+coerente);</li>
+<li><code>currency</code> = EUR;</li>
+<li><code>transaction_id</code> = ID della sessione Stripe, per non
+contare due volte chi ricarica la pagina. Senza pagina di ringraziamento
+sul proprio dominio Google Ads non vede nessuna vendita.</li>
+</ul></li>
+<li><strong>Conversioni avanzate</strong> (enhanced conversions) sulla
+pagina di ringraziamento con l'email del cliente (Google la cifra prima
+dell'invio): recuperano parte delle conversioni perse per cookie e
+consenso.</li>
+<li><strong>Riserva consigliata: importazione conversioni
+offline.</strong> Salvare il GCLID (parametro dell'URL di atterraggio)
+nei metadati della sessione Stripe (<code>client_reference_id</code> o
+<code>metadata.gclid</code>); se il tag della pagina grazie perde
+vendite, si importano da Stripe a Google Ads (caricamento CSV
+settimanale o automazione con Zapier/Make). Utile anche per i pagamenti
+a rate completati dopo.</li>
+<li><strong>Conversione "Iscrizione webinar"</strong>: pagina di
+ringraziamento della landing webinar (o evento di invio modulo) con il
+tag di conversione.</li>
+<li><strong>Evento "Inizio checkout"</strong>: clic sui pulsanti che
+portano a Stripe.</li>
+<li><strong>Test prima di accendere</strong>: un acquisto in modalità
+test di Stripe e una iscrizione di prova; verificare in Google Ads &gt;
+Obiettivi &gt; Conversioni che lo stato passi a "Registrazione
+conversioni in corso" (può richiedere fino a 24 ore). Gli acquisti di
+prova vanno poi esclusi o rimborsati in modalità test, non in modalità
+live.</li>
+<li><strong>Modello di attribuzione</strong>: basato sui dati
+(predefinito). Tenere presente che la Search sul nome di Raz raccoglie
+domanda creata dalle ads Meta: nei report Search sembrerà più efficiente
+di quanto sia da sola.</li>
+<li><strong>Parametri UTM</strong> su tutti gli URL finali (o suffisso
+URL finale a livello di account):
+<code>utm_source=google&amp;utm_medium=cpc&amp;utm_campaign={campaignid}&amp;utm_content={adgroupid}&amp;utm_term={keyword}</code>.
+Il tagging automatico (GCLID) resta attivo.</li>
+</ol>
+<hr />
+<h3 id="2-struttura">2. Struttura</h3>
+<h4 id="campagne-e-gruppi">Campagne e gruppi</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Campagna</th>
+<th>Gruppo di annunci</th>
+<th>Attiva</th>
+<th>Perché</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RESET_Search_Brand</td>
+<td>Brand Raz Degan</td>
+<td>10 dic – 17 feb, sempre</td>
+<td>Chi vede Raz sulle ads Meta lo cerca su Google.</td>
+</tr>
+<tr>
+<td>RESET_Search_Brand</td>
+<td>Brand RESET / Detox.Guru</td>
+<td>10 dic – 17 feb, sempre</td>
+<td>Chi conosce già Detox.Guru o le edizioni di Veridia.</td>
+</tr>
+<tr>
+<td>RESET_Search_Ritiro</td>
+<td>Ritiro benessere Lombardia / Nord Italia</td>
+<td>12–24 dic; 7 gen – 17 feb</td>
+<td>Domanda generica di ritiri vicino a Milano. Spento 25 dic – 6
+gen.</td>
+</tr>
+<tr>
+<td>RESET_Search_Regalo</td>
+<td>Regalo esperienza Natale</td>
+<td>12–24 dic</td>
+<td>Solo nella finestra Natale.</td>
+</tr>
+<tr>
+<td>RESET_Search_Regalo</td>
+<td>Regalo esperienza San Valentino</td>
+<td>1–14 feb</td>
+<td>Solo nella finestra San Valentino.</td>
+</tr>
+<tr>
+<td>(non creato)</td>
+<td>Digiuno (sospeso)</td>
+<td>Mai, finché il digiuno non è confermato</td>
+<td>Vedi sezione 3.5.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Perché tre campagne e non una: budget separati (il brand non deve
+restare senza budget perché il generico lo consuma), date di accensione
+diverse, strategie di offerta diverse.</p>
+<p>Nota sul 10–11 dicembre: è l'accesso anticipato con codice per ex
+partecipanti e community. Dal 10 accendere solo la campagna Brand (chi
+cerca Detox.Guru o Raz in quei giorni è soprattutto community). Ritiro e
+Regalo partono il 12 dicembre, quando la vendita è aperta a tutti; se la
+pagina il 10–11 chiede un codice, la pagina deve dire chiaramente "dal
+12 dicembre aperto a tutti", altrimenti anche il Brand parte il 12.</p>
+<h4 id="rotazione-degli-annunci-per-finestra">Rotazione degli annunci
+per finestra</h4>
+<p>Ogni gruppo ha un annuncio RSA con 12 titoli fissi e 3 titoli + 1
+descrizione stagionali. In pratica si preparano tante copie dello stesso
+RSA quante sono le finestre e si attiva solo quella della finestra in
+corso (regole automatiche di Google Ads con data e ora, o a mano):</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Finestra</th>
+<th>Date</th>
+<th>Variante stagionale attiva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natale</td>
+<td>10–24 dic (fino alle 23:59 del 24)</td>
+<td>Natale</td>
+</tr>
+<tr>
+<td>Pausa feste</td>
+<td>25 dic – 6 gen</td>
+<td>Nessuna: RSA "base" senza titoli stagionali (vedi 4.6)</td>
+</tr>
+<tr>
+<td>Inizio anno</td>
+<td>7–31 gen</td>
+<td>Gennaio (webinar fino al 14 gen; dopo il 14 vedi decisione aperta
+sulla replica)</td>
+</tr>
+<tr>
+<td>San Valentino</td>
+<td>1–14 feb</td>
+<td>San Valentino</td>
+</tr>
+<tr>
+<td>Chiusura</td>
+<td>15–17 feb, solo se restano posti</td>
+<td>Chiusura</td>
+</tr>
+</tbody>
+</table></div>
+<p>Il 25 dicembre "Prezzo di lancio fino al 24/12" deve essere già
+spento: un annuncio con un'offerta scaduta è un annuncio
+ingannevole.</p>
+<h4 id="geografia-e-lingua">Geografia e lingua</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Campagna</th>
+<th>Località</th>
+<th>Opzione località</th>
+<th>Lingua</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brand</td>
+<td>Italia intera (opzione: Canton Ticino, se la pagina e il pagamento
+lo consentono)</td>
+<td>Presenza: persone che si trovano o si trovano regolarmente nella
+zona</td>
+<td>Italiano</td>
+</tr>
+<tr>
+<td>Ritiro</td>
+<td>Lombardia, Piemonte, Emilia-Romagna, Veneto, Liguria, Trentino-Alto
+Adige</td>
+<td>Presenza</td>
+<td>Italiano</td>
+</tr>
+<tr>
+<td>Regalo</td>
+<td>Come Ritiro (chi riceve il regalo deve poter arrivare a
+Bergamo)</td>
+<td>Presenza</td>
+<td>Italiano</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pubblico intorno ai 50 anni: nessuna esclusione d'età all'avvio (in
+Search l'età è nota solo per una parte degli utenti). Dopo 2 settimane,
+se la fascia 18–24 ha clic e nessuna conversione, ridurre l'offerta su
+quella fascia del 50% (possibile solo con offerta manuale o Massimizza
+clic; con Massimizza conversioni lasciare all'algoritmo).</p>
+<p>Reti: solo Rete di ricerca Google. Disattivare Partner di ricerca e
+Rete Display in tutte e tre le campagne.</p>
+<p>Dispositivi: tutti. Pianificazione oraria: tutto il giorno, tutti i
+giorni (volumi troppo piccoli per tagliare fasce orarie; si rivaluta
+dopo 3 settimane).</p>
+<h4 id="strategia-di-offerta-per-fase">Strategia di offerta per
+fase</h4>
+<p>Premessa onesta: gli acquisti da Search saranno pochi
+(prevedibilmente decine, non centinaia). Le offerte automatiche "a
+conversione" funzionano male sotto circa 15 conversioni in 30 giorni per
+campagna. Per questo il piano resta su strategie semplici finché i dati
+non giustificano il passaggio. I CPC massimi sono ipotesi da verificare
+con il Keyword Planner dell'account prima dell'avvio (non verificati
+qui).</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Campagna</th>
+<th>Settimana 1</th>
+<th>Dopo la settimana 1</th>
+<th>Passaggio a Massimizza conversioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brand</td>
+<td>Massimizza clic, CPC max €0,80</td>
+<td>Quota impressioni target, parte superiore della pagina 80%, CPC max
+€1,00</td>
+<td>Solo se la campagna arriva a 15+ acquisti in 30 giorni
+(improbabile).</td>
+</tr>
+<tr>
+<td>Ritiro</td>
+<td>Massimizza clic, CPC max €1,50</td>
+<td>Massimizza clic, CPC max rivisto sui dati (±30%)</td>
+<td>Se a gennaio la campagna ha 15+ conversioni principali in 30 giorni
+(acquisti, più iscrizioni webinar se si sceglie l'opzione gennaio):
+Massimizza conversioni senza CPA target per 2 settimane, poi CPA target
+al valore medio osservato.</td>
+</tr>
+<tr>
+<td>Regalo</td>
+<td>Massimizza clic, CPC max €1,20</td>
+<td>Invariata (finestre di 13–15 giorni: troppo brevi per
+l'apprendimento)</td>
+<td>No.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regole di sicurezza: non cambiare strategia di offerta negli ultimi 5
+giorni di una finestra; non passare a Massimizza conversioni se il tag
+di acquisto non ha registrato almeno una vendita reale verificata.</p>
+<h4 id="budget-quota-proposta-e-budget-giornaliero-ipotesi">Budget:
+quota proposta e budget giornaliero (ipotesi)</h4>
+<p>Budget ads complessivo del lancio non deciso, ordine €8.000–16.000.
+Proposta per la Search: <strong>circa €1.800 in tutto (tra l'11% e il
+22% del totale, circa il 15% su un totale di €12.000)</strong>.</p>
+<p>Motivazione:</p>
+<ul>
+<li>La domanda sul nome di Raz e su Detox.Guru dipende dalla spesa Meta:
+è limitata in volume e costa poco a clic. Il budget brand serve a non
+perdere impressioni, non a forzarle; spesso non verrà speso tutto.</li>
+<li>La domanda generica ("ritiro benessere Lombardia") è piccola e poco
+qualificata rispetto a chi ha già visto Raz: le si dà un budget di prova
+con soglie di spegnimento chiare (sezione 6).</li>
+<li>Il "regalo esperienza" generico è caro e affollato (cofanetti, SPA):
+budget breve, solo nelle due finestre, con spegnimento rapido se non
+converte.</li>
+<li>Con un costo per acquisto ipotetico accettabile intorno a €150–200
+(circa il 15–20% di un posto da €830–1.100; da confermare con il margine
+reale), €1.800 corrispondono a 9–12 acquisti se la Search funziona: una
+quota proporzionata a un evento di poche decine di posti.</li>
+</ul>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Finestra</th>
+<th>Giorni</th>
+<th>Brand €/g</th>
+<th>Ritiro €/g</th>
+<th>Regalo €/g</th>
+<th>Totale €/g</th>
+<th>Totale finestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natale (Brand dal 10, Ritiro e Regalo dal 12)</td>
+<td>15</td>
+<td>12</td>
+<td>12 (13 gg)</td>
+<td>12 (13 gg)</td>
+<td>36</td>
+<td>€492</td>
+</tr>
+<tr>
+<td>Pausa feste 25 dic – 6 gen</td>
+<td>13</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>€104</td>
+</tr>
+<tr>
+<td>Inizio anno 7–31 gen</td>
+<td>25</td>
+<td>10</td>
+<td>15</td>
+<td>0</td>
+<td>25</td>
+<td>€625</td>
+</tr>
+<tr>
+<td>San Valentino 1–14 feb</td>
+<td>14</td>
+<td>12</td>
+<td>10</td>
+<td>12</td>
+<td>34</td>
+<td>€476</td>
+</tr>
+<tr>
+<td>Chiusura 15–17 feb (solo se restano posti)</td>
+<td>3</td>
+<td>12</td>
+<td>8</td>
+<td>0</td>
+<td>20</td>
+<td>€60</td>
+</tr>
+<tr>
+<td><strong>Totale</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>€1.757</strong> (arrotondato €1.800)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Google può spendere fino al doppio del budget giornaliero in un
+giorno, ma non più di 30,4 volte il budget giornaliero nel mese. Il
+budget non speso dal Brand non va spostato automaticamente: si sposta
+solo con le regole della sezione 6.</p>
+<p>Calendario operativo:</p>
+<ul>
+<li>entro 8 dic: tag, conversioni, test acquisto, annunci approvati in
+pausa;</li>
+<li>10 dic: accendere Brand (variante Natale);</li>
+<li>12 dic: accendere Ritiro e Regalo (Natale);</li>
+<li>24 dic, 23:59: spegnere varianti Natale e campagna Regalo; spegnere
+Ritiro; Brand passa a RSA base e €8/g;</li>
+<li>7 gen: Brand e Ritiro con variante Gennaio, Brand €10/g, Ritiro
+€15/g;</li>
+<li>15 gen: aggiornare titoli webinar (replica o rimozione, vedi
+decisioni aperte);</li>
+<li>1 feb: variante San Valentino; accendere Regalo (gruppo San
+Valentino);</li>
+<li>14 feb, 23:59: spegnere Regalo;</li>
+<li>15 feb: variante Chiusura solo se ci sono camere libere; altrimenti
+spegnere tutto;</li>
+<li>17 feb, 23:59: spegnere tutto.</li>
+</ul>
+<hr />
+<h3 id="3-keyword">3. Keyword</h3>
+<p>Tipi di corrispondenza: [esatta] e "a frase". Nessuna corrispondenza
+generica all'avvio (budget piccolo, nome di una persona famosa: la
+generica porterebbe gossip).</p>
+<h4 id="31-brand-raz-degan">3.1 Brand Raz Degan</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Corrispondenza</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[raz degan]</td>
+<td>Esatta</td>
+<td>Volume alto e misto (curiosità). CPC max più basso del gruppo; prima
+keyword da spegnere se il CTR è basso (sezione 6).</td>
+</tr>
+<tr>
+<td>raz degan retreat</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>[raz degan retreat]</td>
+<td>Esatta</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan ritiro</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan reset</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>[raz degan reset]</td>
+<td>Esatta</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan detox</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>[raz degan detox]</td>
+<td>Esatta</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan detox guru</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan bergamo</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan evento</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan 2027</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan percorso</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan meditazione</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan seminario</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan workshop</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan esperienza</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>raz degan webinar</td>
+<td>Frase</td>
+<td>Solo dal 7 al 31 gennaio</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="32-brand-reset--detoxguru">3.2 Brand RESET / Detox.Guru</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Corrispondenza</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[detox guru]</td>
+<td>Esatta</td>
+<td></td>
+</tr>
+<tr>
+<td>detox guru</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>[detox.guru]</td>
+<td>Esatta</td>
+<td></td>
+</tr>
+<tr>
+<td>[detoxguru]</td>
+<td>Esatta</td>
+<td></td>
+</tr>
+<tr>
+<td>detox guru raz</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>detox guru bergamo</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>detox guru retreat</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>detox guru reset</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>reset detox guru</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>reset rifugio d'inverno</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>rifugio d'inverno reset</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>reset retreat bergamo</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>[reset retreat]</td>
+<td>Esatta</td>
+<td>"reset" da solo non si usa: troppo generico.</td>
+</tr>
+<tr>
+<td>reset veridia</td>
+<td>Frase</td>
+<td>Chi ricorda le edizioni in Sardegna</td>
+</tr>
+<tr>
+<td>detox guru veridia</td>
+<td>Frase</td>
+<td></td>
+</tr>
+<tr>
+<td>detox guru recensioni</td>
+<td>Frase</td>
+<td>Ricerca informativa di chi è già vicino all'acquisto</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="33-ritiro-benessere-lombardia--nord-italia">3.3 Ritiro benessere
+Lombardia / Nord Italia</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Corrispondenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ritiro benessere lombardia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>[ritiro benessere lombardia]</td>
+<td>Esatta</td>
+</tr>
+<tr>
+<td>ritiro benessere nord italia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat benessere lombardia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat lombardia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat bergamo</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>[retreat bergamo]</td>
+<td>Esatta</td>
+</tr>
+<tr>
+<td>ritiro bergamo</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat vicino milano</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>ritiro vicino milano</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>ritiro meditazione lombardia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat mente corpo</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>ritiro mente corpo</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>ritiro crescita personale</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat crescita personale</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>weekend ritiro benessere</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>ritiro benessere febbraio</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat febbraio 2027</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>detox retreat italia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat detox lombardia</td>
+<td>Frase</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le keyword "detox retreat" sono ammesse come ricerca, ma gli annunci
+non promettono effetti fisici: parlano di RESET e di Detox.Guru come
+brand. Se il report termini di ricerca mostra soprattutto ricerche su
+diete, succhi o fegato, spegnere queste due keyword.</p>
+<h4 id="34-regalo-esperienza-natale-e-san-valentino">3.4 Regalo
+esperienza (Natale e San Valentino)</h4>
+<p>Gruppo Natale (12–24 dic):</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Corrispondenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>regalo esperienza benessere</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>idea regalo esperienza benessere</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo ritiro benessere</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo retreat</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>buono regalo retreat</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>buono regalo esperienza benessere</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo natale esperienza benessere</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo natale esperienza</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo di natale esperienza da vivere</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>idea regalo natale esperienza</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo raz degan</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>buono regalo raz degan</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>buono regalo detox guru</td>
+<td>Frase</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gruppo San Valentino (1–14 feb):</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Corrispondenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>regalo san valentino esperienza</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo san valentino esperienza coppia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>idea regalo san valentino esperienza</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo esperienza coppia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>esperienza di coppia lombardia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>weekend coppia diverso</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo esperienza benessere coppia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>buono regalo esperienza coppia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo ritiro coppia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>retreat di coppia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>ritiro di coppia</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>regalo raz degan</td>
+<td>Frase</td>
+</tr>
+<tr>
+<td>buono regalo detox guru</td>
+<td>Frase</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avvertenza: "regalo esperienza" è dominato da cofanetti, voli in
+mongolfiera e SPA. Il CPC è alto e l'intenzione è lontana da RESET. Per
+questo il budget è breve e le soglie di spegnimento sono le più strette
+(sezione 6).</p>
+<h4 id="35-gruppo-sospeso-digiuno-non-creato">3.5 Gruppo sospeso
+"Digiuno" (non creato)</h4>
+<p>Keyword previste, da NON attivare: digiuno, digiuno terapeutico,
+ritiro digiuno, retreat digiuno, digiuno lombardia, digiuno raz degan,
+settimana di digiuno, digiuno buchinger, fasting retreat.</p>
+<p>Perché sono sospese e intanto negative:</p>
+<ol type="1">
+<li><strong>Il digiuno a Bergamo non è confermato.</strong> Un annuncio
+comparso su "ritiro digiuno" porterebbe a una pagina che non lo offre:
+esperienza ingannevole per chi clicca e rischio di disapprovazione per
+"destinazione non corrispondente".</li>
+<li><strong>Norme Google su salute.</strong> "Digiuno terapeutico"
+richiama un trattamento con effetti sulla salute: annunci e pagina
+rischiano la limitazione per affermazioni mediche non dimostrate, e
+tutto l'account ne risentirebbe.</li>
+<li><strong>Coerenza con il resto della campagna</strong>: le
+testimonianze sul digiuno sono già escluse dagli annunci Meta per lo
+stesso motivo.</li>
+<li><strong>Pulizia del traffico</strong>: tenerle come negative
+impedisce che "detox retreat" o "ritiro benessere" a corrispondenza a
+frase intercettino ricerche sul digiuno.</li>
+</ol>
+<p>Se il digiuno venisse confermato: prima rimuovere le negative
+corrispondenti dalla lista condivisa, poi creare il gruppo con annunci
+rivisti sulle norme salute e una sezione dedicata sulla pagina, dopo una
+verifica di chi segue la parte medica del percorso.</p>
+<h4
+id="36-lista-negative-condivisa-reset_negative-tutte-e-tre-le-campagne">3.6
+Lista negative condivisa "RESET_negative" (tutte e tre le campagne)</h4>
+<p>Corrispondenza a frase salvo diversa indicazione.</p>
+<p>Lavoro e formazione: lavoro, lavora con noi, offerte di lavoro,
+assunzioni, stage, stipendio, cv, diventare, corso online, corso,
+certificazione, formazione, operatore, master.</p>
+<p>Gratuito e fai da te: pdf, download, libro, ebook, app, video,
+youtube, podcast, fai da te, a casa, ricette.</p>
+<p>Raz Degan, curiosità e gossip: isola dei famosi, naufraghi, film,
+attore, cinema, spot, pubblicità, moglie, fidanzata, compagna, ex,
+figli, figlio, età, anni, quanti anni, giovane, altezza, biografia,
+wikipedia, patrimonio, dove vive, casa, matrimonio, gossip, intervista,
+oggi, news, instagram, tiktok, foto.</p>
+<p>Salute e dimagrimento (fuori tema e rischio norme): dimagrire,
+dimagrimento, perdere peso, dieta, chili, pancia, tisana, tisane,
+integratore, integratori, succo, succhi, centrifuga, estratto, fegato,
+colon, reni, farmaco, cura, terapia, guarigione, malattia, medico,
+ospedale, clinica.</p>
+<p>Digiuno (vedi 3.5): digiuno, digiuno terapeutico, digiuno
+intermittente, buchinger, fasting.</p>
+<p>Altri prodotti: cofanetto, smartbox, boscolo, wonderbox, groupon,
+spa, terme, massaggio, hotel economici, offerte last minute, yoga
+teacher training, ayahuasca.</p>
+<p>Solo nelle campagne Ritiro e Regalo (non nella lista condivisa, per
+non bloccare il webinar di gennaio sul Brand): gratis, gratuito,
+gratuita.</p>
+<p>Durante gennaio, nella campagna Brand, chi cerca "raz degan webinar
+gratuito" deve vedere l'annuncio: per questo "gratis/gratuito" non sono
+nella lista condivisa.</p>
+<p>Attenzione a negative brevi come "anni", "ex", "oggi", "foto":
+possono bloccare anche qualche ricerca utile. Rivederle dopo la prima
+settimana con il report termini di ricerca.</p>
+<hr />
+<h3 id="4-annunci-rsa">4. Annunci RSA</h3>
+<p>Tutti i testi sono stati verificati con <code>check_rsa_text</code>
+(conteggio caratteri, duplicati, blocchi di posizione): esito valido,
+nessun avviso. Percorsi visualizzati (max 15 caratteri ciascuno):
+indicati per gruppo. URL finale: [URL PAGINA DI VENDITA] (in gennaio,
+per i titoli webinar, il gruppo Brand può avere un secondo RSA con URL
+[URL WEBINAR]: vedi 4.6). Pin: nessuno, tranne nei gruppi Regalo (il
+titolo in posizione 1 deve dire che è un regalo, altrimenti l'annuncio
+può comparire su una ricerca regalo senza parlarne).</p>
+<p>Nota su "RESET" in maiuscolo: è il nome del prodotto. Se Google lo
+rifiuta per "uso eccessivo di maiuscole", chiedere l'eccezione per
+marchio o passare a "Reset" in tutti i testi.</p>
+<h4 id="41-brand-raz-degan">4.1 Brand Raz Degan</h4>
+<p>Percorso: /reset/bergamo</p>
+<p>Titoli fissi (12):</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Titolo</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Il retreat di Raz Degan</td>
+<td>23</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RESET con Raz Degan</td>
+<td>19</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Torna RESET</td>
+<td>11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Edizione invernale a Bergamo</td>
+<td>28</td>
+</tr>
+<tr>
+<td>5</td>
+<td>18-21 febbraio 2027</td>
+<td>19</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3 notti con Raz Degan</td>
+<td>21</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Corpo, mente, emozioni</td>
+<td>22</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Respira. Ricalibra. Vai oltre.</td>
+<td>30</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ognuno ha il suo perché</td>
+<td>23</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A un'ora da Milano</td>
+<td>18</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Terza edizione di RESET</td>
+<td>23</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Da soli o in due</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Titoli 13–15: variante stagionale (4.5).</p>
+<p>Descrizioni fisse (3):</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Descrizione</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Torna RESET. Edizione invernale. 3 notti con Raz Degan a Bergamo,
+dal 18 al 21 febbraio.</td>
+<td>88</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Corpo, mente ed emozioni: un percorso per uscire dal pilota
+automatico. Da soli o in due.</td>
+<td>89</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Terza edizione dopo le due di Veridia, in Sardegna. Più di 70
+partecipanti nel 2026.</td>
+<td>84</td>
+</tr>
+</tbody>
+</table></div>
+<p>Descrizione 4: variante stagionale (4.5).</p>
+<h4 id="42-brand-reset--detoxguru">4.2 Brand RESET / Detox.Guru</h4>
+<p>Percorso: /reset/bergamo</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Titolo</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RESET Rifugio d'Inverno</td>
+<td>23</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Detox.Guru presenta RESET</td>
+<td>25</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Torna RESET</td>
+<td>11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Edizione invernale a Bergamo</td>
+<td>28</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Con Raz Degan</td>
+<td>13</td>
+</tr>
+<tr>
+<td>6</td>
+<td>18-21 febbraio 2027</td>
+<td>19</td>
+</tr>
+<tr>
+<td>7</td>
+<td>3 notti a Bergamo</td>
+<td>17</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Corpo, mente, emozioni</td>
+<td>22</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Respira. Ricalibra. Vai oltre.</td>
+<td>30</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Terza edizione di RESET</td>
+<td>23</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Già più di 70 partecipanti</td>
+<td>26</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Sito ufficiale Detox.Guru</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Titoli 13–15: variante stagionale (4.5).</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Descrizione</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RESET Rifugio d'Inverno: 3 notti con Raz Degan e Detox.Guru, dal 18
+al 21 febbraio.</td>
+<td>83</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Torna RESET. Edizione invernale. Corpo, mente ed emozioni, da soli o
+in due.</td>
+<td>76</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Al Radisson Blu Hotel Bergamo ChorusLife, a circa un'ora da Milano.
+Ti aspettiamo.</td>
+<td>82</td>
+</tr>
+</tbody>
+</table></div>
+<p>Descrizione 4: variante stagionale (4.5).</p>
+<p>"Sito ufficiale Detox.Guru" va usato solo se l'URL finale è sul
+dominio Detox.Guru; se la pagina di vendita è su un altro dominio,
+sostituirlo con "Il retreat di Detox.Guru" (24).</p>
+<h4 id="43-ritiro-benessere-lombardia--nord-italia">4.3 Ritiro benessere
+Lombardia / Nord Italia</h4>
+<p>Percorso: /retreat/bergamo</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Titolo</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Retreat a Bergamo a febbraio</td>
+<td>28</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ritiro di 3 notti a Bergamo</td>
+<td>27</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Retreat vicino a Milano</td>
+<td>23</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A un'ora da Milano</td>
+<td>18</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Corpo, mente, emozioni</td>
+<td>22</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Il retreat di Raz Degan</td>
+<td>23</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RESET Rifugio d'Inverno</td>
+<td>23</td>
+</tr>
+<tr>
+<td>8</td>
+<td>18-21 febbraio 2027</td>
+<td>19</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Da soli o in due</td>
+<td>16</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Esci dal pilota automatico</td>
+<td>26</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Rimettiti in movimento</td>
+<td>22</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Terza edizione di RESET</td>
+<td>23</td>
+</tr>
+</tbody>
+</table></div>
+<p>Titoli 13–15: variante stagionale (4.5).</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Descrizione</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RESET: 3 notti con Raz Degan per cambiare direzione. Corpo, mente ed
+emozioni.</td>
+<td>78</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dal 18 al 21 febbraio al Radisson Blu Hotel Bergamo, a circa un'ora
+da Milano.</td>
+<td>78</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Torna RESET. Edizione invernale. Dopo le due edizioni in Sardegna
+nel 2026.</td>
+<td>75</td>
+</tr>
+</tbody>
+</table></div>
+<p>Descrizione 4: variante stagionale (4.5).</p>
+<h4 id="44-regalo-esperienza">4.4 Regalo esperienza</h4>
+<h5 id="natale-1224-dic">Natale (12–24 dic)</h5>
+<p>Percorso: /regalo/reset</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Titolo</th>
+<th>Caratteri</th>
+<th>Pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Regala RESET a Natale</td>
+<td>21</td>
+<td>Posizione 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Regala 3 notti con Raz Degan</td>
+<td>28</td>
+<td>Posizione 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Buono regalo subito via email</td>
+<td>29</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Il buono porta il suo nome</td>
+<td>26</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Con una frase di Raz Degan</td>
+<td>26</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Un'esperienza da regalare</td>
+<td>25</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Corpo, mente, emozioni</td>
+<td>22</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>18-21 febbraio 2027</td>
+<td>19</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>A un'ora da Milano</td>
+<td>18</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>RESET Rifugio d'Inverno</td>
+<td>23</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Prezzo di lancio fino al 24/12</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Da regalare o vivere in due</td>
+<td>27</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Respira. Ricalibra. Vai oltre.</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Detox.Guru con Raz Degan</td>
+<td>24</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Terza edizione di RESET</td>
+<td>23</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Descrizione</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Regala RESET: 3 notti con Raz Degan a Bergamo, dal 18 al 21 febbraio
+2027.</td>
+<td>74</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dopo il pagamento ricevi subito via email il buono in PDF, con il
+nome e una frase di Raz.</td>
+<td>90</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Prezzo di lancio fino al 24 dicembre. Un percorso su corpo, mente ed
+emozioni.</td>
+<td>78</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Torna RESET. Edizione invernale. Da vivere da soli o in due, a
+un'ora da Milano.</td>
+<td>80</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="san-valentino-114-feb">San Valentino (1–14 feb)</h5>
+<p>Percorso: /regalo/coppia</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Titolo</th>
+<th>Caratteri</th>
+<th>Pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Regala RESET a San Valentino</td>
+<td>28</td>
+<td>Posizione 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pacchetto coppia per RESET</td>
+<td>26</td>
+<td>Posizione 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>RESET da vivere in due</td>
+<td>22</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Buono regalo subito via email</td>
+<td>29</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Il buono porta il suo nome</td>
+<td>26</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Con una frase di Raz Degan</td>
+<td>26</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>3 notti in due con Raz Degan</td>
+<td>28</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Si parte il 18 febbraio</td>
+<td>23</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>18-21 febbraio 2027</td>
+<td>19</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>A un'ora da Milano</td>
+<td>18</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Corpo, mente, emozioni</td>
+<td>22</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>RESET Rifugio d'Inverno</td>
+<td>23</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Respira. Ricalibra. Vai oltre.</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Detox.Guru con Raz Degan</td>
+<td>24</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Un'esperienza da regalare</td>
+<td>25</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Descrizione</th>
+<th>Caratteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Regala RESET a San Valentino: 3 notti con Raz Degan a Bergamo, dal
+18 al 21 febbraio.</td>
+<td>85</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pacchetto coppia per vivere RESET in due: corpo, mente ed emozioni.
+A un'ora da Milano.</td>
+<td>87</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dopo il pagamento ricevi subito via email il buono in PDF, con il
+nome e una frase di Raz.</td>
+<td>90</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Torna RESET. Edizione invernale. Al Radisson Blu Hotel Bergamo
+ChorusLife.</td>
+<td>74</td>
+</tr>
+</tbody>
+</table></div>
+<p>Condizione per entrambi i gruppi Regalo: l'automazione del buono PDF
+(nome di chi riceve + frase di Raz, inviato subito dopo il pagamento)
+deve funzionare prima dell'accensione. Se non è pronta, togliere "Buono
+regalo subito via email", "Il buono porta il suo nome", "Con una frase
+di Raz Degan" e la descrizione sul PDF: promettere un invio immediato
+che non avviene è un problema di norme e di rimborsi.</p>
+<h4
+id="45-varianti-stagionali-titoli-1315-e-descrizione-4-dei-gruppi-41-42-43">4.5
+Varianti stagionali (titoli 13–15 e descrizione 4 dei gruppi 4.1, 4.2,
+4.3)</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Finestra</th>
+<th>Titolo 13</th>
+<th>Titolo 14</th>
+<th>Titolo 15</th>
+<th>Descrizione 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natale 10–24 dic</td>
+<td>Prezzo di lancio fino al 24/12 (30)</td>
+<td>Regala RESET a Natale (21)</td>
+<td>Buono regalo subito via email (29)</td>
+<td>Prezzo di lancio fino al 24 dicembre. Puoi anche regalarlo: il buono
+arriva via email. (86)</td>
+</tr>
+<tr>
+<td>Gennaio 7–31 gen</td>
+<td>Webinar con Raz il 14 gennaio (29)</td>
+<td>Iscriviti al webinar gratuito (29)</td>
+<td>Riparti con RESET a febbraio (28)</td>
+<td>Giovedì 14 gennaio webinar gratuito online con Raz Degan. Iscriviti
+e scopri RESET. (83)</td>
+</tr>
+<tr>
+<td>San Valentino 1–14 feb</td>
+<td>Pacchetto coppia per RESET (26)</td>
+<td>Regala RESET a San Valentino (28)</td>
+<td>Da vivere in due a febbraio (27)</td>
+<td>Pacchetto coppia per vivere RESET in due. O regalalo: il buono
+arriva subito via email. (87)</td>
+</tr>
+<tr>
+<td>Chiusura 15–17 feb</td>
+<td>Ultimi giorni per iscriversi (28)</td>
+<td>Si parte giovedì 18 febbraio (28)</td>
+<td>Ancora [N] camere libere (24 con N a una cifra)</td>
+<td>Ultimi giorni per iscriversi a RESET. Si parte giovedì 18 febbraio a
+Bergamo. (77)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note:</p>
+<ul>
+<li>Gennaio, titoli webinar: in un RSA tutti i titoli portano allo
+stesso URL. Due opzioni (decisione aperta): (a) URL finale [URL WEBINAR]
+per un RSA dedicato "webinar" nel gruppo Brand, mentre Ritiro mantiene
+la pagina di vendita con titoli gennaio senza webinar; (b) pagina di
+vendita con un blocco ben visibile "Iscriviti al webinar". Il piano
+consiglia (a) per Brand e per Ritiro fino al 14 gennaio; dal 15 gennaio
+i titoli webinar si sostituiscono con "Rivedi il webinar di Raz" (24) se
+la replica è online, altrimenti con titoli evergreen.</li>
+<li>Gennaio, sostituti senza webinar per Ritiro (se si sceglie (a)):
+"Riparti con RESET a febbraio" (28), "Anche a rate" (12, solo se
+confermato), "Il retreat di inizio anno" (25).</li>
+<li>Chiusura: "Ancora [N] camere libere" si usa solo con il numero
+reale, aggiornato a mano ogni mattina; se N è grande (es. più di 20) non
+usarlo. Se si vende l'opzione senza camera o lo streaming, aggiungere
+"Anche senza camera" (18) e "Sessioni anche in streaming" (27) solo dopo
+la conferma di modalità e [PREZZO STREAMING].</li>
+</ul>
+<h4 id="46-rsa-base-per-la-pausa-feste-25-dic--6-gen-gruppi-brand">4.6
+RSA "base" per la pausa feste (25 dic – 6 gen), gruppi Brand</h4>
+<p>Gli stessi 12 titoli fissi più tre titoli senza date di offerta:
+"Edizione invernale 2027" (23), "Ti aspettiamo a Bergamo" (23),
+"Ripartire con RESET" (19); descrizione 4: "Torna RESET. Edizione
+invernale. Dal 18 al 21 febbraio 2027 al Radisson Blu Bergamo."
+(84).</p>
+<hr />
+<h3 id="5-asset">5. Asset</h3>
+<h4 id="51-sitelink-4-attivi-per-finestra-testo--25-descrizioni--35">5.1
+Sitelink (4 attivi per finestra; testo ≤ 25, descrizioni ≤ 35)</h4>
+<p>Ogni sitelink deve portare a un URL o un'ancora diversa e realmente
+esistente sulla pagina.</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Sitelink</th>
+<th>Car.</th>
+<th>Descrizione 1</th>
+<th>Car.</th>
+<th>Descrizione 2</th>
+<th>Car.</th>
+<th>URL</th>
+<th>Finestre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Come funziona RESET</td>
+<td>19</td>
+<td>Corpo, mente ed emozioni</td>
+<td>24</td>
+<td>3 notti con Raz Degan a Bergamo</td>
+<td>31</td>
+<td>[URL PAGINA DI VENDITA]#percorso</td>
+<td>Sempre</td>
+</tr>
+<tr>
+<td>Pacchetto coppia</td>
+<td>16</td>
+<td>Da vivere in due</td>
+<td>16</td>
+<td>18-21 febbraio 2027, Bergamo</td>
+<td>28</td>
+<td>[URL PAGINA DI VENDITA]#coppia</td>
+<td>Sempre</td>
+</tr>
+<tr>
+<td>Le voci dei partecipanti</td>
+<td>24</td>
+<td>Dalle prime due edizioni</td>
+<td>24</td>
+<td>Veridia, Sardegna, 2026</td>
+<td>23</td>
+<td>[URL PAGINA DI VENDITA]#voci</td>
+<td>Sempre (solo testimonianze senza digiuno)</td>
+</tr>
+<tr>
+<td>Regala RESET</td>
+<td>12</td>
+<td>Buono regalo in PDF via email</td>
+<td>29</td>
+<td>Con il nome e una frase di Raz</td>
+<td>30</td>
+<td>[URL PAGINA DI VENDITA]#regalo</td>
+<td>Natale e San Valentino</td>
+</tr>
+<tr>
+<td>Webinar del 14 gennaio</td>
+<td>22</td>
+<td>Gratuito e online, con Raz</td>
+<td>26</td>
+<td>45 minuti più domande</td>
+<td>21</td>
+<td>[URL WEBINAR]</td>
+<td>7–14 gennaio, al posto di "Regala RESET"</td>
+</tr>
+<tr>
+<td>Ultimi giorni</td>
+<td>13</td>
+<td>Si parte giovedì 18 febbraio</td>
+<td>28</td>
+<td>A un'ora da Milano</td>
+<td>18</td>
+<td>[URL PAGINA DI VENDITA]#iscrizione</td>
+<td>15–17 febbraio, al posto di "Regala RESET"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fuori dalle finestre Natale/San Valentino/webinar/chiusura (pausa
+feste e 15–31 gennaio) il quarto sitelink è "Webinar del 14 gennaio"
+solo se c'è la replica, altrimenti si resta con 3 sitelink più
+"Pacchetto coppia".</p>
+<h4 id="52-callout--25">5.2 Callout (≤ 25)</h4>
+<p>Sei attivi a livello di account:</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Callout</th>
+<th>Car.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 notti con Raz Degan</td>
+<td>21</td>
+</tr>
+<tr>
+<td>18-21 febbraio 2027</td>
+<td>19</td>
+</tr>
+<tr>
+<td>A un'ora da Milano</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Da soli o in due</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Terza edizione</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Pagamento con Stripe</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Callout per finestra (sostituiscono "Pagamento con Stripe" o si
+aggiungono a livello di campagna):</p>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Callout</th>
+<th>Car.</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prezzo di lancio al 24/12</td>
+<td>25</td>
+<td>12–24 dic</td>
+</tr>
+<tr>
+<td>Buono regalo via email</td>
+<td>22</td>
+<td>Natale e San Valentino, solo con automazione PDF attiva</td>
+</tr>
+<tr>
+<td>Webinar gratuito il 14/1</td>
+<td>24</td>
+<td>7–14 gen</td>
+</tr>
+<tr>
+<td>Pacchetto coppia</td>
+<td>16</td>
+<td>1–14 feb</td>
+</tr>
+<tr>
+<td>Anche a rate</td>
+<td>12</td>
+<td>Solo dopo conferma del pagamento a rate</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="53-snippet-strutturato">5.3 Snippet strutturato</h4>
+<p>Intestazione: <strong>Tipi</strong> Valori: Singola (7) · Coppia (6)
+· Buono regalo (12) Dal 15 febbraio, se confermato: aggiungere "Senza
+camera" (12).</p>
+<p>Seconda opzione, se Google lo approva come intestazione più chiara:
+<strong>Servizi</strong> con valori "Sessioni con Raz", "Meditazione",
+"Percorso di gruppo" — da usare solo quando il programma è confermato
+(ora è provvisorio).</p>
+<h4 id="54-altri-asset">5.4 Altri asset</h4>
+<ul>
+<li>Asset prezzo: solo quando i prezzi sono confermati (Singola [PREZZO
+SINGOLA], Coppia [PREZZO COPPIA] a persona).</li>
+<li>Asset immagine: foto reali di Raz e delle edizioni di Veridia (dalle
+cartelle del progetto), nessuna immagine generata o di repertorio.</li>
+<li>Nome e logo dell'attività: Detox.Guru (richiede verifica
+dell'inserzionista nell'account).</li>
+</ul>
+<hr />
+<h3 id="6-controlli-settimanali-e-soglie">6. Controlli settimanali e
+soglie</h3>
+<p>Ogni lunedì (e il 13, 15 e 27 dicembre, a ridosso delle accensioni e
+dei cambi di finestra):</p>
+<h4 id="controlli">Controlli</h4>
+<ol type="1">
+<li><strong>Conversioni</strong>: lo stato del tag è "attivo"; il numero
+di acquisti in Google Ads corrisponde (con il ritardo di attribuzione)
+agli acquisti Stripe con UTM google. Se differenza &gt; 30%, fermarsi e
+sistemare il tracciamento prima di toccare offerte o budget.</li>
+<li><strong>Report termini di ricerca</strong> di tutti i gruppi:
+aggiungere come negative i termini fuori tema (gossip, lavoro, salute,
+cofanetti). Annotare termini buoni da aggiungere come keyword
+esatte.</li>
+<li><strong>Stato annunci e asset</strong>: disapprovazioni (salute,
+maiuscole, destinazione). Una disapprovazione su norme salute si sistema
+subito riscrivendo il testo, non con un ricorso.</li>
+<li><strong>Quota impressioni</strong> Brand (parte superiore della
+pagina) e "persa per budget" / "persa per ranking".</li>
+<li><strong>Asta</strong>: Informazioni asta sul gruppo Brand Raz Degan
+(qualcun altro fa pubblicità sul suo nome?).</li>
+<li><strong>Finestra corretta</strong>: le varianti scadute sono in
+pausa (soprattutto il 25 dicembre e il 15 febbraio).</li>
+<li><strong>Costo per acquisto e per iscrizione webinar</strong> per
+campagna.</li>
+</ol>
+<h4 id="soglie-ipotesi-da-tarare-dopo-2-settimane">Soglie (ipotesi, da
+tarare dopo 2 settimane)</h4>
+<div class='scroll'><table>
+<thead>
+<tr>
+<th>Situazione</th>
+<th>Soglia</th>
+<th>Azione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brand: quota impressioni parte superiore &lt; 70% persa per
+budget</td>
+<td>Una settimana</td>
+<td>Alzare budget Brand del 30%, togliendolo a Regalo o Ritiro.</td>
+</tr>
+<tr>
+<td>Brand: quota impressioni &lt; 70% persa per ranking</td>
+<td>Una settimana</td>
+<td>Alzare CPC max di €0,20; controllare punteggio di qualità e
+pertinenza della pagina.</td>
+</tr>
+<tr>
+<td>[raz degan] esatta: CTR &lt; 3% dopo 300 impressioni</td>
+<td></td>
+<td>Mettere in pausa la sola [raz degan]; restano le combinazioni ("raz
+degan retreat" ecc.).</td>
+</tr>
+<tr>
+<td>Brand: CTR complessivo &lt; 8%</td>
+<td>Dopo 500 impressioni</td>
+<td>Rivedere titoli e termini di ricerca: probabile traffico di
+curiosità.</td>
+</tr>
+<tr>
+<td>Keyword (qualsiasi campagna)</td>
+<td>Spesa ≥ €60 e 0 acquisti e 0 inizi checkout</td>
+<td>Pausa della keyword.</td>
+</tr>
+<tr>
+<td>Ritiro: campagna</td>
+<td>Spesa ≥ €200 e 0 acquisti (e, a gennaio, costo per iscrizione
+webinar &gt; €15)</td>
+<td>Dimezzare il budget e spostare la metà su Brand; se dopo altri €100
+ancora 0 acquisti, pausa fino alla finestra successiva.</td>
+</tr>
+<tr>
+<td>Ritiro: CTR &lt; 2%</td>
+<td>Dopo 500 impressioni</td>
+<td>Rivedere keyword: tenere solo quelle con CTR ≥ 3%.</td>
+</tr>
+<tr>
+<td>Regalo (ogni finestra)</td>
+<td>Dopo 5 giorni: CTR &lt; 2% oppure spesa ≥ €120 e 0 acquisti</td>
+<td>Pausa del gruppo; budget su Brand (Natale) o Brand + Ritiro (San
+Valentino).</td>
+</tr>
+<tr>
+<td>Costo per acquisto di una campagna</td>
+<td>&gt; €250 su almeno 3 acquisti</td>
+<td>Ridurre CPC max del 20% e restringere le keyword a frase che
+spendono di più.</td>
+</tr>
+<tr>
+<td>Costo per acquisto di una campagna</td>
+<td>&lt; €120 su almeno 3 acquisti, con quota persa per budget &gt;
+20%</td>
+<td>Aumentare budget del 30% (entro il tetto totale Search).</td>
+</tr>
+<tr>
+<td>Costo per iscrizione webinar (gennaio)</td>
+<td>&gt; €15</td>
+<td>Togliere i titoli webinar dal gruppo Ritiro; tenerli solo sul
+Brand.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tetto: la Search non supera la quota decisa (ipotesi €1.800) senza
+una decisione esplicita del cliente. Spostamenti di budget dentro la
+Search sì; aumenti del totale no.</p>
+<hr />
+<h3 id="7-segnaposto-e-decisioni-aperte">7. Segnaposto e decisioni
+aperte</h3>
+<h4 id="segnaposto-da-riempire">Segnaposto da riempire</h4>
+<ul>
+<li>[ACCOUNT GOOGLE ADS]: quale account (Detox.Guru, Fattore Italia o
+nuovo), chi paga, chi ha accesso amministratore, verifica
+inserzionista.</li>
+<li>[URL PAGINA DI VENDITA] e ancore #percorso, #coppia, #voci, #regalo,
+#iscrizione.</li>
+<li>[URL WEBINAR] e pagina di ringraziamento dell'iscrizione.</li>
+<li>URL della pagina di ringraziamento dopo Stripe.</li>
+<li>[PREZZO SINGOLA], [PREZZO COPPIA] (oggi discussi €1.100 e €830 a
+persona, non definitivi), sconto del prezzo di lancio.</li>
+<li>[PREZZO STREAMING] e modalità dello streaming; prezzo senza camera
+(circa €600, non definitivo).</li>
+<li>[N CAMERE]: camere libere reali, aggiornate a mano dal 15
+febbraio.</li>
+<li>[VALORE ISCRIZIONE]: valore convenzionale della conversione
+webinar.</li>
+<li>[ORA] del webinar (serve per la landing, non per gli annunci).</li>
+</ul>
+<h4 id="decisioni-aperte">Decisioni aperte</h4>
+<ol type="1">
+<li><strong>Budget totale ads e quota Search</strong>: proposta €1.800
+(circa 15% di €12.000), con budget giornalieri della sezione 2. Da
+approvare.</li>
+<li><strong>Costo per acquisto accettabile</strong>: ipotesi €150–200;
+serve il margine reale per fissarlo.</li>
+<li><strong>Account e titolarità</strong>: in quale account girano le
+campagne e chi è l'inserzionista verificato (influenza nome attività e
+uso del nome di Raz).</li>
+<li><strong>Prezzi definitivi, pagamento a rate e sconto di
+lancio</strong>: finché non sono confermati, niente prezzi, niente
+"Anche a rate", e "Prezzo di lancio" solo se la pagina mostra davvero un
+prezzo di lancio fino al 24 dicembre.</li>
+<li><strong>Automazione buono regalo PDF</strong>: deve funzionare prima
+del 12 dicembre, altrimenti i testi sul buono "subito via email" escono
+dagli annunci (e la campagna Regalo perde gran parte del senso).</li>
+<li><strong>Valore della conversione con pagamento a rate</strong>:
+totale del pacchetto (consigliato) o prima rata.</li>
+<li><strong>Conversione webinar a gennaio</strong>: resta secondaria
+(brief) o diventa obiettivo di campagna per Ritiro se gli acquisti sono
+pochi (opzione 1).</li>
+<li><strong>Gennaio, URL dei titoli webinar</strong>: RSA dedicato con
+URL webinar (consigliato) o blocco webinar sulla pagina di vendita; cosa
+mostrare dopo il 14 gennaio (replica disponibile? per quanto
+tempo?).</li>
+<li><strong>Accesso anticipato 10–11 dicembre</strong>: la pagina è
+vendibile al pubblico o richiede il codice? Decide se il Brand parte il
+10 o il 12.</li>
+<li><strong>Finestra 15–17 febbraio</strong>: si apre solo se restano
+posti; servono numero camere, opzione senza camera e streaming
+confermati.</li>
+<li><strong>Canton Ticino</strong> nella campagna Brand: sì o no.</li>
+<li><strong>Keyword "digiuno"</strong>: restano negative finché il
+digiuno non è confermato e approvato dal lato medico.</li>
+<li><strong>Uso di "RESET" in maiuscolo</strong> se Google lo
+contesta.</li>
+<li><strong>CPC massimi</strong>: ipotesi non verificate; da controllare
+con il Keyword Planner dell'account prima dell'avvio.</li>
+</ol>
+</div></details>
+</div></section>
+
+<section id="manca"><div class="wrap"><h2>Cosa manca prima del 10 dicembre</h2><p class="sub">Senza questi passaggi il lancio non parte o non si misura.</p>
+<div class='scroll'><table class='stack todo'><thead><tr><th>Chi</th><th>Cosa</th><th>Quando</th></tr></thead><tbody><tr><td>Raz</td><td>Autorizzare le partnership ads dal suo Instagram</td><td class='nw'>entro 9 dic</td></tr><tr><td>Raz</td><td>Riprese 1: N1–N5 e Reel di annuncio</td><td class='nw'>entro 9 dic</td></tr><tr><td>Raz</td><td>Riprese 2: A1–A6 e V1–V5</td><td class='nw'>entro 3 gen</td></tr><tr><td>Raz</td><td>Testo e frase del buono regalo, la sua storia per A2; decidere se fare il webinar (se sì: data, ora, bonus 48 ore)</td><td class='nw'></td></tr><tr><td>Raz</td><td>Confermare se a Bergamo c&#x27;è il digiuno (oggi non si nomina)</td><td class='nw'></td></tr><tr><td>Fattore Italia</td><td>Budget ads e account pubblicitario (Meta e Google)</td><td class='nw'>entro 9 dic</td></tr><tr><td>Fattore Italia</td><td>Prezzi definitivi (coppia €830, singola €1.100 non confermati), sconto di lancio, rate</td><td class='nw'>entro 9 dic</td></tr><tr><td>Fattore Italia</td><td>Codici promo delle tre finestre, [CODICE] per il 10–11 dic, [VANTAGGIO DI GENNAIO]</td><td class='nw'></td></tr><tr><td>Tecnico</td><td>Link di pagamento Stripe e pagina di ringraziamento sul proprio dominio</td><td class='nw'>entro 8 dic</td></tr><tr><td>Tecnico</td><td>Pixel Meta + Conversions API, tag Google con Consent Mode v2</td><td class='nw'>entro 8 dic</td></tr><tr><td>Tecnico</td><td>Invio automatico del buono PDF subito dopo il pagamento</td><td class='nw'>entro 10 dic</td></tr><tr><td>Consensi</td><td>Persone riconoscibili nelle foto, testimonianze video, coppia da intervistare</td><td class='nw'>prima della pubblicazione</td></tr></tbody></table></div>
+</div></section>
+
+<footer><div class="wrap">RESET · Rifugio d'Inverno · Detox.Guru con Fattore Italia · pagina aggiornata al 3 dicembre 2026. Foto reali dell'evento RESET a Veridia e di Raz Degan; nessuna immagine generata.</div></footer>
+<script>{
+const rails=document.querySelectorAll('.rail');
+rails.forEach(r=>{
+ const n=document.createElement('div');n.className='railnav';
+ const p=document.createElement('button');p.type='button';p.textContent='Precedente';
+ const x=document.createElement('button');x.type='button';x.textContent='Successiva';
+ const step=d=>r.scrollBy({left:d*Math.max(240,r.clientWidth*.8),behavior:'smooth'});
+ p.addEventListener('click',()=>step(-1));x.addEventListener('click',()=>step(1));
+ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+ n.append(p,x);r.after(n);
+});
+}</script>
+</body></html>

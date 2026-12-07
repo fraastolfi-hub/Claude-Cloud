@@ -92,7 +92,30 @@ Vedi [TONO.md](TONO.md), e prima di tutto gli aggiornamenti del 7 e 9 ottobre 20
 4. I form non inviano ancora dati: vanno collegati al CRM o al servizio di email marketing.
 
 ## Registro di marcia dell'area clienti Moko
-- Pagina cifrata `/clienti/moko/registro/` (generata da `moko/sito/genera.py`): le voci del piano mese per mese, con stato «Da fare / Fatto / Non serve».
+- Dal 4-12-2026 (B2) la lista sta nella Panoramica cifrata, sezione «Il mese» (`/clienti/moko/#questo-mese`; `/registro/` e `#checklist` rimandano lì). Tre elenchi, Da fare, Fatto e Non si fa, un mese alla volta con le frecce; nel mese in corso Da fare mostra in cima anche le voci dei mesi passati rimaste aperte. Logica in `assets/moko-area.js` (`registro()`), markup in genera.py (`questo_mese_html()`).
+- Stati salvati invariati: `''`, `fatto`, `saltato` (in pagina «Non si fa»). Gli id delle voci sono posizionali (`m{mese}-o{n}`, `-p`, `-d`, `-c`), quindi cambiare l'ordine delle voci nel generatore sposta gli stati già segnati.
+- La stessa lista è nell'app per telefono «Moko 2027» (vedi sotto), che salva sullo stesso store.
 - Stato condiviso in Netlify Blobs (store `moko-registro`) tramite `netlify/functions/moko-registro.mjs` (`/api/moko-registro`). Accesso solo con l'intestazione `x-registro`, ricavata nel browser dalla chiave della password; nel repository c'è solo l'impronta (`netlify/lib/moko-registro-token.mjs`, riscritta da genera.py). Nessun testo del cliente nel repository: le voci arrivano dalla pagina cifrata.
 - `netlify/functions/moko-registro-mensile.mjs`: il primo del mese alle 7 UTC manda il promemoria via Brevo (voci del mese e voci passate non chiuse). Gira solo sul deploy di produzione.
 - Variabili: `MOKO_REGISTRO_TO` (destinataria), `MOKO_REGISTRO_CC` (copie, separate da virgola), più `BREVO_API_KEY` e `BREVO_SENDER_EMAIL` già usate dai moduli. Senza `MOKO_REGISTRO_TO` non parte niente.
+
+## «Da decidere» dell'area clienti Moko (/clienti/moko/decidere/)
+
+- Una lista corta (al massimo 25 righe) di idee da approvare e fatti da chiedere, scritta da genera.py nella pagina cifrata. Per le idee Sì, No o Cambia (con una nota); per i fatti una risposta scritta.
+- Le risposte stanno in Netlify Blobs (store `moko-decisioni`, chiave `stato`, con le ultime 300 modifiche in `storia`) tramite `netlify/functions/moko-decisioni.mjs` (`/api/moko-decisioni`). Stesso accesso del registro (`x-registro`). Nel repository solo id delle righe e codice: i testi restano nella pagina cifrata.
+- Le risposte non cambiano da sole lo stato delle approvazioni nel generatore: chi cura l'area le riporta a mano e rigenera.
+
+## Raccolta idee dell'area clienti Moko (prima «swipe file»)
+- Pagina cifrata `/clienti/moko/raccolta/` (il vecchio `/swipe/` rimanda lì; menu Idee, generata da `moko/sito/genera.py`, script `assets/moko-swipe.js`): si salva un link, un appunto o uno screenshot; Claude propone fino a tre idee, ognuna «da verificare» finché qualcuno non la tiene o la scarta.
+- `netlify/functions/moko-swipe.mjs` (`/api/moko-swipe`): schede, stato delle idee, note, screenshot. `netlify/functions/moko-swipe-background.mjs`: legge il link e chiede le idee a Claude (`claude-opus-5-5`), fino a 15 minuti. Codice comune in `netlify/lib/moko-swipe.mjs` e `moko-swipe-idee.mjs`.
+- Store Netlify Blobs `moko-swipe`: `voci/<id>` (scheda e decisioni), `risultati/<id>` (quello che scrive Claude), `img/<id>` (screenshot), `conta/<giorno>` (tetto di 40 schede al giorno).
+- Accesso con lo stesso token del registro (`x-registro`). Il contesto del brand viaggia nella pagina cifrata e arriva alla funzione a ogni richiesta: nel repository non c'è testo del cliente.
+- Lettura dei link: pagine web e YouTube (oEmbed). Instagram e TikTok con Apify, se c'è la variabile `APIFY_TOKEN`: attori `apify/instagram-scraper` (didascalia, copertina, numeri) e `clockworks/tiktok-scraper` (didascalia, copertina, numeri, sottotitoli di TikTok quando ci sono; niente trascrizione a pagamento), una corsa sincrona per scheda con tetto di 0,05 $. Costo indicativo: Instagram circa 0,0023 $ a post, TikTok circa 0,003 $ + 0,001 $ di avvio. Il video non si vede. Senza la variabile, o se Apify sbaglia (credito finito, chiave non valida, post privato), il link resta non letto e servono appunto o screenshot; gli altri social non si leggono mai.
+- Salvare per dopo: con «Salva per dopo», o con un link social senza appunto né screenshot, la scheda nasce con `tentativo: 0` (stato «salvata», filtro «Da guardare»): niente Claude e niente posto nel tetto del giorno. Le idee partono con l'azione `riprova`, che accetta anche appunto e screenshot aggiunti sulla scheda; per un link social ne serve almeno uno.
+- Variabili: `ANTHROPIC_API_KEY`, già usata da Tagliando e Idee; `APIFY_TOKEN` (facoltativa) per leggere Instagram e TikTok. La lista delle schede dice alla pagina quali social si leggono (`leggibili`).
+
+## App per telefono «Moko 2027» dell'area clienti Moko (/clienti/moko/idee/)
+- Pagina cifrata installabile sul telefono (prima «app delle idee»), script `assets/moko-idee.js` e `moko-idee.css`, generata da genera.py (`idee_shell()`, dati in `idee_payload()`). È il punto d'ingresso per chi segue il piano dall'hotel.
+- Quattro schede: Il mese (la lista Da fare, Fatto, Non si fa, uguale alla Panoramica, su `/api/moko-registro`), Social (le idee per i post, come prima), Raccolta (apre la pagina `/clienti/moko/raccolta/` senza chiedere di nuovo la password, con la pillola «Torna all'app») e Decidere (la lista di `/api/moko-decisioni`).
+- La chiave resta in `sessionStorage` (`mk-moko-key`), la stessa dell'area: le pagine dell'area aperte dall'app non chiedono la password. `mk-da-app` mostra la pillola di ritorno.
+- Il nome di chi segna dal telefono arriva dai dati cifrati (`chi` nel payload), non dal file pubblico. In locale, senza funzioni, l'app va in modalità prova e salva in `localStorage` (`mk-idee-prova`, `-rg`, `-dd`).
