@@ -20,6 +20,9 @@
 .rc-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:start}
 .rc-hero h1{margin:16px 0 18px;font-size:clamp(38px,5vw,66px);max-width:14ch}
 .rc-sub{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink-2);max-width:44ch}
+.rc-partner{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:14px;color:var(--muted)}
+.rc-partner img{display:block;height:46px;width:auto}
+@media (max-width:860px){.rc-partner img{height:38px}}
 .rc-ev{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;color:var(--ink-2)}
 .rc-ev a{color:var(--ink);font-weight:700}
 .rc-ev i{width:9px;height:9px;border-radius:50%;background:#14a3a0}
@@ -91,6 +94,7 @@
 <section class="hero">
   <div class="wrap rc-hero">
     <div>
+      <p class="rc-partner"><span>In collaborazione con</span><img src="/assets/riccione/visit-riccione.webp" width="389" height="180" alt="Visit Riccione"></p>
       <span class="eyebrow"><span class="dot"></span>Indagine Hotel Positioning · Riccione</span>
       <h1>Quali hotel consiglia <span class="hl in">l'AI</span> a Riccione?</h1>
       <p class="rc-sub">Abbiamo fatto a ChatGPT, Gemini, Google, Perplexity e Claude 147 domande che gli ospiti fanno su Riccione, più volte ciascuna. 2.059 risposte, 248 hotel nominati. Ecco chi compare, chi no, e perché.</p>
@@ -190,7 +194,7 @@
   bar.hidden = false;
   var pastHero = false, formIn = false;
   function upd(){ bar.classList.toggle('on', pastHero && !formIn); }
-  new IntersectionObserver(function(es){ pastHero = !es[0].isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(function(es){ pastHero = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; upd(); }).observe(hero);
   new IntersectionObserver(function(es){ formIn = es[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -20% 0px' }).observe(form);
 })();
 </script>
