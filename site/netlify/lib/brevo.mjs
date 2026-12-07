@@ -23,6 +23,8 @@ export const FORMS = {
   'idee': { label: 'Idee per il tuo hotel', list: 'BREVO_LIST_IDEE', optIn: 'BREVO_LIST_IDEE_SEQUENZA', optInField: 'consenso_email' },
   // il primo capitolo del libro gratis (landing /capitolo/, campagna Meta con obiettivo Lead): stessa logica della guida
   'capitolo': { label: 'Il primo capitolo (landing /capitolo/)', list: 'BREVO_LIST_CAPITOLO', optIn: 'BREVO_LIST_CAPITOLO_SEQUENZA', optInField: 'consenso_email' },
+  // indagine «Quali hotel consiglia l'AI a Riccione?» (pagina /riccione-2027/, evento Riccione 2027): una lista sola
+  'riccione': { label: 'Indagine AI Riccione (/riccione-2027/)', list: 'BREVO_LIST_RICCIONE' },
 };
 
 // etichette leggibili per l'email di notifica
@@ -302,6 +304,31 @@ export function guidaMail(d) {
     tags: ['guida-email-1'],
     textContent: [...txt(v.prima), `Apri la guida → ${pdf}`, ...txt(v.dopo), `P.S. ${v.ps}`].join('\n\n'),
     htmlContent: `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(v.pre)}</div><div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${v.prima.map(para).join('')}<p style="margin:6px 0 22px"><a href="${pdf}" style="display:inline-block;background:#ffd22e;color:#0a0a0a;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;border:2px solid #0a0a0a">Apri la guida →</a></p>${v.dopo.map(para).join('')}<p style="margin:0 0 14px"><strong>P.S.</strong> ${esc(v.ps)}</p></div>`,
+  };
+}
+
+// Mail dell'indagine AI su Riccione: il link al PDF, subito.
+export function riccioneMail(d) {
+  const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
+  const pdf = 'https://hotelpositioning.com/assets/riccione/indagine-ai-riccione.pdf';
+  const capitolo = 'https://hotelpositioning.com/capitolo/?da=riccione-email';
+  const prima = [`Ciao${nome ? ' ' + nome : ''},\necco l'indagine: quali hotel consiglia l'AI a Riccione.`];
+  const dopo = [
+    'Sono 16 pagine. Se hai poco tempo, parti da pagina 2 (il riassunto) e dalle pagine 5 e 6: i 21 bisogni degli ospiti e i tre hotel che le AI nominano di più per ognuno.',
+    'Poi cerca il tuo hotel nell\'appendice, alle pagine 14 e 15: ci sono tutti i 248 hotel nominati, con il numero di risposte in cui compaiono.',
+    'Se non ci sei, o ci sei poco, la pagina 13 ti dice da dove partire.',
+    'Francesco',
+  ];
+  const ps = `Il metodo dietro l'indagine è nel mio libro, Hotel Positioning. Il primo capitolo lo scarichi gratis qui: ${capitolo}`;
+  const para = (x) => `<p style="margin:0 0 14px">${esc(x).replace(/\n/g, '<br>')}</p>`;
+  return {
+    sender: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
+    to: [{ email: d.email, ...(nome ? { name: nome } : {}) }],
+    replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
+    subject: 'Quali hotel consiglia l\'AI a Riccione: l\'indagine',
+    tags: ['riccione-email-1'],
+    textContent: [...prima, `Scarica l'indagine (PDF) → ${pdf}`, ...dopo, `P.S. ${ps}`].join('\n\n'),
+    htmlContent: `<div style="display:none;max-height:0;overflow:hidden;opacity:0">2.059 risposte, 248 hotel: il tuo dov'è?</div><div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${prima.map(para).join('')}<p style="margin:6px 0 22px"><a href="${pdf}" style="display:inline-block;background:#ffd22e;color:#0a0a0a;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;border:2px solid #0a0a0a">Scarica l'indagine (PDF) →</a></p>${dopo.map(para).join('')}<p style="margin:0 0 14px"><strong>P.S.</strong> Il metodo dietro l'indagine è nel mio libro, Hotel Positioning. <a href="${capitolo}" style="color:#0a0a0a">Il primo capitolo lo scarichi gratis qui</a>.</p></div>`,
   };
 }
 

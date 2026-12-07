@@ -49,6 +49,8 @@ REDIRECTS = {
     "/cassetta": "/cassetta/",
     "/guida": "/guida/",
     "/capitolo": "/capitolo/",
+    "/riccione-2027": "/riccione-2027/",
+    "/riccione": "/riccione-2027/",
     "/guida-hotel-romagna": "/guida-hotel-romagna/",
     "/guida/formula": "/guida/",
     "/guida/formula/": "/guida/",
