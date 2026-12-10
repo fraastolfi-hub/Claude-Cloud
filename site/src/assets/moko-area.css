@@ -2240,11 +2240,21 @@ a.pi-ap-go{display:inline-flex;align-items:center;text-decoration:none}
 /* ---------- Visuali del Piano (9-12-2026) ----------
    Tre disegni dai dati del piano e un flusso. Linee e tinte d'inchiostro; pesca solo per il mese in corso (.ms-now,
    messo da area.js); i colori dei tipi di contenuto sono quelli della legenda della timeline. Niente ombre né sfumature. */
-/* il metodo in sei passi: una fila di nodi con le frecce, che va a capo sul telefono */
-.mt-flow{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0}
-.mt-flow li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(48,22,18,.32);font-size:15px;font-weight:650;white-space:nowrap}
-.mt-flow li span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800}
-.mt-flow li+li::before{content:"";display:inline-block;width:18px;height:2px;background:var(--ink);margin:0 10px 0 -2px;flex:none;clip-path:polygon(0 40%,70% 40%,70% 0,100% 50%,70% 100%,70% 60%,0 60%);height:10px}
+/* il metodo in sei passi (10-12-2026 sera): sei nodi su una linea, etichetta sotto, ogni nodo porta al suo passo.
+   Sul telefono due file da tre; la linea si ferma al primo e all'ultimo nodo di ogni fila. */
+.mt-flow{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.mt-flow li{position:relative;min-width:0}
+.mt-flow li::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--ink)}
+.mt-flow li:first-child::before{left:50%}
+.mt-flow li:last-child::before{right:50%}
+.mt-flow a{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;padding:0 4px 6px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:650;line-height:1.2;text-align:center;border-radius:8px}
+.mt-flow a span{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:800;box-shadow:0 0 0 4px var(--bg);transition:background-color 150ms cubic-bezier(.25,.46,.45,.94)}
+.mt-flow a:hover span,.mt-flow a:focus-visible span{background:var(--cta-t)}
+.mt-flow a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ol.mt li{scroll-margin-top:120px}
+ol.mt li:target{animation:mk-flash 1.6s cubic-bezier(.25,.46,.45,.94)}
+@media(max-width:560px){.mt-flow{grid-template-columns:repeat(3,1fr);row-gap:16px}.mt-flow li:nth-child(3)::before{right:50%}.mt-flow li:nth-child(4)::before{left:50%}.mt-flow a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.mt-flow a span{transition:none}ol.mt li:target{animation:none;box-shadow:0 0 0 3px var(--hl)}}
 /* la riga dei mesi e la striscia a 26 mezzi mesi */
 .ms-h{display:grid;grid-template-columns:repeat(26,1fr);font-size:12px;font-weight:700;color:var(--ink-2);line-height:1}
 .ms-h span{padding:0 0 6px 4px;border-left:1px solid var(--lu-rule);white-space:nowrap;overflow:hidden}
@@ -2296,7 +2306,6 @@ a.pi-ap-go{display:inline-flex;align-items:center;text-decoration:none}
   .st-b{padding:0 6px;font-size:12px;min-height:36px}
   .st-b.st-4 span{display:none}.st-key{display:block}
   .us{gap:3px}.us-col{padding:4px 1px 2px}.us-n{font-size:14px}.us-m{font-size:10px}
-  .mt-flow li{font-size:14px;padding:4px 12px 4px 6px;min-height:36px}
 }
 @media(prefers-reduced-motion:reduce){.st-b{transition:none}}
 
@@ -2627,3 +2636,45 @@ a.df-a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radi
   .df-tp+.df-tp::before{display:none}
   .df-tp .df-r{flex-wrap:wrap}
 }
+
+/* 10-12-2026, pomeriggio: le sezioni stanno aperte, «Apri» solo sugli approfondimenti (data-chiuso).
+   Nel radar le segnalazioni da prendere sono in vista; da guardare e da lasciare stanno sotto un apri-chiudi per tipo. */
+.rd-altri{margin-top:14px}
+.rd-altri>summary.acx-tg{display:inline-flex;list-style:none;margin:0;cursor:pointer}
+.rd-altri>summary::-webkit-details-marker{display:none}
+.rd-altri[open]>summary .tg-v{display:none}
+.rd-altri>.rd-oss{margin-top:18px}
+
+/* Le landing nell'area (10-12-2026, sera): il concetto, il razionale, i richiami concreti e il link alla pagina vera, lampone perché apre */
+.ld-golink{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:14px 0 26px}
+.ld-golink span{font-size:14px;color:var(--grey);max-width:52ch;line-height:1.45}
+.ld-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--cta-t);color:var(--paper);font-weight:700;font-size:15px;text-decoration:none;transition:background-color .14s}
+.ld-go:hover{background:#A52B3E}
+.ld-go .ic-go{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ld-h4{font-size:13px;font-weight:700;color:var(--grey);margin:14px 0 4px}
+.ld-h4:first-child{margin-top:0}
+
+/* ===================================================================================================
+   Il kit grafico ufficiale (10-12-2026, sera). L'area resta in Archivo, con il logo e i colori; le anteprime dei materiali
+   (annunci, storie, email) usano i caratteri veri dell'hotel: Franie per i titoli (cifrato, arriva dopo la password, area.js)
+   e Work Sans per il testo (libero, in chiaro). Il blu del kit solo in «Chi sei?», dove c'è la Tribe, con il secondo volto del kit.
+   =================================================================================================== */
+@font-face{font-family:"Work Sans";src:url("/assets/fonts/worksans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Work Sans";src:url("/assets/fonts/worksans-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Work Sans";src:url("/assets/fonts/worksans-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Work Sans";src:url("/assets/fonts/worksans-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{--blu:#5F6B8E;--kit-display:"Franie","Archivo",system-ui,sans-serif;--kit-text:"Work Sans","Archivo",system-ui,sans-serif}
+.kit{background:none;opacity:.001;transition:opacity .16s var(--lu-out)}
+.kit.ok{opacity:1}
+.cr,.st-mock,.em-body{font-family:var(--kit-text);font-stretch:100%}
+.cr-band p,.cr-fill p,.st-ov,.em-hero2-t p{font-family:var(--kit-display);font-weight:900;font-stretch:100%;letter-spacing:0}
+.em-text,.em-text p{font-weight:400}
+.em-band{display:block;width:100%;height:34px;object-fit:cover;object-position:center;margin:6px 0 0}
+.mk-chi{max-width:760px;display:flex;gap:36px;align-items:flex-start}
+.mk-chi-in{min-width:0;flex:1}
+.mk-chi-v{width:150px;flex:none;height:auto;margin-top:8px}
+.mk-chi .nb-h1{color:var(--blu)}
+.mk-chi-b button{border-color:var(--blu);color:var(--blu)}
+.mk-chi-b button:hover{background:var(--blu);color:#FFF;border-color:var(--blu)}
+.mk-chi-b button:focus-visible{outline-color:var(--blu)}
+@media(max-width:560px){.mk-chi{gap:18px}.mk-chi-v{width:96px;margin-top:0}}

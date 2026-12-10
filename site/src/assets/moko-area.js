@@ -484,11 +484,13 @@
       if (Array.prototype.some.call(s.options, function (o) { return o.value === nome; })) s.value = nome;
     });
   }
+  var imgLoader = null;  /* il caricatore delle foto, per il volto del kit in «Chi sei?», che arriva dopo */
   function chiSei(forza) {
     var t = main.querySelector(".mk-chi-t");
     if (!t || (chiGet() && !forza) || main.querySelector(".mk-chi")) { saluta(); return; }
     var sec = t.content.firstElementChild.cloneNode(true);
     main.insertBefore(sec, main.firstChild);
+    if (imgLoader) imgLoader(sec, true);
     document.body.classList.add("mk-chi-ask");
     var h = sec.querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
     sec.addEventListener("click", function (e) {
@@ -566,9 +568,9 @@
     /* Le foto si decifrano solo quando stanno per entrare nello schermo (o subito, dentro una finestra aperta) */
     function loadOne(im) {
       if (im._mk) return im._mk;
-      var u = im.dataset.srcEnc;
+      var u = im.dataset.srcEnc, tipo = im.dataset.tipo || "image/jpeg";
       if (!imgCache[u]) imgCache[u] = fetch(u).then(function (r) { return r.text(); }).then(function (t) { return decrypt(raw, t.trim()); })
-        .then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: "image/jpeg" })); });
+        .then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: tipo })); });
       im._mk = imgCache[u].then(function (src) { im.src = src; im.classList.add("ok"); return src; });
       im._mk.catch(function () {});
       return im._mk;
@@ -584,6 +586,7 @@
       });
     }
     loadImgs(main);
+    imgLoader = loadImgs;
     /* Libreria dei materiali: il riquadro apre una finestra con le anteprime e i testi da copiare */
     var dlg = main.querySelector(".mt-dlg"), dlgIn = dlg && dlg.querySelector(".mt-dlg-in"), dlgCur = null;
     function visibleTiles() {
@@ -784,9 +787,11 @@
       });
       box.querySelector(".conf-n").textContent = "(" + n + ")";
     });
-    // Sezioni chiuse (7-12-2026): in vista il titolo e la sintesi, il resto si apre su richiesta.
+    // Sezioni (7-12-2026): in vista il titolo e la sintesi, il resto si apre su richiesta.
+    // 10-12-2026, pomeriggio: le sezioni stanno aperte; si chiude solo chi ha data-chiuso, cioè gli approfondimenti.
     // hidden="until-found": la ricerca del browser trova anche il testo chiuso e apre la sezione da sola.
     main.querySelectorAll(SEZ).forEach(function (sx, k) {
+      if (!sx.hasAttribute("data-chiuso")) return;
       var dopo = null;
       [".acx-sum", ".mt-voce-s", ".ap-why", ".acx-h", "h2"].some(function (q) { var x = sx.querySelector(q); if (x && x.parentNode === sx) { dopo = x; return true; } return false; });
       if (!dopo || !dopo.nextElementSibling) return;
@@ -912,6 +917,18 @@
   }
   window.addEventListener("hashchange", goHash);
 
+  /* Franie, il carattere dei titoli nelle anteprime dei materiali: commerciale, sta cifrato come le foto e si carica dopo la password */
+  var FONTS = [["Franie", "franie-black", "900"], ["Franie", "franie-bold", "700"]];
+  function loadFonts(raw) {
+    if (!("FontFace" in window)) return;
+    FONTS.forEach(function (f) {
+      fetch("/assets/clienti-moko/font/" + f[1] + ".enc").then(function (r) { return r.text(); })
+        .then(function (t) { return decrypt(raw, t.trim()); })
+        .then(function (buf) { var ff = new FontFace(f[0], buf, { weight: f[2] }); return ff.load().then(function () { document.fonts.add(ff); }); })
+        .catch(function () {});
+    });
+  }
+
   async function open(raw, typed) {
     var html = new TextDecoder().decode(await decrypt(raw, meta.data));
     main.innerHTML = html;
@@ -919,6 +936,7 @@
     if (out) out.hidden = false;
     setHdr();
     wire(raw);
+    loadFonts(raw);
     if (!goHash() && typed) { var h = main.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
     chiSei();
   }
