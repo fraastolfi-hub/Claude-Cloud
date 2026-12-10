@@ -2736,3 +2736,15 @@ a.df-a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radi
 .id-dl li span{color:var(--grey);font-size:15px}
 @media(max-width:900px){.id-stile-g{grid-template-columns:1fr}.id-stile{max-height:560px}.id-sw,.id-cinque{grid-template-columns:repeat(3,1fr)}.id-logos{grid-template-columns:1fr}.id-logo-f{height:140px}}
 @media(max-width:600px){.id-indice{columns:1}.id-sw{grid-template-columns:repeat(2,1fr)}.id-sw.ap-sw{grid-template-columns:repeat(5,minmax(0,1fr))}.id-cinque{grid-template-columns:repeat(2,1fr)}.id-volti,.id-spille{grid-template-columns:1fr}.id-dl li{flex-direction:column;gap:2px}}
+
+/* 12-2026: le notifiche. In home la riga «Dal tuo ultimo accesso» (risposte degli altri, voci nuove) e il bottone «Avvisa …»
+   per chi segue il piano; in Operativo la riga con lo stato di Brevo e degli indirizzi. Niente ombre, pillole da 44 px. */
+.df-novita{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--ink);padding:10px 14px;border-left:3px solid var(--hl);background:var(--card);border-radius:0 10px 10px 0;max-width:62ch}
+.df-novita a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--hl);text-underline-offset:3px}
+.df-novita a:hover{text-decoration-thickness:2px}
+.df-avvisa{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.df-avvisa-b{min-height:44px;padding:0 20px;display:inline-flex;align-items:center}
+.df-avvisa-b[disabled]{opacity:.6;cursor:default}
+.df-avvisa-s{font-size:14px;color:var(--ink-2);max-width:48ch}
+.rg-stato{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.df-novita[hidden],.df-avvisa[hidden],.df-avvisa-b[hidden]{display:none} /* il display dichiarato sopra vincerebbe su hidden */

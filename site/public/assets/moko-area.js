@@ -189,13 +189,17 @@
     document.querySelectorAll(".hd-n").forEach(function (b) { if (b.firstChild) b.firstChild.nodeValue = n; b.hidden = !n; });
     document.querySelectorAll(".hd-dv.hd-ap").forEach(function (a) { var b = a.querySelector("b"); if (b) b.textContent = n; a.hidden = !n; });
   }
+  /* il token delle funzioni Netlify, tratto dalla chiave: senza password non si legge né si scrive */
+  async function tokenDi(raw) {
+    var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
+    buf.set(pre); buf.set(raw, pre.length);
+    return Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
   async function ddConta(raw) {
     var el = main.querySelector("[data-dd-aperte]");
     if (!el) return;
     var ids = el.getAttribute("data-dd-aperte").split(" ").filter(Boolean);
-    var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
-    buf.set(pre); buf.set(raw, pre.length);
-    var tok = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    var tok = await tokenDi(raw);
     var r = await fetch("/api/moko-decisioni", { headers: { "x-registro": tok }, cache: "no-store" });
     if (!r.ok) return; // senza collegamento resta il numero della generazione
     var stati = (await r.json()).stati || {};
@@ -373,11 +377,26 @@
       });
       f.querySelector(".ap-exx").addEventListener("click", function () { f.hidden = true; avviso(li, ""); });
     });
+    /* 12-2026: titoli e gruppi delle voci vanno nello store delle risposte (su Netlify, non nel repository) quando l'impronta
+       della pagina (data-dd-ver) non è quella salvata: così le email delle notifiche scrivono il titolo e non l'id */
+    var pg = soloLista ? "verifiche" : "approva", vociMandate = false;
+    function inviaVoci(vers) {
+      var ver = bar.dataset.ddVer;
+      if (!ver || vociMandate || (vers || {})[pg] === ver) return;
+      vociMandate = true;
+      var voci = items.map(function (li) {
+        var fa = li.closest(".dd-fase"), g = li.closest(".dd-g"), h = fa && fa.querySelector(".dd-fh h2");
+        return { id: li.dataset.dd, t: li.querySelector(".dd-t").textContent.trim(), g: g ? g.dataset.g : "", c: h ? h.textContent.trim() : "", k: li.dataset.kind || "" };
+      });
+      fetch(API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify({ azione: "voci", pg: pg, ver: ver, voci: voci }) })
+        .then(function (r) { if (!r.ok) vociMandate = false; }, function () { vociMandate = false; });
+    }
     async function load() {
       try {
         var r = await fetch(API, { headers: H, cache: "no-store" });
         if (!r.ok) throw new Error(r.status);
         var j = await r.json(); stati = j.stati || {}; online = true; aggiornato = j.aggiornato || "";
+        inviaVoci(j.vers);
         status.textContent = "Collegato: quello che segni lo vedono tutti." + (j.aggiornato ? " Ultima risposta il " + quando(j.aggiornato) + "." : "");
       } catch (e) {
         online = false;
@@ -472,7 +491,7 @@
   /* 9-12-2026, sera: «Chi sei?» una volta sola dopo la password («io entro e vedo le cose da fare»).
      Il nome resta in localStorage (mk-rg-chi, lo stesso che firma le risposte); la home saluta per nome.
      I nomi stanno nel contenuto cifrato (template.mk-chi-t), non qui. */
-  var CHI = "mk-rg-chi";
+  var CHI = "mk-rg-chi", dopoChi = null; // dopoChi: cosa fare quando il nome è noto (la riga delle novità in home, 12-2026)
   function chiGet() { try { return localStorage.getItem(CHI) || ""; } catch (e) { return ""; } }
   function saluta() {
     var nome = chiGet(), t = main.querySelector(".mk-chi-t");
@@ -498,8 +517,64 @@
       try { localStorage.setItem(CHI, b.dataset.chi); } catch (x) {}
       sec.remove(); document.body.classList.remove("mk-chi-ask");
       saluta();
+      if (dopoChi) dopoChi();
       var h1 = main.querySelector("h1"); if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
     });
+  }
+  /* 12-2026: la home dice cosa è successo dall'ultimo accesso di chi legge (risposte degli altri, voci nuove da approvare) e,
+     a chi segue il piano, offre «Avvisa …»: manda a chi approva l'email con le voci nuove. Il nome di chi approva sta nel
+     contenuto cifrato (data-mk-approva), non qui. Il server tiene le visite per nome, a blocchi di mezz'ora. */
+  async function novita(raw) {
+    var box = main.querySelector(".df-novita"), av = main.querySelector(".df-avvisa"), chi = chiGet();
+    if (!box || !chi) return;
+    var API = "/api/moko-decisioni", H = { "x-registro": await tokenDi(raw), "content-type": "application/json" };
+    var r = await fetch(API, { method: "POST", headers: H, body: JSON.stringify({ azione: "accesso", chi: chi }) });
+    if (!r.ok) return;
+    var j = await r.json();
+    function n(x, uno, piu) { return x + " " + (x === 1 ? uno : piu); }
+    function nomi(per) { var k = Object.keys(per || {}).filter(function (x) { return x !== "?"; }); return k.length > 1 ? k.slice(0, -1).join(", ") + " e " + k[k.length - 1] : (k[0] || ""); }
+    var parti = [];
+    if (j.risposte) parti.push(n(j.risposte, "risposta", "risposte") + (nomi(j.perChi) ? " di " + nomi(j.perChi) : ""));
+    if (j.vociNuove) parti.push(n(j.vociNuove, "voce nuova", "voci nuove") + " da approvare");
+    box.hidden = !(j.da && parti.length);
+    if (!box.hidden) {
+      var d = new Date(j.da), vecchio = Date.now() - d > 6 * 864e5;
+      var q = d.toLocaleDateString("it-IT", vecchio ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "long", day: "numeric" });
+      box.querySelector(".df-novita-t").textContent = "Dal tuo ultimo accesso (" + q + "): " + parti.join(" e ") + ".";
+    }
+    if (!av) return;
+    var nome = av.dataset.mkApprova, b = av.querySelector(".df-avvisa-b"), st = av.querySelector(".df-avvisa-s");
+    av.hidden = chi === nome || !j.avvisabili;
+    if (av.hidden) return;
+    b.textContent = "Avvisa " + nome + ": " + n(j.avvisabili, "voce nuova", "voci nuove");
+    b.hidden = false; b.disabled = false; st.textContent = "";
+    if (b.dataset.on) return;
+    b.dataset.on = "1";
+    b.addEventListener("click", async function () {
+      b.disabled = true; st.textContent = "Mando l'email…";
+      try {
+        var r2 = await fetch(API, { method: "POST", headers: H, body: JSON.stringify({ azione: "avvisa", chi: chiGet() }) });
+        var k = await r2.json();
+        if (k.ok) { st.textContent = "Email mandata a " + nome + " alle " + new Date(k.quando).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + "."; b.hidden = true; return; }
+        st.textContent = k.errore === "destinatario" ? "Manca l'indirizzo di " + nome + " su Netlify: l'email non parte."
+          : k.errore === "presto" ? "Un'email è partita da poco: riprova tra qualche minuto."
+          : k.errore === "niente" ? "Niente di nuovo da mandare." : "L'email non è partita: riprova tra poco.";
+      } catch (e) { st.textContent = "L'email non è partita: riprova tra poco."; }
+      b.disabled = false;
+    });
+  }
+  /* 12-2026, in Operativo: Brevo e gli indirizzi sono impostati su Netlify? Arrivano solo sì e no, nessun valore */
+  async function rgStato(raw) {
+    var el = main.querySelector("[data-rg-stato]");
+    if (!el) return;
+    var H = { "x-registro": await tokenDi(raw) };
+    var rr = await Promise.all([fetch("/api/moko-registro?controllo=1", { headers: H, cache: "no-store" }).catch(function () { return { ok: false }; }),
+      fetch("/api/moko-decisioni?controllo=1", { headers: H, cache: "no-store" }).catch(function () { return { ok: false }; })]);
+    if (!rr[0].ok && !rr[1].ok) return;
+    var a = rr[0].ok ? await rr[0].json() : {}, b = rr[1].ok ? await rr[1].json() : {};
+    el.textContent = (a.brevo || b.brevo ? "Brevo collegato" : "Brevo non collegato") + " · destinatario dell'email: " + (a.destinatario || b.destinatario ? "impostato" : "non ancora impostato")
+      + (a.copia ? " · in copia: " + a.copia : "") + " · notifiche a chi segue il piano: " + (b.notifiche ? "impostate" : "non impostate") + ".";
+    el.hidden = false;
   }
   /* La home «Da fare»: per ogni passo quante voci hanno una risposta, e il prossimo passo da fare (il primo non finito) */
   function daFareSegna(stati) {
@@ -527,7 +602,12 @@
       }
     } catch (e) {}
     if (main.querySelector("[data-registro]")) registro(raw).catch(function () {});
-    if (main.querySelector("[data-da-fare]")) daFareSegna(null); // intanto con i numeri della generazione
+    if (main.querySelector("[data-da-fare]")) {
+      daFareSegna(null); // intanto con i numeri della generazione
+      dopoChi = function () { novita(raw).catch(function () {}); };
+      if (chiGet()) dopoChi();
+    }
+    if (main.querySelector("[data-rg-stato]")) rgStato(raw).catch(function () {});
     main.querySelectorAll(".df-cambia").forEach(function (b) { b.addEventListener("click", function () { chiSei(true); window.scrollTo(0, 0); }); });
     var dec = main.querySelector("[data-decisioni]");
     if (dec) decisioni(raw).catch(function () {});
