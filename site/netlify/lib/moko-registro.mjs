@@ -101,14 +101,15 @@ export const destinatari = (env = process.env) => {
   return { to: lista(env.MOKO_REGISTRO_TO), cc: lista(env.MOKO_REGISTRO_CC) };
 };
 
-export async function invia({ subject, html, text }, { to, cc }, env = process.env) {
+// nome = come si presenta il mittente («Registro Moko» per l'email del mese, «Area Moko» per le notifiche, 12-2026)
+export async function invia({ subject, html, text }, { to, cc }, env = process.env, nome = 'Registro Moko') {
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER_EMAIL) throw new Error('Brevo non configurato');
   if (!to.length) throw new Error('nessun destinatario');
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({
-      sender: { email: env.BREVO_SENDER_EMAIL, name: 'Registro Moko' },
+      sender: { email: env.BREVO_SENDER_EMAIL, name: nome },
       to: to.map((email) => ({ email })), ...(cc.length ? { cc: cc.map((email) => ({ email })) } : {}),
       subject, htmlContent: html, textContent: text,
     }),

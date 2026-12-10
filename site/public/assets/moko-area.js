@@ -2,6 +2,8 @@
    La chiave derivata resta in sessionStorage fino alla chiusura della scheda o a «Esci». */
 (function () {
   var KEY = "mk-moko-key";
+  // Sezioni che si chiudono: analisi, voce, i passi di «Inizia da qui» e i gruppi di «Da confermare».
+  var SEZ = "section.acx, section.mt-voce, section.ap-p, section.ap-str, section.ap-come, section.dv-g";
   var meta = JSON.parse(document.getElementById("mk-payload").textContent);
   var main = document.getElementById("mk-main");
   var form = main.querySelector(".mk-lock");
@@ -95,6 +97,7 @@
         if (m === vi) { var ms = b.parentNode; if (ms.scrollWidth > ms.clientWidth) ms.scrollLeft = b.offsetLeft - (ms.clientWidth - b.offsetWidth) / 2; }
       });
       box.querySelector(".ml-fase").textContent = mm.fase;
+      box.querySelectorAll("[data-ml-ph]").forEach(function (ph) { ph.hidden = +ph.dataset.mlPh !== vi; }); // 9-12-2026: la foto del mese
       box.querySelector(".qm-eye").textContent = vi === adesso ? "Questo mese" : (vi < adesso ? "Mese passato" : "Prossimamente");
       box.querySelector('[data-ml-go="-1"]').disabled = vi === 0;
       box.querySelector('[data-ml-go="1"]').disabled = vi === mesi.length - 1;
@@ -186,38 +189,107 @@
     document.querySelectorAll(".hd-n").forEach(function (b) { if (b.firstChild) b.firstChild.nodeValue = n; b.hidden = !n; });
     document.querySelectorAll(".hd-dv.hd-ap").forEach(function (a) { var b = a.querySelector("b"); if (b) b.textContent = n; a.hidden = !n; });
   }
+  /* il token delle funzioni Netlify, tratto dalla chiave: senza password non si legge né si scrive */
+  async function tokenDi(raw) {
+    var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
+    buf.set(pre); buf.set(raw, pre.length);
+    return Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
   async function ddConta(raw) {
     var el = main.querySelector("[data-dd-aperte]");
     if (!el) return;
     var ids = el.getAttribute("data-dd-aperte").split(" ").filter(Boolean);
-    var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
-    buf.set(pre); buf.set(raw, pre.length);
-    var tok = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    var tok = await tokenDi(raw);
     var r = await fetch("/api/moko-decisioni", { headers: { "x-registro": tok }, cache: "no-store" });
     if (!r.ok) return; // senza collegamento resta il numero della generazione
     var stati = (await r.json()).stati || {};
-    mostraConta(ids.filter(function (id) { return !(stati[id] && stati[id].s); }).length);
+    var n = ids.filter(function (id) { return !(stati[id] && stati[id].s); }).length;
+    mostraConta(n); pianoConta(n); etichette(stati); daFareSegna(stati);
+  }
+  /* 9-12-2026: in Materiali (e dove compare un testo) l'etichetta segue le risposte di «Da approvare»:
+     «Da cambiare» se quel testo ha un «Cambia», «Approvato» se il suo blocco ha il Sì, altrimenti «Da approvare».
+     Vale anche dentro le schede aperte (template), e la nota «Prima va approvata l'idea» sparisce dopo il sì all'idea. */
+  function etichette(stati) {
+    var radici = [main].concat(Array.prototype.map.call(main.querySelectorAll("template.mt-full"), function (t) { return t.content; }));
+    var si = function (id) { return !!(stati[id] && stati[id].s === "si"); };
+    radici.forEach(function (rt) {
+      rt.querySelectorAll(".mt-ap[data-ap]").forEach(function (el) {
+        var c = stati[el.dataset.code], st = c && c.s === "cambia" ? "cambia" : si(el.dataset.ap) ? "si" : "";
+        el.dataset.st = st;
+        el.textContent = st === "cambia" ? "Da cambiare" : st === "si" ? "Approvato" : "Da approvare";
+      });
+      rt.querySelectorAll("[data-gate]").forEach(function (el) { el.hidden = el.dataset.gate.split(" ").every(si); });
+    });
+  }
+  /* 9-12-2026: in cima al Piano, quante voci restano in «Da approvare» */
+  function pianoConta(n) {
+    var el = main.querySelector("[data-pi-ap]");
+    if (!el) return;
+    el.querySelector(".pi-ap-n").textContent = n;
+    el.querySelector(".pi-ap-w").textContent = n === 1 ? "voce da approvare" : "voci da approvare";
+    el.querySelector(".pi-ap-on").hidden = !n;
+    el.querySelector(".pi-ap-off").hidden = !!n;
+    el.querySelector(".pi-ap-go").hidden = !n;
   }
 
   /* «Da decidere»: Sì, No, Cambia o una risposta scritta, salvati su Netlify (funzione /api/moko-decisioni)
-     con lo stesso token del registro. «Cambia» e le risposte vogliono due righe di testo. */
+     con lo stesso token del registro. «Cambia» e le risposte vogliono due righe di testo.
+     Due viste sulle stesse righe (6-12-2026): «Una alla volta» mostra una decisione con il suo testo aperto
+     e, dopo la risposta, passa alla prossima ancora aperta; «Tutte» è la lista. Con tutte le risposte
+     compare la conferma. Dalla sera del 9-12-2026 c'è una vista sola: tutte le voci in fila nei tre contenitori. */
   async function decisioni(raw) {
     var bar = main.querySelector("[data-decisioni]");
     var status = bar.querySelector(".dd-status"), sel = bar.querySelector(".dd-chi");
     var items = Array.prototype.slice.call(main.querySelectorAll("[data-dd]"));
+    var wrap = main.querySelector(".dd-wrap"), fine = main.querySelector(".dd-fine");
+    var segni = {};
+    main.querySelectorAll(".dd-strip [data-for]").forEach(function (i) { segni[i.dataset.for] = i; }); // 9-12-2026: le tacche stanno nel flusso delle fasi, sopra la barra
+    var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
     var API = "/api/moko-decisioni";
+    var NOMI = { si: "Sì", no: "No", cambia: "Da cambiare", risposta: "Risposto" };
+    var stati = {}, online = false, aggiornato = ""; // 9-12-2026 (sera): una vista sola, tutte le voci in fila nei tre contenitori
+    // «Da confermare» (9-12-2026): i fatti sono una lista e basta, senza il numero nel menu
+    var soloLista = bar.dataset.decisioni === "lista";
+    /* 9-12-2026 (frasi approvate da Francesco): dopo ogni risposta resta in vista una riga «Hai detto Sì a …» con «Annulla la risposta»:
+       chi sbaglia torna indietro con un tocco, anche se intanto è già arrivata la voce successiva */
+    var ult = main.querySelector(".dd-ult"), ultima = null;
+    var FRASE = { si: "Hai detto Sì a ", no: "Hai detto No a ", cambia: "Hai chiesto di cambiare ", risposta: "Hai risposto a " };
+    function segnaUltima(li, s) {
+      if (!ult) return;
+      ultima = { li: li, s: s };
+      ult.querySelector(".dd-ult-t").textContent = FRASE[s] + "«" + li.querySelector(".dd-t").textContent.trim() + "».";
+      ult.hidden = false;
+    }
+    function inVista(el) { // arrivo su un punto preciso: subito, senza scorrere a vista
+      var hd = document.querySelector(".mk-top"), off = (hd ? hd.getBoundingClientRect().height : 64) + 24; // salendo la testata ricompare
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < window.pageYOffset || top > window.pageYOffset + window.innerHeight * 0.6) window.scrollTo(0, Math.max(0, top));
+    }
+    // «Leggi» (9-12-2026, sera): il corpo della voce si apre qui, sotto le due righe; un link a #dd-… apre la voce e la porta in vista
+    function apriRiga(li, fuoco) {
+      if (li.classList.contains("dd-has")) { li.classList.add("dd-open"); var lg = li.querySelector(".dd-leggi"); if (lg) lg.textContent = "Chiudi"; }
+      if (fuoco) { inVista(li); li.querySelector(".dd-t").focus({ preventScroll: true }); }
+    }
+    function chiudiRiga(li) {
+      li.classList.remove("dd-open"); var lg = li.querySelector(".dd-leggi"); if (lg) lg.textContent = "Leggi";
+    }
+    var h = location.hash.match(/^#dd-(.+)$/), dal = -1;
+    if (h) items.forEach(function (li, k) { if (li.dataset.dd === decodeURIComponent(h[1])) dal = k; });
+    main.classList.add("dd-carica"); // finché non arrivano le risposte, la decisione da mostrare non si sa ancora
     var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
     buf.set(pre); buf.set(raw, pre.length);
     var tok = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
     var H = { "x-registro": tok };
-    var NOMI = { si: "Sì", no: "No", cambia: "Da cambiare", risposta: "Risposto" };
-    var stati = {}, online = false;
-    try { var c = localStorage.getItem("mk-rg-chi"); if (c && Array.prototype.some.call(sel.options, function (o) { return o.value === c; })) sel.value = c; } catch (e) {}
-    sel.addEventListener("change", function () { try { localStorage.setItem("mk-rg-chi", sel.value); } catch (e) {} });
+    // «Da approvare» (7-12-2026): senza il menu «Rispondi come» firma il nome scelto in «Chi sei?» (9-12-2026, notte)
+    function chi() { return sel ? sel.value : (chiGet() || ""); }
+    if (sel) {
+      try { var c = localStorage.getItem("mk-rg-chi"); if (c && Array.prototype.some.call(sel.options, function (o) { return o.value === c; })) sel.value = c; } catch (e) {}
+      sel.addEventListener("change", function () { try { localStorage.setItem("mk-rg-chi", sel.value); } catch (e) {} });
+    }
     function quando(iso) { try { return new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long" }); } catch (e) { return ""; } }
     function draw() {
       var fatte = 0;
-      items.forEach(function (li) {
+      items.forEach(function (li, k) {
         var st = stati[li.dataset.dd], s = st ? st.s : "", riunione = !s && li.dataset.ok === "1";
         li.dataset.state = s || (riunione ? "si" : "");
         li.querySelectorAll(".dd-act [data-s]").forEach(function (b) {
@@ -228,15 +300,103 @@
         li.querySelector(".dd-who").textContent = s ? NOMI[s] + (st.chi ? " · " + st.chi : "") + (st.quando ? " · " + quando(st.quando) : "") : (riunione ? "Approvata in riunione" : "");
         var nt = li.querySelector(".dd-nota"); nt.textContent = st && st.nota ? st.nota : ""; nt.hidden = !(st && st.nota);
         if (s || riunione) fatte++;
+        var sg = segni[li.dataset.dd];
+        if (sg) sg.className = s || riunione ? "on" : "";
       });
+      if (ult && ultima && !(stati[ultima.li.dataset.dd] && stati[ultima.li.dataset.dd].s === ultima.s)) { ultima = null; ult.hidden = true; }
       bar.querySelector(".dd-n").textContent = fatte + " su " + items.length;
-      if (online) mostraConta(items.length - fatte);
+      main.querySelectorAll(".dd-fasi .dd-sg").forEach(function (b) { // il conteggio di ogni fase, e la fase in cui si è
+        var fa = main.querySelector('.dd-fase[data-n="' + b.dataset.fase + '"]'); if (!fa) return;
+        var lis = fa.querySelectorAll("[data-dd]"), done = 0;
+        lis.forEach(function (l) { if (l.dataset.state) done++; });
+        var c = b.querySelector(".dd-sg-c"); if (c) c.textContent = done + " di " + lis.length;
+        b.classList.toggle("dd-sg-ok", done === lis.length);
+      });
+      main.querySelectorAll(".dd-fase").forEach(function (fa) { // 9-12-2026: «fatte di n» in testa a ogni contenitore
+        var lis = fa.querySelectorAll("[data-dd]"), done = 0;
+        lis.forEach(function (l) { if (l.dataset.state) done++; });
+        var c = fa.querySelector(".dd-fh-c b"); if (c) c.textContent = done;
+        fa.classList.toggle("dd-fase-ok", done === lis.length);
+      });
+      var finito = online && fatte === items.length;
+      fine.hidden = !finito;
+      if (finito) fine.querySelector(".dd-fine-d").textContent = aggiornato ? "Ultima risposta il " + quando(aggiornato) + "." : "";
+      main.classList.toggle("dd-finito", finito);
+      if (online && !soloLista) mostraConta(items.length - fatte);
+      drawEx();
+    }
+    /* Nei blocchi di testi (7-12-2026): «Cambia» sul singolo testo, salvato con il codice del testo; il Sì del blocco vale per gli altri */
+    var exs = Array.prototype.slice.call(main.querySelectorAll("[data-ex]"));
+    function drawEx() {
+      exs.forEach(function (x) {
+        var st = stati[x.dataset.ex], on = !!(st && st.s === "cambia"), it = x.closest(".mt-item");
+        if (it) it.classList.toggle("ap-ex-on", on);
+        var b = x.querySelector(".ap-exb");
+        b.textContent = on ? "Annulla" : "Cambia"; b.disabled = !online;
+        b.setAttribute("aria-label", (on ? "Annulla la modifica di " : "Cambia ") + x.dataset.ex);
+        var t = x.querySelector(".ap-exs"); t.hidden = !on; t.textContent = on ? "Da cambiare" + (st.nota ? ": " + st.nota : "") : "";
+      });
+      items.forEach(function (li) {
+        var el = li.querySelector(".ap-exn"); if (!el) return;
+        var n = li.querySelectorAll(".ap-ex-on").length;
+        el.textContent = n ? n + " da cambiare" : ""; el.hidden = !n;
+      });
+    }
+    async function salvaEx(li, id, s, nota) {
+      var prima = stati[id];
+      if (s) stati[id] = { s: s, nota: nota, chi: chi(), quando: new Date().toISOString() }; else delete stati[id];
+      draw();
+      try {
+        var r = await fetch(API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify({ id: id, s: s, nota: nota, chi: chi() }) });
+        if (!r.ok) throw new Error(r.status);
+        avviso(li, ""); status.textContent = "Salvato.";
+        return true;
+      } catch (e) {
+        if (prima) stati[id] = prima; else delete stati[id];
+        draw();
+        avviso(li, "Non salvato: riprova tra poco.");
+        return false;
+      }
+    }
+    exs.forEach(function (x) {
+      var li = x.closest("[data-dd]"), f = li && li.querySelector(".ap-exf");
+      x.querySelector(".ap-exb").addEventListener("click", function () {
+        if (!online || !f) return;
+        var st = stati[x.dataset.ex];
+        if (st && st.s) { salvaEx(li, x.dataset.ex, "", ""); return; }
+        f.dataset.code = x.dataset.ex; f.querySelector(".ap-exc").textContent = x.dataset.ex; f.hidden = false;
+        var ta = f.querySelector("textarea"); ta.value = ""; ta.focus();
+      });
+    });
+    main.querySelectorAll(".ap-exf").forEach(function (f) {
+      var li = f.closest("[data-dd]"), ta = f.querySelector("textarea");
+      f.querySelector(".ap-exok").addEventListener("click", async function () {
+        var v = ta.value.trim();
+        if (!v) { avviso(li, "Scrivi due righe prima di salvare."); ta.focus(); return; }
+        if (await salvaEx(li, f.dataset.code, "cambia", v)) { f.hidden = true; var b = main.querySelector('[data-ex="' + f.dataset.code + '"] .ap-exb'); if (b) b.focus(); }
+      });
+      f.querySelector(".ap-exx").addEventListener("click", function () { f.hidden = true; avviso(li, ""); });
+    });
+    /* 12-2026: titoli e gruppi delle voci vanno nello store delle risposte (su Netlify, non nel repository) quando l'impronta
+       della pagina (data-dd-ver) non è quella salvata: così le email delle notifiche scrivono il titolo e non l'id */
+    var pg = soloLista ? "verifiche" : "approva", vociMandate = false;
+    function inviaVoci(vers) {
+      var ver = bar.dataset.ddVer;
+      if (!ver || vociMandate || (vers || {})[pg] === ver) return;
+      vociMandate = true;
+      var voci = items.map(function (li) {
+        var fa = li.closest(".dd-fase"), g = li.closest(".dd-g"), h = fa && fa.querySelector(".dd-fh h2");
+        return { id: li.dataset.dd, t: li.querySelector(".dd-t").textContent.trim(), g: g ? g.dataset.g : "", c: h ? h.textContent.trim() : "", k: li.dataset.kind || "" };
+      });
+      fetch(API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify({ azione: "voci", pg: pg, ver: ver, voci: voci }) })
+        .then(function (r) { if (!r.ok) vociMandate = false; }, function () { vociMandate = false; });
     }
     async function load() {
       try {
         var r = await fetch(API, { headers: H, cache: "no-store" });
         if (!r.ok) throw new Error(r.status);
-        var j = await r.json(); stati = j.stati || {}; online = true;
+        var j = await r.json(); stati = j.stati || {}; online = true; aggiornato = j.aggiornato || "";
+        inviaVoci(j.vers);
         status.textContent = "Collegato: quello che segni lo vedono tutti." + (j.aggiornato ? " Ultima risposta il " + quando(j.aggiornato) + "." : "");
       } catch (e) {
         online = false;
@@ -247,25 +407,32 @@
         status.appendChild(again);
       }
       bar.classList.toggle("rg-off", !online);
+      main.classList.remove("dd-carica");
       draw();
+      if (dal >= 0) { apriRiga(items[dal], true); dal = -1; } // un link a una voce precisa la apre e la porta in vista
+    }
+    function avviso(li, t) { // vicino ai bottoni, non solo in cima: la barra può essere fuori vista
+      if (t) status.textContent = t;
+      var m = li.querySelector(".dd-msg"); if (m) { m.textContent = t; m.hidden = !t; }
     }
     async function salva(li, s, nota) {
       var id = li.dataset.dd, prima = stati[id];
-      if (s) stati[id] = { s: s, nota: nota, chi: sel.value, quando: new Date().toISOString() }; else delete stati[id];
+      if (s) stati[id] = { s: s, nota: nota, chi: chi(), quando: new Date().toISOString() }; else delete stati[id];
       draw();
       try {
-        var r = await fetch(API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify({ id: id, s: s, nota: nota, chi: sel.value }) });
+        var r = await fetch(API, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, H), body: JSON.stringify({ id: id, s: s, nota: nota, chi: chi() }) });
         if (!r.ok) throw new Error(r.status);
-        status.textContent = "Salvato.";
+        if (s) aggiornato = stati[id].quando;
+        avviso(li, ""); status.textContent = "Salvato.";
         return true;
       } catch (e) {
         if (prima) stati[id] = prima; else delete stati[id];
         draw();
-        status.textContent = "Non salvato: riprova tra poco.";
+        avviso(li, "Non salvato: riprova tra poco.");
         return false;
       }
     }
-    items.forEach(function (li) {
+    items.forEach(function (li, k) {
       var form = li.querySelector(".dd-form"), ta = form.querySelector("textarea"), lab = form.querySelector(".dd-lab"), scelta = "";
       var DOM = { no: "Perché no? Si può lasciare vuoto.", cambia: "Cosa cambiare? Due righe bastano.", risposta: "La risposta" };
       function apri(s) {
@@ -274,35 +441,177 @@
         ta.focus();
       }
       li.querySelectorAll("[data-s]").forEach(function (b) {
-        b.addEventListener("click", function () {
+        b.addEventListener("click", async function () {
           if (!online) return;
           var s = b.dataset.s;
-          if (s === "si" || s === "") { form.hidden = true; salva(li, s, ""); }
+          if (s === "si") { form.hidden = true; if (await salva(li, s, "")) segnaUltima(li, s); }
+          else if (s === "") { form.hidden = true; salva(li, s, ""); }
           else apri(s);
         });
       });
       form.querySelector(".dd-ok").addEventListener("click", async function () {
         var v = ta.value.trim();
-        if (scelta !== "no" && !v) { status.textContent = "Scrivi due righe prima di salvare."; ta.focus(); return; }
-        if (await salva(li, scelta, v)) form.hidden = true;
+        if (scelta !== "no" && !v) { avviso(li, "Scrivi due righe prima di salvare."); ta.focus(); return; }
+        if (await salva(li, scelta, v)) { form.hidden = true; segnaUltima(li, scelta); }
       });
-      form.querySelector(".dd-x").addEventListener("click", function () { form.hidden = true; });
+      form.querySelector(".dd-x").addEventListener("click", function () { form.hidden = true; avviso(li, ""); });
+      // «Leggi» apre il testo della voce qui sotto, e diventa «Chiudi»; i fatti portano alla pagina che serve
+      var lg = li.querySelector(".dd-leggi");
+      if (lg && li.classList.contains("dd-has")) lg.addEventListener("click", function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (li.classList.contains("dd-open")) chiudiRiga(li); else apriRiga(li, false);
+      });
     });
-    draw();
+    if (ult) ult.querySelector(".dd-ult-x").addEventListener("click", async function () {
+      if (!ultima || !online) return;
+      var li = ultima.li;
+      if (!(await salva(li, "", ""))) return;
+      ultima = null; ult.hidden = true;
+      li.scrollIntoView({ block: "center" }); li.querySelector(".dd-t").focus({ preventScroll: true }); // si torna sulla voce, di nuovo da decidere
+      status.textContent = "Risposta annullata.";
+    });
+    main.querySelectorAll(".dd-fasi [data-fase]").forEach(function (a) { // il tocco su una fase porta alla sua prima voce aperta
+      a.addEventListener("click", function (e) {
+        var fa = main.querySelector('.dd-fase[data-n="' + a.dataset.fase + '"]'); if (!fa) return;
+        var lis = Array.prototype.slice.call(fa.querySelectorAll("[data-dd]"));
+        var li = lis.filter(function (l) { return !l.dataset.state; })[0] || lis[0]; if (!li) return;
+        e.preventDefault();
+        var id = "#dd-" + li.dataset.dd;
+        if (location.hash === id) apriRiga(li, true); else location.hash = id;
+      });
+    });
+    window.addEventListener("hashchange", function () { // un link a un punto preciso dentro la stessa pagina
+      var m = location.hash.match(/^#dd-(.+)$/); if (!m) return;
+      items.forEach(function (li) { if (li.dataset.dd === decodeURIComponent(m[1])) apriRiga(li, true); });
+    });
     load();
+  }
+
+  /* 9-12-2026, sera: «Chi sei?» una volta sola dopo la password («io entro e vedo le cose da fare»).
+     Il nome resta in localStorage (mk-rg-chi, lo stesso che firma le risposte); la home saluta per nome.
+     I nomi stanno nel contenuto cifrato (template.mk-chi-t), non qui. */
+  var CHI = "mk-rg-chi", dopoChi = null; // dopoChi: cosa fare quando il nome è noto (la riga delle novità in home, 12-2026)
+  function chiGet() { try { return localStorage.getItem(CHI) || ""; } catch (e) { return ""; } }
+  function saluta() {
+    var nome = chiGet(), t = main.querySelector(".mk-chi-t");
+    if (!nome || !t) return;
+    var b = t.content.querySelector('[data-chi="' + nome.replace(/["\\]/g, "") + '"]');
+    main.querySelectorAll(".df-nome").forEach(function (el) { el.textContent = nome; });
+    if (b) main.querySelectorAll(".df-saluto").forEach(function (el) { el.textContent = b.dataset.saluto; });
+    main.querySelectorAll("select.rg-chi").forEach(function (s) {
+      if (Array.prototype.some.call(s.options, function (o) { return o.value === nome; })) s.value = nome;
+    });
+  }
+  var imgLoader = null;  /* il caricatore delle foto, per il volto del kit in «Chi sei?», che arriva dopo */
+  function chiSei(forza) {
+    var t = main.querySelector(".mk-chi-t");
+    if (!t || (chiGet() && !forza) || main.querySelector(".mk-chi")) { saluta(); return; }
+    var sec = t.content.firstElementChild.cloneNode(true);
+    main.insertBefore(sec, main.firstChild);
+    if (imgLoader) imgLoader(sec, true);
+    document.body.classList.add("mk-chi-ask");
+    var h = sec.querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
+    sec.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-chi]"); if (!b) return;
+      try { localStorage.setItem(CHI, b.dataset.chi); } catch (x) {}
+      sec.remove(); document.body.classList.remove("mk-chi-ask");
+      saluta();
+      if (dopoChi) dopoChi();
+      var h1 = main.querySelector("h1"); if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+    });
+  }
+  /* 12-2026: la home dice cosa è successo dall'ultimo accesso di chi legge (risposte degli altri, voci nuove da approvare) e,
+     a chi segue il piano, offre «Avvisa …»: manda a chi approva l'email con le voci nuove. Il nome di chi approva sta nel
+     contenuto cifrato (data-mk-approva), non qui. Il server tiene le visite per nome, a blocchi di mezz'ora. */
+  async function novita(raw) {
+    var box = main.querySelector(".df-novita"), av = main.querySelector(".df-avvisa"), chi = chiGet();
+    if (!box || !chi) return;
+    var API = "/api/moko-decisioni", H = { "x-registro": await tokenDi(raw), "content-type": "application/json" };
+    var r = await fetch(API, { method: "POST", headers: H, body: JSON.stringify({ azione: "accesso", chi: chi }) });
+    if (!r.ok) return;
+    var j = await r.json();
+    function n(x, uno, piu) { return x + " " + (x === 1 ? uno : piu); }
+    function nomi(per) { var k = Object.keys(per || {}).filter(function (x) { return x !== "?"; }); return k.length > 1 ? k.slice(0, -1).join(", ") + " e " + k[k.length - 1] : (k[0] || ""); }
+    var parti = [];
+    if (j.risposte) parti.push(n(j.risposte, "risposta", "risposte") + (nomi(j.perChi) ? " di " + nomi(j.perChi) : ""));
+    if (j.vociNuove) parti.push(n(j.vociNuove, "voce nuova", "voci nuove") + " da approvare");
+    box.hidden = !(j.da && parti.length);
+    if (!box.hidden) {
+      var d = new Date(j.da), vecchio = Date.now() - d > 6 * 864e5;
+      var q = d.toLocaleDateString("it-IT", vecchio ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "long", day: "numeric" });
+      box.querySelector(".df-novita-t").textContent = "Dal tuo ultimo accesso (" + q + "): " + parti.join(" e ") + ".";
+    }
+    if (!av) return;
+    var nome = av.dataset.mkApprova, b = av.querySelector(".df-avvisa-b"), st = av.querySelector(".df-avvisa-s");
+    av.hidden = chi === nome || !j.avvisabili;
+    if (av.hidden) return;
+    b.textContent = "Avvisa " + nome + ": " + n(j.avvisabili, "voce nuova", "voci nuove");
+    b.hidden = false; b.disabled = false; st.textContent = "";
+    if (b.dataset.on) return;
+    b.dataset.on = "1";
+    b.addEventListener("click", async function () {
+      b.disabled = true; st.textContent = "Mando l'email…";
+      try {
+        var r2 = await fetch(API, { method: "POST", headers: H, body: JSON.stringify({ azione: "avvisa", chi: chiGet() }) });
+        var k = await r2.json();
+        if (k.ok) { st.textContent = "Email mandata a " + nome + " alle " + new Date(k.quando).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + "."; b.hidden = true; return; }
+        st.textContent = k.errore === "destinatario" ? "Manca l'indirizzo di " + nome + " su Netlify: l'email non parte."
+          : k.errore === "presto" ? "Un'email è partita da poco: riprova tra qualche minuto."
+          : k.errore === "niente" ? "Niente di nuovo da mandare." : "L'email non è partita: riprova tra poco.";
+      } catch (e) { st.textContent = "L'email non è partita: riprova tra poco."; }
+      b.disabled = false;
+    });
+  }
+  /* 12-2026, in Operativo: Brevo e gli indirizzi sono impostati su Netlify? Arrivano solo sì e no, nessun valore */
+  async function rgStato(raw) {
+    var el = main.querySelector("[data-rg-stato]");
+    if (!el) return;
+    var H = { "x-registro": await tokenDi(raw) };
+    var rr = await Promise.all([fetch("/api/moko-registro?controllo=1", { headers: H, cache: "no-store" }).catch(function () { return { ok: false }; }),
+      fetch("/api/moko-decisioni?controllo=1", { headers: H, cache: "no-store" }).catch(function () { return { ok: false }; })]);
+    if (!rr[0].ok && !rr[1].ok) return;
+    var a = rr[0].ok ? await rr[0].json() : {}, b = rr[1].ok ? await rr[1].json() : {};
+    el.textContent = (a.brevo || b.brevo ? "Brevo collegato" : "Brevo non collegato") + " · destinatario dell'email: " + (a.destinatario || b.destinatario ? "impostato" : "non ancora impostato")
+      + (a.copia ? " · in copia: " + a.copia : "") + " · notifiche a chi segue il piano: " + (b.notifiche ? "impostate" : "non impostate") + ".";
+    el.hidden = false;
+  }
+  /* La home «Da fare»: per ogni passo quante voci hanno una risposta, e il prossimo passo da fare (il primo non finito) */
+  function daFareSegna(stati) {
+    var next = true;
+    main.querySelectorAll(".df-it").forEach(function (li) {
+      var tot = +li.dataset.dfTot || 0, tag = li.querySelector(".df-tag");
+      if (!tot) { li.dataset.st = ""; return; }
+      var ids = (li.dataset.dfIds || "").split(" ").filter(Boolean);
+      var fatte = (+li.dataset.dfGia || 0) + ids.filter(function (id) { return stati && stati[id] && stati[id].s; }).length;
+      li.querySelector(".df-c b").textContent = fatte;
+      var st = fatte >= tot ? "ok" : next ? "next" : fatte ? "corso" : "";
+      if (st === "next") next = false;
+      li.dataset.st = st;
+      tag.textContent = st === "ok" ? "Fatto" : st === "next" ? (fatte ? "Continua da qui" : "Comincia da qui") : "";
+      tag.hidden = !tag.textContent;
+    });
   }
 
   function wire(raw) {
     // arrivati dall'app per telefono (Moko 2027): un bottone per tornarci, anche quando l'app è aperta dalla schermata Home e non c'è «indietro»
     try {
       if (sessionStorage.getItem("mk-da-app") === "1" && !document.querySelector(".mk-app")) {
-        var ap = document.createElement("a"); ap.className = "mk-app"; ap.href = "/clienti/moko/idee/"; ap.textContent = "‹ Torna all'app";
+        var ap = document.createElement("a"); ap.className = "mk-app"; ap.href = "/clienti/moko/idee/"; ap.innerHTML = '<svg class="ic-su" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Torna all\'app';
         document.body.appendChild(ap);
       }
     } catch (e) {}
     if (main.querySelector("[data-registro]")) registro(raw).catch(function () {});
-    if (main.querySelector("[data-decisioni]")) decisioni(raw).catch(function () {});
-    else ddConta(raw).catch(function () {});
+    if (main.querySelector("[data-da-fare]")) {
+      daFareSegna(null); // intanto con i numeri della generazione
+      dopoChi = function () { novita(raw).catch(function () {}); };
+      if (chiGet()) dopoChi();
+    }
+    if (main.querySelector("[data-rg-stato]")) rgStato(raw).catch(function () {});
+    main.querySelectorAll(".df-cambia").forEach(function (b) { b.addEventListener("click", function () { chiSei(true); window.scrollTo(0, 0); }); });
+    var dec = main.querySelector("[data-decisioni]");
+    if (dec) decisioni(raw).catch(function () {});
+    if (!dec || dec.dataset.decisioni === "lista") ddConta(raw).catch(function () {}); // il numero nel menu viene da «Da approvare», anche sulla pagina dei fatti
     if (main.querySelector("[data-swipe]") && window.mkSwipe) window.mkSwipe(raw, main).catch(function () {});
     var cpN = 0;
     function addCopy(root) {
@@ -339,9 +648,9 @@
     /* Le foto si decifrano solo quando stanno per entrare nello schermo (o subito, dentro una finestra aperta) */
     function loadOne(im) {
       if (im._mk) return im._mk;
-      var u = im.dataset.srcEnc;
+      var u = im.dataset.srcEnc, tipo = im.dataset.tipo || "image/jpeg";
       if (!imgCache[u]) imgCache[u] = fetch(u).then(function (r) { return r.text(); }).then(function (t) { return decrypt(raw, t.trim()); })
-        .then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: "image/jpeg" })); });
+        .then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: tipo })); });
       im._mk = imgCache[u].then(function (src) { im.src = src; im.classList.add("ok"); return src; });
       im._mk.catch(function () {});
       return im._mk;
@@ -357,6 +666,7 @@
       });
     }
     loadImgs(main);
+    imgLoader = loadImgs;
     /* Libreria dei materiali: il riquadro apre una finestra con le anteprime e i testi da copiare */
     var dlg = main.querySelector(".mt-dlg"), dlgIn = dlg && dlg.querySelector(".mt-dlg-in"), dlgCur = null;
     function visibleTiles() {
@@ -430,6 +740,11 @@
       var cm = cal.querySelector('[data-cal="' + ci + '"]');
       if (cm) { cm.classList.add("cal-now"); var lab = document.createElement("span"); lab.className = "cal-tag"; lab.textContent = "Adesso"; cm.prepend(lab);
         cal.parentNode.scrollLeft = Math.max(0, cm.offsetLeft - 16); }
+    }
+    /* 9-12-2026: lo stesso mese acceso nei disegni del Piano (struttura a strati, contenuti per mese, strisce delle stagionali) */
+    if (main.querySelector("[data-mesi]")) {
+      var md = new Date(), mi = Math.max(0, Math.min(12, (md.getFullYear() - 2026) * 12 + md.getMonth() + 1 - 12));
+      main.querySelectorAll('[data-mesi] [data-m="' + mi + '"]').forEach(function (el) { el.classList.add("ms-now"); });
     }
     main.querySelectorAll("[data-tabs]").forEach(function (bar) {
       var btns = bar.querySelectorAll("[data-tab]");
@@ -541,48 +856,44 @@
       var list = box.querySelector(".conf-list"), n = 0;
       main.querySelectorAll(".acx .p-c").forEach(function (tag) {
         var blk = tag.closest("p, li, tr, .kpi, div"), sec = tag.closest(".acx");
-        if (!blk || !sec) return;
+        if (!blk || !sec || tag.closest(".an-legend")) return; // la legenda spiega le etichette: non è un punto da confermare
         var t = blk.innerText.replace(/\s+/g, " ").trim();
         if (t.length > 220) t = t.slice(0, 217) + "…";
         var li = document.createElement("li");
-        li.innerHTML = '<a href="#' + sec.id + '"></a>';
-        li.firstChild.textContent = sec.dataset.title + " — " + t;
+        li.innerHTML = '<a href="#' + sec.id + '"><b></b> <span></span></a>';
+        li.firstChild.firstChild.textContent = sec.dataset.title;
+        li.firstChild.lastChild.textContent = t;
         list.appendChild(li); n++;
       });
       box.querySelector(".conf-n").textContent = "(" + n + ")";
     });
-    // Analisi: indice laterale, capitolo attivo, avanzamento
-    var side = main.querySelector(".an-side"), grid = main.querySelector(".an-grid"), prog = main.querySelector(".an-prog span");
-    if (side && grid) {
-      var links = side.querySelectorAll("[data-sec]");
-      if ("IntersectionObserver" in window) {
-        var so = new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("on", l.dataset.sec === e.target.id); });
-          });
-        }, { rootMargin: "-40% 0px -55% 0px" });
-        main.querySelectorAll("section.acx").forEach(function (sx) { so.observe(sx); });
-      }
-      function onScroll() {
-        var r = grid.getBoundingClientRect(), h = window.innerHeight;
-        var p = Math.min(1, Math.max(0, (h * 0.4 - r.top) / (r.height)));
-        if (prog) { prog.style.width = (p * 100).toFixed(1) + "%"; prog.parentNode.classList.toggle("show", r.top < h * 0.5 && r.bottom > 0); }
-        // il bottone «Sezioni» compare quando le sezioni arrivano sullo schermo, non sopra la lista del mese
-        var fb = main.querySelector(".an-fab"); if (fb) fb.classList.toggle("an-fab-off", r.top > h * 0.85);
-      }
-      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-      var fab = main.querySelector(".an-fab");
-      if (fab) {
-        function closeSide(back) { document.body.classList.remove("side-open"); fab.setAttribute("aria-expanded", "false"); if (back) fab.focus(); }
-        fab.addEventListener("click", function () {
-          var o = document.body.classList.toggle("side-open"); fab.setAttribute("aria-expanded", o ? "true" : "false");
-          if (o) { var on = side.querySelector("a.on") || side.querySelector("a"); if (on) on.focus(); }
-        });
-        side.addEventListener("click", function (e) { if (e.target.closest("a")) closeSide(false); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("side-open")) closeSide(true); });
-        document.addEventListener("click", function (e) { if (document.body.classList.contains("side-open") && !side.contains(e.target) && e.target !== fab) closeSide(false); });
-      }
-    }
+    // Sezioni (7-12-2026): in vista il titolo e la sintesi, il resto si apre su richiesta.
+    // 10-12-2026, pomeriggio: le sezioni stanno aperte; si chiude solo chi ha data-chiuso, cioè gli approfondimenti.
+    // hidden="until-found": la ricerca del browser trova anche il testo chiuso e apre la sezione da sola.
+    main.querySelectorAll(SEZ).forEach(function (sx, k) {
+      if (!sx.hasAttribute("data-chiuso")) return;
+      var dopo = null;
+      [".acx-sum", ".mt-voce-s", ".ap-why", ".acx-h", "h2"].some(function (q) { var x = sx.querySelector(q); if (x && x.parentNode === sx) { dopo = x; return true; } return false; });
+      if (!dopo || !dopo.nextElementSibling) return;
+      var more = document.createElement("div");
+      more.className = "acx-more"; more.id = (sx.id || "sez-" + k) + "-tutto";
+      while (dopo.nextSibling) more.appendChild(dopo.nextSibling);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "acx-tg"; b.setAttribute("aria-controls", more.id);
+      b.innerHTML = '<svg class="ic-tg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="tg-v" d="M12 5v14"/></svg><span></span><span class="sr-only"></span>';
+      b.lastChild.textContent = ": " + ((sx.querySelector("h2") || {}).textContent || "").trim();
+      dopo.after(b, more);
+      sezione(sx, false);
+      b.addEventListener("click", function () { sezione(sx, b.getAttribute("aria-expanded") !== "true"); });
+      more.addEventListener("beforematch", function () { sezione(sx, true); });
+    });
+    // un link alla stessa àncora già nell'indirizzo non cambia l'hash: si apre lo stesso
+    main.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href") !== location.hash || a.getAttribute("href").length < 2) return;
+      var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el && el.dataset.panel === undefined) { e.preventDefault(); reveal(el); }
+    });
     main.querySelectorAll("a[data-enc]").forEach(function (a) {
       a.addEventListener("click", async function (e) {
         e.preventDefault();
@@ -611,8 +922,9 @@
   var lb = null, lbList = [], lbI = 0;
   function lbBuild() {
     lb = document.createElement("dialog"); lb.className = "lb"; lb.setAttribute("aria-label", "Foto a schermo intero");
-    lb.innerHTML = '<button type="button" class="lb-x" aria-label="Chiudi">×</button><button type="button" class="lb-nav lb-prev" aria-label="Foto precedente">‹</button>'
-      + '<figure class="lb-f"><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-nav lb-next" aria-label="Foto successiva">›</button><span class="lb-pos"></span>';
+    var ic = function (d) { return '<svg class="ic-lb" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    lb.innerHTML = '<button type="button" class="lb-x" aria-label="Chiudi">' + ic("M6 6l12 12M18 6L6 18") + '</button><button type="button" class="lb-nav lb-prev" aria-label="Foto precedente">' + ic("M15 5l-7 7 7 7") + '</button>'
+      + '<figure class="lb-f"><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-nav lb-next" aria-label="Foto successiva">' + ic("M9 5l7 7-7 7") + '</button><span class="lb-pos"></span>';
     document.body.appendChild(lb);
     lb.querySelector(".lb-x").addEventListener("click", function () { lb.close(); });
     lb.querySelector(".lb-prev").addEventListener("click", function () { lbGo(lbI - 1); });
@@ -652,7 +964,17 @@
     lb.showModal();
   });
 
+  function sezione(sx, on) {
+    var b = sx.querySelector(".acx-tg"), more = sx.querySelector(".acx-more");
+    if (!b || !more || b.parentNode !== sx) return;
+    b.setAttribute("aria-expanded", on ? "true" : "false");
+    b.children[1].textContent = on ? "Chiudi" : "Apri";
+    if (on) more.removeAttribute("hidden"); else more.setAttribute("hidden", "until-found");
+    sx.classList.toggle("is-open", on);
+  }
   function reveal(el) {
+    var sx = el.matches && el.matches(SEZ) ? el : (el.closest(".acx-more") || {}).parentNode;
+    if (sx && sx.nodeType === 1) sezione(sx, true);
     var pn = el.closest("[data-panel]");
     if (pn && pn.hidden) { var bar = main.querySelector("[data-tabs]"); if (bar && bar._show) bar._show(pn.dataset.panel, false); }
     if (el.closest("[hidden]")) {
@@ -675,6 +997,18 @@
   }
   window.addEventListener("hashchange", goHash);
 
+  /* Franie, il carattere dei titoli nelle anteprime dei materiali: commerciale, sta cifrato come le foto e si carica dopo la password */
+  var FONTS = [["Franie", "franie-black", "900"], ["Franie", "franie-bold", "700"]];
+  function loadFonts(raw) {
+    if (!("FontFace" in window)) return;
+    FONTS.forEach(function (f) {
+      fetch("/assets/clienti-moko/font/" + f[1] + ".enc").then(function (r) { return r.text(); })
+        .then(function (t) { return decrypt(raw, t.trim()); })
+        .then(function (buf) { var ff = new FontFace(f[0], buf, { weight: f[2] }); return ff.load().then(function () { document.fonts.add(ff); }); })
+        .catch(function () {});
+    });
+  }
+
   async function open(raw, typed) {
     var html = new TextDecoder().decode(await decrypt(raw, meta.data));
     main.innerHTML = html;
@@ -682,7 +1016,9 @@
     if (out) out.hidden = false;
     setHdr();
     wire(raw);
+    loadFonts(raw);
     if (!goHash() && typed) { var h = main.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
+    chiSei();
   }
   function say(t) { var l = document.getElementById("mk-live"); if (l) { l.textContent = ""; setTimeout(function () { l.textContent = t; }, 30); } }
 
@@ -697,7 +1033,7 @@
   var lastY = window.scrollY, small = window.matchMedia("(max-width: 720px)");
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
-    if (!small.matches || document.body.classList.contains("nav-open") || document.body.classList.contains("side-open")) { top.classList.remove("mk-hide"); lastY = y; setHdr(); return; }
+    if (!small.matches || document.body.classList.contains("nav-open")) { top.classList.remove("mk-hide"); lastY = y; setHdr(); return; }
     if (y > lastY + 8 && y > 160) top.classList.add("mk-hide");
     else if (y < lastY - 8) top.classList.remove("mk-hide");
     lastY = y; setHdr();
@@ -766,6 +1102,13 @@
     var sub = document.querySelector(".hd .hd-sub"), cur = sub && sub.querySelector("a[aria-current]");
     if (!cur || sub.scrollWidth <= sub.clientWidth) return;
     sub.scrollLeft = Math.max(0, cur.offsetLeft - sub.offsetLeft - (sub.clientWidth - cur.offsetWidth) / 2);
+    bordi(sub);
+    if (!sub.dataset.bordi) { sub.dataset.bordi = "1"; sub.addEventListener("scroll", function () { bordi(sub); }, { passive: true }); }
+  }
+  // la dissolvenza compare solo dal lato in cui la riga continua
+  function bordi(sub) {
+    sub.classList.toggle("sc-l", sub.scrollLeft > 2);
+    sub.classList.toggle("sc-r", sub.scrollLeft + sub.clientWidth < sub.scrollWidth - 2);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", centra); else centra();
   var mo = new MutationObserver(function () { if (document.querySelector(".hd .hd-sub a[aria-current]")) { mo.disconnect(); centra(); } });
