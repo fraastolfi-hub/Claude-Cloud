@@ -174,3 +174,11 @@ h1.t,.lock h1{font-stretch:62%;font-weight:900;font-size:40px;line-height:.95;le
 .tabs button[aria-current=page]{color:var(--ink);background:var(--hl)}
 .tabs button:focus-visible{outline-color:var(--hl)}
 ::selection{background:var(--hl);color:var(--ink)}
+/* rifinitura finale (7-12-2026): stato del mese sotto il titolo, frecce disegnate, bottoni da 44 px */
+.mn .eye{display:inline-block;margin:8px 0 0;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.mn .eye.now{background:var(--hl);color:var(--ink);box-shadow:none}
+.mn-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mn-b:not(:disabled):hover{background:var(--sand)}
+.ck{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
+.ck.mn-now{display:flex;width:fit-content;margin:12px auto 0}
+@media(prefers-reduced-motion:reduce){.mn-b{transition:none}}
