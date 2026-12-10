@@ -55,9 +55,93 @@
         tiles.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
         if (!on) b.setAttribute("aria-pressed", "true");
         if (out) { out.hidden = on; out.querySelector("b").textContent = on ? "" : b.dataset.scegli; }
+        var inp = main.querySelector("[data-scelta-input]");
+        if (inp) inp.value = on ? "" : b.dataset.scegli;
         say(on ? "Nessun disegno scelto" : "Disegno scelto: " + b.dataset.scegli);
       });
     });
+
+    /* il modulo (11-12-2026): in questo esempio non c'è un motore di prenotazione dietro. La richiesta parte su WhatsApp,
+       al numero pubblico dell'hotel, già scritta con quello che l'ospite ha compilato. Niente arriva a nessun altro. */
+    main.querySelectorAll("form.lp-form").forEach(function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var manca = Array.prototype.filter.call(f.querySelectorAll("[required]"), function (el) { return !el.value.trim(); });
+        if (manca.length) { manca[0].focus(); say("Manca " + (f.querySelector('label[for="' + manca[0].id + '"]') || {}).textContent); return; }
+        var righe = [];
+        f.querySelectorAll("[name]").forEach(function (el) {
+          var v = (el.value || "").trim(), lab = f.querySelector('label[for="' + el.id + '"]');
+          if (v) righe.push((lab ? lab.textContent.trim() : el.name) + ": " + v);
+        });
+        var h = main.querySelector("h1"), titolo = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+        var msg = "Ciao Moko, vi scrivo dalla pagina «" + titolo + "».\n" + righe.join("\n");
+        var ok = f.querySelector(".lp-form-ok");
+        if (ok) ok.hidden = false;
+        say("Si apre WhatsApp con la richiesta già scritta.");
+        window.open(f.dataset.wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      });
+    });
+
+    /* la galleria (11-12-2026, sera): le frecce scorrono la striscia; una foto si apre a tutto schermo nel visore,
+       con la stessa foto già decifrata (o decifrata al momento) */
+    var lb = main.querySelector("#lp-lb");
+    main.querySelectorAll(".lp-gal-w").forEach(function (w) {
+      var strip = w.querySelector(".lp-gal"), figs = Array.prototype.slice.call(strip.querySelectorAll("figure")), at = 0;
+      w.querySelectorAll("[data-gal]").forEach(function (b) {
+        b.addEventListener("click", function () { strip.scrollBy({ left: strip.clientWidth * 0.8 * +b.dataset.gal, behavior: "smooth" }); });
+      });
+      function show(i) {
+        if (!lb) return;
+        at = (i + figs.length) % figs.length;
+        var im = figs[at].querySelector("img"), cap = figs[at].querySelector("figcaption"), big = lb.querySelector("img");
+        big.removeAttribute("src");
+        if (!im.src) load(im);
+        cache[im.dataset.srcEnc].then(function (src) { if (figs[at].querySelector("img") === im) big.src = src; });
+        lb.querySelector("figcaption").textContent = cap ? cap.textContent : "";
+        lb.querySelector(".lp-lb-n").textContent = (at + 1) + " di " + figs.length;
+        if (!lb.open) lb.showModal();
+      }
+      figs.forEach(function (f, i) { f.querySelector(".lp-gal-b").addEventListener("click", function () { show(i); }); });
+      if (lb) {
+        lb.querySelector("[data-lb=prev]").addEventListener("click", function () { show(at - 1); });
+        lb.querySelector("[data-lb=next]").addEventListener("click", function () { show(at + 1); });
+      }
+    });
+    if (lb) {
+      lb.querySelector("[data-lb=close]").addEventListener("click", function () { lb.close(); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+      lb.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") lb.querySelector("[data-lb=prev]").click();
+        if (e.key === "ArrowRight") lb.querySelector("[data-lb=next]").click();
+      });
+    }
+
+    /* il video di «Chi siamo»: si decifra quando sta per entrare nello schermo, parte senza audio e si ferma con il bottone;
+       con «riduci il movimento» attivo non parte da solo */
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    main.querySelectorAll(".lp-video").forEach(function (fig) {
+      var vid = fig.querySelector("video"), btn = fig.querySelector("[data-vid]"), chiesto = false;
+      function label(on) { btn.textContent = on ? "Pausa" : "Riproduci"; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+      function prep() { if (!chiesto) { chiesto = true; load(vid); } return cache[vid.dataset.srcEnc]; }
+      function start() { prep().then(function () { return vid.play(); }).then(function () { label(true); }).catch(function () { label(false); }); }
+      var vo = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { vo.unobserve(fig); if (still) prep(); else start(); } });
+      }, { rootMargin: "600px 0px" }) : null;
+      if (vo) vo.observe(fig); else if (!still) start();
+      btn.addEventListener("click", function () { if (vid.paused) start(); else vid.pause(); });
+      vid.addEventListener("pause", function () { label(false); });
+      vid.addEventListener("play", function () { label(true); });
+    });
+
+    /* la barra fissa in basso: visibile tra la prima schermata e il modulo */
+    var bar = main.querySelector(".lp-bar"), heroCta = main.querySelector(".lp-hero .lp-cta"), modulo = main.querySelector("#prenota");
+    if (bar && heroCta && "IntersectionObserver" in window) {
+      document.body.classList.add("lp-has-bar");
+      var heroOut = false, formIn = false;
+      function barra() { bar.classList.toggle("on", heroOut && !formIn); }
+      new IntersectionObserver(function (es) { es.forEach(function (e) { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; barra(); }); }).observe(heroCta);
+      if (modulo) new IntersectionObserver(function (es) { es.forEach(function (e) { formIn = e.isIntersecting; barra(); }); }, { rootMargin: "0px 0px -40% 0px" }).observe(modulo);
+    }
 
     /* il bottone in fondo: in questo esempio non c'è ancora un motore di prenotazione dietro, la riga sotto lo dice */
     main.querySelectorAll("button.lp-cta").forEach(function (b) {
