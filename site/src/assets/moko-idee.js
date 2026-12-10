@@ -274,9 +274,11 @@
       var daf = D.rg.filter(function (v) { return !rgs(v.id) && (v.mese === mi || (mi === now && v.mese < mi)); }).sort(function (x, y) { return x.mese - y.mese; });
       var fat = D.rg.filter(function (v) { return v.mese === mi && rgs(v.id) === "fatto"; }), nsf = D.rg.filter(function (v) { return v.mese === mi && rgs(v.id) === "saltato"; });
       var elRg = function (t, xs, vuoto) { return '<h2 class="s">' + t + ' <span class="cnt">' + xs.length + "</span></h2>" + (xs.length ? xs.map(voce).join("") : '<p class="empty-l">' + vuoto + "</p>"); };
-      h = '<div class="mn"><button class="mn-b" data-mv="-1" aria-label="Mese prima"' + (mi === 0 ? " disabled" : "") + ">‹</button>"
-        + '<div><p class="eye">' + (mi === now ? "Questo mese" : mi < now ? "Mese passato" : "Prossimamente") + '</p><h1 class="t" tabindex="-1">' + esc(D.mesi[mi]) + "</h1></div>"
-        + '<button class="mn-b" data-mv="1" aria-label="Mese dopo"' + (mi === D.mesi.length - 1 ? " disabled" : "") + ">›</button></div>"
+      // il titolo è il mese; lo stato (questo mese, passato, prossimamente) sta sotto, non sopra; frecce disegnate
+      var icMn = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+      h = '<div class="mn"><button class="mn-b" data-mv="-1" aria-label="Mese prima"' + (mi === 0 ? " disabled" : "") + ">" + icMn("M15 5l-7 7 7 7") + "</button>"
+        + '<div><h1 class="t" tabindex="-1">' + esc(D.mesi[mi]) + '</h1><p class="eye' + (mi === now ? " now" : "") + '">' + (mi === now ? "Questo mese" : mi < now ? "Mese passato" : "Prossimamente") + "</p></div>"
+        + '<button class="mn-b" data-mv="1" aria-label="Mese dopo"' + (mi === D.mesi.length - 1 ? " disabled" : "") + ">" + icMn("M9 5l7 7-7 7") + "</button></div>"
         + '<p class="lead">' + esc(D.fasi[mi]) + ".</p>"
         + (mi !== now ? '<button class="ck mn-now" data-mv="0">Torna a questo mese</button>' : "")
         + elRg("Da fare", daf, mi === now ? "Niente da fare: questo mese è chiuso." : "Niente da fare.")
