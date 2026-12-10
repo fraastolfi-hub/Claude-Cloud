@@ -101,10 +101,10 @@ Lead magnet «Che hotel sei?», stessa infrastruttura della cassetta. Pagine noi
 - PDF: `src/assets/guida/che-hotel-sei.pdf`. Sorgente in `materiali/guida-positioning/` (`python3 build_guida.py && node pdf.mjs`, poi copiare il PDF qui).
 - Funzione `invio`: lista `BREVO_LIST_GUIDA`; con il secondo consenso anche `BREVO_LIST_GUIDA_SEQUENZA`. Mail immediata `guidaMail` con il PDF e il P.S. diviso per camere. Conversions API come la cassetta.
 
-## Indagine AI Riccione /riccione-2027/ (dal 7 dicembre 2026)
+## Indagine AI Riccione /indagine-riccione/ (dal 7 dicembre 2026, prima /riccione-2027/)
 
 Pagina non collegata al menu (noindex) per l'evento Riccione 2027 di Hospitality Marketing: download dell'indagine «Quali hotel consiglia l'AI a Riccione?» (16 pagine, dati del 25 novembre 2026).
 
-- `/riccione-2027/` · form `riccione`: nome, email, hotel o azienda. Dopo l'invio porta a `/riccione-2027/grazie/`, che apre il PDF e fa partire l'evento `Lead` (stesso id della Conversions API).
+- `/indagine-riccione/` · form `riccione`: nome, email, hotel o azienda. Dopo l'invio porta a `/indagine-riccione/grazie/`, che apre il PDF e fa partire l'evento `Lead` (stesso id della Conversions API).
 - PDF: `src/assets/riccione/indagine-ai-riccione.pdf`. Mail di consegna: `riccioneMail()` in `netlify/lib/brevo.mjs`.
-- Lista Brevo: variabile `BREVO_LIST_RICCIONE`. Indirizzi brevi: `/riccione` e `/riccione-2027` portano alla pagina.
+- Lista Brevo: variabile `BREVO_LIST_RICCIONE`. Dal 10 dicembre 2026 l'indirizzo è `/indagine-riccione/`: `/riccione`, `/riccione-2027/` e `/riccione-2027/grazie/` rimandano qui (301), così i link e i QR già condivisi funzionano.

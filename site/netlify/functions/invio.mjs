@@ -8,7 +8,7 @@
 //   BREVO_API_KEY, NOTIFY_EMAIL, BREVO_SENDER_EMAIL   obbligatorie per la notifica
 //   BREVO_LIST_DEFAULT, BREVO_LIST_*, BREVO_ATTRIBUTES facoltative (vedi lib/brevo.mjs)
 //   BREVO_LIST_CASSETTA, BREVO_LIST_CASSETTA_SEQUENZA   liste della campagna /cassetta/ (la seconda: chi ha dato il consenso alle mail successive)
-//   BREVO_LIST_RICCIONE   lista dell'indagine AI su Riccione /riccione-2027/
+//   BREVO_LIST_RICCIONE   lista dell'indagine AI su Riccione /indagine-riccione/
 //   BREVO_LIST_CAPITOLO, BREVO_LIST_CAPITOLO_SEQUENZA   liste del primo capitolo gratis /capitolo/ (stessa logica della cassetta)
 //   META_PIXEL_ID, META_CAPI_TOKEN, META_TEST_EVENT_CODE  Conversions API di Meta per l'evento Lead (facoltative)
 

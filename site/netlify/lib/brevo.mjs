@@ -23,8 +23,8 @@ export const FORMS = {
   'idee': { label: 'Idee per il tuo hotel', list: 'BREVO_LIST_IDEE', optIn: 'BREVO_LIST_IDEE_SEQUENZA', optInField: 'consenso_email' },
   // il primo capitolo del libro gratis (landing /capitolo/, campagna Meta con obiettivo Lead): stessa logica della guida
   'capitolo': { label: 'Il primo capitolo (landing /capitolo/)', list: 'BREVO_LIST_CAPITOLO', optIn: 'BREVO_LIST_CAPITOLO_SEQUENZA', optInField: 'consenso_email' },
-  // indagine «Quali hotel consiglia l'AI a Riccione?» (pagina /riccione-2027/, evento Riccione 2027): una lista sola
-  'riccione': { label: 'Indagine AI Riccione (/riccione-2027/)', list: 'BREVO_LIST_RICCIONE' },
+  // indagine «Quali hotel consiglia l'AI a Riccione?» (pagina /indagine-riccione/, evento Riccione 2027): una lista sola
+  'riccione': { label: 'Indagine AI Riccione (/indagine-riccione/)', list: 'BREVO_LIST_RICCIONE' },
 };
 
 // etichette leggibili per l'email di notifica
