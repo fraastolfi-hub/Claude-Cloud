@@ -18,8 +18,9 @@
 //        elimina { id }                 → { ok }
 //        copertina { id, off? }         → { esempio }   mette l'idea in copertina (una sola) o la toglie
 //        focale { id, focale:{x,y} }    → { esempio }   punto focale del primo screenshot (calcolato da swipe-radar/copertina.py)
+//        verticale { id, immagine }     → { esempio }   screenshot verticale (prima schermata da telefono, swipe-radar/verticali.py); immagine null lo toglie
 //        scarta { immagini[] }          → { ok }        screenshot caricati e poi non salvati
-//        candidato { esempio, chiave_radar, immagini[], immagini_url[] } → { ok, id } | { ok, duplicato: true }
+//        candidato { esempio, chiave_radar, immagini[], immagini_url[], verticale? } → { ok, id } | { ok, duplicato: true }
 //        visto { chiave_radar }         → { visto } (il radar controlla prima di fare lo screenshot)
 //            usato dal radar: scarica le immagini dagli URL, salva in coda «da valutare» e ricorda la chiave_radar
 //            (URL dell'inserzione, della pagina o id dell'email) per non riproporre lo stesso pezzo.
@@ -53,6 +54,9 @@ function focaleDi(f) {
   return { x: Math.round(Math.max(0, Math.min(1, x)) * 1000) / 1000, y: Math.round(Math.max(0, Math.min(1, y)) * 1000) / 1000 };
 }
 
+// id dello screenshot verticale (prima schermata da telefono, 390 px di larghezza): sotto gli 860 px la pagina mostra quello al posto del largo
+const verticaleDi = (v) => (ID.test(String(v || '')) ? String(v) : null);
+
 // cuori dei visitatori: un solo blob { id: conteggio }
 async function cuori(s) {
   return (await s.get('cuori', { type: 'json' })) || {};
@@ -78,6 +82,7 @@ function normalizza(e, esistente) {
     credito: testo(e.credito ?? esistente?.credito, 120).trim(), // chi l'ha segnalata («Segnalata da Marta, Rimini»), visibile a tutti
     copertina: !!(e.copertina ?? esistente?.copertina), // l'idea in testa alla pagina (una sola): la sceglie Francesco
     focale: focaleDi(e.focale ?? esistente?.focale), // punto focale del primo screenshot {x,y} in frazioni: dove ritagliare la copertina e le miniature
+    verticale: verticaleDi('verticale' in e ? e.verticale : esistente?.verticale), // screenshot verticale per il telefono; chi non manda il campo lo lascia com'è
     ...(esistente?.chiave_radar ? { chiave_radar: esistente.chiave_radar } : {}),
     ...(esistente?.segnalazione ? { segnalazione: esistente.segnalazione } : {}),
   };
@@ -205,8 +210,21 @@ export const handler = async (event) => {
         const riga = normalizza(e, esistente);
         if (!riga.title && !riga.copy.trim() && !riga.images.length) return json(400, { ok: false, errore: 'vuoto' });
         await s.setJSON(`esempi/${riga.id}`, riga);
-        const rimosse = (Array.isArray(d.rimosse) ? d.rimosse : []).filter((x) => ID.test(String(x)) && !riga.images.includes(x));
+        const rimosse = (Array.isArray(d.rimosse) ? d.rimosse : []).filter((x) => ID.test(String(x)) && !riga.images.includes(x) && x !== riga.verticale);
+        if (esistente?.verticale && esistente.verticale !== riga.verticale && !riga.images.includes(esistente.verticale)) rimosse.push(esistente.verticale);
         await Promise.allSettled(rimosse.map((x) => s.delete(`img/${x}`)));
+        return json(200, { ok: true, esempio: riga });
+      }
+
+      case 'verticale': {
+        // screenshot verticale di una scheda esistente, già caricato con «carica»; { id, immagine: null } lo toglie
+        if (!ID.test(String(d.id || ''))) return json(400, { ok: false, errore: 'richiesta' });
+        const e = await s.get(`esempi/${d.id}`, { type: 'json' });
+        if (!e) return json(404, { ok: false, errore: 'non_trovato' });
+        const nuovo = verticaleDi(d.immagine);
+        const riga = { ...e, verticale: nuovo, updated_at: new Date().toISOString() };
+        await s.setJSON(`esempi/${d.id}`, riga);
+        if (e.verticale && e.verticale !== nuovo && !(e.images || []).includes(e.verticale)) await s.delete(`img/${e.verticale}`).catch(() => {});
         return json(200, { ok: true, esempio: riga });
       }
 
@@ -247,7 +265,7 @@ export const handler = async (event) => {
         if (!ID.test(String(d.id || ''))) return json(400, { ok: false, errore: 'richiesta' });
         const e = await s.get(`esempi/${d.id}`, { type: 'json' });
         await s.delete(`esempi/${d.id}`);
-        await Promise.allSettled((e?.images || []).map((x) => s.delete(`img/${x}`)));
+        await Promise.allSettled([...(e?.images || []), ...(e?.verticale ? [e.verticale] : [])].map((x) => s.delete(`img/${x}`)));
         const c = await cuori(s);
         if (c[d.id]) { delete c[d.id]; await s.setJSON('cuori', c); }
         return json(200, { ok: true });
@@ -256,7 +274,7 @@ export const handler = async (event) => {
       case 'scarta': {
         const ids = (Array.isArray(d.immagini) ? d.immagini : []).filter((x) => ID.test(String(x))).slice(0, 20);
         if (ids.length) {
-          const usate = new Set((await tutti(s)).flatMap((e) => e.images || []));
+          const usate = new Set((await tutti(s)).flatMap((e) => [...(e.images || []), ...(e.verticale ? [e.verticale] : [])]));
           await Promise.allSettled(ids.filter((x) => !usate.has(x)).map((x) => s.delete(`img/${x}`)));
         }
         return json(200, { ok: true });
@@ -282,7 +300,7 @@ export const handler = async (event) => {
           await s.set(`img/${id}`, img.buf, { metadata: { tipo: img.tipo } });
           images.push(id);
         }
-        const riga = normalizza({ ...(d.esempio || {}), stato: 'da_valutare', images }, null);
+        const riga = normalizza({ ...(d.esempio || {}), stato: 'da_valutare', images, verticale: verticaleDi(d.verticale) }, null);
         riga.chiave_radar = k;
         if (!riga.title && !riga.copy.trim() && !images.length) return json(400, { ok: false, errore: 'vuoto' });
         await s.setJSON(`esempi/${riga.id}`, riga);
