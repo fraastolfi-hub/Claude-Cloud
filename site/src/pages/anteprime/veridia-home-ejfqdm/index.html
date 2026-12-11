@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/anteprime/veridia-home-ejfqdm/assets/fonts/F37BritainSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/anteprime/veridia-home-ejfqdm/assets/fonts/Lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/anteprime/veridia-home-ejfqdm/assets/video/veridia-loop-poster.webp" as="image">
-<link rel="stylesheet" href="/assets/anteprime/veridia-home-ejfqdm/styles.css?v=ddc956e2">
+<link rel="stylesheet" href="/assets/anteprime/veridia-home-ejfqdm/styles.css?v=2fe8cae2">
 </head>
 <body>
 
@@ -74,21 +74,54 @@
     <form class="booking" id="prenota" data-booking aria-label="Verifica disponibilità" novalidate>
       <label class="booking__field">
         <span>Arrivo</span>
-        <input type="text" name="arrivo" required data-in placeholder="Scegli la data" inputmode="none" autocomplete="off"><svg class="booking__cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="1.5"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg>
+        <input type="text" name="arrivo" aria-label="Arrivo" required data-in placeholder="Scegli la data" readonly autocomplete="off" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal"><svg class="booking__cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="1.5"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg>
       </label>
       <label class="booking__field">
         <span>Partenza</span>
-        <input type="text" name="partenza" required data-out placeholder="Scegli la data" inputmode="none" autocomplete="off"><svg class="booking__cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="1.5"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg>
+        <input type="text" name="partenza" aria-label="Partenza" required data-out placeholder="Scegli la data" readonly autocomplete="off" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal"><svg class="booking__cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="1.5"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg>
       </label>
-      <label class="booking__field booking__field--guests">
-        <span>Ospiti</span>
-        <select name="adulti" data-adults>
-          <option value="1">1 adulto</option>
-          <option value="2" selected>2 adulti</option>
-          <option value="3">3 adulti</option>
-          <option value="4">4 adulti</option>
-        </select>
-      </label>
+      <div class="booking__field booking__field--guests">
+        <span id="guests-label">Ospiti</span>
+        <button class="booking__guests" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="guests" aria-labelledby="guests-label guests-value" data-guests-open><span id="guests-value" data-guests-value>2 adulti</span></button>
+      </div>
+      <div class="cal" id="cal" role="dialog" aria-label="Scegli le date del soggiorno" hidden data-cal>
+        <div class="cal__head">
+          <button class="cal__nav" type="button" data-cal-prev aria-label="Mese precedente"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H2M7 1 2 6l5 5"/></svg></button>
+          <button class="cal__nav" type="button" data-cal-next aria-label="Mese successivo"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></button>
+          <button class="cal__close" type="button" data-cal-close aria-label="Chiudi il calendario"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+        </div>
+        <div class="cal__months" data-cal-months></div>
+        <div class="cal__foot">
+          <p class="cal__status" data-cal-status aria-live="polite"></p>
+          <button class="cal__clear" type="button" data-cal-clear>Cancella</button>
+          <button class="pill pill--dark cal__done" type="button" data-cal-done>Fatto</button>
+        </div>
+      </div>
+      <div class="guests" id="guests" role="dialog" aria-label="Ospiti" hidden data-guests>
+        <div class="guests__row">
+          <p class="guests__name">Adulti<small>da 18 anni</small></p>
+          <div class="guests__step">
+            <button type="button" data-step="adults" data-dir="-1" aria-label="Un adulto in meno"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button>
+            <output data-count="adults" aria-live="polite">2</output>
+            <button type="button" data-step="adults" data-dir="1" aria-label="Un adulto in più"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button>
+          </div>
+        </div>
+        <div class="guests__row">
+          <p class="guests__name">Bambini<small>fino a 17 anni</small></p>
+          <div class="guests__step">
+            <button type="button" data-step="children" data-dir="-1" aria-label="Un bambino in meno"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button>
+            <output data-count="children" aria-live="polite">0</output>
+            <button type="button" data-step="children" data-dir="1" aria-label="Un bambino in più"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button>
+          </div>
+        </div>
+        <div class="guests__ages" data-ages hidden>
+          <p class="guests__hint">Età all'arrivo, per proporti la tariffa giusta</p>
+          <div class="guests__ages-list" data-ages-list></div>
+        </div>
+        <div class="guests__foot">
+          <button class="pill pill--dark guests__done" type="button" data-guests-done>Fatto</button>
+        </div>
+      </div>
       <button class="pill pill--dark booking__go" type="submit">Verifica disponibilità</button>
       <a class="booking__quote" href="https://app.h-elite.it/veridiaresort/webform/preventivo.html?lang=it">oppure richiedi un preventivo</a>
       <p class="booking__error" id="booking-error" role="alert" data-error hidden></p>
@@ -384,6 +417,6 @@
 
 </div></div>
 
-<script src="/assets/anteprime/veridia-home-ejfqdm/main.js?v=23a9f0f2" defer></script>
+<script src="/assets/anteprime/veridia-home-ejfqdm/main.js?v=ff6e3b0a" defer></script>
 </body>
 </html>

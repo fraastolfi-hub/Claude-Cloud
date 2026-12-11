@@ -71,30 +71,250 @@
   const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d); };
   const today = iso(new Date());
   const fmt = v => v ? new Date(v + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  /* text field shows a written date; focus turns it into the native picker */
-  [inEl, outEl].forEach(el => {
-    el.dataset.value = '';
-    const toDate = () => { if (el.type === 'date') return; el.type = 'date'; el.value = el.dataset.value; try { el.showPicker(); } catch (e) {} };
-    el.addEventListener('focus', toDate);
-    el.addEventListener('click', toDate);
-    el.addEventListener('change', () => { el.dataset.value = el.value; });
-    el.addEventListener('blur', () => { el.dataset.value = el.value || el.dataset.value; el.type = 'text'; el.value = fmt(el.dataset.value); });
+  /* Calendar: one coordinated range picker for arrival and departure */
+  const cal = form.querySelector('[data-cal]');
+  const monthsEl = cal.querySelector('[data-cal-months]');
+  const statusEl = cal.querySelector('[data-cal-status]');
+  const prevBtn = cal.querySelector('[data-cal-prev]');
+  const nextBtn = cal.querySelector('[data-cal-next]');
+  const MONTHS = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  const DAYS = ['Lu','Ma','Me','Gi','Ve','Sa','Do'];
+  const long = v => new Date(v + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const short = v => new Date(v + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+  const nights = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+  const twoUp = () => matchMedia("(min-width: 701px)").matches;
+  const sel = { start: '', end: '', phase: 'start', hover: '', view: today.slice(0, 7), focus: '', opener: null };
+  [inEl, outEl].forEach(el => { el.dataset.value = ''; });
+
+  const setField = (el, v) => { el.dataset.value = v; el.value = fmt(v); if (v) clearError(el); };
+  const addMonths = (ym, n) => { const d = new Date(ym + '-15T12:00:00'); d.setMonth(d.getMonth() + n); return iso(d).slice(0, 7); };
+  const markPhase = () => {
+    inEl.closest('.booking__field').classList.toggle('is-picking', !cal.hidden && sel.phase === 'start');
+    outEl.closest('.booking__field').classList.toggle('is-picking', !cal.hidden && sel.phase === 'end');
+  };
+  const status = () => {
+    if (sel.start && sel.end) { const n = nights(sel.start, sel.end); statusEl.innerHTML = `<b>${n} ${n === 1 ? 'notte' : 'notti'}</b> · ${short(sel.start)} – ${short(sel.end)}`; }
+    else statusEl.textContent = sel.phase === 'start' ? 'Scegli il giorno di arrivo' : 'Ora scegli il giorno di partenza';
+  };
+
+  const month = ym => {
+    const [y, m] = ym.split('-').map(Number);
+    const first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, count = new Date(y, m, 0).getDate();
+    const end = sel.end || (sel.phase === 'end' && sel.start && sel.hover > sel.start ? sel.hover : '');
+    let cells = '';
+    for (let i = 0; i < lead; i++) cells += '<span class="cal__day is-blank" aria-hidden="true"></span>';
+    for (let d = 1; d <= count; d++) {
+      const v = `${ym}-${String(d).padStart(2, '0')}`;
+      const past = v < today;
+      const cls = ['cal__day'];
+      if (v === today) cls.push('is-today');
+      if (v === sel.start) cls.push('is-start');
+      if (v === sel.start && end) cls.push('is-range');
+      if (v === end) cls.push('is-end');
+      if (sel.start && end && v > sel.start && v < end) cls.push('is-in');
+      if (sel.start && end && !sel.end) cls.push('is-preview');
+      const picked = v === sel.start || v === sel.end;
+      cells += `<button type="button" class="${cls.join(' ')}" data-day="${v}" tabindex="-1"${past ? ' disabled' : ''} aria-pressed="${picked}" aria-label="${long(v)}${v === sel.start ? ', arrivo' : v === sel.end ? ', partenza' : ''}"><span>${d}</span></button>`;
+    }
+    return `<div class="cal__month"><p class="cal__title"><span>${MONTHS[m - 1]}</span> ${y}</p>`
+      + `<div class="cal__grid" role="group" aria-label="${MONTHS[m - 1]} ${y}">${DAYS.map(d => `<span class="cal__wd" aria-hidden="true">${d}</span>`).join('')}${cells}</div></div>`;
+  };
+
+  const render = () => {
+    const n = twoUp() ? 2 : 1;
+    monthsEl.innerHTML = Array.from({ length: n }, (_, i) => month(addMonths(sel.view, i))).join('');
+    prevBtn.disabled = sel.view <= today.slice(0, 7);
+    if (!sel.focus || sel.focus.slice(0, 7) < sel.view || sel.focus.slice(0, 7) > addMonths(sel.view, n - 1))
+      sel.focus = [sel.phase === 'end' ? sel.start : '', sel.start, today].find(v => v && v.slice(0, 7) >= sel.view && v.slice(0, 7) <= addMonths(sel.view, n - 1)) || sel.view + '-01';
+    if (sel.focus < today) sel.focus = today;
+    const f = monthsEl.querySelector(`[data-day="${sel.focus}"]`);
+    if (f) f.tabIndex = 0;
+    status(); markPhase();
+  };
+
+  /* Sheets open above the booking strip; when the big logo leaves no room, they cover the strip instead */
+  const place = pop => {
+    pop.classList.remove('is-over');
+    if (!twoUp()) return;
+    const header = document.querySelector('.site-header');
+    const light = document.querySelector('.wordmark__light');
+    let safe = header.getBoundingClientRect().bottom;
+    if (light && getComputedStyle(light).opacity !== '0') safe = Math.max(safe, light.getBoundingClientRect().bottom);
+    if (pop.getBoundingClientRect().top < safe + 16) pop.classList.add('is-over');
+  };
+  const openCal = (phase, opener) => {
+    sel.start = inEl.dataset.value; sel.end = outEl.dataset.value;
+    sel.phase = phase === 'end' && sel.start ? 'end' : 'start';
+    sel.opener = opener; sel.hover = ''; sel.focus = '';
+    sel.view = (sel.start || today).slice(0, 7);  /* the whole stay stays in view */
+    cal.hidden = false;
+    [inEl, outEl].forEach(el => el.setAttribute('aria-expanded', 'true'));
+    render(); place(cal);
+    const f = monthsEl.querySelector('[tabindex="0"]'); if (f) f.focus({ preventScroll: true });
+  };
+  const closeCal = (returnFocus = true) => {
+    if (cal.hidden) return;
+    cal.hidden = true; markPhase();
+    [inEl, outEl].forEach(el => el.setAttribute('aria-expanded', 'false'));
+    if (returnFocus && sel.opener) sel.opener.focus({ preventScroll: true });
+  };
+
+  const pick = v => {
+    if (sel.phase === 'start' || !sel.start || v <= sel.start) {
+      sel.start = v; sel.end = ''; sel.phase = 'end';
+      setField(inEl, v); setField(outEl, '');
+    } else {
+      sel.end = v; setField(outEl, v);
+    }
+    sel.focus = v; sel.hover = '';
+    render();
+    const f = monthsEl.querySelector(`[data-day="${v}"]`); if (f) f.focus({ preventScroll: true });
+    if (sel.end) setTimeout(() => closeCal(), 260);
+  };
+
+  [[inEl, 'start'], [outEl, 'end']].forEach(([el, phase]) => {
+    el.addEventListener('click', () => openCal(phase, el));
+    el.addEventListener('keydown', e => { if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); openCal(phase, el); } });
   });
-  const val = el => el.dataset.value || (el.type === 'date' ? el.value : '');
-  inEl.min = today;
-  outEl.min = addDays(today, 1);
+  monthsEl.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b && !b.disabled) pick(b.dataset.day); });
+  monthsEl.addEventListener('pointerover', e => {
+    const b = e.target.closest('[data-day]');
+    if (!b || sel.phase !== 'end' || !sel.start || sel.end || b.dataset.day === sel.hover) return;
+    sel.hover = b.dataset.day;
+    monthsEl.querySelectorAll('[data-day]').forEach(x => {
+      const v = x.dataset.day, on = sel.hover > sel.start;
+      x.classList.toggle('is-in', on && v > sel.start && v < sel.hover);
+      x.classList.toggle('is-end', on && v === sel.hover);
+      x.classList.toggle('is-preview', on);
+      x.classList.toggle('is-range', on && v === sel.start);
+    });
+  });
+  monthsEl.addEventListener('keydown', e => {
+    const b = e.target.closest('[data-day]'); if (!b) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    let next = '';
+    if (step) next = addDays(b.dataset.day, step);
+    else if (e.key === 'PageUp' || e.key === 'PageDown') { const d = new Date(b.dataset.day + 'T12:00:00'); d.setMonth(d.getMonth() + (e.key === 'PageDown' ? 1 : -1)); next = iso(d); }
+    else if (e.key === 'Home') next = addDays(b.dataset.day, -((new Date(b.dataset.day + 'T12:00:00').getDay() + 6) % 7));
+    else if (e.key === 'End') next = addDays(b.dataset.day, 6 - ((new Date(b.dataset.day + 'T12:00:00').getDay() + 6) % 7));
+    else return;
+    e.preventDefault();
+    if (next < today) next = today;
+    sel.focus = next;
+    const n = twoUp() ? 2 : 1;
+    if (next.slice(0, 7) < sel.view) sel.view = next.slice(0, 7);
+    else if (next.slice(0, 7) > addMonths(sel.view, n - 1)) sel.view = addMonths(next.slice(0, 7), 1 - n);
+    render();
+    monthsEl.querySelector(`[data-day="${next}"]`)?.focus({ preventScroll: true });
+  });
+  prevBtn.addEventListener('click', () => { sel.view = addMonths(sel.view, -1); sel.focus = ''; render(); });
+  nextBtn.addEventListener('click', () => { sel.view = addMonths(sel.view, 1); sel.focus = ''; render(); });
+  cal.querySelector('[data-cal-clear]').addEventListener('click', () => {
+    sel.start = sel.end = sel.hover = ''; sel.phase = 'start';
+    setField(inEl, ''); setField(outEl, ''); render();
+  });
+  cal.querySelector('[data-cal-done]').addEventListener('click', () => closeCal());
+  cal.querySelector('[data-cal-close]').addEventListener('click', () => closeCal());
+  cal.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); closeCal(); }
+    if (e.key === 'Tab') { /* keep focus inside the dialog */
+      const f = [...cal.querySelectorAll('button:not([disabled])')].filter(x => x.tabIndex >= 0 && x.offsetParent);
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!cal.hidden && !cal.contains(e.target) && e.target !== inEl && e.target !== outEl) closeCal(false);
+  });
+  addEventListener('scroll', () => { if (!cal.hidden && twoUp() && scrollY > 80) closeCal(false); }, { passive: true });
+  matchMedia('(min-width: 701px)').addEventListener('change', () => { if (!cal.hidden) render(); });
+  addEventListener('resize', () => { if (!cal.hidden) place(cal); if (!guestsPop.hidden) place(guestsPop); });
+
+
+  /* Guests: adults, children and each child's age */
+  const guestsPop = form.querySelector('[data-guests]');
+  const guestsBtn = form.querySelector('[data-guests-open]');
+  const guestsVal = form.querySelector('[data-guests-value]');
+  const agesWrap = guestsPop.querySelector('[data-ages]');
+  const agesList = guestsPop.querySelector('[data-ages-list]');
+  const guests = { adults: 2, children: 0, ages: [] };
+  const LIMITS = { adults: [1, 4], children: [0, 4] };
+  const ageOptions = sel => '<option value="" disabled' + (sel === '' ? ' selected' : '') + '>Età</option>'
+    + Array.from({ length: 18 }, (_, a) => `<option value="${a}"${String(sel) === String(a) ? ' selected' : ''}>${a === 0 ? 'meno di 1 anno' : a === 1 ? '1 anno' : a + ' anni'}</option>`).join('');
+  const guestsText = () => {
+    const a = `${guests.adults} ${guests.adults === 1 ? 'adulto' : 'adulti'}`;
+    return guests.children ? `${a} · ${guests.children} ${guests.children === 1 ? 'bambino' : 'bambini'}` : a;
+  };
+  const renderGuests = () => {
+    ['adults', 'children'].forEach(k => {
+      guestsPop.querySelector(`[data-count="${k}"]`).textContent = guests[k];
+      guestsPop.querySelectorAll(`[data-step="${k}"]`).forEach(b => {
+        const dir = +b.dataset.dir;
+        b.disabled = dir < 0 ? guests[k] <= LIMITS[k][0] : guests[k] >= LIMITS[k][1];
+      });
+    });
+    guests.ages = guests.ages.slice(0, guests.children);
+    while (guests.ages.length < guests.children) guests.ages.push('');
+    agesWrap.hidden = !guests.children;
+    agesList.innerHTML = guests.ages.map((age, i) =>
+      `<label class="guests__age"><span>Bambino ${i + 1}</span><select data-age="${i}">${ageOptions(age)}</select></label>`).join('');
+    guestsVal.textContent = guestsText();
+  };
+  const openGuests = () => {
+    closeCal(false);
+    guestsPop.hidden = false; guestsBtn.setAttribute('aria-expanded', 'true');
+    guestsBtn.closest('.booking__field').classList.add('is-picking');
+    renderGuests();
+    const field = guestsBtn.closest('.booking__field');
+    guestsPop.style.left = twoUp() ? Math.max(0, Math.min(field.offsetLeft, form.clientWidth - guestsPop.offsetWidth)) + 'px' : '';
+    place(guestsPop);
+    guestsPop.querySelector('button:not([disabled])').focus({ preventScroll: true });
+  };
+  const closeGuests = (returnFocus = true) => {
+    if (guestsPop.hidden) return;
+    guestsPop.hidden = true; guestsBtn.setAttribute('aria-expanded', 'false');
+    guestsBtn.closest('.booking__field').classList.remove('is-picking');
+    if (returnFocus) guestsBtn.focus({ preventScroll: true });
+  };
+  guestsBtn.addEventListener('click', () => guestsPop.hidden ? openGuests() : closeGuests());
+  guestsPop.addEventListener('click', e => {
+    const b = e.target.closest('[data-step]');
+    if (!b || b.disabled) return;
+    guests[b.dataset.step] += +b.dataset.dir;
+    renderGuests(); place(guestsPop);
+    const same = guestsPop.querySelector(`[data-step="${b.dataset.step}"][data-dir="${b.dataset.dir}"]`);
+    (same.disabled ? guestsPop.querySelector(`[data-step="${b.dataset.step}"]:not([disabled])`) : same)?.focus({ preventScroll: true });
+    if (b.dataset.step === 'children' && +b.dataset.dir > 0) agesList.querySelector(`[data-age="${guests.children - 1}"]`)?.closest('.guests__age').classList.add('is-new');
+  });
+  agesList.addEventListener('change', e => {
+    const s = e.target.closest('[data-age]'); if (!s) return;
+    guests.ages[+s.dataset.age] = s.value;
+    s.closest('.guests__age').classList.remove('is-invalid');
+    if (!guestsPop.querySelector('.guests__age.is-invalid')) clearError(guestsBtn);
+  });
+  guestsPop.querySelector('[data-guests-done]').addEventListener('click', () => closeGuests());
+  guestsPop.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); closeGuests(); }
+    if (e.key === 'Tab') {
+      const f = [...guestsPop.querySelectorAll('button:not([disabled]), select')];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!guestsPop.hidden && !guestsPop.contains(e.target) && !guestsBtn.contains(e.target)) closeGuests(false);
+  });
+  addEventListener('scroll', () => { if (!guestsPop.hidden && twoUp() && scrollY > 80) closeGuests(false); }, { passive: true });
+  [inEl, outEl].forEach(el => el.addEventListener('click', () => closeGuests(false)));
+
+  const val = el => el.dataset.value;
   const clearError = el => {
     el.closest('.booking__field').classList.remove('is-invalid');
     el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
     if (!form.querySelector('.is-invalid')) err.hidden = true;
   };
-  [inEl, outEl].forEach(el => el.addEventListener('change', () => clearError(el)));
-  inEl.addEventListener('change', () => {
-    const a = inEl.value; if (!a) return;
-    outEl.min = addDays(a, 1);
-    const b = outEl.dataset.value;
-    if (!b || b <= a) { outEl.dataset.value = addDays(a, 3); outEl.value = fmt(outEl.dataset.value); clearError(outEl); }
-  });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const a = val(inEl), b = val(outEl);
@@ -107,10 +327,22 @@
     if (!a) return fail('Scegli la data di arrivo.', inEl);
     if (!b) return fail('Scegli la data di partenza.', outEl);
     if (b <= a) return fail('La partenza deve essere dopo l’arrivo.', outEl);
-    const adults = form.querySelector('[data-adults]').value;
+    const missing = guests.ages.findIndex(a => a === '');
+    if (missing > -1) {
+      openGuests();
+      const s = agesList.querySelector(`[data-age="${missing}"]`);
+      s.closest('.guests__age').classList.add('is-invalid');
+      err.textContent = `Indica l'età del bambino ${missing + 1}.`; err.hidden = false;
+      guestsBtn.closest('.booking__field').classList.add('is-invalid');
+      guestsBtn.setAttribute('aria-describedby', 'booking-error');
+      s.focus({ preventScroll: true });
+      return;
+    }
+    const adults = guests.adults;
     const url = 'https://www.radissonhotels.com/it-it/booking/room-display?hotelCode=ITZHSAAA'
       + '&checkInDate=' + a + '&checkOutDate=' + b
-      + '&adults%5B%5D=' + adults + '&children%5B%5D=0&searchType=lowest';
+      + '&adults%5B%5D=' + adults + '&children%5B%5D=' + guests.children
+      + (guests.children ? '&aoc%5B%5D=' + guests.ages.join(',') : '') + '&searchType=lowest';
     window.open(url, '_blank', 'noopener');
   });
 
