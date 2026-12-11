@@ -107,7 +107,7 @@ html { scrollbar-color: var(--viridiano) var(--lino); scrollbar-width: thin; }
 .wordmark { position: relative; align-self: stretch; min-width: 150px; display: grid; place-items: center; text-decoration: none; }
 .wordmark img { grid-area: 1 / 1; width: auto; transition: opacity .2s var(--ease); }
 /* large logo with payoff over the hero, compact logo once the header turns solid */
-.wordmark__light { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); height: 132px; }
+.wordmark__light { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); height: 168px; }
 .wordmark__dark { height: 52px; }
 .wordmark__dark { opacity: 0; }
 .site-header.is-solid .wordmark__light { opacity: 0; }
@@ -139,6 +139,7 @@ html { scrollbar-color: var(--viridiano) var(--lino); scrollbar-width: thin; }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; z-index: -2; background: var(--mirto); }
 .hero__shade { position: absolute; inset: 0; z-index: -1;
   background:
+    radial-gradient(ellipse 220px 150px at 50% 96px, rgba(18,56,50,.55) 0%, rgba(18,56,50,0) 100%),
     linear-gradient(180deg, rgba(18,56,50,.78) 0%, rgba(18,56,50,.5) 12%, rgba(18,56,50,0) 30%),
     linear-gradient(0deg, rgba(18,56,50,.82) 0%, rgba(18,56,50,.55) 38%, rgba(18,56,50,.12) 70%, rgba(18,56,50,0) 82%);
 }
@@ -540,7 +541,7 @@ html { scrollbar-color: var(--viridiano) var(--lino); scrollbar-width: thin; }
   .facts div { grid-template-columns: 1fr; gap: 2px; }
   .days__img--b { margin-top: 48px; }
   .wordmark { min-width: 110px; }
-  .wordmark__light { top: 14px; height: 96px; }
+  .wordmark__light { top: 12px; height: 116px; }
   .wordmark__dark { height: 44px; }
 }
 
