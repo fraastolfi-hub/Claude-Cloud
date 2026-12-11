@@ -593,6 +593,216 @@
     });
   }
 
+  /* 11-12-2026: «Le prossime dieci» in home e il pannello per decidere sul posto. La coda è l'elenco di tutte le voci
+     (di «Da approvare» e i fatti) nell'ordine in cui servono, scritto dalla generazione nel contenuto cifrato; qui si tolgono
+     quelle che hanno già una risposta e si mostrano le prime dieci. Il pannello prende la voce dalla sua pagina («Da approvare»
+     o «Da confermare», decifrata qui), la mostra intera con i suoi bottoni e, dopo la risposta, passa alla successiva. */
+  async function coda(raw) {
+    var box = main.querySelector("[data-coda]");
+    var D = JSON.parse(box.querySelector(".df-coda-d").textContent), V = D.voci, T = D.tappe;
+    var API = "/api/moko-decisioni", tok = await tokenDi(raw);
+    var stati = {}, online = false, lotto = [], pos = -1, ultima = null, LOTTO = 10;
+    var ol = box.querySelector(".df-coda-l"), sub = box.querySelector(".df-coda-s"), go = box.querySelector(".df-coda-go");
+    var fine = box.querySelector(".df-coda-fine"), altre = box.querySelector(".df-coda-altre");
+    var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var FRASE = { si: "Hai detto Sì a ", no: "Hai detto No a ", cambia: "Hai chiesto di cambiare ", risposta: "Hai risposto a " };
+    var DOM = { no: "Perché no? Si può lasciare vuoto.", cambia: "Cosa cambiare? Due righe bastano.", risposta: "La risposta" };
+    function entro(e) { return (/^(8|11) /.test(e) ? "entro l'" : "entro il ") + e; }
+    function fatta(v) { return !!(v.ok || (stati[v.i] && stati[v.i].s)); }
+    function aperte() { return V.filter(function (v) { return !fatta(v); }); }
+    function minuti(xs) { var m = xs.reduce(function (a, v) { return a + v.m; }, 0); return m ? Math.max(5, Math.ceil(m / 5) * 5) : 0; }
+    function nuovoLotto() { lotto = aperte().slice(0, LOTTO); }
+    function dopo() { var ids = {}; lotto.forEach(function (v) { ids[v.i] = 1; }); return aperte().filter(function (v) { return !ids[v.i]; }); }
+    function draw() {
+      var resta = lotto.filter(function (v) { return !fatta(v); }), prox = dopo();
+      ol.textContent = "";
+      lotto.forEach(function (v, k) {
+        var li = document.createElement("li"), b = document.createElement("button"), st = stati[v.i];
+        li.className = "df-coda-it" + (fatta(v) ? " df-coda-ok" : "");
+        b.type = "button"; b.dataset.k = k;
+        b.innerHTML = '<span class="df-coda-n"></span><span class="df-coda-tx"><b></b><small></small></span>';
+        b.querySelector(".df-coda-n").textContent = fatta(v) ? "✓" : k + 1;
+        b.querySelector("b").textContent = v.t;
+        b.querySelector("small").textContent = fatta(v) ? (st && st.s ? { si: "Sì", no: "No", cambia: "Da cambiare", risposta: "Risposto" }[st.s] || "Fatto" : "Fatto") + (st && st.chi ? " · " + st.chi : "")
+          : T[v.s].n + " · " + entro(T[v.s].e);
+        li.appendChild(b); ol.appendChild(li);
+      });
+      ol.hidden = !lotto.length;
+      if (resta.length) {
+        sub.textContent = "Le voci che servono prima, in ordine. Circa " + minuti(resta) + " minuti; la prima serve " + entro(T[resta[0].s].e) + ".";
+        go.textContent = resta.length < lotto.length ? "Continua" : "Inizia"; go.hidden = false;
+      } else {
+        go.hidden = true;
+        sub.textContent = lotto.length ? "" : "Non resta niente da decidere.";
+      }
+      fine.hidden = !lotto.length || !!resta.length;
+      fine.querySelector("span").textContent = prox.length ? "Fatto per oggi. Le prossime dieci servono " + entro(T[prox[0].s].e) + "." : "Fatto. Non resta niente da decidere.";
+      altre.hidden = !prox.length;
+    }
+    function conti() { // la home e il numero nel menu seguono le risposte date qui
+      daFareSegna(stati);
+      mostraConta(V.filter(function (v) { return v.p === "a" && !fatta(v); }).length);
+    }
+    async function load() {
+      try {
+        var r = await fetch(API, { headers: { "x-registro": tok }, cache: "no-store" });
+        if (!r.ok) throw new Error(r.status);
+        stati = (await r.json()).stati || {}; online = true;
+      } catch (e) { online = false; }
+      nuovoLotto(); draw();
+    }
+
+    /* Il pannello: un dialog sopra la pagina, la voce intera al centro, i bottoni fissi in basso */
+    var pan = document.createElement("dialog"); pan.className = "mk-pan"; pan.setAttribute("aria-labelledby", "mk-pan-t");
+    pan.innerHTML = '<div class="mk-pan-h"><span class="mk-pan-pos"></span><span class="mk-pan-g"></span><button type="button" class="mk-pan-x" aria-label="Chiudi">×</button></div>'
+      + '<div class="mk-pan-b"></div><div class="mk-pan-f"><p class="mk-pan-ult" hidden><span></span> <button type="button" class="mk-pan-undo">Annulla</button></p>'
+      + '<div class="mk-pan-act"></div><div class="mk-pan-form" hidden></div><p class="mk-pan-msg" role="status" hidden></p></div>';
+    document.body.appendChild(pan);
+    var pb = pan.querySelector(".mk-pan-b"), pact = pan.querySelector(".mk-pan-act"), pform = pan.querySelector(".mk-pan-form");
+    var pmsg = pan.querySelector(".mk-pan-msg"), pult = pan.querySelector(".mk-pan-ult");
+    function msg(t) { pmsg.textContent = t || ""; pmsg.hidden = !t; }
+    var pagine = {};
+    function pagina(p) { // la pagina della voce, decifrata una volta; i link e le foto puntano alla pagina giusta anche da qui
+      if (!pagine[p]) {
+        pagine[p] = (async function () {
+          var url = new URL(p, location.href);
+          var src = new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html");
+          var m = JSON.parse(src.getElementById("mk-payload").textContent);
+          var doc = new DOMParser().parseFromString("<div>" + new TextDecoder().decode(await decrypt(raw, m.data)) + "</div>", "text/html");
+          doc.querySelectorAll("[href], [data-src-enc]").forEach(function (el) {
+            ["href", "data-src-enc"].forEach(function (a) {
+              var v = el.getAttribute(a);
+              if (v && !/^([a-z]+:|\/)/i.test(v)) { var u = new URL(v, url); el.setAttribute(a, u.pathname + u.search + u.hash); }
+            });
+          });
+          return doc;
+        })();
+        pagine[p].catch(function () { delete pagine[p]; });
+      }
+      return pagine[p];
+    }
+    function ic(d) { return '<svg class="ic-dd" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+    async function mostra(k) {
+      var v = lotto[k]; if (!v) return;
+      pos = k; msg(""); pform.hidden = true;
+      pan.querySelector(".mk-pan-pos").textContent = (k + 1) + " di " + lotto.length;
+      pan.querySelector(".mk-pan-g").textContent = T[v.s].n + " · " + entro(T[v.s].e);
+      pb.innerHTML = '<p class="mk-pan-load">Un momento…</p>'; pact.textContent = "";
+      if (!pan.open) pan.showModal();
+      var li;
+      try { li = (await pagina(v.p === "v" ? "verifiche/" : "approva/")).querySelector('[data-dd="' + v.i + '"]'); } catch (e) { li = null; }
+      if (pos !== k) return; // nel frattempo si è passati a un'altra voce
+      if (!li) { pb.innerHTML = '<p class="mk-pan-load">Questa voce non si è aperta. Riprova, o aprila nella sua pagina.</p>'; }
+      else {
+        var c = document.createElement("div"), corpo = li.querySelector(".dd-corpo");
+        c.innerHTML = '<h2 class="mk-pan-t" id="mk-pan-t"></h2>';
+        c.firstChild.textContent = li.querySelector(".dd-t").textContent;
+        if (!corpo || li.classList.contains("dd-sint")) c.appendChild(li.querySelector(".dd-s").cloneNode(true));
+        if (corpo) {
+          var cc = corpo.cloneNode(true);
+          cc.querySelectorAll(".ap-exf, .ap-bnote, .ap-ex[data-ex], .mt-ap").forEach(function (x) { x.remove(); });
+          c.appendChild(cc);
+        }
+        var lg = li.querySelector(".dd-leggi"), dove = document.createElement("p");
+        dove.className = "mk-pan-dove";
+        dove.innerHTML = (v.p === "a" && li.dataset.kind === "blocco" ? "Per cambiare un solo testo, aprilo in «Da approvare». " : "")
+          + '<a href="">Apri nella sua pagina</a>';
+        dove.querySelector("a").href = lg ? lg.getAttribute("href") : new URL((v.p === "v" ? "verifiche/" : "approva/") + "#dd-" + v.i, location.href).pathname + "#dd-" + v.i;
+        c.appendChild(dove);
+        pb.textContent = ""; pb.appendChild(c);
+        if (imgLoader) imgLoader(pb, true);
+        // i bottoni della voce, gli stessi di «Da approvare»: Sì, No, Cambia (o Rispondi per un fatto), più Salta
+        var act = li.querySelector(".dd-act > .dd-sw, .dd-act > .dd-ans");
+        if (act) pact.appendChild(act.cloneNode(true));
+        var salta = document.createElement("button"); salta.type = "button"; salta.className = "mk-pan-salta";
+        salta.innerHTML = "<span>Salta</span>" + ic("M9 5l7 7-7 7"); pact.appendChild(salta);
+      }
+      var st = stati[v.i];
+      pact.querySelectorAll("[data-s]").forEach(function (b) { b.setAttribute("aria-pressed", st && st.s === b.dataset.s ? "true" : "false"); b.disabled = !online; });
+      var ans = pact.querySelector(".dd-ans"); if (ans) ans.textContent = st && st.s ? "Cambia la risposta" : "Rispondi";
+      if (!online) msg("Le risposte non si possono salvare adesso: la lista non è raggiungibile. Riprova tra poco.");
+      pb.scrollTop = 0;
+      var h = pb.querySelector(".mk-pan-t"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }
+    function avanti() {
+      for (var j = 1; j <= lotto.length; j++) { var k = (pos + j) % lotto.length; if (!fatta(lotto[k])) { mostra(k); return; } }
+      chiusura();
+    }
+    function chiusura() { // le dieci sono fatte: la fine del giro, dentro il pannello
+      var prox = dopo();
+      pos = -1; pform.hidden = true; msg(""); pact.textContent = "";
+      pan.querySelector(".mk-pan-pos").textContent = ""; pan.querySelector(".mk-pan-g").textContent = "";
+      pb.innerHTML = '<div class="mk-pan-end"><h2 class="mk-pan-t" id="mk-pan-t" tabindex="-1"></h2><p></p></div>';
+      pb.querySelector("h2").textContent = "Fatto per oggi.";
+      pb.querySelector("p").textContent = prox.length ? "Le prossime dieci servono " + entro(T[prox[0].s].e) + "." : "Non resta niente da decidere.";
+      var x = document.createElement("button"); x.type = "button"; x.className = "mk-btn"; x.textContent = "Chiudi";
+      x.addEventListener("click", function () { pan.close(); }); pact.appendChild(x);
+      if (prox.length) {
+        var a = document.createElement("button"); a.type = "button"; a.className = "mk-pan-salta"; a.textContent = "Altre dieci";
+        a.addEventListener("click", function () { nuovoLotto(); draw(); mostra(0); }); pact.appendChild(a);
+      }
+      pb.querySelector("h2").focus({ preventScroll: true });
+    }
+    async function salva(v, s, nota) {
+      var prima = stati[v.i];
+      if (s) stati[v.i] = { s: s, nota: nota, chi: chiGet(), quando: new Date().toISOString() }; else delete stati[v.i];
+      try {
+        var r = await fetch(API, { method: "POST", headers: { "x-registro": tok, "content-type": "application/json" }, body: JSON.stringify({ id: v.i, s: s, nota: nota, chi: chiGet() }) });
+        if (!r.ok) throw new Error(r.status);
+        draw(); conti(); return true;
+      } catch (e) {
+        if (prima) stati[v.i] = prima; else delete stati[v.i];
+        msg("Non salvato: riprova tra poco."); return false;
+      }
+    }
+    async function risposto(v, s, nota) {
+      if (!(await salva(v, s, nota))) return;
+      ultima = { v: v, k: pos };
+      pult.querySelector("span").textContent = FRASE[s] + "«" + v.t + "».";
+      pult.hidden = false;
+      avanti();
+    }
+    pact.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || pos < 0) return;
+      var v = lotto[pos];
+      if (b.classList.contains("mk-pan-salta")) { pult.hidden = true; avanti(); return; }
+      if (!b.dataset.s || !online) return;
+      if (b.dataset.s === "si") { pform.hidden = true; risposto(v, "si", ""); return; }
+      var s = b.dataset.s, st = stati[v.i];
+      pform.innerHTML = '<label class="dd-lab" for="mk-pan-ta"></label><textarea id="mk-pan-ta" rows="3" maxlength="1500"></textarea>'
+        + '<div class="dd-fb"><button type="button" class="mk-btn mk-pan-ok">Salva</button><button type="button" class="dd-x mk-pan-no">Annulla</button></div>';
+      pform.querySelector("label").textContent = DOM[s];
+      var ta = pform.querySelector("textarea"); ta.value = st && st.s === s ? st.nota || "" : "";
+      pform.dataset.s = s; pform.hidden = false; ta.focus();
+    });
+    pform.addEventListener("click", function (e) {
+      if (e.target.closest(".mk-pan-no")) { pform.hidden = true; msg(""); return; }
+      if (!e.target.closest(".mk-pan-ok") || pos < 0) return;
+      var ta = pform.querySelector("textarea"), t = ta.value.trim(), s = pform.dataset.s;
+      if (s !== "no" && !t) { msg("Scrivi due righe prima di salvare."); ta.focus(); return; }
+      risposto(lotto[pos], s, t);
+    });
+    pult.querySelector(".mk-pan-undo").addEventListener("click", async function () {
+      if (!ultima) return;
+      var u = ultima;
+      if (!(await salva(u.v, "", ""))) return;
+      ultima = null; pult.hidden = true;
+      var k = lotto.indexOf(u.v); mostra(k > -1 ? k : u.k);
+    });
+    pan.querySelector(".mk-pan-x").addEventListener("click", function () { pan.close(); });
+    pan.addEventListener("click", function (e) { if (e.target === pan) pan.close(); });
+    pan.addEventListener("close", function () {
+      pos = -1; pult.hidden = true; ultima = null; pb.textContent = ""; pact.textContent = "";
+      draw();
+      var f = ol.querySelector(".df-coda-it:not(.df-coda-ok) button") || go; if (f && !f.hidden) f.focus({ preventScroll: true });
+    });
+    ol.addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) mostra(+b.dataset.k); });
+    go.addEventListener("click", function () { var k = lotto.findIndex(function (v) { return !fatta(v); }); mostra(k < 0 ? 0 : k); });
+    altre.addEventListener("click", function () { nuovoLotto(); draw(); });
+    if (calmo) pan.classList.add("mk-pan-calmo");
+    await load();
+  }
+
   function wire(raw) {
     // arrivati dall'app per telefono (Moko 2027): un bottone per tornarci, anche quando l'app è aperta dalla schermata Home e non c'è «indietro»
     try {
@@ -607,6 +817,7 @@
       dopoChi = function () { novita(raw).catch(function () {}); };
       if (chiGet()) dopoChi();
     }
+    if (main.querySelector("[data-coda]")) coda(raw).catch(function () {});
     if (main.querySelector("[data-rg-stato]")) rgStato(raw).catch(function () {});
     main.querySelectorAll(".df-cambia").forEach(function (b) { b.addEventListener("click", function () { chiSei(true); window.scrollTo(0, 0); }); });
     var dec = main.querySelector("[data-decisioni]");
