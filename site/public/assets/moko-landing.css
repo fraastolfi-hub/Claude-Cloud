@@ -49,18 +49,36 @@ span.da-ver{background:#FFF0B8;color:#5A4300;border-radius:4px;padding:1px 4px;f
 .lp-logo .lp-mima{height:46px;width:auto;color:var(--ink)}
 .lp-wa{font-size:15px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--hl);text-underline-offset:4px;transition:text-decoration-color .14s}
 .lp-wa:hover{text-decoration-color:var(--ink)}
-/* la prima schermata (11-12-2026: il titolo, la barra di fiducia, poi la foto intera a tutta larghezza) */
-.lp-hero{padding:24px 0 56px}
-.lp-hero-t{max-width:760px}
+/* la prima schermata (11-12-2026, giorno): il copy sulla foto.
+   La foto riempie lo schermo; sopra, una sfumatura d'inchiostro da sinistra e dal basso tiene il testo leggibile.
+   Logo e contatto in chiaro sulla foto; occhiello, titolo, sottotitolo, bottone e barra di fiducia in basso a sinistra. */
+.lp-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:min(92svh,880px);background:var(--ink);color:#FFF;overflow:hidden}
+.lp-hero-bg{position:absolute;inset:0;z-index:-1}
+.lp-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 50%)}
+.lp-hero-bg img[data-src-enc]{background:var(--ink)}
+.lp-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(48,22,18,.84) 0%,rgba(48,22,18,.52) 42%,rgba(48,22,18,.1) 74%),linear-gradient(0deg,rgba(48,22,18,.6) 0%,rgba(48,22,18,0) 52%),linear-gradient(180deg,rgba(48,22,18,.4) 0%,rgba(48,22,18,0) 20%)}
+.lp-hero .lp-head{width:100%}
+.lp-hero .lp-logo .lp-mima{color:#FFF}
+.lp-hero .lp-wa{color:#FFF}
+.lp-hero .lp-wa:hover{text-decoration-color:#FFF}
+.lp-hero-in{width:100%;margin-top:auto;padding-top:48px;padding-bottom:40px}
+.lp-hero-t{max-width:720px;text-shadow:0 1px 14px rgba(30,12,10,.35)}
+.lp-hero .lp-cta{text-shadow:none}
+.lp-kick{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.lp-hero h1{color:#FFF;font-size:clamp(36px,4.6vw,60px)}
 h1{font-family:var(--display);font-size:clamp(34px,4.2vw,56px);font-weight:900;line-height:1.02;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
 .lp-lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;margin:0 0 26px;max-width:46ch}
+.lp-hero .lp-lead{color:rgba(255,255,255,.94)}
 .lp-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--cta);color:#FFF;font:inherit;font-size:17px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .14s}
 .lp-cta:hover{background:var(--cta-d)}
+.lp-hero :focus-visible{outline-color:#FFF}
 .lp-trust{list-style:none;margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:14px 44px}
 .lp-trust li{display:flex;align-items:baseline;gap:10px;font-size:15px;line-height:1.35;color:var(--ink2);max-width:300px}
 .lp-trust b{font-family:var(--display);font-size:30px;font-weight:900;color:var(--ink);line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.lp-hero-ph{margin-top:30px}
-.lp-hero-ph img{border-radius:8px;width:100%}
+.lp-hero .lp-trust{border-top-color:rgba(255,255,255,.4);margin-top:34px;gap:12px 40px}
+.lp-hero .lp-trust li{color:rgba(255,255,255,.86);font-size:14px}
+.lp-hero .lp-trust b{color:#FFF;font-size:24px}
+.lp-hero .da-ver{color:#5A4300}
 /* le sezioni */
 .lp-s{border-top:1px solid var(--rule);padding:56px 0}
 .lp-s h2{font-family:var(--display);font-size:clamp(26px,2.6vw,36px);font-weight:900;line-height:1.06;letter-spacing:0;margin:0 0 10px;max-width:24ch;text-wrap:balance}
@@ -297,13 +315,19 @@ h1{font-family:var(--display);font-size:clamp(34px,4.2vw,56px);font-weight:900;l
   .lp-trust{gap:12px 28px}
   .lp-gal img{height:340px}
   .lp-trust b{font-size:26px}
-  .lp-hero{padding:12px 0 44px}
+  .lp-hero{min-height:min(88svh,820px)}
   .lp-s{padding:44px 0}
 }
 @media (max-width:600px){
   body{font-size:17px}
   .lp-w{padding:0 18px}
   .lp-head{padding:14px 18px}
+  .lp-hero-in{padding-top:120px;padding-bottom:28px}
+  .lp-hero-bg::after{background:linear-gradient(0deg,rgba(48,22,18,.94) 0%,rgba(48,22,18,.82) 45%,rgba(48,22,18,.45) 72%,rgba(48,22,18,.1) 90%),linear-gradient(180deg,rgba(48,22,18,.55) 0%,rgba(48,22,18,0) 20%)}
+  .lp-kick{font-size:11px;letter-spacing:.08em;margin-bottom:10px}
+  .lp-hero .lp-trust{flex-direction:row;flex-wrap:wrap;gap:8px 22px;margin-top:24px;padding-top:14px}
+  .lp-hero .lp-trust li{font-size:13px;gap:7px}
+  .lp-hero .lp-trust b{font-size:19px}
   .lp-logo .lp-mima{height:36px}
   .lp-band{height:56px}
   .lp-fregio{padding:0 18px;margin-bottom:22px}
