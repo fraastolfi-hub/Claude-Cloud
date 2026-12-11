@@ -304,7 +304,7 @@
         if (sg) sg.className = s || riunione ? "on" : "";
       });
       if (ult && ultima && !(stati[ultima.li.dataset.dd] && stati[ultima.li.dataset.dd].s === ultima.s)) { ultima = null; ult.hidden = true; }
-      bar.querySelector(".dd-n").textContent = fatte + " su " + items.length;
+      bar.querySelector(".dd-n").textContent = fatte + " di " + items.length; // 11-12-2026: «di», come nella home
       main.querySelectorAll(".dd-fasi .dd-sg").forEach(function (b) { // il conteggio di ogni fase, e la fase in cui si è
         var fa = main.querySelector('.dd-fase[data-n="' + b.dataset.fase + '"]'); if (!fa) return;
         var lis = fa.querySelectorAll("[data-dd]"), done = 0;
@@ -887,6 +887,44 @@
       b.addEventListener("click", function () { sezione(sx, b.getAttribute("aria-expanded") !== "true"); });
       more.addEventListener("beforematch", function () { sezione(sx, true); });
     });
+    // 11-12-2026 (usabilità): «Torna su» sul telefono e, nelle pagine con quattro sezioni o più, l'indice fisso in cima
+    (function () {
+      if (main.querySelector(".lp-hero") || /\/landing\/[^/]+\/$/.test(location.pathname)) return; // le landing hanno la loro barra
+      var up = document.createElement("button");
+      up.type = "button"; up.className = "mk-up"; up.hidden = true;
+      up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span>Torna su</span>';
+      up.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); });
+      document.body.appendChild(up);
+      var tick = function () { up.hidden = window.scrollY < window.innerHeight * 2; };
+      window.addEventListener("scroll", tick, { passive: true }); tick();
+      if (/\/moko\/(approva\/|operativo\/|raccolta\/)?$/.test(location.pathname)) return;
+      var secs = Array.prototype.filter.call(main.querySelectorAll(SEZ), function (s) {
+        return s.id && !(s.parentElement && s.parentElement.closest(SEZ)) && (s.dataset.title || s.querySelector("h2"));
+      });
+      if (secs.length < 4) return;
+      var nav = document.createElement("nav"), inn = document.createElement("div"), links = {};
+      nav.className = "mk-idx"; nav.setAttribute("aria-label", "In questa pagina"); inn.className = "mk-idx-in";
+      secs.forEach(function (s) {
+        var t = (s.dataset.title || s.querySelector("h2").textContent).replace(/\s+/g, " ").trim();
+        var a = document.createElement("a");
+        a.href = "#" + s.id; a.textContent = t.length > 34 ? t.slice(0, 32).trim() + "…" : t; a.title = t;
+        inn.appendChild(a); links[s.id] = a;
+      });
+      nav.appendChild(inn);
+      var primo = secs[0].closest(".mk-analisi") || secs[0];
+      primo.parentNode.insertBefore(nav, primo);
+      if (!("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+          var a = links[e.target.id]; if (!a) return;
+          a.setAttribute("aria-current", "true");
+          inn.scrollLeft = a.offsetLeft - 16;
+        });
+      }, { rootMargin: "-35% 0px -60% 0px" });
+      secs.forEach(function (s) { io.observe(s); });
+    })();
     // un link alla stessa àncora già nell'indirizzo non cambia l'hash: si apre lo stesso
     main.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -984,7 +1022,7 @@
     for (var d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
     setTimeout(function () {
       var off = 14;
-      document.querySelectorAll(".mk-top, .mt-bar").forEach(function (x) { if (getComputedStyle(x).position === "sticky" && !x.classList.contains("mk-hide")) off += x.getBoundingClientRect().height; });
+      document.querySelectorAll(".mk-top, .mt-bar, .mk-idx").forEach(function (x) { if (getComputedStyle(x).position === "sticky" && !x.classList.contains("mk-hide")) off += x.getBoundingClientRect().height; });
       window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "instant" });
       if (el.classList.contains("has-tile") && main._openItem) main._openItem(el);
     }, el.closest("[hidden]") ? 160 : 30);
