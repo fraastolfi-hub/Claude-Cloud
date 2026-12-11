@@ -2838,3 +2838,10 @@ body:has(.mk-pan[open]) .hd-tab,body:has(.mk-pan[open]) .mk-up{display:none!impo
   .mk-pan-act .dd-sw.rg-sw button{flex:1 1 auto;justify-content:center;padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){.df-coda-n,.mk-pan-x,.mk-pan-act button,.mk-pan-salta{transition:none}}
+
+/* 11-12-2026: «Come funziona» in tre righe sotto il saluto, e il titolo del percorso */
+.df-come{list-style:none;counter-reset:dfc;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:58ch}
+.df-come li{counter-increment:dfc;display:flex;gap:12px;align-items:baseline;font-size:17px;line-height:1.45}
+.df-come li::before{content:counter(dfc);flex:0 0 26px;height:26px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--ink);color:var(--bg);transform:translateY(-1px)}
+.df-perc{margin:44px 0 0}
+.df-perc+.df-tappe{margin-top:14px}

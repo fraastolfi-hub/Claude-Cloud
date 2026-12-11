@@ -629,14 +629,14 @@
       });
       ol.hidden = !lotto.length;
       if (resta.length) {
-        sub.textContent = "Le voci che servono prima, in ordine. Circa " + minuti(resta) + " minuti; la prima serve " + entro(T[resta[0].s].e) + ".";
-        go.textContent = resta.length < lotto.length ? "Continua" : "Inizia"; go.hidden = false;
+        sub.textContent = "Dieci cose da guardare, una alla volta, nell'ordine in cui servono. Ci vogliono circa " + minuti(resta) + " minuti; la prima serve " + entro(T[resta[0].s].e) + ".";
+        go.textContent = resta.length < lotto.length ? "Riprendi" : "Comincia"; go.hidden = false;
       } else {
         go.hidden = true;
         sub.textContent = lotto.length ? "" : "Non resta niente da decidere.";
       }
       fine.hidden = !lotto.length || !!resta.length;
-      fine.querySelector("span").textContent = prox.length ? "Fatto per oggi. Le prossime dieci servono " + entro(T[prox[0].s].e) + "." : "Fatto. Non resta niente da decidere.";
+      fine.querySelector("span").textContent = prox.length ? "Fatto per oggi. Le prossime servono " + entro(T[prox[0].s].e) + "." : "Fatto. Non resta niente da decidere.";
       altre.hidden = !prox.length;
     }
     function conti() { // la home e il numero nel menu seguono le risposte date qui
@@ -734,11 +734,11 @@
       pan.querySelector(".mk-pan-pos").textContent = ""; pan.querySelector(".mk-pan-g").textContent = "";
       pb.innerHTML = '<div class="mk-pan-end"><h2 class="mk-pan-t" id="mk-pan-t" tabindex="-1"></h2><p></p></div>';
       pb.querySelector("h2").textContent = "Fatto per oggi.";
-      pb.querySelector("p").textContent = prox.length ? "Le prossime dieci servono " + entro(T[prox[0].s].e) + "." : "Non resta niente da decidere.";
+      pb.querySelector("p").textContent = prox.length ? "Le prossime servono " + entro(T[prox[0].s].e) + "." : "Non resta niente da decidere.";
       var x = document.createElement("button"); x.type = "button"; x.className = "mk-btn"; x.textContent = "Chiudi";
       x.addEventListener("click", function () { pan.close(); }); pact.appendChild(x);
       if (prox.length) {
-        var a = document.createElement("button"); a.type = "button"; a.className = "mk-pan-salta"; a.textContent = "Altre dieci";
+        var a = document.createElement("button"); a.type = "button"; a.className = "mk-pan-salta"; a.textContent = "Vai avanti";
         a.addEventListener("click", function () { nuovoLotto(); draw(); mostra(0); }); pact.appendChild(a);
       }
       pb.querySelector("h2").focus({ preventScroll: true });
