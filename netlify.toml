@@ -50,6 +50,12 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
 
+# File delle anteprime (foto, video, font): fuori dai motori anche se qualcuno li linka
+[[headers]]
+  for = "/assets/anteprime/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noimageindex"
+
 [[headers]]
   for = "/assets/img/anteprime/*"
   [headers.values]
