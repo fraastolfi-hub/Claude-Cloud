@@ -352,3 +352,10 @@ h1{font-family:var(--display);font-size:clamp(34px,4.2vw,56px);font-weight:900;l
   .lp-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lp-dis{min-height:120px}
 }
+
+/* 11-12-2026: gli schizzi indicativi dei tredici disegni, a linea, nel colore del testo */
+.lp-dis-s{display:block;width:64px;height:64px;margin:6px 0 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-dis-c{font-size:13px;line-height:1.35;font-style:italic;color:var(--ink2);margin-bottom:10px}
+.lp-griglia{gap:0;background:none}.lp-dis{box-shadow:0 0 0 .5px var(--hair)}
+.lp-dis[aria-pressed=true] .lp-dis-c{color:var(--sand)}
+@media(max-width:640px){.lp-dis-s{width:52px;height:52px}}
