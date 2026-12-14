@@ -137,6 +137,13 @@ body{background:var(--e-carta)}
 .sw-card:hover{border-color:var(--e-inchiostro)}
 .sw-card:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .sw-thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:var(--fx,50%) var(--fy,20%);background:var(--e-sabbia)}
+/* immagine verticale (prima schermata da telefono, fatta dal radar): sotto gli 860 px prende il posto di quella larga, in un riquadro 4:5 ritagliato dall'alto; nella scheda aperta compare in testa solo da telefono */
+.sw-img-v{display:none}
+@media (max-width:860px){
+  .sw-v .sw-thumb,.sw-v .sw-cover-img{aspect-ratio:4/5}
+  .sw-v .sw-thumb,.sw-v .sw-cover-img img{object-position:50% 0}
+  .sw-img-v{display:block}
+}
 .sw-quote{padding:16px 16px 6px;font:400 15px/1.4 var(--serif-t);letter-spacing:-.01em;white-space:pre-line;max-height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);background:var(--e-sabbia)}
 .sw-body{padding:11px 13px 12px}
 .sw-body h3{font-size:16px!important;line-height:1.25;margin:0 0 4px}
@@ -357,6 +364,9 @@ const imgUrl = id => API+'?img='+encodeURIComponent(id);
 const stars = n => n ? '★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>' : '';
 // punto focale del primo screenshot (calcolato dal radar): dove ritagliare miniature e copertina; senza, si mostra la parte alta
 const focStyle = it => it.focale ? ` style="--fx:${Math.round(it.focale.x*100)}%;--fy:${Math.round(it.focale.y*100)}%"` : '';
+// l'immagine di una scheda: se c'è lo screenshot verticale (prima schermata da telefono), sotto gli 860 px il browser carica quello al posto del largo
+const pic = (it, img, cls, lazy) => { const i=`<img${cls?` class="${cls}"`:''}${lazy?' loading="lazy"':''} src="${imgUrl(img)}" alt=""${focStyle(it)}>`; return it.verticale ? `<picture><source media="(max-width:860px)" srcset="${imgUrl(it.verticale)}">${i}</picture>` : i; };
+const vCls = it => it.verticale ? ' sw-v' : '';
 const recente = (a,b)=>String(b.created_at).localeCompare(String(a.created_at));
 const lsGet = () => { try { return localStorage.getItem(LS)||''; } catch { return ''; } };
 const lsSet = v => { try { v ? localStorage.setItem(LS,v) : localStorage.removeItem(LS); } catch {} };
@@ -471,14 +481,14 @@ function renderTop(){
   const cov=copertinaDi(pub); if(!cov){ box.innerHTML=''; return; }
   const tre=pub.filter(it=>it!==cov&&(it.rating||0)>=4&&conImg(it)).slice(0,3);
   const frase=(cov.why||'').split(/(?<=[.!?])\s+/)[0].slice(0,200);
-  box.innerHTML=`<article class="sw-cover" tabindex="0" data-open="${esc(cov.id)}">
-      <div class="sw-cover-img"><img src="${imgUrl(cov.images[0])}" alt=""${focStyle(cov)}></div>
+  box.innerHTML=`<article class="sw-cover${vCls(cov)}" tabindex="0" data-open="${esc(cov.id)}">
+      <div class="sw-cover-img">${pic(cov,cov.images[0],'',false)}</div>
       <div class="sw-cover-txt"><span class="sw-lab">In copertina</span><h2>${esc(cov.title||'Senza titolo')}</h2>
         <div class="sw-meta">${cov.brand?`<span>${esc(cov.brand)}</span>`:''}${cov.rating?`<span class="sw-stars">${stars(cov.rating)}</span>`:''}</div>
         ${frase?`<p>${esc(frase)}</p>`:''}<span class="sw-more">Leggi perché funziona e come rubarla</span></div></article>`+
-    (tre.length>=3?`<div class="sw-top3"><span class="sw-lab">Le ultime, da 4 stelle in su</span>${tre.map(it=>`<article class="sw-tcard" tabindex="0" data-open="${esc(it.id)}">
+    (tre.length>=3?`<div class="sw-top3"><span class="sw-lab">Le ultime, da 4 stelle in su</span>${tre.map(it=>`<article class="sw-tcard${vCls(it)}" tabindex="0" data-open="${esc(it.id)}">
       <div class="sw-body"><h3>${esc(it.title||'Senza titolo')}</h3><div class="sw-meta">${it.brand?`<span>${esc(it.brand)}</span>`:''}${it.rating?`<span class="sw-stars">${stars(it.rating)}</span>`:''}</div></div>
-      <img class="sw-thumb" loading="lazy" src="${imgUrl(it.images[0])}" alt=""${focStyle(it)}></article>`).join('')}</div>`:'');
+      ${pic(it,it.images[0],'sw-thumb',true)}</article>`).join('')}</div>`:'');
 }
 function renderPaths(){
   const pub=S.items.filter(it=>statoDi(it)==='pubblicato');
@@ -534,8 +544,8 @@ function renderGrid(){
   g.classList.remove('one');
   g.innerHTML=res.map(it=>{
     const img=(it.images||[])[0];
-    return `<article class="sw-card" tabindex="0" data-open="${esc(it.id)}">
-      ${img?`<img class="sw-thumb" loading="lazy" src="${imgUrl(img)}" alt=""${focStyle(it)}>`:(it.copy?`<div class="sw-quote">${esc(it.copy.slice(0,400))}</div>`:'')}
+    return `<article class="sw-card${vCls(it)}" tabindex="0" data-open="${esc(it.id)}">
+      ${img?pic(it,img,'sw-thumb',true):(it.copy?`<div class="sw-quote">${esc(it.copy.slice(0,400))}</div>`:'')}
       <div class="sw-body"><h3>${esc(it.title||'Senza titolo')}</h3>
       <div class="sw-meta">${it.brand?`<span>${esc(it.brand)}</span>`:''}${it.rating?`<span class="sw-stars">${stars(it.rating)}</span>`:''}</div>
       <div class="sw-foot"><span></span><span class="sw-acts">${condividiBtn(it)}${cuoreBtn(it)}</span></div>
@@ -680,7 +690,7 @@ function openDetail(id){
       ${CHIAVE&&statoDi(it)==='pubblicato'?`<button class="btn sm ghost" id="dCover" type="button">${it.copertina?'Togli dalla copertina':'In copertina'}</button>`:''}
       ${CHIAVE?'<button class="btn sm ghost" id="dEdit" type="button">Modifica</button>':''}<button class="sw-x" id="dClose" aria-label="Chiudi">✕</button></div>
     <div class="sw-mbody"><div class="sw-detail">
-      <div class="sw-imgs">${imgs.map(a=>`<a href="${imgUrl(a)}" target="_blank" rel="noopener"><img src="${imgUrl(a)}" alt=""></a>`).join('')||
+      <div class="sw-imgs">${it.verticale?`<a class="sw-img-v" href="${imgUrl(it.verticale)}" target="_blank" rel="noopener"><img src="${imgUrl(it.verticale)}" alt=""></a>`:''}${imgs.map(a=>`<a href="${imgUrl(a)}" target="_blank" rel="noopener"><img src="${imgUrl(a)}" alt=""></a>`).join('')||
         (it.copy?`<div class="sw-copybox">${esc(it.copy)}</div>`:'<div class="sw-empty">Nessuna immagine</div>')}</div>
       <div>
         <div class="sw-meta" style="margin-bottom:6px">${it.brand?`<b style="color:var(--e-inchiostro)">${esc(it.brand)}</b>`:''}${it.rating?`<span class="sw-stars">${stars(it.rating)}</span>`:''}${date?`<span>Aggiunto il ${date}</span>`:''}</div>
@@ -802,7 +812,7 @@ function openEditor(it){
   if(EDIT) closeModal();
   EDIT={ id:it?.id||null, stato:it?statoDi(it):'pubblicato', fonte:it?.fonte||'manuale',
     d:{title:it?.title||'',brand:it?.brand||'',url:it?.url||'',copy:it?.copy||'',why:it?.why||'',steal:it?.steal||'',rating:it?.rating||0},
-    tags:new Set(it?.tags||[]), imgs:(it?.images||[]).map(id=>({k:id,id,url:imgUrl(id),nuova:false})), rimosse:[], busy:false, armed:false };
+    tags:new Set(it?.tags||[]), imgs:(it?.images||[]).map(id=>({k:id,id,url:imgUrl(id),nuova:false})), verticale:it?.verticale||null, rimosse:[], busy:false, armed:false };
   openModal(`
     <div class="sw-mhead"><h2>${it?'Modifica esempio':'Nuovo esempio'}</h2><button class="sw-x" id="eClose" aria-label="Chiudi">✕</button></div>
     <div class="sw-mbody"><div class="sw-form">
@@ -900,8 +910,11 @@ function addFiles(list){
 }
 const inCarico = () => EDIT.imgs.some(i=>!i.id&&!i.errore);
 function renderPreviews(){
-  $('#pv').innerHTML=EDIT.imgs.map(i=>`<div class="sw-pv ${!i.id&&!i.errore?'loading':''} ${i.errore?'error':''}"><img src="${i.url}" alt=""><button data-k="${i.k}" aria-label="Rimuovi">✕</button></div>`).join('');
+  // in coda alle anteprime, lo screenshot verticale fatto dal radar (si può solo togliere: lo rifà verticali.py)
+  $('#pv').innerHTML=EDIT.imgs.map(i=>`<div class="sw-pv ${!i.id&&!i.errore?'loading':''} ${i.errore?'error':''}"><img src="${i.url}" alt=""><button data-k="${i.k}" aria-label="Rimuovi">✕</button></div>`).join('')
+    +(EDIT.verticale?`<div class="sw-pv" title="Versione per il telefono"><img src="${imgUrl(EDIT.verticale)}" alt=""><button data-k="__verticale" aria-label="Togli la versione per il telefono">✕</button><span style="position:absolute;left:0;right:0;bottom:0;background:rgba(18,26,34,.75);color:#fff;font:600 10px/1.4 var(--display);text-align:center;letter-spacing:.06em;text-transform:uppercase">Telefono</span></div>`:'');
   $('#pv').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k==='__verticale'){ EDIT.verticale=''; renderPreviews(); return; }
     const i=EDIT.imgs.findIndex(x=>x.k===b.dataset.k); if(i<0) return;
     const [img]=EDIT.imgs.splice(i,1);
     if(img.nuova){ if(img.id) api('scarta',{immagini:[img.id]}); URL.revokeObjectURL(img.url); }
@@ -973,7 +986,7 @@ async function save(){
   const images=E.imgs.filter(i=>i.id).map(i=>i.id);
   if(!E.d.title.trim() && !E.d.copy.trim() && !images.length){ st.textContent='Aggiungi almeno un titolo, un testo o un’immagine.'; return; }
   E.busy=true; btn.disabled=true; st.textContent='Salvo…';
-  const r=await api('salva',{esempio:{id:E.id,stato:E.stato,fonte:E.fonte,...E.d,tags:[...E.tags],images},rimosse:E.rimosse});
+  const r=await api('salva',{esempio:{id:E.id,stato:E.stato,fonte:E.fonte,...E.d,tags:[...E.tags],images,verticale:E.verticale||null},rimosse:E.rimosse});
   if(!r.ok){ if(EDIT===E){ E.busy=false; btn.disabled=false; st.textContent=errore(r.errore,'Salvataggio non riuscito.'); } return; }
   E.salvato=true; upsert(r.esempio); closeModal(); render(); toast(E.id?'Esempio aggiornato':'Esempio salvato');
 }
