@@ -12,7 +12,7 @@
 //   POST { azione:'avvisa', chi }    → manda alla proprietà l'email con le voci nuove da approvare
 // Lo store tiene anche le ultime 300 modifiche (storia): da lì nasce l'email del giro (functions/moko-notifiche.mjs).
 import { getStore } from '@netlify/blobs';
-import { invia, tokenValido } from '../lib/moko-registro.mjs';
+import { firmaValida, invia, tokenValido } from '../lib/moko-registro.mjs';
 import {
   K_ACCESSI, K_NOTIFICHE, K_VOCI, aggiorna, avviso, destinatariAvviso, destinatariNotifiche, digest, novita,
   pulisciVoci, sessione, unisciVoci, vociNuove, vuotoNotifiche, vuotoVoci,
@@ -66,6 +66,8 @@ export async function gestisci(req, deps) {
   try { d = await req.json(); } catch { return json(400, { ok: false }); }
   const azione = typeof d?.azione === 'string' ? d.azione : '';
   const chi = testo(d?.chi, 40);
+  // 14-12-2026: un nome con la sua password si firma solo con quella (risposte, accessi e avvisi)
+  if (!firmaValida(chi, req.headers.get('x-persona'))) return json(403, { ok: false, errore: 'firma' });
 
   if (azione === 'voci') {
     const puliti = pulisciVoci(d);

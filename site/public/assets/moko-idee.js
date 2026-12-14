@@ -24,6 +24,26 @@
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
     return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: b64(meta.salt), iterations: meta.iter, hash: "SHA-256" }, base, 256));
   }
+  /* 14-12-2026: password personali, come nell'area (moko-area.js): la persona apre la stessa chiave e firma col suo nome,
+     che il server verifica con x-persona. Con «Ricordami» nome e token restano anche in localStorage. */
+  var PCHI = "mk-moko-chi", PTOK = "mk-moko-pt", PCHI_L = "mk-idee-chi", PTOK_L = "mk-idee-pt";
+  function sget(st, k) { try { return st.getItem(k) || ""; } catch (e) { return ""; } }
+  function sset(st, k, v) { try { st.setItem(k, v); } catch (e) {} }
+  function persona() { return sget(sessionStorage, PCHI) || sget(localStorage, PCHI_L); }
+  function personaTok() { return sget(sessionStorage, PTOK) || sget(localStorage, PTOK_L); }
+  async function sblocca(pw) {
+    var bits = await derive(pw), slots = meta.p || [];
+    for (var i = 0; i < slots.length; i++) {
+      try {
+        var j = JSON.parse(new TextDecoder().decode(await decrypt(bits, slots[i])));
+        var pre = new TextEncoder().encode("moko-persona:"), buf = new Uint8Array(pre.length + bits.length);
+        buf.set(pre); buf.set(bits, pre.length);
+        var tk = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+        return { raw: b64(j.k), chi: j.c, tk: tk };
+      } catch (e) {}
+    }
+    return { raw: bits, chi: "", tk: "" };
+  }
   async function decrypt(raw, dataB64) {
     var key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
     var buf = b64(dataB64);
@@ -38,7 +58,13 @@
   var TIPO_RG = { online: "Va online", prepara: "Da preparare", decide: "Da decidere", controlla: "Da controllare" };
   var NOMI_DD = { si: "Sì", no: "No", cambia: "Da cambiare", risposta: "Risposto" };
   // il nome di chi segna arriva dai dati cifrati (il file è pubblico)
-  function CHI() { return (D && D.chi) || "App"; }
+  // 14-12-2026: con la password personale firma la persona; con quella comune il nome scelto nell'area, se non ha una password sua
+  function CHI() {
+    var p = persona(); if (p) return p;
+    var pr = (D && D.protetti) || [], c = sget(localStorage, "mk-rg-chi");
+    if (c && pr.indexOf(c) < 0) return c;
+    return (D && D.chi && pr.indexOf(D.chi) < 0) ? D.chi : "App";
+  }
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function minu(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
   function oggi() { return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }); }
@@ -420,7 +446,7 @@
       var a = t.dataset.azione;
       if (await salva(t.dataset.id, a)) { toast({ "": "Di nuovo tra le idee da guardare", fatta: "Passa tra quelle da pubblicare", pubblicata: "Segnata come pubblicata" }[a]); render(false); }
     }
-    else if (t.hasAttribute("data-esci")) { del(localStorage, KEY_L); del(sessionStorage, KEY_S); location.reload(); }
+    else if (t.hasAttribute("data-esci")) { [KEY_L, PCHI_L, PTOK_L].forEach(function (k) { del(localStorage, k); }); [KEY_S, PCHI, PTOK].forEach(function (k) { del(sessionStorage, k); }); location.reload(); }
     else if (t.hasAttribute("data-riprova")) { try { await carica(); setOnline(true); render(false); } catch (x) { setOnline(false); } }
   });
   veil.addEventListener("click", function (e) { if (e.target === veil) chiudiMotivo(); });
@@ -436,7 +462,9 @@
     var pre = new TextEncoder().encode("moko-registro:"), buf = new Uint8Array(pre.length + raw.length);
     buf.set(pre); buf.set(raw, pre.length);
     H = { "x-registro": Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("") };
+    if (personaTok()) H["x-persona"] = personaTok();
     put(sessionStorage, KEY_S, raw); // le pagine dell'area (Raccolta, Leggi) si aprono senza chiedere di nuovo la password
+    if (persona()) { sset(sessionStorage, PCHI, persona()); sset(sessionStorage, PTOK, personaTok()); }
     lock.hidden = true; app.querySelector(".shell").hidden = false;
     try { await carica(); } catch (e) { setOnline(false); }
     document.getElementById("prova").hidden = !prova;
@@ -448,10 +476,12 @@
     e.preventDefault();
     var err = lock.querySelector(".err"); err.hidden = true; lock.classList.add("busy");
     try {
-      var raw = await derive(lock.password.value);
+      var s = await sblocca(lock.password.value), raw = s.raw;
+      [PCHI, PTOK].forEach(function (k) { del(sessionStorage, k); }); [PCHI_L, PTOK_L].forEach(function (k) { del(localStorage, k); });
+      if (s.chi) { sset(sessionStorage, PCHI, s.chi); sset(sessionStorage, PTOK, s.tk); }
       await apri(raw);
       put(sessionStorage, KEY_S, raw);
-      if (lock.ricorda.checked) put(localStorage, KEY_L, raw);
+      if (lock.ricorda.checked) { put(localStorage, KEY_L, raw); if (s.chi) { sset(localStorage, PCHI_L, s.chi); sset(localStorage, PTOK_L, s.tk); } }
     } catch (x) { err.hidden = false; lock.classList.remove("busy"); lock.password.select(); }
   });
 
