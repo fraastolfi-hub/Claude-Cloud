@@ -314,9 +314,9 @@ export function riccioneMail(d) {
   const capitolo = 'https://hotelpositioning.com/capitolo/?da=riccione-email';
   const prima = [`Ciao${nome ? ' ' + nome : ''},\necco l'indagine: quali hotel consiglia l'AI a Riccione.`];
   const dopo = [
-    'Sono 16 pagine. Se hai poco tempo, parti da pagina 2 (il riassunto) e dalle pagine 5 e 6: i 21 bisogni degli ospiti e i tre hotel che le AI nominano di più per ognuno.',
-    'Poi cerca il tuo hotel nell\'appendice, alle pagine 14 e 15: ci sono tutti i 248 hotel nominati, con il numero di risposte in cui compaiono.',
-    'Se non ci sei, o ci sei poco, la pagina 13 ti dice da dove partire.',
+    'Sono 18 pagine. Se hai poco tempo, parti da pagina 2 (il riassunto) e dalle pagine 5 e 6: i 21 bisogni degli ospiti e i tre hotel che le AI nominano di più per ognuno.',
+    'Poi cerca il tuo hotel nell\'appendice, alle pagine 16 e 17: ci sono tutti i 248 hotel nominati, con il numero di risposte in cui compaiono.',
+    'Se non ci sei, o ci sei poco, la pagina 15 ti dice da dove partire.',
     'Francesco',
   ];
   const ps = `Il metodo dietro l'indagine è nel mio libro, Hotel Positioning. Il primo capitolo lo scarichi gratis qui: ${capitolo}`;

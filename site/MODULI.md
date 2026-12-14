@@ -103,7 +103,7 @@ Lead magnet «Che hotel sei?», stessa infrastruttura della cassetta. Pagine noi
 
 ## Indagine AI Riccione /indagine-riccione/ (dal 7 dicembre 2026, prima /riccione-2027/)
 
-Pagina non collegata al menu (noindex) per l'evento Riccione 2027 di Hospitality Marketing: download dell'indagine «Quali hotel consiglia l'AI a Riccione?» (16 pagine, dati del 25 novembre 2026).
+Pagina non collegata al menu (noindex) per l'evento Riccione 2027 di Hospitality Marketing: download dell'indagine «Quali hotel consiglia l'AI a Riccione?» (18 pagine dal 14 dicembre 2026, prima 16; dati del 25 novembre 2026).
 
 - `/indagine-riccione/` · form `riccione`: nome, email, hotel o azienda. Dopo l'invio porta a `/indagine-riccione/grazie/`, che apre il PDF e fa partire l'evento `Lead` (stesso id della Conversions API).
 - PDF: `src/assets/riccione/indagine-ai-riccione.pdf`. Mail di consegna: `riccioneMail()` in `netlify/lib/brevo.mjs`.
