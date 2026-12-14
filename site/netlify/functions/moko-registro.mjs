@@ -5,7 +5,7 @@
 //   GET ?controllo=1   → true/false per Brevo e destinatari (nessun valore)
 //   POST { id, s, chi, voci? } → salva lo stato di una voce; voci = elenco completo mandato dalla pagina
 import { getStore } from '@netlify/blobs';
-import { CHIAVE, STORE, applica, destinatari, email, indiceMese, pulisciVoci, tokenValido, vuoto } from '../lib/moko-registro.mjs';
+import { CHIAVE, STORE, applica, destinatari, email, firmaValida, indiceMese, pulisciVoci, tokenValido, vuoto } from '../lib/moko-registro.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
@@ -34,6 +34,8 @@ export default async (req) => {
   if (req.method !== 'POST') return json(405, { ok: false });
   let d;
   try { d = await req.json(); } catch { return json(400, { ok: false }); }
+  // 14-12-2026: un nome con la sua password si firma solo con quella
+  if (!firmaValida(d?.chi, req.headers.get('x-persona'))) return json(403, { ok: false, errore: 'firma' });
   // con l'etag due persone che segnano nello stesso momento non si cancellano a vicenda
   for (let t = 0; t < 5; t++) {
     const r = await store.getWithMetadata(CHIAVE, { type: 'json' });
