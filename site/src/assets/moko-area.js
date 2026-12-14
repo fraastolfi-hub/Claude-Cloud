@@ -14,7 +14,41 @@
   function toB64(u8) { var s = ""; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
   function storeGet() { try { var s = sessionStorage.getItem(KEY); return s ? b64(s) : null; } catch (e) { return null; } }
   function storeSet(raw) { try { sessionStorage.setItem(KEY, toB64(raw)); } catch (e) {} }
-  function storeDel() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+  function storeDel() { try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(PCHI); sessionStorage.removeItem(PTOK); } catch (e) {} }
+
+  /* 14-12-2026: password personali. Chi entra con la sua password apre la stessa chiave dell'area: la pagina porta
+     in meta.p la chiave cifrata con la chiave della persona, insieme al nome. Il nome firma le risposte e il server lo verifica
+     con x-persona, un token che si ricava solo da quella password. Nessun nome sta in questo file. */
+  var PCHI = "mk-moko-chi", PTOK = "mk-moko-pt";
+  function persona() { try { return sessionStorage.getItem(PCHI) || ""; } catch (e) { return ""; } }
+  function personaTok() { try { return sessionStorage.getItem(PTOK) || ""; } catch (e) { return ""; } }
+  async function hexSha(pre, raw) {
+    var p = new TextEncoder().encode(pre), buf = new Uint8Array(p.length + raw.length);
+    buf.set(p); buf.set(raw, p.length);
+    return Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  async function sblocca(pw) {
+    var bits = await derive(pw), slots = meta.p || [];
+    for (var i = 0; i < slots.length; i++) {
+      try {
+        var j = JSON.parse(new TextDecoder().decode(await decrypt(bits, slots[i])));
+        var tk = await hexSha("moko-persona:", bits);
+        try { sessionStorage.setItem(PCHI, j.c); sessionStorage.setItem(PTOK, tk); } catch (e) {}
+        return b64(j.k);
+      } catch (e) {}
+    }
+    try { sessionStorage.removeItem(PCHI); sessionStorage.removeItem(PTOK); } catch (e) {}
+    return bits;
+  }
+  /* le chiamate alle funzioni dell'area portano il token della persona, se c'è */
+  var _fetch = window.fetch.bind(window);
+  window.fetch = function (u, o) {
+    var tk = personaTok();
+    if (tk && typeof u === "string" && u.indexOf("/api/moko-") === 0) {
+      o = Object.assign({}, o || {}); var h = new Headers(o.headers || {}); h.set("x-persona", tk); o.headers = h;
+    }
+    return _fetch(u, o);
+  };
 
   async function derive(pw) {
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
@@ -502,6 +536,24 @@
     main.querySelectorAll("select.rg-chi").forEach(function (s) {
       if (Array.prototype.some.call(s.options, function (o) { return o.value === nome; })) s.value = nome;
     });
+  }
+  /* 14-12-2026: con la password personale il nome è quello, fisso; con la password comune i nomi che hanno una password loro
+     (data-protetti, nel contenuto cifrato) non si possono scegliere, perché il server non accetterebbe la firma */
+  function personaApplica() {
+    var p = persona(), t = main.querySelector(".mk-chi-t");
+    var pr = t && t.dataset.protetti ? t.dataset.protetti.split("|") : [];
+    if (p) {
+      try { localStorage.setItem(CHI, p); } catch (e) {}
+      main.querySelectorAll("select.rg-chi").forEach(function (s) {
+        if (!Array.prototype.some.call(s.options, function (o) { return o.value === p; })) { var o = document.createElement("option"); o.textContent = p; s.appendChild(o); }
+        s.value = p; s.disabled = true;
+      });
+      main.querySelectorAll(".df-cambia").forEach(function (b) { b.hidden = true; });
+      return;
+    }
+    if (pr.indexOf(chiGet()) >= 0) { try { localStorage.removeItem(CHI); } catch (e) {} }
+    main.querySelectorAll("select.rg-chi option").forEach(function (o) { if (pr.indexOf(o.value) >= 0) o.remove(); });
+    if (t) t.content.querySelectorAll("[data-chi]").forEach(function (b) { if (pr.indexOf(b.dataset.chi) >= 0) b.remove(); });
   }
   var imgLoader = null;  /* il caricatore delle foto, per il volto del kit in «Chi sei?», che arriva dopo */
   function chiSei(forza) {
@@ -1261,6 +1313,7 @@
   async function open(raw, typed) {
     var html = new TextDecoder().decode(await decrypt(raw, meta.data));
     main.innerHTML = html;
+    personaApplica();
     document.body.classList.add("mk-open");
     if (out) out.hidden = false;
     setHdr();
@@ -1295,7 +1348,7 @@
     e.preventDefault();
     err.hidden = true; form.classList.add("mk-busy");
     try {
-      var raw = await derive(form.password.value);
+      var raw = await sblocca(form.password.value);
       await open(raw, true);
       storeSet(raw);
     } catch (x) {

@@ -5,7 +5,8 @@
 // Accesso: la pagina manda l'intestazione x-registro = sha256("moko-registro:" + chiave derivata dalla password).
 // Qui si confronta solo sha256(token), scritto da genera.py in moko-registro-token.mjs: senza password non si legge né si scrive.
 import { createHash } from 'node:crypto';
-import { TOKEN_SHA } from './moko-registro-token.mjs';
+import * as T from './moko-registro-token.mjs';
+const { TOKEN_SHA } = T;
 
 export const STORE = 'moko-registro';
 export const CHIAVE = 'stato';
@@ -22,6 +23,17 @@ const testo = (v, max) => (typeof v === 'string' ? v.slice(0, max).trim() : '');
 export function tokenValido(token) {
   if (typeof token !== 'string' || !/^[0-9a-f]{64}$/.test(token)) return false;
   return createHash('sha256').update(token).digest('hex') === TOKEN_SHA;
+}
+
+// Firme protette (14-12-2026): alcune persone hanno una password loro. Chi firma con quel nome deve mandare x-persona,
+// il token che si ricava solo dalla sua password. Qui ci sono soltanto impronte: del nome e del token, nessun nome in chiaro.
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+export function firmaValida(chi, persona) {
+  const nome = typeof chi === 'string' ? chi.trim().toLowerCase() : '';
+  if (!nome) return true;
+  const atteso = (T.PERSONE || {})[sha('moko-chi:' + nome)];
+  if (!atteso) return true;
+  return typeof persona === 'string' && /^[0-9a-f]{64}$/.test(persona) && sha(persona) === atteso;
 }
 
 // indice del mese del registro per una data (fuso di Roma); può essere < 0 o oltre l'ultimo mese

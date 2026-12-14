@@ -12,7 +12,23 @@
   function toB64(u8) { var s = ""; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
   function storeGet() { try { var s = sessionStorage.getItem(KEY); return s ? b64(s) : null; } catch (e) { return null; } }
   function storeSet(raw) { try { sessionStorage.setItem(KEY, toB64(raw)); } catch (e) {} }
-  function storeDel() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+  function storeDel() { try { sessionStorage.removeItem(KEY); sessionStorage.removeItem("mk-moko-chi"); sessionStorage.removeItem("mk-moko-pt"); } catch (e) {} }
+  /* 14-12-2026: anche la password personale apre le landing (vedi moko-area.js): nome e token restano nella sessione per l'area */
+  async function sblocca(pw) {
+    var bits = await derive(pw), slots = meta.p || [];
+    for (var i = 0; i < slots.length; i++) {
+      try {
+        var j = JSON.parse(new TextDecoder().decode(await decrypt(bits, slots[i])));
+        var pre = new TextEncoder().encode("moko-persona:"), buf = new Uint8Array(pre.length + bits.length);
+        buf.set(pre); buf.set(bits, pre.length);
+        var tk = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+        try { sessionStorage.setItem("mk-moko-chi", j.c); sessionStorage.setItem("mk-moko-pt", tk); } catch (e) {}
+        return b64(j.k);
+      } catch (e) {}
+    }
+    try { sessionStorage.removeItem("mk-moko-chi"); sessionStorage.removeItem("mk-moko-pt"); } catch (e) {}
+    return bits;
+  }
   function say(t) { var l = document.getElementById("mk-live"); if (l) { l.textContent = ""; setTimeout(function () { l.textContent = t; }, 30); } }
 
   async function derive(pw) {
@@ -184,7 +200,7 @@
     e.preventDefault();
     err.hidden = true; form.classList.add("mk-busy");
     try {
-      var raw = await derive(form.password.value);
+      var raw = await sblocca(form.password.value);
       await open(raw, true);
       storeSet(raw);
     } catch (x) {
