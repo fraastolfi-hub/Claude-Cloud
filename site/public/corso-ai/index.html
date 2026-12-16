@@ -56,7 +56,8 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   .hero{padding-top:18px}
   .ca-hero{grid-template-columns:1fr;gap:56px}
   .ca-vis{max-width:min(360px,86vw)}
-  .ca-week{left:-12px;bottom:-34px;width:86%}
+  .ca-vis > img{aspect-ratio:1/1.05;object-fit:cover;object-position:50% 25%}
+  .ca-week{position:relative;left:-12px;bottom:auto;width:92%;margin-top:-64px}
   .ca-badge{width:78px;height:78px;right:-8px;top:-12px;font-size:19px}
 }
 
@@ -68,6 +69,16 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 @keyframes caPing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.6);opacity:0}}
 .ca-posti.dk{background:transparent;border-color:var(--e-notte-linea,#2c3742);color:#fff}
 .form .ca-posti{margin:0 0 12px}
+.ca-meter{height:8px;margin-top:12px;border-radius:99px;background:#2c3742;overflow:hidden}
+.ca-meter[hidden]{display:none}
+.ca-meter span{display:block;height:100%;width:0;background:var(--yellow);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.ca-steps{list-style:none;margin:16px 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:st}
+.ca-steps li{position:relative;padding:16px 16px 16px 52px;border:1px solid var(--e-notte-linea,#2c3742);border-radius:14px;font-size:15.5px;line-height:1.45;color:#d2d2d7;counter-increment:st}
+.ca-steps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--display);border:1.5px solid #6b7480;color:#d2d2d7}
+.ca-steps li.on{border-color:var(--yellow)}
+.ca-steps li.on::before{background:var(--yellow);border-color:var(--yellow);color:var(--inchiostro)}
+.ca-steps b{display:block;font:800 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:4px}
+@media (max-width:760px){.ca-steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ca-posti i::after{animation:none}}
 
 /* striscia prove */
@@ -214,10 +225,10 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <p class="ca-sub">Un corso in webinar con cinque assistenti AI pronti per Claude o ChatGPT, uno per ogni lavoro. Testi del sito, landing, newsletter, annunci Meta e Google Ads: li fai in casa, in minuti, con la voce del tuo hotel. All'agenzia lasci solo quello che serve davvero.</p>
       <div class="btn-row"><a href="#lista" class="btn">Tienimi un posto in lista <span class="arr">→</span></a></div>
       <p class="ca-posti" data-posti hidden><i aria-hidden="true"></i><span></span></p>
-      <p class="ca-note"><b>Iscrizione alla lista gratuita.</b> Prezzo di lancio per chi è in lista: 299 € invece di 599 €. Soddisfatto o rimborsato.</p>
+      <p class="ca-note"><b>Iscrizione alla lista gratuita.</b> Il prezzo di lancio, 299 € invece di 599 €, vale solo per chi è in lista. Soddisfatto o rimborsato.</p>
     </div>
     <div class="ca-vis">
-      <img src="/assets/img/francesco-libro.webp" srcset="/assets/img/francesco-libro.webp 560w, /assets/img/francesco-libro@2x.webp 1027w" sizes="(max-width:860px) 86vw, 440px" width="560" height="627" fetchpriority="high" alt="Francesco Astolfi, che tiene il corso, con il suo libro Hotel Positioning">
+      <img src="/assets/img/francesco-ritratto.webp" width="560" height="748" fetchpriority="high" alt="Francesco Astolfi, che tiene il corso">
       <span class="ca-badge">2<small>mattine<br>in webinar</small></span>
       <div class="ca-week" id="caWeek" aria-label="Una settimana dopo il corso">
         <span class="k">Una settimana dopo il corso</span>
@@ -309,6 +320,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
         </tbody>
       </table>
     </div>
+    <p class="ca-rule rv">Ogni mese che aspetti è un'altra fattura per lavori che potresti fare in casa.</p>
   </div>
 </section>
 
@@ -377,12 +389,18 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <div><b>Strumenti</b>Claude Pro o ChatGPT Plus, circa 20 € al mese</div>
       <div><b>Dopo</b>Un'ora di domande in diretta a 30 giorni</div>
     </div>
+    <ol class="ca-steps rv">
+      <li class="on"><b>Adesso</b>La lista è aperta. Chi entra blocca il prezzo di lancio: 299 €.</li>
+      <li><b>Poi</b>Fisso le due date di febbraio e scrivo prima a chi è in lista.</li>
+      <li><b>Infine</b>Apro le iscrizioni a tutti, a 599 €. Con 30 hotel la prima edizione è chiusa.</li>
+    </ol>
     <div class="ca-pbox">
       <div class="ca-price" id="caPrice">
         <span class="old">599 € + IVA</span>
         <div class="now">299 € <small>+ IVA</small></div>
-        <p>Prezzo di lancio per chi è in lista d'attesa. Massimo 30 hotel per edizione.</p>
+        <p>Prezzo di lancio solo per chi è in lista d'attesa. Quando apro le iscrizioni a tutti, il corso costa 599 €. Massimo 30 hotel per edizione.</p>
         <p class="ca-posti dk" data-posti hidden><i aria-hidden="true"></i><span></span></p>
+        <div class="ca-meter" data-meter hidden><span></span></div>
         <div class="bk"><img src="/assets/img/libro-copertina.webp" width="420" height="658" loading="lazy" alt=""><p>Hai il libro <i>Hotel Positioning</i>? Altri 50 € di sconto.</p></div>
       </div>
       <div class="rv">
@@ -423,7 +441,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
         <div class="form-head"><span>Lista d'attesa · 30 posti</span><span>Nessun pagamento ora</span></div>
         <p class="ca-posti" data-posti hidden><i aria-hidden="true"></i><span></span></p>
         <h2>Tieni il tuo posto. <em>Decidi dopo.</em></h2>
-        <p class="sub">Ti scrivo una volta, con le due date e il prezzo di lancio: 299 € invece di 599 €. Poi decidi tu.</p>
+        <p class="sub">Ti scrivo prima di aprire le iscrizioni a tutti, con le due date e il prezzo di lancio: 299 € invece di 599 €. Poi decidi tu. Con 30 hotel la prima edizione è chiusa.</p>
         <div class="field"><label for="c-nome">Nome e cognome</label><input id="c-nome" name="nome" required autocomplete="name"><span class="em">Mi serve per sapere a chi scrivo.</span></div>
         <div class="row2">
           <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"><span class="em">Controlla l'indirizzo: ti scrivo qui.</span></div>
@@ -487,6 +505,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     if (!n || n < 5) return;
     var t = n >= 30 ? 'Già ' + n + ' hotel in lista: più dei 30 posti della prima edizione' : 'Già ' + n + ' hotel in lista per 30 posti';
     document.querySelectorAll('[data-posti]').forEach(function(el){ el.querySelector('span').textContent = t; el.hidden = false; });
+    document.querySelectorAll('[data-meter]').forEach(function(el){ el.hidden = false; requestAnimationFrame(function(){ el.firstChild.style.width = Math.min(n, 30) / 30 * 100 + '%'; }); });
   }).catch(function(){});
   // l'email serve alla pagina di conferma, per il secondo passo facoltativo
   var fc = document.querySelector('form[name="corso"]');
