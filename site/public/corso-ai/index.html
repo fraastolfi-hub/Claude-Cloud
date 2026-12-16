@@ -623,10 +623,10 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   if (cal) {
     var fmt = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€'; };
     var upd2 = function(){
-      var v = +cal.value, g = Math.max(1, Math.round(299 / (v / 30))), q = Math.round(v / 4), w = Math.max(1, Math.ceil(299 / (q / 4.33)));
+      var v = +cal.value, y = v * 12, r = Math.round(y / 4), x = Math.floor(r / 299);
       document.getElementById('caCalcV').textContent = fmt(v);
-      document.getElementById('caCalcR1').innerHTML = 'Il corso costa quanto <b>' + g + (g === 1 ? ' giorno' : ' giorni') + '</b> della tua agenzia.';
-      document.getElementById('caCalcR2').innerHTML = 'Se porti in casa anche solo un quarto dei lavori, risparmi <b>' + fmt(q) + ' al mese</b>: il corso si ripaga in ' + w + (w === 1 ? ' settimana' : ' settimane') + '.';
+      document.getElementById('caCalcR1').innerHTML = 'In un anno alla tua agenzia vanno <b>' + fmt(y) + '</b>.';
+      document.getElementById('caCalcR2').innerHTML = 'Se porti in casa anche solo un quarto dei lavori, ne risparmi <b>' + fmt(r) + ' all\'anno</b>: ' + x + ' volte il prezzo del corso.';
     };
     cal.addEventListener('input', upd2); upd2();
   }
