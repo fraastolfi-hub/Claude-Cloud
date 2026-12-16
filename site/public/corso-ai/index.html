@@ -60,6 +60,16 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   .ca-badge{width:78px;height:78px;right:-8px;top:-12px;font-size:19px}
 }
 
+/* contatore della lista (da Brevo, solo da 5 iscritti in su) */
+.ca-posti{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:7px 14px 7px 10px;background:var(--surface-white);border:1.5px solid var(--inchiostro);border-radius:999px;font:700 14.5px/1.3 var(--display);color:var(--ink)}
+.ca-posti[hidden]{display:none}
+.ca-posti i{position:relative;width:10px;height:10px;border-radius:50%;background:#1f9d55}
+.ca-posti i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #1f9d55;opacity:0;animation:caPing 2s infinite}
+@keyframes caPing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.ca-posti.dk{background:transparent;border-color:var(--e-notte-linea,#2c3742);color:#fff}
+.form .ca-posti{margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){.ca-posti i::after{animation:none}}
+
 /* striscia prove */
 .ca-proof{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--surface-white);margin-top:clamp(56px,6vw,80px)}
 .ca-proof .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 30px;padding-top:18px;padding-bottom:18px}
@@ -203,6 +213,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <h1>Due mattine per imparare a fare il marketing del tuo hotel <span class="hl in">con l'AI.</span></h1>
       <p class="ca-sub">Un corso in webinar con cinque skill pronte per Claude o ChatGPT. Testi del sito, landing, newsletter, annunci Meta e Google Ads: li fai in casa, in minuti, con la voce del tuo hotel. All'agenzia lasci solo quello che serve davvero.</p>
       <div class="btn-row"><a href="#lista" class="btn">Tienimi un posto in lista <span class="arr">→</span></a></div>
+      <p class="ca-posti" data-posti hidden><i aria-hidden="true"></i><span></span></p>
       <p class="ca-note"><b>Iscrizione alla lista gratuita.</b> Prezzo di lancio per chi è in lista: 299 € invece di 599 €. Soddisfatto o rimborsato.</p>
     </div>
     <div class="ca-vis">
@@ -371,6 +382,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
         <span class="old">599 € + IVA</span>
         <div class="now">299 € <small>+ IVA</small></div>
         <p>Prezzo di lancio per chi è in lista d'attesa. Massimo 30 hotel per edizione.</p>
+        <p class="ca-posti dk" data-posti hidden><i aria-hidden="true"></i><span></span></p>
         <div class="bk"><img src="/assets/img/libro-copertina.webp" width="420" height="658" loading="lazy" alt=""><p>Hai il libro <i>Hotel Positioning</i>? Altri 50 € di sconto.</p></div>
       </div>
       <div class="rv">
@@ -405,28 +417,21 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 <section class="sec alt" id="lista">
   <div class="wrap ca-form">
     <form class="form rv" name="corso" action="/" method="post" data-hp-form data-netlify="true" netlify-honeypot="bot-field" data-next="/corso-ai/grazie/" novalidate>
-      <input type="hidden" name="form-name" value="corso"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value="">
+      <input type="hidden" name="form-name" value="corso"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
       <p hidden><label>Non compilare: <input name="bot-field"></label></p>
       <div class="fields">
         <div class="form-head"><span>Lista d'attesa · 30 posti</span><span>Nessun pagamento ora</span></div>
+        <p class="ca-posti" data-posti hidden><i aria-hidden="true"></i><span></span></p>
         <h2>Tieni il tuo posto. <em>Decidi dopo.</em></h2>
         <p class="sub">Ti scrivo una volta, con le due date e il prezzo di lancio: 299 € invece di 599 €. Poi decidi tu.</p>
-        <div class="row2">
-          <div class="field"><label for="c-nome">Nome e cognome</label><input id="c-nome" name="nome" required autocomplete="name"><span class="em">Mi serve per sapere a chi scrivo.</span></div>
-          <div class="field"><label for="c-hotel">Hotel</label><input id="c-hotel" name="hotel" required autocomplete="organization"><span class="em">Scrivi il nome dell'hotel.</span></div>
-        </div>
-        <div class="row2">
-          <div class="field"><label for="c-citta">Città</label><input id="c-citta" name="citta" required autocomplete="address-level2"><span class="em">Scrivi la città.</span></div>
-          <div class="field"><label for="c-ruolo">Il tuo ruolo</label><select id="c-ruolo" name="ruolo"><option>Titolare</option><option>Direttore</option><option>Responsabile marketing</option><option>Altro</option></select></div>
-        </div>
+        <div class="field"><label for="c-nome">Nome e cognome</label><input id="c-nome" name="nome" required autocomplete="name"><span class="em">Mi serve per sapere a chi scrivo.</span></div>
         <div class="row2">
           <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"><span class="em">Controlla l'indirizzo: ti scrivo qui.</span></div>
-          <div class="field"><label for="c-tel">Telefono <em>(facoltativo)</em></label><input id="c-tel" name="telefono" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="c-hotel">Hotel</label><input id="c-hotel" name="hotel" required autocomplete="organization"><span class="em">Scrivi il nome dell'hotel.</span></div>
         </div>
-        <div class="field"><label for="c-nota">Cosa vorresti smettere di pagare fuori?</label><textarea id="c-nota" name="nota" rows="3" placeholder="Es. le newsletter, le campagne Google, una landing per le offerte…"></textarea></div>
         <p class="reass"><span>Nessun pagamento ora</span><span>Soddisfatto o rimborsato</span><span>Ti scrivo solo per data e prezzo</span><span>Ti cancelli con un clic</span></p>
-        <label class="check"><input type="checkbox" name="privacy" value="sì" required><span>Acconsento al trattamento dei dati per ricevere informazioni sul corso, come descritto nella <a href="/privacy-policy/">privacy policy</a>. Niente spam, ti puoi cancellare quando vuoi.</span></label>
         <button class="btn dark" type="submit" style="margin-top:14px">Tienimi un posto in lista <span class="arr">→</span></button>
+        <p class="form-foot">Tre campi, trenta secondi. Inviando il modulo dichiari di aver letto la <a href="/privacy-policy/">privacy policy</a>.</p>
       </div>
       <div class="ok" role="status">
         <div class="tick">✓</div>
@@ -462,7 +467,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 </div>
 <script src="/assets/consent.js?v=8e7af5a8"></script>
 
-<script src="/assets/site.js?v=a4e428df"></script>
+<script src="/assets/site.js?v=fa359b28"></script>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -476,6 +481,16 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   when(document.getElementById('caWeek'), 'on', .2);
   when(document.getElementById('caEq'), 'in', .4);
   when(document.getElementById('caPrice'), 'in', .5);
+  // contatore: quanti hotel sono già in lista (si mostra solo da 5 in su)
+  fetch('/.netlify/functions/corso-posti').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var n = d && d.iscritti;
+    if (!n || n < 5) return;
+    var t = n >= 30 ? 'Già ' + n + ' hotel in lista: più dei 30 posti della prima edizione' : 'Già ' + n + ' hotel in lista per 30 posti';
+    document.querySelectorAll('[data-posti]').forEach(function(el){ el.querySelector('span').textContent = t; el.hidden = false; });
+  }).catch(function(){});
+  // l'email serve alla pagina di conferma, per il secondo passo facoltativo
+  var fc = document.querySelector('form[name="corso"]');
+  if (fc) fc.addEventListener('submit', function(){ try { sessionStorage.setItem('hp-corso', JSON.stringify({ email: fc.email.value.trim(), nome: fc.nome.value.trim(), hotel: fc.hotel.value.trim() })); } catch (e) {} });
   // barra fissa su telefono: dopo l'apertura, finché il modulo non è sullo schermo
   var bar = document.getElementById('gdBar'), hero = document.querySelector('.hero'), form = document.getElementById('lista');
   if (!bar || !('IntersectionObserver' in window)) return;

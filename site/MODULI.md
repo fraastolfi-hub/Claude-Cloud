@@ -113,5 +113,7 @@ Pagina non collegata al menu (noindex) per l'evento Riccione 2027 di Hospitality
 
 Landing della lista d'attesa del corso «Il reparto marketing del tuo hotel, fatto con l'AI» (noindex, fuori dal menu, traffico da annunci Meta). Dal 16 dicembre 2026 nello stile del sito (tema editoriale), con foto di Francesco, copertina del libro e piccole animazioni. Origine: artifact claude.ai del corso e handoff in `materiali/corso-ai/`.
 
-- `/corso-ai/` · form `corso`: nome, hotel, città, ruolo, email, telefono (facoltativo), nota, privacy. Dopo l'invio porta a `/corso-ai/grazie/`, che fa partire l'evento `Lead` (stesso id della Conversions API).
+- `/corso-ai/` · form `corso`: solo nome, email, hotel (privacy come campo nascosto «informativa letta»). Dopo l'invio porta a `/corso-ai/grazie/`, che fa partire l'evento `Lead` (stesso id della Conversions API).
+- `/corso-ai/grazie/` · form `corso-dettagli` (facoltativo): città, ruolo, nota, telefono. Email, nome e hotel arrivano nascosti da `sessionStorage hp-corso`; la sezione appare solo se c'è l'email. Ha `data-nolead`: `site.js` non manda un secondo `Lead`.
+- Contatore posti: `netlify/functions/corso-posti.mjs` legge gli iscritti della lista `BREVO_LIST_CORSO` (cache 5 min). La pagina mostra «Già N hotel in lista per 30 posti» solo da 5 iscritti in su; sotto, o senza variabile, resta nascosto.
 - Lista Brevo: variabile `BREVO_LIST_CORSO`. Mail di conferma: `corsoMail()` in `netlify/lib/brevo.mjs`. Attributi Brevo facoltativi CITTA, RUOLO, NOTA (solo se elencati in `BREVO_ATTRIBUTES` ed esistenti nell'account).

@@ -27,6 +27,8 @@ export const FORMS = {
   'riccione': { label: 'Indagine AI Riccione (/indagine-riccione/)', list: 'BREVO_LIST_RICCIONE' },
   // corso «Il reparto marketing del tuo hotel, fatto con l'AI» (pagina /corso-ai/): lista d'attesa, nessun pagamento
   'corso': { label: "Lista d'attesa corso AI (/corso-ai/)", list: 'BREVO_LIST_CORSO' },
+  // secondo passo facoltativo, nella pagina di conferma: città, ruolo, telefono, nota sullo stesso contatto (nessuna mail)
+  'corso-dettagli': { label: 'Corso AI: dettagli dell\'hotel', list: 'BREVO_LIST_CORSO' },
 };
 
 // etichette leggibili per l'email di notifica

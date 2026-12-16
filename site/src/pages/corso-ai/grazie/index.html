@@ -22,6 +22,9 @@
 .cg-steps li b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--inchiostro);font:900 15px var(--display);color:var(--inchiostro)}
 .cg-me{position:relative;max-width:340px;margin:0 auto}
 .cg-me img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:20px;box-shadow:var(--o-lg)}
+.cg-more{margin-top:clamp(36px,5vw,56px);max-width:720px}
+.cg-more .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:640px){.cg-more .row2{grid-template-columns:1fr}}
 .cg-card{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:20px;padding:22px;box-shadow:var(--o-md);max-width:760px}
 .cg-card img{display:block;width:100%;height:auto}
 .cg-card p{font-size:16.5px;line-height:1.5;color:var(--ink-2);margin:6px 0 14px}
@@ -49,6 +52,26 @@
     </div>
     <div class="cg-me"><img src="/assets/img/francesco-libro.webp" width="560" height="627" alt="Francesco Astolfi con il suo libro Hotel Positioning"></div>
   </div>
+  <section class="cg-more" id="dettagli" hidden>
+    <form class="form" name="corso-dettagli" action="/" method="post" data-hp-form data-nolead data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="corso-dettagli"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
+      <input type="hidden" name="email" value=""><input type="hidden" name="nome" value=""><input type="hidden" name="hotel" value="">
+      <p hidden><label>Non compilare: <input name="bot-field"></label></p>
+      <div class="fields">
+        <div class="form-head"><span>Facoltativo · un minuto</span><span>Mi aiuta a preparare il corso</span></div>
+        <h2>Raccontami il tuo hotel.</h2>
+        <p class="sub">Così preparo esempi sul tuo tipo di struttura. Puoi anche saltarlo.</p>
+        <div class="row2">
+          <div class="field"><label for="d-citta">Città</label><input id="d-citta" name="citta" autocomplete="address-level2"></div>
+          <div class="field"><label for="d-ruolo">Il tuo ruolo</label><select id="d-ruolo" name="ruolo"><option value="">Scegli</option><option>Titolare</option><option>Direttore</option><option>Responsabile marketing</option><option>Altro</option></select></div>
+        </div>
+        <div class="field"><label for="d-nota">Cosa vorresti smettere di pagare fuori?</label><textarea id="d-nota" name="nota" rows="3" placeholder="Es. le newsletter, le campagne Google, una landing per le offerte…"></textarea></div>
+        <div class="field"><label for="d-tel">Telefono <em>(facoltativo)</em></label><input id="d-tel" name="telefono" type="tel" autocomplete="tel"></div>
+        <button class="btn dark" type="submit" style="margin-top:10px">Invia <span class="arr">→</span></button>
+      </div>
+      <div class="ok" role="status"><div class="tick">✓</div><p class="big">Grazie.</p><p>Lo leggo io, prima di preparare il corso.</p></div>
+    </form>
+  </section>
   <div class="cg-card">
     <img src="/assets/img/libro-copertina.webp" width="420" height="658" alt="Copertina del libro Hotel Positioning">
     <div>
@@ -70,6 +93,14 @@
   // evento Lead del pixel, con lo stesso id della Conversions API (Meta lo conta una volta sola)
   var id = null; try { id = sessionStorage.getItem('hp-lead'); sessionStorage.removeItem('hp-lead'); } catch (e) {}
   if (id && window.HPtrack) HPtrack('lead', { form: 'corso' }, { eventID: id });
+  // secondo passo: solo se arriviamo dal modulo (l'email è in sessione)
+  var d = null; try { d = JSON.parse(sessionStorage.getItem('hp-corso') || 'null'); } catch (e) {}
+  var box = document.getElementById('dettagli');
+  if (d && d.email && box) {
+    var f = box.querySelector('form');
+    ['email', 'nome', 'hotel'].forEach(function(k){ if (f[k]) f[k].value = d[k] || ''; });
+    box.hidden = false;
+  }
 })();
 </script>
 </body>

@@ -183,7 +183,8 @@
         }
         $$('[data-echo]', f).forEach(function(o){ var src = f.querySelector(o.dataset.echo); if (src && src.value.trim()) o.textContent = src.value.trim(); });
         if (bar) bar.style.width = '100%'; if (f.dataset.save) { try { localStorage.removeItem(f.dataset.save); } catch (e) {} } f.classList.add('sent'); f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-        if (window.HPtrack) HPtrack('lead', { form: f.getAttribute('name') || f.id });
+        // data-nolead: completamento di un contatto già contato (es. secondo passo del corso), niente evento Lead
+        if (window.HPtrack && !f.hasAttribute('data-nolead')) HPtrack('lead', { form: f.getAttribute('name') || f.id });
       };
       // invio a Netlify Forms (archivio + notifica di Netlify) e alla funzione invio (Brevo + notifica).
       // La funzione submission-created salta questi invii (campo inviato=funzione) per non duplicare.
