@@ -153,6 +153,18 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 @media (max-width:520px){.ca-clients{grid-template-columns:1fr}}
 
 /* per chi è */
+.ca-race{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ca-race .lane{border-radius:18px;padding:22px 24px;border:1px solid var(--e-notte-linea,#2c3742);background:var(--e-notte-2,#1b2530)}
+.ca-race .lane.go{border:2px solid var(--yellow)}
+.ca-race .k{display:block;font:800 12px var(--display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.ca-race .go .k{color:var(--yellow)}.ca-race .wait .k{color:#a1a1a6}
+.ca-race ul{list-style:none;margin:0;padding:0}
+.ca-race li{position:relative;padding:9px 0 9px 30px;border-top:1px solid #2c3742;font-size:16px;line-height:1.45;color:#e6e6e8}
+.ca-race li:first-child{border-top:0}
+.ca-race li::before{position:absolute;left:0;top:9px;font:800 15px var(--display)}
+.ca-race .go li::before{content:"→";color:var(--yellow)}
+.ca-race .wait li{color:#a1a1a6}.ca-race .wait li::before{content:"·";font-size:22px;top:4px;left:6px;color:#6b7480}
+@media (max-width:760px){.ca-race{grid-template-columns:1fr}}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fit .card h3{margin-bottom:14px}
 @media (max-width:860px){.fit{grid-template-columns:1fr}}
@@ -265,6 +277,37 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <div class="card"><b>«Oasi di relax»</b><p>«a due passi dal mare». L'hanno scritto anche i quattro hotel della tua via.</p></div>
       <div class="card"><b>ChatGPT</b><p>l'hai provato. Ha scritto peggio dell'agenzia. Non è colpa dell'AI: le mancavano le istruzioni.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ================= ADESSO O DOPO ================= -->
+<section class="sec ca-night">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-tag">Adesso o dopo</span>
+      <h2>Tra un anno l'AI nel marketing sarà normale. <em>La differenza la fa chi ha iniziato prima.</em></h2>
+    </div>
+    <div class="ca-race rv">
+      <div class="lane go">
+        <span class="k">Chi inizia a febbraio</span>
+        <ul>
+          <li>Impara con calma, prima della stagione.</li>
+          <li>A Pasqua ha già newsletter, landing e annunci fatti in casa.</li>
+          <li>Ogni mese prova, corregge e migliora i suoi assistenti.</li>
+          <li>Arriva all'estate con un metodo già rodato.</li>
+        </ul>
+      </div>
+      <div class="lane wait">
+        <span class="k">Chi aspetta</span>
+        <ul>
+          <li>Prova a imparare a stagione iniziata, quando non c'è tempo.</li>
+          <li>Continua a pagare fuori anche i lavori di tutti i giorni.</li>
+          <li>Usa ChatGPT senza istruzioni e ottiene testi da «oasi di relax».</li>
+          <li>Rincorre gli hotel che hanno iniziato prima.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ca-rule rv" style="color:#fff">Puoi iniziare a febbraio, con calma. O ad agosto, di corsa. <a href="#lista" style="color:var(--yellow)">Inizia a febbraio →</a></p>
   </div>
 </section>
 
