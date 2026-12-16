@@ -165,6 +165,36 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .ca-race .go li::before{content:"→";color:var(--yellow)}
 .ca-race .wait li{color:#a1a1a6}.ca-race .wait li::before{content:"·";font-size:22px;top:4px;left:6px;color:#6b7480}
 @media (max-width:760px){.ca-race{grid-template-columns:1fr}}
+/* esempio prima e dopo */
+.ca-ex{margin-top:clamp(40px,5vw,64px);background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:22px;box-shadow:var(--o-md);padding:clamp(20px,3vw,32px)}
+.ca-ex-head h3{margin-top:8px;font:800 clamp(22px,2.4vw,28px)/1.2 var(--display);letter-spacing:-.02em}
+.ca-ex-grid{display:grid;grid-template-columns:1fr .8fr 1fr;gap:14px;margin-top:20px}
+.ca-ex-card{border-radius:16px;padding:18px;border:1px solid var(--line-soft)}
+.ca-ex-card .k{display:block;font:800 11.5px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ca-ex-card p{font-size:16px;line-height:1.55}
+.ca-ex-card small{display:block;margin-top:12px;font:700 13.5px var(--display)}
+.ca-ex-card.before{background:var(--surface-cream)}
+.ca-ex-card.before p{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(215,38,61,.55);text-decoration-thickness:1.5px}
+.ca-ex-card.before small{color:#b3202f}
+.ca-ex-card.facts ul{list-style:none;margin:0;padding:0}
+.ca-ex-card.facts li{padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--line-soft);font-size:15px;line-height:1.35}
+.ca-ex-card.facts li:first-child{border-top:0}
+.ca-ex-card.facts li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 1.5px var(--inchiostro)}
+.ca-ex-card.after{border:2px solid var(--inchiostro);background:var(--yellow-soft)}
+.ca-ex-card.after mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit;padding:0 1px}
+.ca-ex-card.after small{color:var(--inchiostro)}
+.ca-ex-note{margin-top:14px;font-size:13.5px;color:var(--muted)}
+@media (max-width:860px){.ca-ex-grid{grid-template-columns:1fr}}
+/* calcolatore: quanti giorni di agenzia vale il corso */
+.ca-calc{margin-bottom:clamp(24px,3vw,36px);border:2px solid var(--yellow);border-radius:20px;padding:clamp(20px,3vw,30px);background:var(--e-notte-2,#1b2530);max-width:760px}
+.ca-calc label{display:block;font:800 clamp(19px,2vw,23px)/1.25 var(--display);color:#fff}
+.ca-calc-row{display:flex;align-items:center;gap:18px;margin-top:16px}
+.ca-calc input{flex:1;accent-color:var(--yellow);height:28px;cursor:pointer}
+.ca-calc output{flex:none;min-width:5.5ch;text-align:right;font:900 clamp(26px,3vw,34px)/1 var(--display);color:var(--yellow)}
+.ca-calc .r1{margin-top:16px;font-size:clamp(18px,1.9vw,21px);line-height:1.4;color:#fff}
+.ca-calc .r2{margin-top:8px;font-size:16px;line-height:1.5;color:#d2d2d7}
+.ca-calc b{color:var(--yellow)}
+.ca-calc small{display:block;margin-top:12px;font-size:12.5px;color:#8b939c}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fit .card h3{margin-bottom:14px}
 @media (max-width:860px){.fit{grid-template-columns:1fr}}
@@ -330,6 +360,34 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     </div>
     <p class="ca-rule rv">Un testo funziona quando chi conosce l'hotel incontra chi sa come si vende.</p>
 
+    <div class="ca-ex rv">
+      <div class="ca-ex-head"><span class="num-tag">Un esempio</span><h3>La stessa descrizione Booking, prima e dopo.</h3></div>
+      <div class="ca-ex-grid">
+        <div class="ca-ex-card before">
+          <span class="k">Prima · il testo di sempre</span>
+          <p>«Immerso in un'oasi di relax a due passi dal mare, il nostro hotel offre un'accoglienza calorosa e servizi di qualità per rendere indimenticabile la tua vacanza. Ideale per famiglie, coppie e viaggiatori d'affari.»</p>
+          <small>Va bene per qualsiasi hotel. Quindi per nessuno.</small>
+        </div>
+        <div class="ca-ex-card facts">
+          <span class="k">La scheda dell'hotel</span>
+          <ul>
+            <li>80 metri dalla spiaggia</li>
+            <li>Ombrellone in prima fila compreso, da giugno</li>
+            <li>Colazione fino alle 11</li>
+            <li>Bici gratis, centro a 10 minuti</li>
+            <li>Ospiti: famiglie con bambini piccoli</li>
+            <li>Molti tornano ogni estate</li>
+          </ul>
+        </div>
+        <div class="ca-ex-card after">
+          <span class="k">Dopo · con l'assistente</span>
+          <p>«A <mark>80 metri dalla spiaggia</mark>, con l'<mark>ombrellone in prima fila già compreso</mark> da giugno. La <mark>colazione va avanti fino alle 11</mark>, perché in vacanza i bambini dormono (a volte). Le <mark>bici sono gratis</mark>: il centro è a dieci minuti di pedalata. <mark>Molte famiglie tornano ogni estate</mark>, e ormai chiedono la stessa camera.»</p>
+          <small>Ogni frase parte da un fatto che l'ospite può verificare.</small>
+        </div>
+      </div>
+      <p class="ca-ex-note">Esempio su un hotel inventato. Al corso lo fai sul tuo, con i tuoi fatti.</p>
+    </div>
+
     <div class="ca-days rv">
       <div class="ca-day">
         <span class="k">Mattina 1</span><h3>Scrivere</h3>
@@ -434,6 +492,13 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     <div class="sec-head">
       <span class="num-tag">Date e prezzo</span>
       <h2>Costa un quarto della mensilità della tua agenzia. <em>E gli assistenti restano tuoi.</em></h2>
+    </div>
+    <div class="ca-calc rv">
+      <label for="caCalc">Quanto paghi la tua agenzia al mese?</label>
+      <div class="ca-calc-row"><input type="range" id="caCalc" min="300" max="4000" step="100" value="1200"><output id="caCalcV">1.200 €</output></div>
+      <p class="r1" id="caCalcR1"></p>
+      <p class="r2" id="caCalcR2"></p>
+      <small>Prezzi IVA esclusa. Il calcolo usa il prezzo di lancio, 299&nbsp;€.</small>
     </div>
     <div class="ca-logi rv">
       <div><b>Quando</b>Due mattine a febbraio 2027, a una settimana di distanza</div>
@@ -553,6 +618,18 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   when(document.getElementById('caWeek'), 'on', .2);
   when(document.getElementById('caEq'), 'in', .4);
   when(document.getElementById('caPrice'), 'in', .5);
+  // calcolatore: il corso in giorni di agenzia
+  var cal = document.getElementById('caCalc');
+  if (cal) {
+    var fmt = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€'; };
+    var upd2 = function(){
+      var v = +cal.value, g = Math.max(1, Math.round(299 / (v / 30))), q = Math.round(v / 4), w = Math.max(1, Math.ceil(299 / (q / 4.33)));
+      document.getElementById('caCalcV').textContent = fmt(v);
+      document.getElementById('caCalcR1').innerHTML = 'Il corso costa quanto <b>' + g + (g === 1 ? ' giorno' : ' giorni') + '</b> della tua agenzia.';
+      document.getElementById('caCalcR2').innerHTML = 'Se porti in casa anche solo un quarto dei lavori, risparmi <b>' + fmt(q) + ' al mese</b>: il corso si ripaga in ' + w + (w === 1 ? ' settimana' : ' settimane') + '.';
+    };
+    cal.addEventListener('input', upd2); upd2();
+  }
   // contatore: quanti hotel sono già in lista (si mostra solo da 5 in su)
   fetch('/.netlify/functions/corso-posti').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     var n = d && d.iscritti;
