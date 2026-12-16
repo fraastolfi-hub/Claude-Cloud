@@ -108,3 +108,10 @@ Pagina non collegata al menu (noindex) per l'evento Riccione 2027 di Hospitality
 - `/indagine-riccione/` · form `riccione`: nome, email, hotel o azienda. Dopo l'invio porta a `/indagine-riccione/grazie/`, che apre il PDF e fa partire l'evento `Lead` (stesso id della Conversions API).
 - PDF: `src/assets/riccione/indagine-ai-riccione.pdf`. Mail di consegna: `riccioneMail()` in `netlify/lib/brevo.mjs`.
 - Lista Brevo: variabile `BREVO_LIST_RICCIONE`. Dal 10 dicembre 2026 l'indirizzo è `/indagine-riccione/`: `/riccione`, `/riccione-2027/` e `/riccione-2027/grazie/` rimandano qui (301), così i link e i QR già condivisi funzionano.
+
+## Corso AI /corso-ai/ (dal 16 dicembre 2026)
+
+Landing della lista d'attesa del corso «Il reparto marketing del tuo hotel, fatto con l'AI» (noindex, fuori dal menu, traffico da annunci Meta). Design proprio (Poppins in `assets/fonts/poppins-*.woff2`, blu notte e turchese), con head, banner cookie e site.js del sito. Origine: artifact claude.ai del corso e handoff in `materiali/corso-ai/`.
+
+- `/corso-ai/` · form `corso`: nome, hotel, città, ruolo, email, telefono (facoltativo), nota, privacy. Dopo l'invio porta a `/corso-ai/grazie/`, che fa partire l'evento `Lead` (stesso id della Conversions API).
+- Lista Brevo: variabile `BREVO_LIST_CORSO`. Mail di conferma: `corsoMail()` in `netlify/lib/brevo.mjs`. Attributi Brevo facoltativi CITTA, RUOLO, NOTA (solo se elencati in `BREVO_ATTRIBUTES` ed esistenti nell'account).

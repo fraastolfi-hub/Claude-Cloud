@@ -49,6 +49,7 @@ REDIRECTS = {
     "/cassetta": "/cassetta/",
     "/guida": "/guida/",
     "/capitolo": "/capitolo/",
+    "/corso-ai": "/corso-ai/",
     "/indagine-riccione": "/indagine-riccione/",
     "/riccione": "/indagine-riccione/",
     "/riccione-2027": "/indagine-riccione/",
