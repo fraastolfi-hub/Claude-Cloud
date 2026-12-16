@@ -181,9 +181,12 @@
 .ca-calc input{flex:1;accent-color:var(--yellow);height:28px;cursor:pointer}
 .ca-calc output{flex:none;min-width:5.5ch;text-align:right;font:900 clamp(26px,3vw,34px)/1 var(--display);color:var(--yellow)}
 .ca-calc .r1{margin-top:16px;font-size:clamp(18px,1.9vw,21px);line-height:1.4;color:#fff}
-.ca-calc .r2{margin-top:8px;font-size:16px;line-height:1.5;color:#d2d2d7}
+.ca-calc .r2{margin-top:6px;font-size:clamp(18px,1.9vw,21px);line-height:1.4;color:#fff}
 .ca-calc b{color:var(--yellow)}
 .ca-calc small{display:block;margin-top:12px;font-size:12.5px;color:#8b939c}
+#exit-cta[hidden]{display:none!important}
+.ex-form .btn{width:100%;justify-content:center;margin-top:6px}
+.ex-form .form-foot{margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fit .card h3{margin-bottom:14px}
 @media (max-width:860px){.fit{grid-template-columns:1fr}}
@@ -485,7 +488,7 @@
       <div class="ca-calc-row"><input type="range" id="caCalc" min="300" max="4000" step="100" value="1200"><output id="caCalcV">1.200 €</output></div>
       <p class="r1" id="caCalcR1"></p>
       <p class="r2" id="caCalcR2"></p>
-      <small>Prezzi IVA esclusa. Il calcolo usa il prezzo di lancio, 299&nbsp;€.</small>
+      <small>Prezzi IVA esclusa. 299&nbsp;€ è il prezzo di lancio per chi è in lista.</small>
     </div>
     <div class="ca-logi rv">
       <div><b>Quando</b>Due mattine a febbraio 2027, a una settimana di distanza</div>
@@ -572,6 +575,23 @@
   <span>Francesco Astolfi · Hotel Positioning · Via Cupa 5, 47923 Rimini (RN) · P. IVA 04283940403</span>
   <span><a href="/privacy-policy/">Privacy policy</a> · <button type="button" class="cc-link" data-cookie-prefs>Preferenze cookie</button></span>
 </div></div></footer>
+<div class="exit" id="exit" data-mobile role="dialog" aria-modal="true" aria-labelledby="exit-t" hidden>
+  <div class="exit-card">
+    <button type="button" class="exit-x" data-exit-close aria-label="Chiudi">✕</button>
+    <span class="exit-k" id="exit-k"></span>
+    <p class="exit-t" id="exit-t"></p>
+    <p class="exit-p" id="exit-p"></p>
+    <div class="exit-btns"><a class="btn" id="exit-cta" href="#" hidden></a></div>
+    <form class="ex-form" name="corso" action="/" method="post" data-hp-form data-pos="popup" data-netlify="true" netlify-honeypot="bot-field" data-next="/corso-ai/grazie/" novalidate>
+      <input type="hidden" name="form-name" value="corso"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
+      <p hidden><label>Non compilare: <input name="bot-field"></label></p>
+      <div class="field"><label for="x-email">La tua email</label><input id="x-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: ti scrivo qui.</span></div>
+      <button class="btn" type="submit">Tienimi un posto in lista <span class="arr">→</span></button>
+      <p class="form-foot">Nessun pagamento. Ti cancelli con un clic. Inviando dichiari di aver letto la <a href="/privacy-policy/">privacy policy</a>.</p>
+    </form>
+    <button type="button" class="exit-no" data-exit-close id="exit-no"></button>
+  </div>
+</div>
 <div class="gd-bar" id="gdBar" hidden><a href="#lista" class="btn">Tienimi un posto in lista <span class="arr">→</span></a></div>
 <!-- @include cookie-banner -->
 <script src="/assets/site.js"></script>
@@ -593,10 +613,10 @@
   if (cal) {
     var fmt = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€'; };
     var upd2 = function(){
-      var v = +cal.value, y = v * 12, r = Math.round(y / 4), x = Math.floor(r / 299);
+      var v = +cal.value;
       document.getElementById('caCalcV').textContent = fmt(v);
-      document.getElementById('caCalcR1').innerHTML = 'In un anno alla tua agenzia vanno <b>' + fmt(y) + '</b>.';
-      document.getElementById('caCalcR2').innerHTML = 'Se porti in casa anche solo un quarto dei lavori, ne risparmi <b>' + fmt(r) + ' all\'anno</b>: ' + x + ' volte il prezzo del corso.';
+      document.getElementById('caCalcR1').innerHTML = '<b>' + fmt(v * 12) + '</b> all\'anno alla tua agenzia.';
+      document.getElementById('caCalcR2').innerHTML = 'Il corso: <b>299\u00a0€</b>. Una volta.';
     };
     cal.addEventListener('input', upd2); upd2();
   }
@@ -609,8 +629,9 @@
     document.querySelectorAll('[data-meter]').forEach(function(el){ el.hidden = false; requestAnimationFrame(function(){ el.firstChild.style.width = Math.min(n, 30) / 30 * 100 + '%'; }); });
   }).catch(function(){});
   // l'email serve alla pagina di conferma, per il secondo passo facoltativo
-  var fc = document.querySelector('form[name="corso"]');
-  if (fc) fc.addEventListener('submit', function(){ try { sessionStorage.setItem('hp-corso', JSON.stringify({ email: fc.email.value.trim(), nome: fc.nome.value.trim(), hotel: fc.hotel.value.trim() })); } catch (e) {} });
+  document.querySelectorAll('form[name="corso"]').forEach(function(fc){
+    fc.addEventListener('submit', function(){ var v = function(n){ return fc[n] ? fc[n].value.trim() : ''; }; try { sessionStorage.setItem('hp-corso', JSON.stringify({ email: v('email'), nome: v('nome'), hotel: v('hotel') })); } catch (e) {} });
+  });
   // barra fissa su telefono: dopo l'apertura, finché il modulo non è sullo schermo
   var bar = document.getElementById('gdBar'), hero = document.querySelector('.hero'), form = document.getElementById('lista');
   if (!bar || !('IntersectionObserver' in window)) return;
