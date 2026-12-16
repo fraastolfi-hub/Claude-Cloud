@@ -111,7 +111,7 @@ Pagina non collegata al menu (noindex) per l'evento Riccione 2027 di Hospitality
 
 ## Corso AI /corso-ai/ (dal 16 dicembre 2026)
 
-Landing della lista d'attesa del corso «Il reparto marketing del tuo hotel, fatto con l'AI» (noindex, fuori dal menu, traffico da annunci Meta). Design proprio (Poppins in `assets/fonts/poppins-*.woff2`, blu notte e turchese), con head, banner cookie e site.js del sito. Origine: artifact claude.ai del corso e handoff in `materiali/corso-ai/`.
+Landing della lista d'attesa del corso «Il reparto marketing del tuo hotel, fatto con l'AI» (noindex, fuori dal menu, traffico da annunci Meta). Dal 16 dicembre 2026 nello stile del sito (tema editoriale), con foto di Francesco, copertina del libro e piccole animazioni. Origine: artifact claude.ai del corso e handoff in `materiali/corso-ai/`.
 
 - `/corso-ai/` · form `corso`: nome, hotel, città, ruolo, email, telefono (facoltativo), nota, privacy. Dopo l'invio porta a `/corso-ai/grazie/`, che fa partire l'evento `Lead` (stesso id della Conversions API).
 - Lista Brevo: variabile `BREVO_LIST_CORSO`. Mail di conferma: `corsoMail()` in `netlify/lib/brevo.mjs`. Attributi Brevo facoltativi CITTA, RUOLO, NOTA (solo se elencati in `BREVO_ATTRIBUTES` ed esistenti nell'account).
