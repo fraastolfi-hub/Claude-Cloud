@@ -17,18 +17,27 @@
 .cg .lead{max-width:52ch}
 .cg p.t{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:56ch;margin-top:14px}
 .cg .micro{margin-top:10px;font-size:14px;color:var(--muted)}
-.cg-steps{list-style:none;margin:22px 0 0;padding:0;max-width:560px}
-.cg-steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:16.5px;line-height:1.5;color:var(--ink-2)}
-.cg-steps li b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--inchiostro);font:900 15px var(--display);color:var(--inchiostro)}
-.cg-me{position:relative;max-width:340px;margin:0 auto}
-.cg-me img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:20px;box-shadow:var(--o-lg)}
-.cg-more{margin-top:clamp(36px,5vw,56px);max-width:720px}
-.cg-more .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-@media (max-width:640px){.cg-more .row2{grid-template-columns:1fr}}
-.cg-card{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:20px;padding:22px;box-shadow:var(--o-md);max-width:760px}
+.cg .btn-row{margin-top:26px;justify-content:flex-start}
+.cg-next{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:17px;line-height:1.55;color:var(--ink-2);max-width:52ch}
+.cg-next b{color:var(--ink)}
+/* l'indice della scheda: dieci domande, porta alla scheda */
+.cg-sch{display:block;max-width:380px;width:100%;margin:0 auto;background:var(--surface-white);border:1px solid var(--inchiostro);border-radius:6px;padding:20px 22px 14px;color:var(--ink);text-decoration:none;box-shadow:0 18px 40px rgba(21,24,28,.1)}
+.cg-sch .k{display:flex;justify-content:space-between;font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cg-sch ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}
+.cg-sch li{display:grid;grid-template-columns:30px 1fr;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line-soft);font:500 18px/1.25 var(--serif-t);counter-increment:s}
+.cg-sch li::before{content:counter(s);font:400 15px var(--serif-t);color:var(--muted)}
+.cg-sch li:last-child{border-bottom:0}
+/* una domanda, un clic */
+.cg-more{margin-top:clamp(44px,5vw,64px);max-width:760px}
+.cg-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.form .cg-opts .btn[type=submit]{width:100%;justify-content:center;text-align:center;--bg:transparent;--fg:var(--inchiostro);border-color:var(--e-linea-forte);padding:13px 12px;margin:0}
+.form .cg-opts .btn[type=submit]:hover{--bg:var(--e-sabbia);--fg:var(--inchiostro);border-color:var(--inchiostro)}
+.cg-more .send-err:empty{display:none}
+@media (max-width:720px){.cg-opts{grid-template-columns:1fr 1fr}}
+.cg-card{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;background:var(--surface-white);border:1px solid var(--line-soft);border-radius:6px;padding:22px;max-width:760px}
 .cg-card img{display:block;width:100%;height:auto}
 .cg-card p{font-size:16.5px;line-height:1.5;color:var(--ink-2);margin:6px 0 14px}
-@media (max-width:860px){.cg-grid{grid-template-columns:1fr}.cg-me{max-width:260px;margin:0}}
+@media (max-width:860px){.cg-grid{grid-template-columns:1fr}.cg-sch{margin:0}}
 @media (max-width:560px){.cg-card{grid-template-columns:1fr}.cg-card img{max-width:110px}}
 </style>
 <!-- @include tema -->
@@ -40,36 +49,35 @@
 <section class="cg"><div class="wrap">
   <div class="cg-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Lista d'attesa · corso AI · febbraio 2027</span>
-      <h1>Sei in lista. <span class="hl in">Il posto è tuo.</span></h1>
-      <p class="lead">Ti ho mandato una mail di conferma.</p>
-      <ol class="cg-steps">
-        <li><b>1</b><span>Quando fisso le due date ti scrivo una volta sola, con il prezzo riservato a chi è in lista: 299 € + IVA invece di 599 €.</span></li>
-        <li><b>2</b><span>Decidi tu se iscriverti. Nessun pagamento adesso, e c'è il soddisfatto o rimborsato.</span></li>
-        <li><b>3</b><span>Intanto, se ti va, rispondi alla mail e raccontami il tuo hotel: cosa fai già da solo e cosa paghi fuori. Mi aiuta a preparare il corso su casi veri.</span></li>
-      </ol>
-      <p class="micro">Se la mail non arriva entro cinque minuti, guarda nella cartella «Promozioni» o «Spam».</p>
+      <span class="eyebrow"><span class="dot"></span>Lista d'attesa · 17 e 24 febbraio 2027</span>
+      <h1>Sei in lista. <em>Adesso la spesa.</em></h1>
+      <p class="lead">Questa è la scheda del tuo hotel: dieci domande, mezz'ora. La compili, la incolli in ChatGPT o Claude, e stasera vedi la differenza.</p>
+      <div class="btn-row"><a href="/corso-ai/scheda/" class="btn">Apri la scheda <span class="arr">→</span></a></div>
+      <p class="micro">Il link ti arriva anche per email. Se tra cinque minuti non c'è, guarda in «Promozioni» o «Spam».</p>
+      <p class="cg-next"><b>Il 21 gennaio</b> ti scrivo: si apre, prima per chi è in lista. Decidi tu se venire.</p>
     </div>
-    <div class="cg-me"><img src="/assets/img/francesco-libro.webp" width="560" height="627" alt="Francesco Astolfi con il suo libro Hotel Positioning"></div>
+    <a class="cg-sch" href="/corso-ai/scheda/" aria-label="Apri la scheda del tuo hotel" tabindex="-1">
+      <span class="k"><span>La scheda</span><span>0 di 10</span></span>
+      <ol><li>Dove sei</li><li>Le camere</li><li>Cosa è compreso</li><li>Gli orari</li><li>Chi viene, e quando</li><li>Perché torna chi torna</li><li>Cosa scrivono di te</li><li>Cosa non hai</li><li>La prossima offerta</li><li>Come parli</li></ol>
+    </a>
   </div>
   <section class="cg-more" id="dettagli" hidden>
     <form class="form" name="corso-dettagli" action="/" method="post" data-hp-form data-nolead data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="corso-dettagli"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
-      <input type="hidden" name="email" value=""><input type="hidden" name="nome" value=""><input type="hidden" name="hotel" value="">
+      <input type="hidden" name="email" value=""><input type="hidden" name="nome" value=""><input type="hidden" name="hotel" value=""><input type="hidden" name="chi_marketing" value="">
       <p hidden><label>Non compilare: <input name="bot-field"></label></p>
       <div class="fields">
-        <div class="form-head"><span>Facoltativo · un minuto</span><span>Mi aiuta a preparare il corso</span></div>
-        <h2>Raccontami il tuo hotel.</h2>
-        <p class="sub">Così preparo esempi sul tuo tipo di struttura. Puoi anche saltarlo.</p>
-        <div class="row2">
-          <div class="field"><label for="d-citta">Città</label><input id="d-citta" name="citta" autocomplete="address-level2"></div>
-          <div class="field"><label for="d-ruolo">Il tuo ruolo</label><select id="d-ruolo" name="ruolo"><option value="">Scegli</option><option>Titolare</option><option>Direttore</option><option>Responsabile marketing</option><option>Altro</option></select></div>
+        <h2>Oggi chi fa il marketing del tuo hotel?</h2>
+        <p class="sub">Un clic, e preparo gli esempi giusti.</p>
+        <div class="cg-opts">
+          <button type="submit" class="btn" data-chi="Io">Io</button>
+          <button type="submit" class="btn" data-chi="Una persona in hotel">Una persona in hotel</button>
+          <button type="submit" class="btn" data-chi="Un'agenzia">Un'agenzia</button>
+          <button type="submit" class="btn" data-chi="Un po' e un po'">Un po' e un po'</button>
         </div>
-        <div class="field"><label for="d-nota">Cosa vorresti smettere di pagare fuori?</label><textarea id="d-nota" name="nota" rows="3" placeholder="Es. le newsletter, le campagne Google, una landing per le offerte…"></textarea></div>
-        <div class="field"><label for="d-tel">Telefono <em>(facoltativo)</em></label><input id="d-tel" name="telefono" type="tel" autocomplete="tel"></div>
-        <button class="btn dark" type="submit" style="margin-top:10px">Invia <span class="arr">→</span></button>
+        <p class="form-foot send-err" role="alert"></p>
       </div>
-      <div class="ok" role="status"><div class="tick">✓</div><p class="big">Grazie.</p><p>Lo leggo io, prima di preparare il corso.</p></div>
+      <div class="ok" role="status"><div class="tick">✓</div><p class="big">Segnato.</p><p><a href="/corso-ai/scheda/">Adesso la scheda →</a></p></div>
     </form>
   </section>
   <div class="cg-card">
@@ -77,7 +85,7 @@
     <div>
       <span class="num-tag">Nell'attesa</span>
       <p>Il primo capitolo di <i>Hotel Positioning</i>, gratis: perché su Booking cinquanta hotel sembrano uno, e il test dei dieci secondi per capire se succede anche al tuo.</p>
-      <a href="/capitolo/?da=corso-ai" class="btn">Scarica il primo capitolo <span class="arr">→</span></a>
+      <a href="/capitolo/?da=corso-ai" class="btn ghost">Scarica il primo capitolo <span class="arr">→</span></a>
     </div>
   </div>
 </div></section>
@@ -99,6 +107,8 @@
   if (d && d.email && box) {
     var f = box.querySelector('form');
     ['email', 'nome', 'hotel'].forEach(function(k){ if (f[k]) f[k].value = d[k] || ''; });
+    // un clic sulla risposta: la scrive nel campo nascosto e invia (il submit lo gestisce site.js)
+    f.querySelectorAll('[data-chi]').forEach(function(b){ b.addEventListener('click', function(){ f.chi_marketing.value = b.dataset.chi; }); });
     box.hidden = false;
   }
 })();
