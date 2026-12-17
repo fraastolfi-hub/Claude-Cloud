@@ -51,12 +51,12 @@ p{margin:0 0 10px}
     <h1>Veridia 2027: descrizioni delle camere</h1>
     <p class="by">Per Gianluca Patruno · Francesco Astolfi · 3 dicembre 2026, aggiornato il 17 dicembre</p>
     <ul>
-      <li><b>Aggiornamento del 17 dicembre:</b> categorie e spazi esterni secondo la traccia di Alessandro La Rosa. La Premium Collection diventa Premium; nasce la Premium Deluxe Double, due camere comunicanti per le famiglie; le Aqua Suite hanno un giardino privato con un piccolo specchio d'acqua. La Superior non compare nella lista di Alessandro: da confermare se resta in vendita.</li>
-      <li><b>Il nodo:</b> le Premium hanno metratura simile (24-26 mq) e stesse dotazioni. Su brand.com l'ospite vedrebbe quattro schede con le stesse foto, gli stessi dati e la stessa descrizione: cambia solo il prezzo. Non capisce cosa paga in più, quindi sceglie la meno cara o va a confrontare altrove. E chi ha pagato di più rischia di accorgersene all'arrivo.</li>
+      <li><b>Aggiornamento del 17 dicembre:</b> categorie, numero di camere, metrature e differenze di prezzo dalla mail di Arianna; zone dal file Radisson del 14 dicembre; spazi esterni e Aqua Suite dalla traccia di Alessandro La Rosa. Esce la Superior, entrano la Premium XXL (50 mq, corpo principale) e le Interconnecting Room (due camere comunicanti). Le Smart ora sono tutte ai Ginepri, vicino al mare.</li>
+      <li><b>Il nodo:</b> Premium, Smart, Deluxe e Triple hanno la stessa metratura (25-26 mq) e le stesse dotazioni, ma il prezzo sale da 0 a +80 €. Su brand.com l'ospite vedrebbe schede con le stesse foto e gli stessi dati: cambia solo il prezzo. Le Smart si distinguono per la posizione (tutte ai Ginepri) e le Triple per il terzo letto; per le Deluxe manca ancora un elemento visibile.</li>
       <li><b>Le linee guida Radisson:</b> ogni gradino deve aggiungere qualcosa di visibile (spazio, terrazzo, vista, piano) e il nome può dirlo, per esempio «Premium Room – Terrace».</li>
     </ul>
-    <div class="stairs" id="stairs" aria-label="Cosa aggiunge ogni categoria rispetto alla precedente"></div>
-    <div class="legend"><span>Ogni gradino: cosa aggiunge la categoria rispetto alla precedente.</span><span><i>In rosa</i>: le Premium sullo stesso gradino.</span></div>
+    <div class="stairs" id="stairs" aria-label="Differenza di prezzo e metratura per categoria"></div>
+    <div class="legend"><span>Ogni gradino: differenza di prezzo rispetto alla Premium e metratura, dalla mail di Arianna del 17 dicembre.</span><span><i>In rosa</i>: le Premium con la stessa metratura. Il prezzo sale, lo spazio no.</span></div>
   </div>
 </header>
 
@@ -93,7 +93,7 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
     <p>Foto segnaposto, circa 70-80 parole per camera. Su brand.com va la versione inglese; l'italiano è per la lettura. In arancio ciò che va ancora confermato.</p>
     <div class="lang" role="group" aria-label="Lingua delle descrizioni"><button id="l-it" aria-pressed="true">Italiano</button><button id="l-en" aria-pressed="false">English</button></div>
     <div class="rooms" id="rooms"></div>
-    <p class="note">Metrature indicative, come da indicazione di Arianna. Spazi esterni e Aqua Suite aggiornati con la traccia di Alessandro La Rosa del 17 dicembre.</p>
+    <p class="note">Metrature e numero di camere dalla mail di Arianna del 17 dicembre. Zone dal file Radisson del 14 dicembre, che differisce dalla mail per una decina di camere: da riallineare.</p>
   </div>
 </section>
 
@@ -115,12 +115,12 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
     <div class="zt"><table>
       <thead><tr><th>Zona</th><th>Vicino a</th><th>Categorie</th></tr></thead>
       <tbody>
-        <tr><td>Ginepri (800)</td><td>Mare e spiaggia privata</td><td>Premium Deluxe, Junior Suite; anche alcune Premium, Standard e Suite</td></tr>
-        <tr><td>Oleandri (700)</td><td>Piscina, Alima, La Gardiana, Tanura</td><td>Premium Smart (21 su 34), Presidential; anche alcune Premium e Standard</td></tr>
-        <tr><td>Albergo (100)</td><td>Reception, fitness</td><td>Superior (13 su 21)</td></tr>
-        <tr><td>Luna, Bouganville, Mirto (300, 400, 200)</td><td>Area centrale, tra reception e Torre</td><td>Premium, parte delle Smart, Suite; Aqua Suite probabilmente in Bouganville (400), da confermare</td></tr>
-        <tr><td>Torre (500)</td><td>Lato interno</td><td>Standard (21 su 42), Superior (8)</td></tr>
-        <tr><td>Residence (600)</td><td>Lato interno</td><td>Premium Triple nel file attuale (da ridefinire: le 600 potrebbero non restare triple)</td></tr>
+        <tr><td>Ginepri (800)</td><td>Mare e spiaggia privata</td><td>Premium Smart (tutte), Junior Suite (tutte), Premium Deluxe (12), 2 Suite, alcune Standard</td></tr>
+        <tr><td>Oleandri (700)</td><td>Piscina, Alima, La Gardiana, Tanura</td><td>Premium (circa 30), Presidential, 4 Premium Deluxe, 1 Suite</td></tr>
+        <tr><td>Albergo (100)</td><td>Reception, fitness</td><td>Premium XXL (tutte), 8 Premium accessibili, 1 Suite</td></tr>
+        <tr><td>Luna, Bouganville, Mirto (300, 400, 200)</td><td>Area centrale, tra reception e Torre</td><td>Premium Triple (tutte), Aqua Suite (tutte), Premium Deluxe (15), 4 Suite in Mirto, alcune Standard e Premium</td></tr>
+        <tr><td>Torre (500)</td><td>Lato interno</td><td>Standard (21), Premium (8)</td></tr>
+        <tr><td>Residence (600)</td><td>Lato interno</td><td>Premium (tutte le 32), gran parte delle Interconnecting Room</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -132,7 +132,7 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
 .ana th,.ana td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .ana th{font-size:13.5px;color:var(--mute);font-weight:700}
 .ana td.n{white-space:nowrap}
-.ana tbody tr:nth-child(n+3):nth-child(-n+7){background:color-mix(in srgb,#E88C78 10%,transparent)}
+.ana tbody tr.pr{background:color-mix(in srgb,#E88C78 10%,transparent)}
 .ana .foot{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
 <section class="band ana" id="riepilogo">
@@ -140,10 +140,10 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
     <h2>Riepilogo delle tipologie</h2>
     <div class="box">
       <div class="zt"><table>
-        <thead><tr><th>Categoria</th><th>Camere</th><th>Mq indicativi</th><th>Ospiti</th><th>Spazio esterno</th><th>Bagno</th><th>In più rispetto alla precedente</th><th>Zona (provvisoria)</th><th>Elemento distintivo</th></tr></thead>
-        <tbody><tr><td><b>Standard Room – Garden View</b></td><td class="n">42</td><td class="n">~24</td><td>fino a 3</td><td>Terrazzino o patio</td><td>Doccia</td><td>Base: Nespresso, scrivania, minibar, cassaforte</td><td>Torre</td><td>Vista giardino</td></tr><tr><td><b>Superior Room</b></td><td class="n">21</td><td class="n">~25</td><td>2</td><td>Balcone o patio</td><td>Doccia</td><td>Camera accessibile disponibile</td><td>Albergo, Torre</td><td>Vicino alla reception (da confermare se resta in vendita)</td></tr><tr><td><b>Premium Room</b></td><td class="n">44</td><td class="n">~26</td><td>2</td><td>Balcone, patio o giardino</td><td>Doccia a pioggia</td><td>Doccia a pioggia, accappatoio e ciabatte, arredi nuovi</td><td>Diverse corti</td><td>Nessuno oltre alla posizione</td></tr><tr><td><b>Premium Smart</b></td><td class="n">34</td><td class="n">~24</td><td>2</td><td>Balcone</td><td>Doccia a pioggia</td><td>Come la Premium</td><td>Oleandri</td><td>Vicino a piscina e ristoranti</td></tr><tr><td><b>Premium Deluxe</b></td><td class="n">10</td><td class="n">~25</td><td>2</td><td>Balcone, patio o giardino</td><td>Doccia a pioggia</td><td>Diverse configurazioni</td><td>Ginepri</td><td>Vicino al mare</td></tr><tr><td><b>Premium Deluxe Double</b></td><td class="n">da definire</td><td class="n">fino a ~55 (due camere)</td><td>da definire</td><td>Da definire</td><td>Due bagni</td><td>Due camere comunicanti</td><td>Da definire</td><td>Per le famiglie</td></tr><tr><td><b>Premium Triple</b></td><td class="n">32 (da verificare)</td><td class="n">~25</td><td>3</td><td>Balcone o giardino</td><td>Doccia a pioggia</td><td>Terzo letto</td><td>Da ridefinire</td><td>Tre letti</td></tr><tr><td><b>Junior Suite</b></td><td class="n">6</td><td class="n">oltre 40</td><td>fino a 4</td><td>Patio</td><td>Doccia a pioggia</td><td>Salotto separato, due TV</td><td>Ginepri</td><td>Salotto, vicino al mare</td></tr><tr><td><b>Suite</b></td><td class="n">16</td><td class="n">~50</td><td>fino a 4</td><td>Varia con la posizione</td><td>Doccia a pioggia</td><td>Soggiorno separato, divano letto, due TV</td><td>Diverse zone</td><td>Spazio, soggiorno</td></tr><tr><td><b>Aqua Suite</b></td><td class="n">4</td><td class="n">~43</td><td>fino a 4</td><td>Giardino privato con specchio d'acqua</td><td>Doccia a pioggia</td><td>Specchio d'acqua all'aperto</td><td>Probabilmente Bouganville (400)</td><td>L'acqua in giardino</td></tr><tr><td><b>Presidential Suite</b></td><td class="n">1</td><td class="n">~80</td><td>fino a 6</td><td>Terrazzo e giardino privato</td><td>Doccia a pioggia</td><td>Soggiorno separato, due TV</td><td>Oleandri</td><td>L'unica, la più grande</td></tr><tr><td><b>Totale</b></td><td class="n"><b>210</b></td><td colspan="7">Premium Deluxe Double escluse: numero da definire</td></tr></tbody>
+        <thead><tr><th>Categoria</th><th>Camere</th><th>Mq</th><th>Ospiti</th><th>Prezzo rispetto alla Premium</th><th>Spazio esterno</th><th>Zona (provvisoria)</th><th>Elemento distintivo</th></tr></thead>
+        <tbody><tr><td><b>Standard Room – Garden View</b></td><td class="n">33</td><td class="n">24</td><td>2</td><td>−20 €</td><td>Terrazzino o patio</td><td>Torre, Luna, Ginepri</td><td>Vista giardino</td></tr><tr class="pr"><td><b>Premium Room</b></td><td class="n">78</td><td class="n">25</td><td>2</td><td>prezzo base</td><td>Balcone, patio o giardino</td><td>Residence, Oleandri, Albergo, Torre</td><td>Camere accessibili disponibili</td></tr><tr class="pr"><td><b>Premium Smart</b></td><td class="n">10</td><td class="n">26</td><td>2</td><td>+20 €</td><td>Balcone</td><td>Ginepri (tutte)</td><td>Vicino al mare</td></tr><tr class="pr"><td><b>Premium Deluxe</b></td><td class="n">38</td><td class="n">26</td><td>2</td><td>+50 €</td><td>Balcone, patio o giardino</td><td>Ginepri, Luna, Bouganville, Oleandri, Mirto</td><td>Da definire</td></tr><tr><td><b>Premium Room XXL</b></td><td class="n">5</td><td class="n">50</td><td>fino a 4</td><td>226 € (da chiarire)</td><td>Da confermare</td><td>Albergo, primo piano</td><td>Doppio spazio, accessibile</td></tr><tr class="pr"><td><b>Premium Triple</b></td><td class="n">13</td><td class="n">26</td><td>3</td><td>+80 €</td><td>Balcone o giardino</td><td>Luna, Bouganville</td><td>Tre letti singoli</td></tr><tr><td><b>Interconnecting Room</b></td><td class="n">44 (22 coppie)</td><td class="n">50 (due camere)</td><td>da confermare</td><td>prezzo di 2 camere</td><td>Come le camere della coppia</td><td>Soprattutto Residence</td><td>Due camere comunicanti, due bagni</td></tr><tr><td><b>Junior Suite</b></td><td class="n">6</td><td class="n">44</td><td>fino a 4</td><td>+140 €</td><td>Patio o terrazzo (da confermare)</td><td>Ginepri</td><td>Salotto, vicino al mare</td></tr><tr><td><b>Suite</b></td><td class="n">8</td><td class="n">46</td><td>fino a 4</td><td>+300 €</td><td>Varia con la posizione</td><td>Mirto, Ginepri, Albergo, Oleandri</td><td>Soggiorno, divano letto</td></tr><tr><td><b>Aqua Suite</b></td><td class="n">5</td><td class="n">51</td><td>fino a 4</td><td>+350 €</td><td>Giardino privato con specchio d'acqua</td><td>Bouganville, Luna</td><td>L'acqua in giardino</td></tr><tr><td><b>Presidential Suite</b></td><td class="n">1</td><td class="n">~80</td><td>fino a 6</td><td>+600 €</td><td>Terrazzo e giardino privato</td><td>Oleandri</td><td>L'unica, la più grande</td></tr><tr><td><b>Totale</b></td><td class="n"><b>197</b></td><td colspan="6">Le Interconnecting Room sono coppie di camere già contate nelle altre categorie</td></tr></tbody>
       </table></div>
-      <p class="foot">In rosa le Premium. La Premium Collection è diventata Premium; spazi esterni e Aqua Suite dalla traccia di Alessandro La Rosa (17 dicembre). Tutte le camere hanno aria condizionata regolabile, Wi-Fi, TV, Nespresso, minibar, cassaforte, kit bagno. Numero di camere dal file di Pierandrea, camera per camera: provvisorio, tranne Junior Suite e Presidential che Arianna indica come ufficiali (per le Suite il file riporta 16 camere nel dettaglio e 9 nel riepilogo). Metrature medie indicative; zone da confermare con Pierandrea dopo il rinnovo. Fonti: file Radisson CAGCA Worksheets V18, render del progetto, pieghevole del resort.</p>
+      <p class="foot">In rosa le Premium con la stessa metratura. Tutte le camere hanno aria condizionata regolabile, Wi-Fi, TV, Nespresso, minibar, cassaforte, kit bagno. Numero di camere, metrature e prezzi dalla mail di Arianna del 17 dicembre. Zone, piani, accessibilità e coppie comunicanti dal file Radisson CAGCA del 14 dicembre: il file assegna ancora circa 11 camere in modo diverso dalla mail (più Premium, meno Deluxe e Standard). Spazi esterni dalla traccia di Alessandro La Rosa. Fonti anche: render del progetto, pieghevole del resort.</p>
     </div>
   </div>
 </section>
@@ -154,16 +154,16 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
 {
 const R='#8E2A2E',M='#4A5A3C',S='#B89B78';
 const steps=[
- {n:'Standard',a:'Base, già con Nespresso',h:20},
- {n:'Superior',a:'+ arredi nuovi, camera accessibile',h:32},
- {n:'Premium',a:'+ doccia a pioggia, accappatoio',h:46,f:1},
- {n:'Premium Smart',a:'uguale, con balcone',h:46,f:1},
- {n:'Premium Deluxe',a:'uguale, vicino al mare',h:46,f:1},
- {n:'Premium Triple',a:'uguale, 3 letti',h:46,f:1},
- {n:'Deluxe Double',a:'+ 2 camere comunicanti, ~55 mq',h:58},
- {n:'Junior Suite',a:'+ salotto, patio, oltre 40 mq',h:68},
- {n:'Suite',a:'+ soggiorno, 50 mq',h:82},
- {n:'Presidential',a:'80 mq, 6 ospiti',h:100}
+ {n:'Standard',a:'−20 € · 24 mq',h:12},
+ {n:'Premium',a:'prezzo base · 25 mq',h:18,f:1},
+ {n:'Premium Smart',a:'+20 € · 26 mq',h:24,f:1},
+ {n:'Premium Deluxe',a:'+50 € · 26 mq',h:30,f:1},
+ {n:'Premium XXL',a:'226 € (da chiarire) · 50 mq',h:40},
+ {n:'Premium Triple',a:'+80 € · 26 mq',h:46,f:1},
+ {n:'Junior Suite',a:'+140 € · 44 mq',h:58},
+ {n:'Suite',a:'+300 € · 46 mq',h:74},
+ {n:'Aqua Suite',a:'+350 € · 51 mq',h:84},
+ {n:'Presidential',a:'+600 € · 80 mq',h:100}
 ];
 document.getElementById('stairs').innerHTML=steps.map(s=>`<div class="step${s.f?' flat':''}" style="--h:${s.h}%;--m:${Math.round(s.h*.28)}%"><b>${s.n}</b><span>${s.a}</span></div>`).join('');
 const PL=(oe,oi)=>({en:['Approx. 24–26 m²','Up to 2 guests',oe,'Walk-in rain shower','Bathrobe and slippers','Nespresso coffee machine and minibar'],
@@ -171,56 +171,494 @@ const PL=(oe,oi)=>({en:['Approx. 24–26 m²','Up to 2 guests',oe,'Walk-in rain 
 const PC=(m)=>({en:['approx. '+m+' m²','2 guests','Rain shower'],it:['circa '+m+' mq','2 ospiti','Doccia a pioggia']});
 const TBD_EN='Distinctive feature to confirm: view, area or terrace',TBD_IT='Elemento distintivo da confermare: vista, zona o terrazzo';
 const rooms=[
- {n:'Standard Room – Garden View',loc:{en:'Mostly in the Torre area, on the inland side of the resort',it:'Quasi tutte nella zona Torre, sul lato interno del resort'},c:['#5E7A55','#C9B89A'],sig:{en:'Garden view · Classic style',it:'Vista giardino · Stile classico'},
-  chips:{en:['approx. 24 m²','Up to 3 guests','Garden view'],it:['circa 24 mq','Fino a 3 ospiti','Vista giardino']},
-  d:{en:'The Standard Rooms rest among the resort\'s Mediterranean gardens, most of them in the Torre area, on its quieter, inland side. A classic, measured style of traditional furnishings and carefully chosen details. Wide windows let in light and greenery; outside, a small terrace or a patio for unhurried hours. The day begins with a Nespresso coffee; there is a writing desk, the air conditioning is set to your liking and, in the evening, the terrace or patio is the place for the last glass of the day.',
-     it:'Le camere Standard riposano tra i giardini mediterranei del resort, quasi tutte nella zona Torre, sul lato più raccolto. Uno stile classico e misurato, fatto di arredi tradizionali e dettagli scelti con cura. Le ampie finestre lasciano entrare la luce e il verde; fuori, un terrazzino o un patio per le ore lente. Il giorno comincia con un caffè Nespresso; c\'è una scrivania, il clima si regola a piacere e, la sera, il terrazzino o il patio accolgono l\'ultimo bicchiere della giornata.'},
-  l:{en:['Approx. 24 m²','Up to 3 guests · extra bed on request','Garden view','Small terrace or patio','Writing desk','Nespresso coffee machine, minibar and in-room safe'],
-     it:['Circa 24 mq','Fino a 3 ospiti · letto aggiuntivo su richiesta','Vista giardino','Terrazzino o patio','Scrivania','Macchina Nespresso, minibar e cassaforte']}},
- {n:'Superior Room',loc:{en:'Main building near reception, or the Torre area',it:'Corpo principale vicino alla reception, o zona Torre'},c:[R,S],sig:{en:'Balcony or patio · Writing desk',it:'Balcone o patio · Scrivania'},
-  chips:{en:['approx. 25 m²','2 guests','Balcony or patio'],it:['circa 25 mq','2 ospiti','Balcone o patio']},
-  d:{en:'In the main building, a few steps from reception, or in the calm of the Torre area, the Superior Rooms are designed for two. Each has a private outdoor space, a balcony or a patio, where morning coffee comes with the gardens all around. Inside, Italian design that looks to Sardinia: plaster the colour of sand, wardrobe doors in woven fibre, a headboard printed in deep red or myrtle green. A writing desk, a minibar, a safe: everything in its place.',
-     it:'Nel corpo principale, a pochi passi dalla reception, o nella quiete della zona Torre, le Superior sono pensate per due. Ognuna ha uno spazio esterno privato, balcone o patio, dove il caffè del mattino si beve con i giardini intorno. All\'interno, un design italiano che guarda alla Sardegna: intonaco color sabbia, ante in fibra intrecciata, una testiera stampata in rosso profondo o verde mirto. Scrivania, minibar, cassaforte: ogni cosa al suo posto.'},
-  l:{en:['Approx. 25 m²','Up to 2 guests','Private balcony or patio','Writing desk','Nespresso coffee machine and minibar','Accessible room available'],
-     it:['Circa 25 mq','Fino a 2 ospiti','Balcone o patio privato','Scrivania','Macchina Nespresso e minibar','Disponibile camera accessibile']}},
- {n:'Premium Room',loc:{en:'Spread across several courtyards: Luna, Ginepri, Oleandri, Bouganville, Mirto',it:'Distribuite in diverse corti: Luna, Ginepri, Oleandri, Bouganville, Mirto'},c:[R,S],sig:null,
-  chips:{en:['approx. 26 m²','2 guests','Balcony, patio or garden'],it:['circa 26 mq','2 ospiti','Balcone, patio o giardino']},d:{en:'Spread across several of the resort\'s green courtyards, from Ginepri to Luna, the brand-new Premium Rooms share one idea: letting objects tell the story of Sardinia. Pieces made by local artisans, woven baskets on the walls, wool and bouclé, a headboard that draws the island\'s landscape in red or myrtle green. In the bathroom, stone in the tones of the beach and a rain shower. Outside, depending on the courtyard, a balcony, a patio or a garden.',
-     it:'Distribuite in diverse corti verdi del resort, dai Ginepri alla Luna, le camere Premium sono nuovissime e unite da un\'idea: lasciare che siano gli oggetti a raccontare la Sardegna. Pezzi realizzati da artigiani locali, cesti intrecciati alle pareti, lana e bouclé, una testiera che disegna il paesaggio dell\'isola in rosso o verde mirto. In bagno, pietra nei toni della spiaggia e doccia a pioggia. Fuori, a seconda della corte, un balcone, un patio o un giardino.'},l:PL('Balcony, patio or garden','Balcone, patio o giardino')},
- {n:'Premium Smart Room',loc:{en:'Mostly in the Oleandri area, a few steps from the pool and from the Alima and La Gardiana restaurants',it:'Quasi tutte nella zona Oleandri, a pochi passi da piscina e dai ristoranti Alima e La Gardiana'},c:[M,S],sig:null,chips:PC(24),d:{en:'Brand new, the Premium Smart Rooms are mostly in the Oleandri area, a few steps from the pool and from the Alima and La Gardiana restaurants: for guests who like to have everything close at hand. Sand-coloured plaster holds the afternoon light, woven panels speak of craftsmanship, and woven-metal lamps cast soft shadows beside the bed. After the pool, the walk-in rain shower; then a bathrobe, slippers and a coffee on the balcony.',
-     it:'Nuovissime, le Premium Smart si trovano quasi tutte nella zona Oleandri, a pochi passi da piscina e dai ristoranti Alima e La Gardiana: per chi desidera avere tutto a portata di mano. L\'intonaco color sabbia trattiene la luce del pomeriggio, i pannelli intrecciati parlano di artigianato, le lampade in rete metallica disegnano ombre morbide accanto al letto. Dopo la piscina, la doccia a pioggia; poi accappatoio, ciabatte e un caffè sul balcone.'},l:PL('Balcony','Balcone')},
- 
- {n:'Premium Deluxe Room',loc:{en:'Ginepri area, the closest to the sea and the private beach',it:'Zona Ginepri, la più vicina al mare e alla spiaggia privata'},c:[M,S],sig:{en:'Close to the sea · Balcony, patio or garden',it:'Vicino al mare · Balcone, patio o giardino'},chips:{en:['approx. 25 m²','2 guests','Rain shower'],it:['circa 25 mq','2 ospiti','Doccia a pioggia']},d:{en:'The Premium Deluxe Rooms are in the Ginepri area, the closest to the sea and the private beach: a choice for those who want the water as near as possible. Brand new, they come in several layouts and, depending on their position, open onto a balcony, a patio or a garden. Inside, warm tones of woven fibre and wool. The bathroom is sand-coloured stone, with a rain shower that rinses away the salt of the day; bathrobe and slippers wait beside the softly lit mirror.',
-     it:'Le Premium Deluxe sono nella zona Ginepri, la più vicina al mare e alla spiaggia privata: una scelta per chi desidera avere l\'acqua il più vicino possibile. Nuovissime, hanno diverse configurazioni e, a seconda della posizione, si aprono su un balcone, un patio o un giardino. All\'interno, toni caldi tra fibra intrecciata e lana. Il bagno è pietra color sabbia, con una doccia a pioggia che scioglie il sale della giornata; accappatoio e ciabatte attendono accanto allo specchio illuminato.'},l:PL('Balcony, patio or garden','Balcone, patio o giardino')},
- {n:'Premium Deluxe Double',loc:{en:'[To be defined]',it:'[Da definire]'},c:[M,R],sig:{en:'Two connecting rooms · Two bathrooms · For families',it:'Due camere comunicanti · Due bagni · Per le famiglie'},
-  chips:{en:['up to approx. 55 m²','Two connecting rooms','Two bathrooms'],it:['fino a circa 55 mq','Due camere comunicanti','Due bagni']},
-  d:{en:'Two connecting Premium Deluxe rooms, each with its own bathroom: for families who want to be together without giving up their own space. The children have their room, the parents theirs, and a door joins them. Up to around fifty-five square metres in all, with the same care as the other Premium rooms: sand-coloured plaster, woven panels, a rain shower in both bathrooms. [Location and outdoor space to confirm]',
-     it:'Due camere Premium Deluxe comunicanti, ciascuna con il proprio bagno: per le famiglie che vogliono stare insieme senza rinunciare ai propri spazi. I bambini hanno la loro camera, i genitori la loro, e una porta le unisce. In tutto, fino a circa cinquantacinque metri quadri, con la stessa cura delle altre Premium: intonaco color sabbia, pannelli intrecciati, doccia a pioggia in entrambi i bagni. [Posizione e spazio esterno da confermare]'},
-  l:{en:['Up to approx. 55 m² in total','Two connecting rooms','Two bathrooms with rain shower','Guests: to confirm','Bathrobe and slippers','Nespresso coffee machine and minibar'],
-     it:['Fino a circa 55 mq in totale','Due camere comunicanti','Due bagni con doccia a pioggia','Ospiti: da confermare','Accappatoio e ciabatte','Macchina Nespresso e minibar']}},
- {n:'Premium Triple Room',loc:{en:'[To be redefined: the Residence rooms may no longer be triples]',it:'[Da ridefinire: le camere del Residence potrebbero non restare triple]'},c:[R,S],sig:{en:'Three single beds, for families and friends',it:'Tre letti singoli, per famiglie e amici'},
-  chips:{en:['approx. 25 m²','3 guests','Balcony or garden'],it:['circa 25 mq','3 ospiti','Balcone o giardino']},d:{en:'The Premium Triple Rooms welcome three guests in three single beds: families with one child, or friends travelling together. Brand new, they offer room for three with the same care as the other Premium rooms: sand-coloured plaster, woven panels, a rain shower, bathrobes and slippers for each guest. Outside, a balcony or a garden, to enjoy the resort in the open air as well.',
-     it:'Le Premium Triple accolgono tre ospiti in tre letti singoli: famiglie con un figlio, amici in viaggio insieme. Nuovissime, offrono lo spazio per tre con la stessa cura delle altre Premium: intonaco color sabbia, pannelli intrecciati, doccia a pioggia, accappatoi e ciabatte per ciascuno. Fuori, un balcone o un giardino, per vivere il resort anche all\'aperto.'},
-  l:{en:['Approx. 25 m²','Three single beds','Up to 3 guests','Balcony or garden','Walk-in rain shower','Bathrobe and slippers'],
-     it:['Circa 25 mq','Tre letti singoli','Fino a 3 ospiti','Balcone o giardino','Doccia a pioggia walk-in','Accappatoio e ciabatte']}},
- {n:'Junior Suite',loc:{en:'Ginepri area, the closest to the sea',it:'Zona Ginepri, la più vicina al mare'},c:[R,'#C9A27A'],sig:{en:'Separate living area · Private patio',it:'Salotto separato · Patio privato'},
-  chips:{en:['approx. 43 m²','Up to 4 guests','Patio'],it:['circa 43 mq','Fino a 4 ospiti','Patio']},
-  d:{en:'The Junior Suites offer around 43 square metres, some eighteen more than a Premium room, between bedroom and living area: one person reads while another rests, children have a corner of their own, and no one has to give up space. All are in the Ginepri area, towards the sea. Wool, woven textures and accents of deep red. The private patio extends the suite outdoors: breakfast in the first light, an aperitivo as the sun goes down. Two TVs, a Nespresso machine, bathrobes and slippers.',
-     it:'Le Junior Suite offrono circa quarantatré metri quadri, una ventina in più di una camera Premium, tra camera e salotto: uno legge mentre l\'altro riposa, i bambini hanno un angolo tutto loro e nessuno deve cedere spazio. Si trovano tutte nella zona Ginepri, verso il mare. Lana, trame intrecciate e accenti di rosso profondo. Il patio privato prolunga la suite all\'aperto: la colazione alla prima luce, l\'aperitivo quando il sole scende. Due TV, Nespresso, accappatoi e ciabatte.'},
-  l:{en:['Approx. 43 m²','Separate living area','Private patio','Up to 4 guests','Walk-in rain shower','Two TVs, bathrobe and slippers'],
-     it:['Circa 43 mq','Salotto separato','Patio privato','Fino a 4 ospiti','Doccia a pioggia walk-in','Due TV, accappatoio e ciabatte']}},
- {n:'Suite',loc:{en:'Several areas, some in Ginepri, close to the sea',it:'Diverse zone, alcune in Ginepri, vicino al mare'},c:[R,'#B5824A'],sig:{en:'Separate living room · Sofa bed',it:'Soggiorno separato · Divano letto'},
-  chips:{en:['approx. 50 m²','Up to 4 guests','Living room'],it:['circa 50 mq','Fino a 4 ospiti','Soggiorno']},
-  d:{en:'The Suites offer around fifty square metres and the ease of a small private home. The living room invites you to linger: a curved sofa the colour of honey, bouclé armchairs as soft as Sardinian wool, a lit bookcase, a large textile with traditional motifs. A sofa bed welcomes a family of four. The bedroom gathers around a wide headboard in red velvet; the bathroom is stone and warm light, with a walk-in rain shower. The Suites are in several areas, some in Ginepri towards the sea, and each has an outdoor space of its own, which changes with its position.',
-     it:'Le Suite offrono circa cinquanta metri quadri e l\'agio di una piccola dimora. Il soggiorno invita a fermarsi: un divano curvo color miele, poltrone in bouclé morbide come la lana sarda, una libreria illuminata, un grande tessuto con motivi della tradizione. Il divano letto accoglie una famiglia di quattro. La camera si raccoglie attorno a un\'ampia testiera in velluto rosso; il bagno è pietra e luce calda, con la doccia a pioggia. Le Suite si trovano in diverse zone, alcune in Ginepri verso il mare, e ognuna ha uno spazio esterno che cambia con la posizione.'},
-  l:{en:['Approx. 50 m²','Separate living room with sofa bed','Outdoor space, varying by suite','Up to 4 guests','Walk-in rain shower','Two TVs, bathrobe and slippers'],
-     it:['Circa 50 mq','Soggiorno separato con divano letto','Spazio esterno, diverso per ogni suite','Fino a 4 ospiti','Doccia a pioggia walk-in','Due TV, accappatoio e ciabatte']}},
- {n:'Aqua Suite',loc:{en:'Probably the Bouganville area (400), to confirm',it:'Probabilmente zona Bouganville (400), da confermare'},c:['#1E6E7A',S],sig:{en:'Private garden with a small outdoor pool of water',it:'Giardino privato con un piccolo specchio d\'acqua'},
-  chips:{en:['approx. 43 m²','Up to 4 guests','Private garden'],it:['circa 43 mq','Fino a 4 ospiti','Giardino privato']},
-  d:{en:'The Aqua Suites take their name from the small pool of water in their private garden: a cool dip in the warm hours, a few steps from the bed. Around 43 square metres, a separate living room with a sofa bed, for four guests, among sand, wool and woven textures. Inside and outside speak to each other: from the room to the garden, from the garden to the water. And a little further on, the sea of the Capo Spartivento Marine Protected Area.',
-     it:'Le Aqua Suite prendono il nome dal piccolo specchio d\'acqua del loro giardino privato: un tuffo fresco nelle ore calde, a pochi passi dal letto. Circa quarantatré metri quadri, un soggiorno separato con divano letto, per quattro ospiti, tra sabbia, lana e trame intrecciate. Dentro e fuori si parlano: dalla camera al giardino, dal giardino all\'acqua. E poco oltre, il mare dell\'Area Marina Protetta di Capo Spartivento.'},
-  l:{en:['Approx. 43 m²','Private garden with a small outdoor pool of water','Separate living room with sofa bed','Up to 4 guests','Walk-in rain shower, two TVs','Bathrobe and slippers'],
-     it:['Circa 43 mq','Giardino privato con piccolo specchio d\'acqua','Soggiorno separato con divano letto','Fino a 4 ospiti','Doccia a pioggia walk-in, due TV','Accappatoio e ciabatte']}},
- {n:'Presidential Suite Veridia Garden',loc:{en:'Oleandri area, close to the pool and the restaurants',it:'Zona Oleandri, vicino a piscina e ristoranti'},c:[M,'#C9A27A'],sig:{en:'The only one · Private garden · Up to six guests',it:'L\'unica · Giardino privato · Fino a sei ospiti'},
+{
+"n": "Standard Room – Garden View",
+"loc": {
+"en": "Mostly in the Torre area, on the inland side of the resort",
+"it": "In gran parte nella zona Torre, sul lato interno del resort"
+},
+"c": [
+"#5E7A55",
+"#C9B89A"
+],
+"sig": {
+"en": "Garden view · Classic style",
+"it": "Vista giardino · Stile classico"
+},
+"chips": {
+"en": [
+"approx. 24 m²",
+"2 guests",
+"Garden view"
+],
+"it": [
+"circa 24 mq",
+"2 ospiti",
+"Vista giardino"
+]
+},
+"d": {
+"en": "The Standard Rooms rest among the resort's Mediterranean gardens, mostly in the Torre area, on its quieter, inland side. A classic, measured style of traditional furnishings and carefully chosen details. Wide windows let in light and greenery; outside, a small terrace or a patio for unhurried hours. The day begins with a Nespresso coffee; there is a writing desk, the air conditioning is set to your liking and, in the evening, the terrace or patio is the place for the last glass of the day.",
+"it": "Le camere Standard riposano tra i giardini mediterranei del resort, in gran parte nella zona Torre, sul lato più raccolto. Uno stile classico e misurato, fatto di arredi tradizionali e dettagli scelti con cura. Le ampie finestre lasciano entrare la luce e il verde; fuori, un terrazzino o un patio per le ore lente. Il giorno comincia con un caffè Nespresso; c'è una scrivania, il clima si regola a piacere e, la sera, il terrazzino o il patio accolgono l'ultimo bicchiere della giornata."
+},
+"l": {
+"en": [
+"Approx. 24 m²",
+"Up to 2 guests",
+"Garden view",
+"Small terrace or patio",
+"Writing desk",
+"Nespresso coffee machine, minibar and in-room safe"
+],
+"it": [
+"Circa 24 mq",
+"Fino a 2 ospiti",
+"Vista giardino",
+"Terrazzino o patio",
+"Scrivania",
+"Macchina Nespresso, minibar e cassaforte"
+]
+}
+},
+{
+"n": "Premium Room",
+"loc": {
+"en": "Mostly in the Residence and Oleandri courtyards, also in the main building and the Torre area",
+"it": "Soprattutto nelle corti Residence e Oleandri, poi nel corpo principale e nella zona Torre"
+},
+"c": [
+"#8E2A2E",
+"#B89B78"
+],
+"sig": {
+"en": "Balcony, patio or garden · Accessible rooms available",
+"it": "Balcone, patio o giardino · Camere accessibili disponibili"
+},
+"chips": {
+"en": [
+"approx. 25 m²",
+"2 guests",
+"Balcony, patio or garden"
+],
+"it": [
+"circa 25 mq",
+"2 ospiti",
+"Balcone, patio o giardino"
+]
+},
+"d": {
+"en": "Spread across several of the resort's green courtyards, above all the Residence and the Oleandri near the pool, the brand-new Premium Rooms share one idea: letting objects tell the story of Sardinia. Pieces made by local artisans, woven baskets on the walls, wool and bouclé, a headboard that draws the island's landscape in red or myrtle green. In the bathroom, stone in the tones of the beach and a rain shower. Outside, depending on the courtyard, a balcony, a patio or a garden.",
+"it": "Distribuite in diverse corti verdi del resort, soprattutto il Residence e gli Oleandri vicino alla piscina, le camere Premium sono nuovissime e unite da un'idea: lasciare che siano gli oggetti a raccontare la Sardegna. Pezzi realizzati da artigiani locali, cesti intrecciati alle pareti, lana e bouclé, una testiera che disegna il paesaggio dell'isola in rosso o verde mirto. In bagno, pietra nei toni della spiaggia e doccia a pioggia. Fuori, a seconda della corte, un balcone, un patio o un giardino."
+},
+"l": {
+"en": [
+"Approx. 25 m²",
+"Up to 2 guests",
+"Balcony, patio or garden",
+"Walk-in rain shower",
+"Bathrobe and slippers",
+"Accessible rooms available"
+],
+"it": [
+"Circa 25 mq",
+"Fino a 2 ospiti",
+"Balcone, patio o giardino",
+"Doccia a pioggia walk-in",
+"Accappatoio e ciabatte",
+"Camere accessibili disponibili"
+]
+}
+},
+{
+"n": "Premium Smart Room",
+"loc": {
+"en": "All in the Ginepri area, first floor, the closest to the sea",
+"it": "Tutte nella zona Ginepri, al primo piano, la più vicina al mare"
+},
+"c": [
+"#4A5A3C",
+"#B89B78"
+],
+"sig": {
+"en": "Close to the sea · First floor · Balcony",
+"it": "Vicino al mare · Primo piano · Balcone"
+},
+"chips": {
+"en": [
+"approx. 26 m²",
+"2 guests",
+"Balcony"
+],
+"it": [
+"circa 26 mq",
+"2 ospiti",
+"Balcone"
+]
+},
+"d": {
+"en": "The ten Premium Smart Rooms are all in the Ginepri area, on the first floor, the closest to the sea and the private beach. Brand new, they are for guests who want the sea a few steps away and a room that simply works. Sand-coloured plaster holds the afternoon light, woven panels speak of craftsmanship, and woven-metal lamps cast soft shadows beside the bed. After the beach, the walk-in rain shower; then a bathrobe, slippers and a coffee on the balcony.",
+"it": "Le dieci Premium Smart sono tutte nella zona Ginepri, al primo piano, la più vicina al mare e alla spiaggia privata. Nuovissime, sono pensate per chi vuole il mare a pochi passi e una camera che funziona senza pensieri. L'intonaco color sabbia trattiene la luce del pomeriggio, i pannelli intrecciati parlano di artigianato, le lampade in rete metallica disegnano ombre morbide accanto al letto. Dopo la spiaggia, la doccia a pioggia; poi accappatoio, ciabatte e un caffè sul balcone."
+},
+"l": {
+"en": [
+"Approx. 26 m²",
+"Up to 2 guests",
+"Balcony, first floor",
+"Walk-in rain shower",
+"Bathrobe and slippers",
+"Nespresso coffee machine and minibar"
+],
+"it": [
+"Circa 26 mq",
+"Fino a 2 ospiti",
+"Balcone, primo piano",
+"Doccia a pioggia walk-in",
+"Accappatoio e ciabatte",
+"Macchina Nespresso e minibar"
+]
+}
+},
+{
+"n": "Premium Deluxe Room",
+"loc": {
+"en": "Several courtyards: Ginepri, Luna, Bouganville, Oleandri, Mirto",
+"it": "Diverse corti: Ginepri, Luna, Bouganville, Oleandri, Mirto"
+},
+"c": [
+"#4A5A3C",
+"#B89B78"
+],
+"sig": null,
+"chips": {
+"en": [
+"approx. 26 m²",
+"2 guests",
+"Balcony, patio or garden"
+],
+"it": [
+"circa 26 mq",
+"2 ospiti",
+"Balcone, patio o giardino"
+]
+},
+"d": {
+"en": "The Premium Deluxe Rooms are found in several courtyards of the resort, from Ginepri, towards the sea, to Luna and the Oleandri. Brand new, they come in several layouts and, depending on their position, open onto a balcony, a patio or a garden. Inside, warm tones of woven fibre and wool. The bathroom is sand-coloured stone, with a rain shower that rinses away the salt of the day; bathrobe and slippers wait beside the softly lit mirror. [What sets them apart from the other Premium rooms: to confirm]",
+"it": "Le Premium Deluxe si trovano in diverse corti del resort, dai Ginepri, verso il mare, alla Luna e agli Oleandri. Nuovissime, hanno diverse configurazioni e, a seconda della posizione, si aprono su un balcone, un patio o un giardino. All'interno, toni caldi tra fibra intrecciata e lana. Il bagno è pietra color sabbia, con una doccia a pioggia che scioglie il sale della giornata; accappatoio e ciabatte attendono accanto allo specchio illuminato. [Cosa le distingue dalle altre Premium: da confermare]"
+},
+"l": {
+"en": [
+"Approx. 26 m²",
+"Up to 2 guests",
+"Balcony, patio or garden",
+"Walk-in rain shower",
+"Bathrobe and slippers",
+"Nespresso coffee machine and minibar"
+],
+"it": [
+"Circa 26 mq",
+"Fino a 2 ospiti",
+"Balcone, patio o giardino",
+"Doccia a pioggia walk-in",
+"Accappatoio e ciabatte",
+"Macchina Nespresso e minibar"
+]
+}
+},
+{
+"n": "Premium Room XXL",
+"loc": {
+"en": "Main building, first floor, near reception",
+"it": "Corpo principale, primo piano, vicino alla reception"
+},
+"c": [
+"#8E2A2E",
+"#C9A27A"
+],
+"sig": {
+"en": "50 m² · Up to four guests · Accessible",
+"it": "50 mq · Fino a quattro ospiti · Accessibile"
+},
+"chips": {
+"en": [
+"approx. 50 m²",
+"Up to 4 guests",
+"Accessible"
+],
+"it": [
+"circa 50 mq",
+"Fino a 4 ospiti",
+"Accessibile"
+]
+},
+"d": {
+"en": "Fifty square metres, twice a Premium Room: the five Premium XXL rooms are for those travelling as four who do not want to give up space. They are in the main building, on the first floor, a few steps from reception, and all are accessible. The same design as the Premium rooms, sand-coloured plaster, woven fibre, fabrics that recall the island, with room to move, unpack and come together at the end of the day. [Beds and outdoor space to confirm]",
+"it": "Cinquanta metri quadri, il doppio di una camera Premium: le cinque Premium XXL sono pensate per chi viaggia in quattro e non vuole rinunciare allo spazio. Si trovano nel corpo principale, al primo piano, a pochi passi dalla reception, e sono tutte accessibili. Lo stesso design delle Premium, intonaco color sabbia, fibra intrecciata, tessuti che richiamano l'isola, con lo spazio per muoversi, disfare le valigie e ritrovarsi a fine giornata. [Letti e spazio esterno da confermare]"
+},
+"l": {
+"en": [
+"Approx. 50 m²",
+"Up to 4 guests",
+"Accessible room",
+"First floor, main building",
+"Walk-in rain shower",
+"Bathrobe and slippers"
+],
+"it": [
+"Circa 50 mq",
+"Fino a 4 ospiti",
+"Camera accessibile",
+"Primo piano, corpo principale",
+"Doccia a pioggia walk-in",
+"Accappatoio e ciabatte"
+]
+}
+},
+{
+"n": "Premium Triple Room",
+"loc": {
+"en": "Luna and Bouganville courtyards, at the heart of the resort",
+"it": "Corti Luna e Bouganville, al centro del resort"
+},
+"c": [
+"#8E2A2E",
+"#B89B78"
+],
+"sig": {
+"en": "Three single beds, for families and friends",
+"it": "Tre letti singoli, per famiglie e amici"
+},
+"chips": {
+"en": [
+"approx. 26 m²",
+"3 guests",
+"Balcony or garden"
+],
+"it": [
+"circa 26 mq",
+"3 ospiti",
+"Balcone o giardino"
+]
+},
+"d": {
+"en": "The Premium Triple Rooms welcome three guests in three single beds: families with one child, or friends travelling together. They are in the Luna and Bouganville courtyards, at the heart of the resort. Brand new, they offer room for three with the same care as the other Premium rooms: sand-coloured plaster, woven panels, a rain shower, bathrobes and slippers for each guest. Outside, a balcony or a garden, to enjoy the resort in the open air as well.",
+"it": "Le Premium Triple accolgono tre ospiti in tre letti singoli: famiglie con un figlio, amici in viaggio insieme. Si trovano nelle corti della Luna e della Bouganville, al centro del resort. Nuovissime, offrono lo spazio per tre con la stessa cura delle altre Premium: intonaco color sabbia, pannelli intrecciati, doccia a pioggia, accappatoi e ciabatte per ciascuno. Fuori, un balcone o un giardino, per vivere il resort anche all'aperto."
+},
+"l": {
+"en": [
+"Approx. 26 m²",
+"Three single beds",
+"Up to 3 guests",
+"Balcony or garden",
+"Walk-in rain shower",
+"Bathrobe and slippers"
+],
+"it": [
+"Circa 26 mq",
+"Tre letti singoli",
+"Fino a 3 ospiti",
+"Balcone o giardino",
+"Doccia a pioggia walk-in",
+"Accappatoio e ciabatte"
+]
+}
+},
+{
+"n": "Interconnecting Room",
+"loc": {
+"en": "Mostly in the Residence courtyard; others in Torre, the main building and Ginepri",
+"it": "Soprattutto nella corte Residence; altre in Torre, nel corpo principale e ai Ginepri"
+},
+"c": [
+"#4A5A3C",
+"#8E2A2E"
+],
+"sig": {
+"en": "Two connecting rooms · Two bathrooms · For families",
+"it": "Due camere comunicanti · Due bagni · Per le famiglie"
+},
+"chips": {
+"en": [
+"approx. 50 m² in total",
+"Two connecting rooms",
+"Two bathrooms"
+],
+"it": [
+"circa 50 mq in totale",
+"Due camere comunicanti",
+"Due bagni"
+]
+},
+"d": {
+"en": "Two connecting rooms, each with its own bathroom: for families who want to be together without giving up their own space. The children have their room, the parents theirs, and a door joins them. Around fifty square metres in all. Most pairs are Premium Rooms in the Residence courtyard, with sand-coloured plaster, woven panels and a rain shower; the others are in the Torre area, the main building and Ginepri. [Number of guests to confirm]",
+"it": "Due camere comunicanti, ciascuna con il proprio bagno: per le famiglie che vogliono stare insieme senza rinunciare ai propri spazi. I bambini hanno la loro camera, i genitori la loro, e una porta le unisce. In tutto, circa cinquanta metri quadri. Gran parte delle coppie sono camere Premium nella corte del Residence, con intonaco color sabbia, pannelli intrecciati e doccia a pioggia; le altre si trovano tra la Torre, il corpo principale e i Ginepri. [Numero di ospiti da confermare]"
+},
+"l": {
+"en": [
+"Approx. 50 m² in total",
+"Two connecting rooms",
+"Two bathrooms",
+"Guests: to confirm",
+"Bathrobe and slippers",
+"Nespresso coffee machine and minibar"
+],
+"it": [
+"Circa 50 mq in totale",
+"Due camere comunicanti",
+"Due bagni",
+"Ospiti: da confermare",
+"Accappatoio e ciabatte",
+"Macchina Nespresso e minibar"
+]
+}
+},
+{
+"n": "Junior Suite",
+"loc": {
+"en": "Ginepri area, first floor, the closest to the sea",
+"it": "Zona Ginepri, primo piano, la più vicina al mare"
+},
+"c": [
+"#8E2A2E",
+"#C9A27A"
+],
+"sig": {
+"en": "Separate living area · Close to the sea",
+"it": "Salotto separato · Vicino al mare"
+},
+"chips": {
+"en": [
+"approx. 44 m²",
+"Up to 4 guests",
+"Living area"
+],
+"it": [
+"circa 44 mq",
+"Fino a 4 ospiti",
+"Salotto"
+]
+},
+"d": {
+"en": "The Junior Suites offer around 44 square metres, some eighteen more than a Premium room, between bedroom and living area: one person reads while another rests, children have a corner of their own, and no one has to give up space. All are in the Ginepri area, towards the sea. Wool, woven textures and accents of deep red. A private outdoor space extends the suite: breakfast in the first light, an aperitivo as the sun goes down. Two TVs, a Nespresso machine, bathrobes and slippers.",
+"it": "Le Junior Suite offrono circa quarantaquattro metri quadri, una ventina in più di una camera Premium, tra camera e salotto: uno legge mentre l'altro riposa, i bambini hanno un angolo tutto loro e nessuno deve cedere spazio. Si trovano tutte nella zona Ginepri, verso il mare. Lana, trame intrecciate e accenti di rosso profondo. Uno spazio esterno privato prolunga la suite all'aperto: la colazione alla prima luce, l'aperitivo quando il sole scende. Due TV, Nespresso, accappatoi e ciabatte."
+},
+"l": {
+"en": [
+"Approx. 44 m²",
+"Separate living area",
+"Private outdoor space [patio or terrace: to confirm, the suites are on the first floor]",
+"Up to 4 guests",
+"Walk-in rain shower",
+"Two TVs, bathrobe and slippers"
+],
+"it": [
+"Circa 44 mq",
+"Salotto separato",
+"Spazio esterno privato [patio o terrazzo: da confermare, sono al primo piano]",
+"Fino a 4 ospiti",
+"Doccia a pioggia walk-in",
+"Due TV, accappatoio e ciabatte"
+]
+}
+},
+{
+"n": "Suite",
+"loc": {
+"en": "Several areas: Mirto, Ginepri towards the sea, main building, Oleandri",
+"it": "Diverse zone: Mirto, Ginepri verso il mare, corpo principale, Oleandri"
+},
+"c": [
+"#8E2A2E",
+"#B5824A"
+],
+"sig": {
+"en": "Separate living room · Sofa bed",
+"it": "Soggiorno separato · Divano letto"
+},
+"chips": {
+"en": [
+"approx. 46 m²",
+"Up to 4 guests",
+"Living room"
+],
+"it": [
+"circa 46 mq",
+"Fino a 4 ospiti",
+"Soggiorno"
+]
+},
+"d": {
+"en": "The eight Suites offer around 46 square metres and the ease of a small private home. The living room invites you to linger: a curved sofa the colour of honey, bouclé armchairs as soft as Sardinian wool, a lit bookcase, a large textile with traditional motifs. A sofa bed welcomes a family of four. The bedroom gathers around a wide headboard in red velvet; the bathroom is stone and warm light, with a walk-in rain shower. Each Suite has an outdoor space of its own, which changes with its position.",
+"it": "Le otto Suite offrono circa quarantasei metri quadri e l'agio di una piccola dimora. Il soggiorno invita a fermarsi: un divano curvo color miele, poltrone in bouclé morbide come la lana sarda, una libreria illuminata, un grande tessuto con motivi della tradizione. Il divano letto accoglie una famiglia di quattro. La camera si raccoglie attorno a un'ampia testiera in velluto rosso; il bagno è pietra e luce calda, con la doccia a pioggia. Ogni Suite ha uno spazio esterno che cambia con la posizione."
+},
+"l": {
+"en": [
+"Approx. 46 m²",
+"Separate living room with sofa bed",
+"Outdoor space, varying by suite",
+"Up to 4 guests",
+"Walk-in rain shower",
+"Two TVs, bathrobe and slippers"
+],
+"it": [
+"Circa 46 mq",
+"Soggiorno separato con divano letto",
+"Spazio esterno, diverso per ogni suite",
+"Fino a 4 ospiti",
+"Doccia a pioggia walk-in",
+"Due TV, accappatoio e ciabatte"
+]
+}
+},
+{
+"n": "Aqua Suite",
+"loc": {
+"en": "Bouganville and Luna courtyards, mostly on the ground floor",
+"it": "Corti Bouganville e Luna, quasi tutte al piano terra"
+},
+"c": [
+"#1E6E7A",
+"#B89B78"
+],
+"sig": {
+"en": "Private garden with a small outdoor pool of water",
+"it": "Giardino privato con un piccolo specchio d'acqua"
+},
+"chips": {
+"en": [
+"approx. 51 m²",
+"Up to 4 guests",
+"Private garden"
+],
+"it": [
+"circa 51 mq",
+"Fino a 4 ospiti",
+"Giardino privato"
+]
+},
+"d": {
+"en": "The Aqua Suites take their name from the small pool of water in their private garden: a cool dip in the warm hours, a few steps from the bed. Around 51 square metres, a separate living room with a sofa bed, for four guests, among sand, wool and woven textures. Inside and outside speak to each other: from the room to the garden, from the garden to the water. And a little further on, the sea of the Capo Spartivento Marine Protected Area.",
+"it": "Le Aqua Suite prendono il nome dal piccolo specchio d'acqua del loro giardino privato: un tuffo fresco nelle ore calde, a pochi passi dal letto. Circa cinquantuno metri quadri, un soggiorno separato con divano letto, per quattro ospiti, tra sabbia, lana e trame intrecciate. Dentro e fuori si parlano: dalla camera al giardino, dal giardino all'acqua. E poco oltre, il mare dell'Area Marina Protetta di Capo Spartivento."
+},
+"l": {
+"en": [
+"Approx. 51 m²",
+"Private garden with a small outdoor pool of water",
+"Separate living room with sofa bed",
+"Up to 4 guests",
+"Walk-in rain shower, two TVs",
+"Bathrobe and slippers"
+],
+"it": [
+"Circa 51 mq",
+"Giardino privato con piccolo specchio d'acqua",
+"Soggiorno separato con divano letto",
+"Fino a 4 ospiti",
+"Doccia a pioggia walk-in, due TV",
+"Accappatoio e ciabatte"
+]
+}
+}
+,{n:'Presidential Suite Veridia Garden',loc:{en:'Oleandri area, close to the pool and the restaurants',it:'Zona Oleandri, vicino a piscina e ristoranti'},c:[M,'#C9A27A'],sig:{en:'The only one · Private garden · Up to six guests',it:'L\'unica · Giardino privato · Fino a sei ospiti'},
   chips:{en:['approx. 80 m²','Up to 6 guests','Private garden'],it:['circa 80 mq','Fino a 6 ospiti','Giardino privato']},
   d:{en:'There is only one Presidential Suite at Veridia: around eighty square metres on the ground floor, in the Oleandri area, close to the pool and the restaurants. A separate living room, a terrace, a private garden and room for six: family and friends together, each with a space of their own. Pieces by local artisans and a honey-coloured sofa to gather around. Long lunches in the garden, evenings under the Sardinian sky, a rain shower to close the day.',
      it:'A Veridia esiste una sola Presidential Suite: circa ottanta metri quadri al piano terra, nella zona Oleandri, vicino alla piscina e ai ristoranti. Un soggiorno separato, un terrazzo, un giardino privato e spazio per sei ospiti: famiglia e amici insieme, ciascuno con i propri spazi. Pezzi di artigiani locali e un divano color miele attorno a cui ritrovarsi. Pranzi lunghi in giardino, sere sotto il cielo sardo, la doccia a pioggia a chiudere la giornata.'},
