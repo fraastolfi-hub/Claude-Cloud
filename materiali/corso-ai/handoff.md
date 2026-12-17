@@ -2,6 +2,8 @@
 
 Aggiornato al 17 dicembre 2026. Sostituisce la versione del 16 dicembre (quella dell'artifact).
 
+> **17 dicembre, sera.** Sul branch di sviluppo c'è la nuova pagina di pre-lancio (approvata), con `/corso-ai/scheda/`, la nuova `/corso-ai/grazie/` e la nuova `corsoMail()`. Online c'è ancora la pagina vecchia: va su `main` solo su «pubblica». Date: iscrizioni dal 21 gennaio, corso il 17 e 24 febbraio 2027. In aula si usa solo Claude. Dove il testo qui sotto dice altro, vale questa nota. Dettagli tecnici in `site/MODULI.md`.
+
 ## In una riga
 Corso in webinar di Francesco Astolfi per titolari e responsabili marketing di hotel e catene: in due mattine installano cinque assistenti AI (per Claude o ChatGPT) e portano in casa i lavori di marketing di tutti i giorni. Oggi è in fase di **validazione**: c'è solo la lista d'attesa, nessun pagamento.
 
