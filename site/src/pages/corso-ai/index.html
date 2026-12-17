@@ -26,29 +26,51 @@
 .ca-note{margin-top:14px;font-size:15px;color:var(--muted);max-width:46ch}
 .ca-note b{color:var(--ink)}
 
-/* la foto con la scheda «una settimana dopo» sopra */
-.ca-vis{position:relative;max-width:440px;margin:0 auto}
-.ca-vis > img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:20px;box-shadow:var(--o-xl)}
-.ca-week{position:absolute;left:-34px;bottom:-30px;width:min(330px,82%);background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:16px;box-shadow:var(--o-lg);padding:16px 18px 12px}
-.ca-week .k{font:800 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ca-week ul{list-style:none;margin:8px 0 0;padding:0}
-.ca-week li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;line-height:1.3}
-.ca-week li:last-child{border-bottom:0}
-.ca-week li b{flex:none;font:800 13.5px var(--display);background:var(--yellow-soft);border-radius:999px;padding:2px 9px;color:var(--inchiostro)}
-.ca-week small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
-.ca-badge{position:absolute;right:-18px;top:-18px;width:98px;height:98px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--yellow);border:2px solid var(--inchiostro);box-shadow:var(--o-sm);transform:rotate(10deg);font:900 24px/1 var(--display)}
-.ca-badge small{display:block;margin-top:3px;font:800 9px/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase}
-/* animazione: le righe della settimana arrivano una alla volta */
-.js .ca-week li{opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s;transition-delay:calc(var(--i) * 140ms + 400ms)}
-.js .ca-week.on li{opacity:1;transform:none}
+/* modulo corto in apertura: solo l'email */
+.ca-mini{margin-top:24px;max-width:540px}
+.ca-mini label{display:block;font:600 16px/1.45 var(--display);color:var(--ink);margin-bottom:10px}
+.ca-mini .riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.ca-mini .field{margin:0}
+.ca-mini .field input{width:100%;min-height:52px}
+.ca-mini .btn{min-height:52px;white-space:nowrap;margin:0}
+.ca-mini + .ca-easy{margin-top:14px}
+.ca-easy{font:600 16px/1.5 var(--display);color:var(--ink);max-width:46ch;text-wrap:balance}
+.ca-who{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.ca-who img{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.ca-who b{color:var(--ink)}
+
+/* quello che esce dal corso: la mail sul telefono e l'annuncio (hotel inventato) */
+.ca-show{position:relative;max-width:470px;width:100%;margin:0 auto;padding-bottom:44px}
+.ca-show .tag{display:inline-block;font:700 12px var(--display);letter-spacing:.04em;background:var(--inchiostro);color:var(--yellow);border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.ca-ph{width:60.5%}
+.ca-ph .scr{background:#fff;border:8px solid var(--inchiostro);border-radius:34px;overflow:hidden;box-shadow:0 24px 50px rgba(21,24,28,.16)}
+.ca-ph .da{display:grid;grid-template-columns:34px 1fr;gap:0 10px;align-items:center;padding:18px 16px 10px;font-size:13px;line-height:1.35;color:var(--muted)}
+.ca-ph .da i{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--inchiostro);font:800 15px var(--display)}
+.ca-ph .da b{color:var(--ink);font-size:14px}
+.ca-ph .ogg{padding:0 16px 12px;font:500 20px/1.2 var(--serif-t);color:var(--ink)}
+.ca-ph svg,.ca-ad svg{display:block;width:100%;height:auto}
+.ca-ph .txt{padding:14px 16px 20px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.ca-ph .txt p + p{margin-top:8px}
+.ca-ph .txt .b{display:block;margin-top:14px;padding:11px;text-align:center;border-radius:6px;background:var(--inchiostro);color:#fff;font:600 14px var(--display)}
+.ca-adw{position:absolute;right:0;bottom:34px;width:43.5%}
+.ca-ad{background:#fff;border:2px solid var(--inchiostro);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(21,24,28,.18);font-size:13px;line-height:1.4;color:var(--ink-2)}
+.ca-ad .su{padding:10px 12px 8px}.ca-ad .su b{display:block;color:var(--ink)}.ca-ad .su small{color:var(--muted);font-size:11.5px}
+.ca-ad .su p{margin-top:5px}
+.ca-ad .giu{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:var(--surface-cream);color:var(--ink);font:700 12.5px/1.3 var(--display)}
+.ca-ad .giu span{flex:none;border:1px solid var(--inchiostro);border-radius:5px;padding:5px 8px;font-size:11.5px}
+.ca-show figcaption{position:absolute;left:4px;bottom:8px;font-size:13px;color:var(--muted)}
 @media (max-width:860px){
   .hero{padding-top:18px}
   .ca-hero{grid-template-columns:1fr;gap:56px}
-  .ca-vis{max-width:min(360px,86vw)}
-  .ca-vis > img{aspect-ratio:1/1.05;object-fit:cover;object-position:50% 25%}
-  .ca-week{position:relative;left:-12px;bottom:auto;width:92%;margin-top:-64px}
-  .ca-badge{width:78px;height:78px;right:-8px;top:-12px;font-size:19px}
+  .ca-show{max-width:420px}
 }
+/* sul telefono l'annuncio va sotto la mail, così si leggono tutti e due */
+@media (max-width:560px){
+  .ca-ph{width:min(300px,92%)}
+  .ca-adw{position:relative;bottom:auto;width:min(230px,70%);margin:-14px 0 0 auto}
+}
+
+@media (max-width:560px){.ca-mini .riga{grid-template-columns:1fr}.ca-mini .btn{width:100%;justify-content:center}}
 
 /* contatore della lista (da Brevo, solo da 5 iscritti in su) */
 .ca-posti{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:7px 14px 7px 10px;background:var(--surface-white);border:1.5px solid var(--inchiostro);border-radius:999px;font:700 14.5px/1.3 var(--display);color:var(--ink)}
@@ -197,6 +219,7 @@
 .js .ca-price.in .old::after{transform:scaleX(1)}
 .ca-price .now{font:900 clamp(56px,7vw,76px)/1 var(--display);letter-spacing:-.03em;color:var(--yellow);margin-top:6px}
 .ca-price .now small{font:600 18px var(--display);color:#d2d2d7;letter-spacing:0}
+.ca-price .ca-rooms{font:700 18px/1.4 var(--display);color:#fff}
 .ca-price p{margin-top:12px;font-size:15.5px;line-height:1.5;color:#d2d2d7}
 .ca-price .bk{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid #3a3f46}
 .ca-price .bk img{width:44px;height:auto;flex:none}
@@ -231,7 +254,7 @@
 .gd-bar.on{transform:none}.gd-bar .btn{width:100%;justify-content:center}
 @media (min-width:861px){.gd-bar{display:none!important}}
 @media (max-width:860px){.lp-foot{padding-bottom:96px}.lp-top .btn{display:none}}
-@media (prefers-reduced-motion:reduce){.js .ca-week li,.js .ca-eq .ca-op,.js .ca-eq .card.out,.js .ca-price .old::after,.gd-bar{transition:none!important}.js .ca-week li,.js .ca-eq .ca-op{opacity:1;transform:none}.js .ca-price .old::after{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.js .ca-eq .ca-op,.js .ca-eq .card.out,.js .ca-price .old::after,.gd-bar{transition:none!important}.js .ca-eq .ca-op{opacity:1;transform:none}.js .ca-price .old::after{transform:scaleX(1)}}
 </style>
 <!-- @include tema -->
 </head>
@@ -248,24 +271,45 @@
       <span class="eyebrow"><span class="dot"></span><span>Corso online per albergatori · 17&nbsp;e&nbsp;24&nbsp;febbraio&nbsp;2027 · 30&nbsp;posti</span></span>
       <h1>Due mattine per imparare a fare il marketing del tuo hotel <span class="hl in">con l'AI.</span></h1>
       <p class="ca-sub">Mail ai clienti, testi per Booking e per il sito, offerte, annunci su Facebook, Instagram e Google. Te li prepara l'intelligenza artificiale, tu controlli e mandi. Ti do tutto già pronto, e lo installiamo insieme.</p>
-      <div class="btn-row"><a href="#lista" class="btn">Tienimi un posto in lista <span class="arr">→</span></a></div>
+      <form class="ca-mini" name="corso" action="/" method="post" data-hp-form data-pos="apertura" data-netlify="true" netlify-honeypot="bot-field" data-next="/corso-ai/grazie/" novalidate>
+        <input type="hidden" name="form-name" value="corso"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
+        <p hidden><label>Non compilare: <input name="bot-field"></label></p>
+        <label for="h-email">Lascia l'email: entri in lista e ricevi subito la scheda del tuo hotel.</label>
+        <div class="riga">
+          <div class="field"><input id="h-email" name="email" type="email" autocomplete="email" placeholder="nome@iltuohotel.it" required><span class="em">Controlla l'indirizzo: la scheda arriva qui.</span></div>
+          <button class="btn" type="submit">Mandami la scheda <span class="arr">→</span></button>
+        </div>
+      </form>
+      <p class="ca-easy">Se sai allegare un file a una mail, sei a posto. E la prima mattina è in prova.</p>
       <p class="ca-posti" data-posti hidden><i aria-hidden="true"></i><span></span></p>
-      <p class="ca-note"><b>Entrare in lista è gratis.</b> Chi è in lista paga 299 € + IVA invece di 599 €. E riceve subito la scheda del suo hotel, da compilare in mezz'ora.</p>
+      <p class="ca-note"><b>Entrare in lista è gratis.</b> Chi è in lista paga 299 € + IVA invece di 599 €. Inviando dichiari di aver letto la <a href="/privacy-policy/">privacy policy</a>.</p>
+      <p class="ca-who"><img src="/assets/img/francesco-ritratto.webp" width="560" height="748" alt=""><span>Il corso lo tengo io, <b>Francesco Astolfi</b>.</span></p>
     </div>
-    <div class="ca-vis">
-      <img src="/assets/img/francesco-ritratto.webp" width="560" height="748" fetchpriority="high" alt="Francesco Astolfi, che tiene il corso">
-      <span class="ca-badge">2<small>mattine<br>online</small></span>
-      <div class="ca-week" id="caWeek" aria-label="Cosa esce dalle due mattine">
-        <span class="k">Cosa esce dalle due mattine</span>
-        <ul>
-          <li style="--i:0"><span>Booking, la descrizione rifatta</span><b>17 feb</b></li>
-          <li style="--i:1"><span>La mail di Pasqua ai vecchi clienti</span><b>17 feb</b></li>
-          <li style="--i:2"><span>La pagina per un'offerta</span><b>24 feb</b></li>
-          <li style="--i:3"><span>3 annunci Facebook e Instagram</span><b>24 feb</b></li>
-          <li style="--i:4"><span>La pubblicità su Google</span><b>24 feb</b></li>
-        </ul>
+    <figure class="ca-show">
+      <div class="ca-ph">
+        <span class="tag">17 febbraio · la mail di Pasqua</span>
+        <div class="scr">
+          <div class="da"><i aria-hidden="true">N</i><b>Hotel Nettuno</b><span>a Paolo</span></div>
+          <p class="ogg">Marisa ha chiesto quando torni</p>
+          <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f3efe4"/><circle cx="236" cy="34" r="15" fill="#f7d24a"/><rect y="56" width="300" height="34" fill="#9fc3c9"/><path d="M0 66q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><rect y="88" width="300" height="62" fill="#ead9b4"/><g transform="translate(22 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(65 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(108 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(151 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(194 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(237 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(280 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(44 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(114 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(184 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(254 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g></svg>
+          <div class="txt">
+            <p>Ciao Paolo, a Pasqua riapriamo.</p>
+            <p>Dal 26 al 30 marzo, due notti da 190 € in due. La colazione è compresa, e va avanti fino alle 11.</p>
+            <p>Se vuoi la 12, quella col balcone, scrivimi entro il 15 marzo.</p>
+            <span class="b">Tienimi la camera</span>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="ca-adw">
+        <span class="tag">24 febbraio · l'annuncio</span>
+        <div class="ca-ad">
+          <div class="su"><b>Hotel Nettuno</b><small>Sponsorizzato</small><p>Pasqua con la spiaggia a 80 metri. E la colazione fino alle 11.</p></div>
+          <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f3efe4"/><circle cx="236" cy="34" r="15" fill="#f7d24a"/><rect y="56" width="300" height="34" fill="#9fc3c9"/><path d="M0 66q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><rect y="88" width="300" height="62" fill="#ead9b4"/><g transform="translate(22 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(65 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(108 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(151 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(194 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(237 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(280 94) scale(0.62)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(44 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(114 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(184 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#f7d24a" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g><g transform="translate(254 112) scale(0.95)"><path d="M0 0v26" stroke="#15181c" stroke-width="2"/><path d="M-17 2a17 15 0 0134 0z" fill="#ffffff" stroke="#15181c" stroke-width="1.6"/><path d="M-6 2a6 15 0 0112 0" fill="none" stroke="#15181c" stroke-width="1.2"/></g></svg>
+          <div class="giu">Due notti da 190 € in due<span>Scopri</span></div>
+        </div>
+      </div>
+      <figcaption>Esempio, hotel inventato.</figcaption>
+    </figure>
   </div>
   <div class="ca-proof" aria-label="Chi tiene il corso">
     <div class="wrap">
@@ -482,6 +526,7 @@
       <div class="ca-price" id="caPrice">
         <span class="old">599 € + IVA</span>
         <div class="now">299 € <small>+ IVA</small></div>
+        <p class="ca-rooms">Con una camera a 150 €, sono due notti.</p>
         <p>Prezzo di lancio solo per chi è in lista d'attesa. Quando apro le iscrizioni a tutti, il corso costa 599 €. Massimo 30 hotel per edizione.</p>
         <p class="ca-posti dk" data-posti hidden><i aria-hidden="true"></i><span></span></p>
         <div class="ca-meter" data-meter hidden><span></span></div>
@@ -574,14 +619,13 @@
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // animazioni quando l'elemento entra nello schermo: righe della settimana, equazione, prezzo barrato
+  // animazioni quando l'elemento entra nello schermo: equazione, prezzo barrato
   function when(el, cls, th){
     if (!el) return;
     if (reduce || !('IntersectionObserver' in window)) { el.classList.add(cls); return; }
     var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { el.classList.add(cls); io.disconnect(); } }, { threshold: th || .35 });
     io.observe(el);
   }
-  when(document.getElementById('caWeek'), 'on', .2);
   when(document.getElementById('caEq'), 'in', .4);
   when(document.getElementById('caPrice'), 'in', .5);
   // contatore: quanti hotel sono già in lista (si mostra solo da 5 in su)

@@ -27,7 +27,9 @@
 .cg-sch li{display:grid;grid-template-columns:30px 1fr;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line-soft);font:500 18px/1.25 var(--serif-t);counter-increment:s}
 .cg-sch li::before{content:counter(s);font:400 15px var(--serif-t);color:var(--muted)}
 .cg-sch li:last-child{border-bottom:0}
-/* una domanda, un clic */
+/* una domanda, un clic. Nome e hotel si chiedono qui a chi ha lasciato solo l'email */
+.cg-chi{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:16px}.cg-chi[hidden]{display:none}
+@media (max-width:560px){.cg-chi{grid-template-columns:1fr}}
 .cg-more{margin-top:clamp(44px,5vw,64px);max-width:760px}
 .cg-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
 .form .cg-opts .btn[type=submit]{width:100%;justify-content:center;text-align:center;--bg:transparent;--fg:var(--inchiostro);border-color:var(--e-linea-forte);padding:13px 12px;margin:0}
@@ -64,11 +66,15 @@
   <section class="cg-more" id="dettagli" hidden>
     <form class="form" name="corso-dettagli" action="/" method="post" data-hp-form data-nolead data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="corso-dettagli"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
-      <input type="hidden" name="email" value=""><input type="hidden" name="nome" value=""><input type="hidden" name="hotel" value=""><input type="hidden" name="chi_marketing" value="">
+      <input type="hidden" name="email" value=""><input type="hidden" name="chi_marketing" value="">
       <p hidden><label>Non compilare: <input name="bot-field"></label></p>
       <div class="fields">
         <h2>Oggi chi fa il marketing del tuo hotel?</h2>
-        <p class="sub">Un clic, e preparo gli esempi giusti.</p>
+        <p class="sub" id="cgSub">Un clic, e preparo gli esempi giusti.</p>
+        <div class="cg-chi" id="cgChi" hidden>
+          <div class="field"><label for="g-nome">Nome e cognome</label><input id="g-nome" name="nome" autocomplete="name"></div>
+          <div class="field"><label for="g-hotel">Hotel</label><input id="g-hotel" name="hotel" autocomplete="organization"></div>
+        </div>
         <div class="cg-opts">
           <button type="submit" class="btn" data-chi="Io">Io</button>
           <button type="submit" class="btn" data-chi="Una persona in hotel">Una persona in hotel</button>
@@ -107,6 +113,11 @@
   if (d && d.email && box) {
     var f = box.querySelector('form');
     ['email', 'nome', 'hotel'].forEach(function(k){ if (f[k]) f[k].value = d[k] || ''; });
+    // dal modulo in apertura e dal pop-up arriva solo l'email: nome e hotel si chiedono qui
+    if (!d.nome || !d.hotel) { document.getElementById('cgChi').hidden = false; document.getElementById('cgSub').textContent = 'Scrivi chi sei e rispondi con un clic. Così preparo gli esempi giusti.'; }
+    f.addEventListener('submit', function(){ try { d.nome = f.nome.value.trim(); d.hotel = f.hotel.value.trim(); sessionStorage.setItem('hp-corso', JSON.stringify(d)); } catch (e) {} });
+    // Invio da tastiera non deve scegliere la prima risposta al posto di chi scrive
+    ['nome', 'hotel'].forEach(function(k){ f[k].addEventListener('keydown', function(e){ if (e.key === 'Enter') e.preventDefault(); }); });
     // un clic sulla risposta: la scrive nel campo nascosto e invia (il submit lo gestisce site.js)
     f.querySelectorAll('[data-chi]').forEach(function(b){ b.addEventListener('click', function(){ f.chi_marketing.value = b.dataset.chi; }); });
     box.hidden = false;
