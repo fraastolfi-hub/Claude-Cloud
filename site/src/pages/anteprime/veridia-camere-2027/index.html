@@ -51,12 +51,12 @@ p{margin:0 0 10px}
     <h1>Veridia 2027: descrizioni delle camere</h1>
     <p class="by">Per Gianluca Patruno · Francesco Astolfi · 3 dicembre 2026, aggiornato il 17 dicembre</p>
     <ul>
-      <li><b>Aggiornamento del 17 dicembre:</b> categorie, numero di camere, metrature e differenze di prezzo dalla mail di Arianna; zone dal file Radisson del 14 dicembre; spazi esterni e Aqua Suite dalla traccia di Alessandro La Rosa. Esce la Superior, entrano la Premium XXL (50 mq, corpo principale) e le Interconnecting Room: due camere comunicanti, vendute unite o come camere singole. Le Smart ora sono tutte ai Ginepri, vicino al mare.</li>
-      <li><b>Il nodo:</b> Premium, Smart, Deluxe e Triple hanno la stessa metratura (25-26 mq) e le stesse dotazioni, ma il prezzo sale da 0 a +80 €. Su brand.com l'ospite vedrebbe schede con le stesse foto e gli stessi dati: cambia solo il prezzo. Le Smart si distinguono per la posizione (tutte ai Ginepri) e le Triple per il terzo letto; per le Deluxe manca ancora un elemento visibile.</li>
+      <li><b>Aggiornamento del 17 dicembre:</b> categorie, numero di camere, metrature medie e ordine di vendita dalle mail di Arianna; zone, piani e coppie comunicanti dal file Radisson del 14 dicembre; spazi esterni e Aqua Suite dalla traccia di Alessandro La Rosa. Esce la Superior. Entra la Premium XXL: due camere comunicanti con due bagni, fino a quattro ospiti, vendute insieme alle Interconnecting Room. Le Smart ora sono tutte ai Ginepri, vicino al mare. I supplementi di prezzo non sono ancora definitivi e non sono riportati.</li>
+      <li><b>Il nodo:</b> Premium, Smart, Deluxe e Triple hanno la stessa metratura media (25-26 mq) e le stesse dotazioni, ma sono quattro gradini di prezzo diversi. Su brand.com l'ospite vedrebbe schede con le stesse foto e gli stessi dati: cambia solo il prezzo. Le Smart si distinguono per la posizione (tutte ai Ginepri) e le Triple per il terzo letto; per le Deluxe manca ancora un elemento visibile.</li>
       <li><b>Le linee guida Radisson:</b> ogni gradino deve aggiungere qualcosa di visibile (spazio, terrazzo, vista, piano) e il nome può dirlo, per esempio «Premium Room – Terrace».</li>
     </ul>
-    <div class="stairs" id="stairs" aria-label="Differenza di prezzo e metratura per categoria"></div>
-    <div class="legend"><span>Ogni gradino: differenza di prezzo rispetto alla Premium e metratura, dalla mail di Arianna del 17 dicembre.</span><span><i>In rosa</i>: le Premium con la stessa metratura. Il prezzo sale, lo spazio no.</span></div>
+    <div class="stairs" id="stairs" aria-label="Metratura e cosa aggiunge ogni categoria, in ordine di vendita"></div>
+    <div class="legend"><span>Le categorie nell'ordine di vendita indicato da Arianna, con metratura media e cosa aggiungono.</span><span><i>In rosa</i>: quattro gradini di prezzo con la stessa metratura.</span></div>
   </div>
 </header>
 
@@ -93,7 +93,7 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
     <p>Foto segnaposto, circa 70-80 parole per camera. Su brand.com va la versione inglese; l'italiano è per la lettura. In arancio ciò che va ancora confermato.</p>
     <div class="lang" role="group" aria-label="Lingua delle descrizioni"><button id="l-it" aria-pressed="true">Italiano</button><button id="l-en" aria-pressed="false">English</button></div>
     <div class="rooms" id="rooms"></div>
-    <p class="note">Metrature e numero di camere dalla mail di Arianna del 17 dicembre. Zone dal file Radisson del 14 dicembre, che differisce dalla mail per una decina di camere: da riallineare.</p>
+    <p class="note">Metrature medie e numero di camere dalle mail di Arianna del 17 dicembre: ogni camera ha una metratura propria. Zone dal file Radisson del 14 dicembre, che differisce dalla mail per una decina di camere.</p>
   </div>
 </section>
 
@@ -140,10 +140,10 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
     <h2>Riepilogo delle tipologie</h2>
     <div class="box">
       <div class="zt"><table>
-        <thead><tr><th>Categoria</th><th>Camere</th><th>Mq</th><th>Ospiti</th><th>Prezzo rispetto alla Premium</th><th>Spazio esterno</th><th>Zona (provvisoria)</th><th>Elemento distintivo</th></tr></thead>
-        <tbody><tr><td><b>Standard Room – Garden View</b></td><td class="n">33</td><td class="n">24</td><td>2</td><td>−20 €</td><td>Terrazzino o patio</td><td>Torre, Luna, Ginepri</td><td>Vista giardino</td></tr><tr class="pr"><td><b>Premium Room</b></td><td class="n">78</td><td class="n">25</td><td>2</td><td>prezzo base</td><td>Balcone, patio o giardino</td><td>Residence, Oleandri, Albergo, Torre</td><td>Camere accessibili disponibili</td></tr><tr class="pr"><td><b>Premium Smart</b></td><td class="n">10</td><td class="n">26</td><td>2</td><td>+20 €</td><td>Balcone</td><td>Ginepri (tutte)</td><td>Vicino al mare</td></tr><tr class="pr"><td><b>Premium Deluxe</b></td><td class="n">38</td><td class="n">26</td><td>2</td><td>+50 €</td><td>Balcone, patio o giardino</td><td>Ginepri, Luna, Bouganville, Oleandri, Mirto</td><td>Da definire</td></tr><tr><td><b>Premium Room XXL</b></td><td class="n">5</td><td class="n">50</td><td>fino a 4</td><td>226 € (da chiarire)</td><td>Da confermare</td><td>Albergo, primo piano</td><td>Doppio spazio, accessibile</td></tr><tr class="pr"><td><b>Premium Triple</b></td><td class="n">13</td><td class="n">26</td><td>3</td><td>+80 €</td><td>Balcone o giardino</td><td>Luna, Bouganville</td><td>Tre letti singoli</td></tr><tr><td><b>Interconnecting Room</b></td><td class="n">44 (22 coppie, vendibili anche come camere singole)</td><td class="n">50 (due camere)</td><td>da confermare</td><td>prezzo di 2 camere</td><td>Come le camere della coppia</td><td>Soprattutto Residence</td><td>Due camere comunicanti, due bagni</td></tr><tr><td><b>Junior Suite</b></td><td class="n">6</td><td class="n">44</td><td>fino a 4</td><td>+140 €</td><td>Patio o terrazzo (da confermare)</td><td>Ginepri</td><td>Salotto, vicino al mare</td></tr><tr><td><b>Suite</b></td><td class="n">8</td><td class="n">46</td><td>fino a 4</td><td>+300 €</td><td>Varia con la posizione</td><td>Mirto, Ginepri, Albergo, Oleandri</td><td>Soggiorno, divano letto</td></tr><tr><td><b>Aqua Suite</b></td><td class="n">5</td><td class="n">51</td><td>fino a 4</td><td>+350 €</td><td>Giardino privato con specchio d'acqua</td><td>Bouganville, Luna</td><td>L'acqua in giardino</td></tr><tr><td><b>Presidential Suite</b></td><td class="n">1</td><td class="n">~80</td><td>fino a 6</td><td>+600 €</td><td>Terrazzo e giardino privato</td><td>Oleandri</td><td>L'unica, la più grande</td></tr><tr><td><b>Totale</b></td><td class="n"><b>197</b></td><td colspan="6">Le Interconnecting Room sono coppie di camere già contate nelle altre categorie: si vendono unite oppure singole, nella loro categoria</td></tr></tbody>
+        <thead><tr><th>Categoria</th><th>Camere</th><th>Mq medi</th><th>Ospiti max</th><th>Ordine di vendita</th><th>Spazio esterno</th><th>Zona (provvisoria)</th><th>Elemento distintivo</th></tr></thead>
+        <tbody><tr><td><b>Standard Room – Garden View</b></td><td class="n">33</td><td class="n">24</td><td>2</td><td>1</td><td>Terrazzino o patio</td><td>Torre, Luna, Ginepri</td><td>Vista giardino</td></tr><tr class="pr"><td><b>Premium Room</b></td><td class="n">78</td><td class="n">25</td><td>2</td><td>2</td><td>Balcone, patio o giardino</td><td>Residence, Oleandri, Albergo, Torre</td><td>Camere accessibili disponibili</td></tr><tr class="pr"><td><b>Premium Smart</b></td><td class="n">10</td><td class="n">26</td><td>2</td><td>3</td><td>Balcone</td><td>Ginepri (tutte)</td><td>Vicino al mare</td></tr><tr class="pr"><td><b>Premium Deluxe</b></td><td class="n">38</td><td class="n">26</td><td>2</td><td>4</td><td>Balcone, patio o giardino</td><td>Ginepri, Luna, Bouganville, Oleandri, Mirto</td><td>Da definire</td></tr><tr><td><b>Premium Room XXL</b></td><td class="n">5</td><td class="n">50 (due camere)</td><td>4</td><td>5</td><td>Da confermare</td><td>Albergo, primo piano</td><td>Due camere comunicanti, due bagni</td></tr><tr class="pr"><td><b>Premium Triple</b></td><td class="n">13</td><td class="n">26</td><td>3</td><td>6</td><td>Balcone o giardino</td><td>Luna, Bouganville</td><td>Tre letti singoli</td></tr><tr><td><b>Interconnecting Room</b></td><td class="n">44 (22 coppie)</td><td class="n">50 (due camere)</td><td>4</td><td>vendute con le Premium XXL</td><td>Come le camere della coppia</td><td>Soprattutto Residence</td><td>Due camere comunicanti, due bagni</td></tr><tr><td><b>Junior Suite</b></td><td class="n">6</td><td class="n">44</td><td>fino a 4</td><td>7</td><td>Spazio esterno al primo piano</td><td>Ginepri</td><td>Salotto, vicino al mare</td></tr><tr><td><b>Suite</b></td><td class="n">8</td><td class="n">46</td><td>fino a 4</td><td>8</td><td>Varia con la posizione</td><td>Mirto, Ginepri, Albergo, Oleandri</td><td>Soggiorno, divano letto</td></tr><tr><td><b>Aqua Suite</b></td><td class="n">5</td><td class="n">51</td><td>fino a 4</td><td>9</td><td>Giardino privato con specchio d'acqua</td><td>Bouganville, Luna</td><td>L'acqua in giardino</td></tr><tr><td><b>Presidential Suite</b></td><td class="n">1</td><td class="n">~80</td><td>fino a 6</td><td>10</td><td>Terrazzo e giardino privato</td><td>Oleandri</td><td>L'unica, la più grande; invariata rispetto al 2026</td></tr><tr><td><b>Totale</b></td><td class="n"><b>197</b></td><td colspan="6">Le Interconnecting Room sono coppie di camere già contate nelle altre categorie</td></tr></tbody>
       </table></div>
-      <p class="foot">In rosa le Premium con la stessa metratura. Tutte le camere hanno aria condizionata regolabile, Wi-Fi, TV, Nespresso, minibar, cassaforte, kit bagno. Numero di camere, metrature e prezzi dalla mail di Arianna del 17 dicembre. Zone, piani, accessibilità e coppie comunicanti dal file Radisson CAGCA del 14 dicembre: il file assegna ancora circa 11 camere in modo diverso dalla mail (più Premium, meno Deluxe e Standard). Spazi esterni dalla traccia di Alessandro La Rosa. Fonti anche: render del progetto, pieghevole del resort.</p>
+      <p class="foot">In rosa le Premium con la stessa metratura media. Tutte le camere hanno aria condizionata regolabile, Wi-Fi, TV, Nespresso, minibar, cassaforte, kit bagno. Numero di camere, metrature medie, ospiti e ordine di vendita dalle mail di Arianna del 17 dicembre: ogni camera ha una metratura propria e i supplementi non sono ancora definitivi. Zone, piani e coppie comunicanti dal file Radisson CAGCA del 14 dicembre, che assegna ancora circa 11 camere in modo diverso dalla mail. Spazi esterni dalla traccia di Alessandro La Rosa. Fonti anche: render del progetto, pieghevole del resort.</p>
     </div>
   </div>
 </section>
@@ -154,16 +154,16 @@ details ul{margin:6px 0 0;padding:0;list-style:none}
 {
 const R='#8E2A2E',M='#4A5A3C',S='#B89B78';
 const steps=[
- {n:'Standard',a:'−20 € · 24 mq',h:12},
- {n:'Premium',a:'prezzo base · 25 mq',h:18,f:1},
- {n:'Premium Smart',a:'+20 € · 26 mq',h:24,f:1},
- {n:'Premium Deluxe',a:'+50 € · 26 mq',h:30,f:1},
- {n:'Premium XXL',a:'226 € (da chiarire) · 50 mq',h:40},
- {n:'Premium Triple',a:'+80 € · 26 mq',h:46,f:1},
- {n:'Junior Suite',a:'+140 € · 44 mq',h:58},
- {n:'Suite',a:'+300 € · 46 mq',h:74},
- {n:'Aqua Suite',a:'+350 € · 51 mq',h:84},
- {n:'Presidential',a:'+600 € · 80 mq',h:100}
+ {n:'Standard',a:'24 mq, base già con Nespresso',h:14},
+ {n:'Premium',a:'25 mq, + doccia a pioggia, accappatoio',h:24,f:1},
+ {n:'Premium Smart',a:'26 mq, uguale, vicino al mare',h:24,f:1},
+ {n:'Premium Deluxe',a:'26 mq, uguale',h:24,f:1},
+ {n:'Premium XXL',a:'50 mq, + 2 camere comunicanti',h:52},
+ {n:'Premium Triple',a:'26 mq, uguale, 3 letti',h:24,f:1},
+ {n:'Junior Suite',a:'44 mq, + salotto',h:60},
+ {n:'Suite',a:'46 mq, + soggiorno',h:70},
+ {n:'Aqua Suite',a:'51 mq, + giardino con acqua',h:82},
+ {n:'Presidential',a:'80 mq, 6 ospiti',h:100}
 ];
 document.getElementById('stairs').innerHTML=steps.map(s=>`<div class="step${s.f?' flat':''}" style="--h:${s.h}%;--m:${Math.round(s.h*.28)}%"><b>${s.n}</b><span>${s.a}</span></div>`).join('');
 const PL=(oe,oi)=>({en:['Approx. 24–26 m²','Up to 2 guests',oe,'Walk-in rain shower','Bathrobe and slippers','Nespresso coffee machine and minibar'],
@@ -375,40 +375,40 @@ const rooms=[
 "#C9A27A"
 ],
 "sig": {
-"en": "50 m² · Up to four guests · Accessible",
-"it": "50 mq · Fino a quattro ospiti · Accessibile"
+"en": "Two connecting rooms · Two bathrooms · Up to four guests",
+"it": "Due camere comunicanti · Due bagni · Fino a quattro ospiti"
 },
 "chips": {
 "en": [
-"approx. 50 m²",
+"approx. 50 m² in total",
 "Up to 4 guests",
-"Accessible"
+"Two bathrooms"
 ],
 "it": [
-"circa 50 mq",
+"circa 50 mq in totale",
 "Fino a 4 ospiti",
-"Accessibile"
+"Due bagni"
 ]
 },
 "d": {
-"en": "Fifty square metres, twice a Premium Room: the five Premium XXL rooms are for those travelling as four who do not want to give up space. They are in the main building, on the first floor, a few steps from reception, and all are accessible. The same design as the Premium rooms, sand-coloured plaster, woven fibre, fabrics that recall the island, with room to move, unpack and come together at the end of the day. [Beds and outdoor space to confirm]",
-"it": "Cinquanta metri quadri, il doppio di una camera Premium: le cinque Premium XXL sono pensate per chi viaggia in quattro e non vuole rinunciare allo spazio. Si trovano nel corpo principale, al primo piano, a pochi passi dalla reception, e sono tutte accessibili. Lo stesso design delle Premium, intonaco color sabbia, fibra intrecciata, tessuti che richiamano l'isola, con lo spazio per muoversi, disfare le valigie e ritrovarsi a fine giornata. [Letti e spazio esterno da confermare]"
+"en": "Two rooms joined by a connecting door, each with its own bed and bathroom: the Premium XXL give four guests around fifty square metres in all, and everyone their own space. They are in the main building, on the first floor, a few steps from reception. The same design as the Premium rooms, sand-coloured plaster, woven fibre, fabrics that recall the island, doubled: two rain showers, two moments of calm, one door to open when you want to be together.",
+"it": "Due camere unite da una porta comunicante, ciascuna con il proprio letto e il proprio bagno: le Premium XXL offrono a quattro ospiti circa cinquanta metri quadri in tutto, e a ciascuno il suo spazio. Si trovano nel corpo principale, al primo piano, a pochi passi dalla reception. Lo stesso design delle Premium, intonaco color sabbia, fibra intrecciata, tessuti che richiamano l'isola, raddoppiato: due docce a pioggia, due angoli di quiete, una porta da aprire quando si vuole stare insieme."
 },
 "l": {
 "en": [
-"Approx. 50 m²",
+"Approx. 50 m² in total",
+"Two connecting rooms",
+"Two bathrooms with rain shower",
 "Up to 4 guests",
-"Accessible room",
 "First floor, main building",
-"Walk-in rain shower",
 "Bathrobe and slippers"
 ],
 "it": [
-"Circa 50 mq",
+"Circa 50 mq in totale",
+"Due camere comunicanti",
+"Due bagni con doccia a pioggia",
 "Fino a 4 ospiti",
-"Camera accessibile",
 "Primo piano, corpo principale",
-"Doccia a pioggia walk-in",
 "Accappatoio e ciabatte"
 ]
 }
@@ -473,31 +473,31 @@ const rooms=[
 "#8E2A2E"
 ],
 "sig": {
-"en": "Two connecting rooms · Two bathrooms · For families",
-"it": "Due camere comunicanti · Due bagni · Per le famiglie"
+"en": "Two connecting rooms · Two bathrooms · Up to four guests",
+"it": "Due camere comunicanti · Due bagni · Fino a quattro ospiti"
 },
 "chips": {
 "en": [
 "approx. 50 m² in total",
-"Two connecting rooms",
+"Up to 4 guests",
 "Two bathrooms"
 ],
 "it": [
 "circa 50 mq in totale",
-"Due camere comunicanti",
+"Fino a 4 ospiti",
 "Due bagni"
 ]
 },
 "d": {
-"en": "Two connecting rooms, booked together, each with its own bathroom: for families who want to be together without giving up their own space. The children have their room, the parents theirs, and a door joins them. Around fifty square metres in all. Most pairs are Premium Rooms in the Residence courtyard, with sand-coloured plaster, woven panels and a rain shower; the others are in the Torre area, the main building and Ginepri. [Number of guests to confirm]",
-"it": "Due camere comunicanti, prenotate insieme, ciascuna con il proprio bagno: per le famiglie che vogliono stare insieme senza rinunciare ai propri spazi. I bambini hanno la loro camera, i genitori la loro, e una porta le unisce. In tutto, circa cinquanta metri quadri. Gran parte delle coppie sono camere Premium nella corte del Residence, con intonaco color sabbia, pannelli intrecciati e doccia a pioggia; le altre si trovano tra la Torre, il corpo principale e i Ginepri. [Numero di ospiti da confermare]"
+"en": "Two connecting rooms, booked together, each with its own bathroom: for families who want to be together without giving up their own space. The children have their room, the parents theirs, and a door joins them. Around fifty square metres in all, for up to four guests. Most pairs are Premium Rooms in the Residence courtyard, with sand-coloured plaster, woven panels and a rain shower; the others are in the Torre area, the main building and Ginepri. [On brand.com: separate category or sold as Premium XXL? To confirm]",
+"it": "Due camere comunicanti, prenotate insieme, ciascuna con il proprio bagno: per le famiglie che vogliono stare insieme senza rinunciare ai propri spazi. I bambini hanno la loro camera, i genitori la loro, e una porta le unisce. In tutto circa cinquanta metri quadri, fino a quattro ospiti. Gran parte delle coppie sono camere Premium nella corte del Residence, con intonaco color sabbia, pannelli intrecciati e doccia a pioggia; le altre si trovano tra la Torre, il corpo principale e i Ginepri. [Su brand.com: categoria a sé o vendute come Premium XXL? Da confermare]"
 },
 "l": {
 "en": [
 "Approx. 50 m² in total",
 "Two connecting rooms",
 "Two bathrooms",
-"Guests: to confirm",
+"Up to 4 guests",
 "Bathrobe and slippers",
 "Nespresso coffee machine and minibar"
 ],
@@ -505,7 +505,7 @@ const rooms=[
 "Circa 50 mq in totale",
 "Due camere comunicanti",
 "Due bagni",
-"Ospiti: da confermare",
+"Fino a 4 ospiti",
 "Accappatoio e ciabatte",
 "Macchina Nespresso e minibar"
 ]
@@ -545,7 +545,7 @@ const rooms=[
 "en": [
 "Approx. 44 m²",
 "Separate living area",
-"Private outdoor space [patio or terrace: to confirm, the suites are on the first floor]",
+"Private outdoor space, first floor",
 "Up to 4 guests",
 "Walk-in rain shower",
 "Two TVs, bathrobe and slippers"
@@ -553,7 +553,7 @@ const rooms=[
 "it": [
 "Circa 44 mq",
 "Salotto separato",
-"Spazio esterno privato [patio o terrazzo: da confermare, sono al primo piano]",
+"Spazio esterno privato, al primo piano",
 "Fino a 4 ospiti",
 "Doccia a pioggia walk-in",
 "Due TV, accappatoio e ciabatte"
