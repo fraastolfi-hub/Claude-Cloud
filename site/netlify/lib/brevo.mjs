@@ -257,7 +257,7 @@ export async function metaLead(d, headers = {}) {
   };
   const body = { data: [{
     event_name: 'Lead', event_time: Math.floor(Date.now() / 1000), action_source: 'website',
-    event_source_url: `https://hotelpositioning.com/${d['form-name'] === 'guida' && /\/guida\/conti\//.test(d.pagina || '') ? 'guida/conti' : d['form-name']}/grazie/`, ...(d.evento ? { event_id: d.evento } : {}),
+    event_source_url: `https://hotelpositioning.com/${d['form-name'] === 'guida' && /\/guida\/conti\//.test(d.pagina || '') ? 'guida/conti' : d['form-name'] === 'corso' ? 'corso-ai' : d['form-name']}/grazie/`, ...(d.evento ? { event_id: d.evento } : {}),
     user_data: user, custom_data: { form: d['form-name'], struttura: d.struttura || '', camere: d.camere || '' },
   }], ...(process.env.META_TEST_EVENT_CODE ? { test_event_code: process.env.META_TEST_EVENT_CODE } : {}) };
   const r = await fetch(`https://graph.facebook.com/v21.0/${pixel}/events?access_token=${encodeURIComponent(token)}`, {
