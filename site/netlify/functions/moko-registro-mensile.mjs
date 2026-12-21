@@ -1,5 +1,6 @@
 // Registro di marcia Moko: il primo di ogni mese alle 9 (ora di Roma) manda il promemoria.
 // A: MOKO_REGISTRO_TO (una o più email separate da virgola) · Copia: MOKO_REGISTRO_CC (facoltativa).
+// Netlify legge le variabili alla pubblicazione: se cambiano gli indirizzi serve un nuovo deploy (12-2026).
 // Mittente e chiave: BREVO_SENDER_EMAIL, BREVO_API_KEY (le stesse dei moduli del sito).
 // Non parte se manca un destinatario, se il mese non ha niente da dire o se è già partita per quel mese.
 import { getStore } from '@netlify/blobs';
