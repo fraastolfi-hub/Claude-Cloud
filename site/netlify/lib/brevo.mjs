@@ -341,7 +341,7 @@ export function corsoMail(d) {
   };
 }
 
-// Mail dell'analisi in regalo (bonus per chi ha il libro): conferma, il questionario si manda a mano dopo aver controllato l'ordine.
+// Mail dell'analisi in regalo (bonus per chi ha il libro): conferma, il questionario si manda a mano dopo aver controllato l'ordine o la foto del libro.
 export function analisiLibroMail(d) {
   const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
   const testo = d.attesa ? [
@@ -350,7 +350,7 @@ export function analisiLibroMail(d) {
     'Francesco',
   ] : [
     `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per il tuo regalo di Natale: l'analisi di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
-    'Il posto non è ancora confermato. Controllo l\'ordine e ti mando il questionario entro 2 giorni lavorativi: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i due documenti: l\'analisi di posizionamento e il piano marketing.',
+    `Il posto non è ancora confermato. ${(d.ordine || '').trim() ? 'Controllo l\'ordine' : 'Rispondi a questa mail con una foto del libro, o con il numero d\'ordine: mi basta per sapere che ce l\'hai. Poi controllo'} e ti mando il questionario entro 2 giorni lavorativi: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i due documenti: l\'analisi di posizionamento e il piano marketing.`,
     'Se intanto vuoi prepararti, rileggi il primo passaggio del libro e prova a rispondere in una riga: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino? Partiamo da lì.',
     'Francesco',
   ];

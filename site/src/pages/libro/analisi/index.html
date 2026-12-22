@@ -262,8 +262,7 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
 @keyframes ck-parte{from{transform:translateX(-4px);opacity:.2}to{transform:translateX(6px);opacity:1}}
 .ck-hf.sent .tick{animation-timing-function:cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.ck-hf [type=submit]:disabled .arr{animation:none}}
-.ck-hf .ck-noord{margin:8px 0 0}
-.ck-noord a{overflow-wrap:anywhere}
+.ck-fac{font-weight:400;color:var(--ink-2)}
 </style>
 <!-- @include tema -->
 </head>
@@ -292,7 +291,7 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
         <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: ti mando qui il questionario per iniziare.</span></div>
         <div class="field"><label for="k-hotel">Hotel</label><input id="k-hotel" name="hotel" autocomplete="organization" required><span class="em">Scrivi il nome dell'hotel.</span></div>
         <div class="field"><label for="k-sito">Sito dell'hotel</label><input id="k-sito" name="sito" type="url" inputmode="url" placeholder="www.tuohotel.it" data-formato="(?:[Hh]ttps?://)?[^\s/.]+(?:\.[^\s/.]+)+(?:/\S*)?" required><span class="em">Scrivi l'indirizzo del sito, per esempio www.tuohotel.it</span></div>
-        <div class="field"><label for="k-ordine">Numero d'ordine Amazon</label><p class="ck-help" id="k-ordine-aiuto">Lo trovi su Amazon, in <a href="https://www.amazon.it/gp/css/order-history" target="_blank" rel="noopener">I miei ordini</a>. Va bene anche l'ebook. Mi serve solo per verificare che hai il libro.</p><input id="k-ordine" name="ordine" autocomplete="off" autocapitalize="characters" placeholder="403-1234567-1234567" data-formato="[A-Za-z0-9]{3}[- ]?[0-9]{7}[- ]?[0-9]{7}" aria-describedby="k-ordine-aiuto" required><span class="em">Serve il numero completo, come <span style="white-space:nowrap">403-1234567-1234567</span>.</span><p class="ck-help ck-noord">Il libro te l'hanno regalato, o non trovi l'ordine? Mandami una foto del libro a <a href="mailto:consulting@francescoastolfi.net?subject=Regalo%20di%20Natale%3A%20ho%20il%20libro&amp;body=Nome%3A%0AHotel%3A%0ASito%3A%0A%0A(allega%20una%20foto%20del%20libro)">consulting@francescoastolfi.net</a>, con nome, hotel e sito.</p></div>
+        <div class="field"><label for="k-ordine">Numero d'ordine Amazon <span class="ck-fac">(se ce l'hai sottomano)</span></label><p class="ck-help" id="k-ordine-aiuto">Lo trovi in <a href="https://www.amazon.it/gp/css/order-history" target="_blank" rel="noopener">I miei ordini</a>, anche per l'ebook. Non lo trovi, o il libro te l'hanno regalato? Lascia vuoto: ti basterà mandarmi una foto del libro.</p><input id="k-ordine" name="ordine" autocomplete="off" autocapitalize="characters" placeholder="403-1234567-1234567" aria-describedby="k-ordine-aiuto"></div>
         <button class="btn dark" type="submit" style="margin-top:10px"><span class="se-aperto">Richiedi il tuo regalo</span><span class="se-chiuso">Mettimi in lista</span> <span class="arr">→</span></button>
         <ul class="ck-trust">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Niente da pagare.</b> Nessuna carta, nessun abbonamento.</span></li>
@@ -304,9 +303,9 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
       <div class="ok" role="status">
         <div class="tick">✓</div>
         <p class="big">Richiesta ricevuta.</p>
-        <p class="se-aperto"><b>Il posto non è ancora confermato.</b> Controllo l'ordine e ti scrivo io entro 2 giorni lavorativi, con il questionario: ti prende dieci minuti. Due giorni dopo che l'hai compilato, ricevi i due documenti.</p>
+        <p class="se-aperto"><b>Il posto non è ancora confermato.</b> Controllo che hai il libro e ti scrivo io entro 2 giorni lavorativi, con il questionario: ti prende dieci minuti. Due giorni dopo che l'hai compilato, ricevi i due documenti.</p>
         <p class="se-chiuso"><b>Sei in lista d'attesa.</b> Se si libera un posto, ti scrivo io.</p>
-        <p>Intanto ti ho mandato una mail. Se non la vedi, guarda nello spam.</p>
+        <p>Intanto ti ho mandato una mail. Se non la vedi, guarda nello spam.<span class="se-aperto"> Non hai scritto il numero d'ordine? Rispondi a quella mail con una foto del libro.</span></p>
       </div>
     </form>
     </div>
@@ -371,7 +370,7 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
       <h2>Compila il form e <em>ricevi il mio questionario di posizionamento</em></h2>
     </div>
     <ol class="ck-steps rv">
-      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>1</b></span><h3>Compila il form</h3><p>Cinque campi. Tieni a portata di mano il numero d'ordine di Amazon.</p></li>
+      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>1</b></span><h3>Compila il form</h3><p>Quattro campi, più il numero d'ordine di Amazon se ce l'hai sottomano.</p></li>
       <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><b>2</b></span><h3>Compili il questionario</h3><p>Te lo mando entro 2 giorni lavorativi. Ti prende dieci minuti: i fatti del tuo hotel, i tuoi ospiti, i vicini che ti portano via prenotazioni. Se hai letto il libro, le risposte le hai già in tasca.</p></li>
       <li class="ck-regalo"><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></svg><b>3</b></span><h3>Scarti il regalo: due documenti</h3><p>Due giorni dopo il questionario. In ordine di arrivo, come dal fornaio la domenica mattina.</p></li>
     </ol>
@@ -468,7 +467,7 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
       <li><h3>Ti bastano due sere</h3><p>150 pagine e 10 figure. Meno di una stagione di una serie TV. I sei passaggi del metodo finiscono su un foglio solo: il Positioning Canvas.</p></li>
       <li><h3>Vedi il metodo su due hotel veri</h3><p>Silva Splendid e Veridia. Stesso metodo, due mosse opposte. Uno ha costruito un fatto. L'altro ci ha messo sopra un nome.</p></li>
       <li><h3>Ti porti a casa gli strumenti</h3><p>Oltre 200 attributi per distinguerti. Otto strumenti gratuiti da scaricare. Il Canvas vuoto, da stampare e attaccare in ufficio.</p></li>
-      <li class="ck-regalo se-aperto"><h3>E sotto l'albero trovi l'analisi</h3><p>Con il numero d'ordine torni qui e richiedi il regalo, finché restano posti. Il Kindle arriva subito. Anche la sera della Vigilia.</p></li>
+      <li class="ck-regalo se-aperto"><h3>E sotto l'albero trovi l'analisi</h3><p>Appena hai il libro, torni qui e richiedi il regalo, finché restano posti. Il Kindle arriva subito. Anche la sera della Vigilia.</p></li>
     </ol>
     <div class="ck-cta2 rv">
       <a href="/vai/amazon?da=libro-analisi" class="btn dark" rel="noopener">Ordina su Amazon · 19,90&nbsp;€ <span class="arr">→</span></a>
