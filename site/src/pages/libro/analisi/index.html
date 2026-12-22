@@ -86,7 +86,7 @@
 .ck-press{border-bottom:1px solid var(--line,#0a0a0a1a);padding:22px 0}
 .ck-press .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
 .ck-press-lbl{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ck-press ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0}
+.ck-press ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin:0;padding:0}
 .ck-press a{font-family:var(--serif);font-weight:600;font-style:italic;font-size:22px;color:var(--ink);text-decoration:none;opacity:.8}
 .ck-press a:hover{opacity:1;text-decoration:underline}
 .ck-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -184,6 +184,14 @@
 
 .ck-santa .tag{white-space:nowrap}
 
+.ck-press img{display:block;width:auto;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.ck-press a:hover img{filter:none;opacity:1!important}
+.ck-lg-carlino{height:24px}
+.ck-lg-corriere{height:22px;opacity:.55!important}
+.ck-lg-rimini{height:44px;border-radius:10px}
+.ck-lg-hday{height:46px}
+@media (max-width:860px){.ck-lg-corriere{height:17px}.ck-lg-carlino{height:19px}.ck-lg-rimini{height:38px}.ck-lg-hday{height:40px}}
+
 /* chi */
 .ck-me{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,4vw,48px);align-items:center}
 .ck-me img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:18px;box-shadow:var(--o-md)}
@@ -248,9 +256,10 @@
   <div class="wrap">
     <span class="ck-press-lbl">Hanno parlato di me</span>
     <ul>
-      <li><a href="https://corrieredibologna.corriere.it/notizie/cronaca/26_dicembre_17/intelligenza-artificiale-hotel-alberghi-turisti-0cc06e43-a025-457e-ab07-225e4d2eaxlk.shtml" target="_blank" rel="noopener">Corriere di Bologna</a></li>
-      <li><a href="https://www.ilrestodelcarlino.it/rimini/cronaca/i-dieci-piu-citati-2f03be1c" target="_blank" rel="noopener">il Resto del Carlino</a></li>
-      <li><a href="https://www.riminitoday.it/economia/ai-hotel-riccione-offerta-consigliati.html" target="_blank" rel="noopener">RiminiToday</a></li>
+      <li><a href="https://corrieredibologna.corriere.it/notizie/cronaca/26_dicembre_17/intelligenza-artificiale-hotel-alberghi-turisti-0cc06e43-a025-457e-ab07-225e4d2eaxlk.shtml" target="_blank" rel="noopener" aria-label="Corriere di Bologna, Corriere della Sera"><img src="/assets/img/stampa/corriere.webp" width="862" height="67" alt="Corriere della Sera, edizione Corriere di Bologna" class="ck-lg-corriere"></a></li>
+      <li><a href="https://www.ilrestodelcarlino.it/rimini/cronaca/i-dieci-piu-citati-2f03be1c" target="_blank" rel="noopener" aria-label="il Resto del Carlino"><img src="/assets/img/stampa/resto-del-carlino.webp" width="367" height="44" alt="il Resto del Carlino" class="ck-lg-carlino"></a></li>
+      <li><a href="https://www.riminitoday.it/economia/ai-hotel-riccione-offerta-consigliati.html" target="_blank" rel="noopener" aria-label="RiminiToday"><img src="/assets/img/stampa/riminitoday.webp" width="400" height="400" alt="RiminiToday" class="ck-lg-rimini"></a></li>
+      <li><span class="ck-lg"><img src="/assets/img/stampa/hospitality-day.webp" width="418" height="292" alt="Hospitality Day" class="ck-lg-hday"></span></li>
     </ul>
   </div>
 </section>
