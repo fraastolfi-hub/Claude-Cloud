@@ -83,6 +83,21 @@
   .ck-santa .tag{right:10px;top:12px}
 }
 
+.ck-press{border-bottom:1px solid var(--line,#0a0a0a1a);padding:22px 0}
+.ck-press .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.ck-press-lbl{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ck-press ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0}
+.ck-press a{font-family:var(--serif);font-weight:600;font-style:italic;font-size:22px;color:var(--ink);text-decoration:none;opacity:.8}
+.ck-press a:hover{opacity:1;text-decoration:underline}
+.ck-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ck-cases figure{margin:0;background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:16px;overflow:hidden;box-shadow:var(--o-sm)}
+.ck-cases img{display:block;width:100%;height:190px;object-fit:cover;border-bottom:2px solid var(--inchiostro)}
+.ck-cases figcaption{padding:16px 18px 18px}
+.ck-n{display:block;font:800 38px/1 var(--display);margin-bottom:6px}
+.ck-cases b{display:block;font-size:15px;margin-bottom:6px}
+.ck-cases p{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+@media (max-width:860px){.ck-cases{grid-template-columns:1fr}.ck-press a{font-size:19px}}
+
 /* chi */
 .ck-me{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,4vw,48px);align-items:center}
 .ck-me img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:18px;box-shadow:var(--o-md)}
@@ -141,6 +156,16 @@
   </div>
 </section>
 
+<section class="ck-press">
+  <div class="wrap">
+    <span class="ck-press-lbl">Ne hanno parlato, sull'AI che sceglie gli hotel</span>
+    <ul>
+      <li><a href="https://corrieredibologna.corriere.it/notizie/cronaca/26_dicembre_17/intelligenza-artificiale-hotel-alberghi-turisti-0cc06e43-a025-457e-ab07-225e4d2eaxlk.shtml" target="_blank" rel="noopener">Corriere di Bologna</a></li>
+      <li><a href="https://www.ilrestodelcarlino.it/rimini/cronaca/i-dieci-piu-citati-2f03be1c" target="_blank" rel="noopener">il Resto del Carlino</a></li>
+      <li><a href="https://www.riminitoday.it/economia/ai-hotel-riccione-offerta-consigliati.html" target="_blank" rel="noopener">RiminiToday</a></li>
+    </ul>
+  </div>
+</section>
 <section class="sec white">
   <div class="wrap">
     <div class="sec-head">
@@ -170,6 +195,20 @@
       <li><b>6</b><h3>I primi 90 giorni</h3><p>Cosa dire, dove, in che ordine. La homepage, 2-3 annunci e la prima mail sono già scritti.</p></li>
     </ol>
     <p class="ck-more rv">Il dettaglio di ogni documento, con una pagina d'esempio, è nella <a href="/analisi/">pagina dell'analisi</a>. Lì costa 697&nbsp;€ + IVA. Qui no.</p>
+  </div>
+</section>
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-tag">Casi veri</span>
+      <h2>Stesso metodo. <em>Hotel con nome e cognome.</em></h2>
+    </div>
+    <div class="ck-cases rv">
+      <figure><img src="/assets/img/foto/silva-splendid-fiuggi-spa-800.webp" width="800" height="510" loading="lazy" alt="La piscina della SPA del Silva Splendid, Fiuggi"><figcaption><span class="ck-n">~×2</span><b>Silva Splendid, Fiuggi</b><p>Tariffa media, circa. Da «hotel 4 stelle con SPA» a «L'Hotel Benessere di Fiuggi». Su Booking da 8,6 a 9, con tariffe più alte.<sup>1</sup></p></figcaption></figure>
+      <figure><img src="/assets/img/foto/veridia-resort-chia-800.webp" width="800" height="510" loading="lazy" alt="Il giardino del Veridia Resort con la torre di Chia e il mare sullo sfondo"><figcaption><span class="ck-n">&gt;60%</span><b>Veridia Resort, Chia</b><p>Vendite dirette. Da villaggio per famiglie venduto a pacchetto a «The nature resort of Chia».</p></figcaption></figure>
+      <figure><img src="/assets/img/foto/tocq-hotel-milano-camera-800.webp" width="800" height="510" loading="lazy" alt="Una camera del Tocq Hotel, Milano"><figcaption><span class="ck-n">7%</span><b>Tocq Hotel, Milano</b><p>Il costo di acquisizione di un hotel di città, che vive di aziende ed eventi.</p></figcaption></figure>
+    </div>
+    <p class="ck-more rv"><sup>1</sup> Al Silva è arrivata anche una ristrutturazione: il posizionamento ha dato la direzione, gli investimenti della proprietà l'hanno resa credibile. <a href="/casi/">I casi per intero ›</a></p>
   </div>
 </section>
 
