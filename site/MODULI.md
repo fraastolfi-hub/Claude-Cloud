@@ -124,7 +124,7 @@ Pagina di pre-lancio del corso AI per il marketing degli hotel: un solo compito,
 
 ## Analisi in regalo /libro/analisi/ (dal 22 dicembre 2026)
 
-Bonus per chi ha comprato *Hotel Positioning* (noindex, fuori dal menu): l'analisi di posizionamento completa (697 € + IVA, la stessa di /analisi/) gratis per i primi 10 hotel. Nessuna recensione chiesta in cambio (le regole Amazon vietano le recensioni incentivate). /libro/check/ (prima versione, check di 20 minuti) rimanda qui.
+Bonus per chi ha comprato *Hotel Positioning* (noindex, fuori dal menu): l'analisi di posizionamento completa (697 € + IVA, la stessa di /analisi/) gratis per i primi 5 hotel. Nessuna recensione chiesta in cambio (le regole Amazon vietano le recensioni incentivate). /libro/check/ (prima versione, check di 20 minuti) rimanda qui.
 
 - Form `analisi-libro`: nome, email, hotel, sito, numero d'ordine Amazon, domanda facoltativa. Niente pagina di grazie: conferma nella pagina. `data-nolead`: nessun evento `Lead` (non sporca le campagne del libro).
 - Lista Brevo: variabile `BREVO_LIST_ANALISI_LIBRO`. Mail di conferma: `analisiLibroMail()` in `netlify/lib/brevo.mjs`. Il questionario (/questionario/) si manda a mano dopo aver controllato l'ordine.
