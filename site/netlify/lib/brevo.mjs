@@ -345,7 +345,7 @@ export function corsoMail(d) {
 export function analisiLibroMail(d) {
   const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
   const testo = [
-    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per l'analisi di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
+    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per il tuo regalo di Natale: l'analisi di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
     'Controllo l\'ordine e ti mando il questionario: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i sei documenti.',
     'Se intanto vuoi prepararti, rileggi il primo passaggio del libro e prova a rispondere in una riga: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino? Partiamo da lì.',
     'Francesco',
@@ -355,7 +355,7 @@ export function analisiLibroMail(d) {
     sender: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
     to: [{ email: d.email, ...(nome ? { name: nome } : {}) }],
     replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
-    subject: 'La tua analisi di posizionamento',
+    subject: 'Il tuo regalo di Natale: l\'analisi di posizionamento',
     tags: ['analisi-libro-email-1'],
     textContent: testo.join('\n\n'),
     htmlContent: `<div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${testo.map(para).join('')}</div>`,
