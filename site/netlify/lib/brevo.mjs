@@ -52,7 +52,7 @@ export const LABELS = {
   obiettivo_12_mesi: 'Obiettivo a 12 mesi', chi_comunica: 'Chi comunica, con che tono',
   link_tripadvisor: 'Recensioni TripAdvisor', link_booking: 'Recensioni Booking', link_google: 'Recensioni Google',
   note_materiali: 'Note e materiali', nome_referente: 'Referente',
-  consenso_email: 'Mail successive (consenso)', ordine: 'Ordine Amazon', domanda: 'Cosa vuole capire', sconto_anno: 'Sconto stimato (€/anno, dal calcolatore)',
+  consenso_email: 'Mail successive (consenso)', ordine: 'Ordine Amazon', attesa: "Lista d'attesa (posti finiti)", domanda: 'Cosa vuole capire', sconto_anno: 'Sconto stimato (€/anno, dal calcolatore)',
 };
 export const SKIP = new Set(['form-name', 'bot-field', 'ip', 'user_agent', 'referrer', 'inviato', 'evento', 'mkt', 'fbp', 'fbc']);
 
@@ -344,9 +344,13 @@ export function corsoMail(d) {
 // Mail dell'analisi in regalo (bonus per chi ha il libro): conferma, il questionario si manda a mano dopo aver controllato l'ordine.
 export function analisiLibroMail(d) {
   const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
-  const testo = [
+  const testo = d.attesa ? [
+    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la tua richiesta${d.hotel ? ' per ' + d.hotel : ''}. I 3 posti per l'analisi in regalo sono presi: ti ho messo in lista d'attesa.`,
+    'Se si libera un posto, ti scrivo io.',
+    'Francesco',
+  ] : [
     `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per il tuo regalo di Natale: l'analisi di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
-    'Controllo l\'ordine e ti mando il questionario: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i due documenti: l\'analisi di posizionamento e il piano marketing.',
+    'Il posto non è ancora confermato. Controllo l\'ordine e ti mando il questionario: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i due documenti: l\'analisi di posizionamento e il piano marketing.',
     'Se intanto vuoi prepararti, rileggi il primo passaggio del libro e prova a rispondere in una riga: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino? Partiamo da lì.',
     'Francesco',
   ];
@@ -355,7 +359,7 @@ export function analisiLibroMail(d) {
     sender: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
     to: [{ email: d.email, ...(nome ? { name: nome } : {}) }],
     replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
-    subject: 'Il tuo regalo di Natale: l\'analisi di posizionamento',
+    subject: d.attesa ? 'Sei in lista d\'attesa per l\'analisi' : 'Il tuo regalo di Natale: l\'analisi di posizionamento',
     tags: ['analisi-libro-email-1'],
     textContent: testo.join('\n\n'),
     htmlContent: `<div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${testo.map(para).join('')}</div>`,

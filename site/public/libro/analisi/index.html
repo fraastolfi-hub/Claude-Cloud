@@ -110,9 +110,6 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 @media (max-width:860px){.ck-cases{grid-template-columns:1fr}.ck-press a{font-size:19px}}
 
 .ck-intro{font-size:19px;line-height:1.6;max-width:50ch;margin:0 0 26px;color:var(--ink-2)}
-.ck-io{margin-top:22px;background:var(--giallo);border:2px solid var(--inchiostro);border-radius:16px;padding:22px 24px;box-shadow:var(--o-sm);max-width:860px}
-.ck-io h3{font-size:21px;margin-bottom:8px}
-.ck-io p{max-width:54ch;font-size:17px;line-height:1.6;color:var(--inchiostro)}
 
 .ck-beach{display:grid;grid-template-columns:1.3fr auto 1fr;align-items:center;gap:22px;margin:0 0 26px;background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:18px;padding:24px;box-shadow:var(--o-sm)}
 .ck-beach-k{display:block;font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
@@ -170,7 +167,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .ck-trust svg{flex:none;width:18px;height:18px;margin-top:1px;color:#1f8a4c}
 .ck-trust b{color:var(--inchiostro)}
 .ck-fh-p s{white-space:nowrap}
-@media (max-width:520px){.ck-fh{flex-wrap:wrap}.ck-fh-t{flex:1 1 calc(100% - 60px)}.ck-fh-seats{order:3;margin-left:54px}}
+@media (max-width:520px){.ck-fh{flex-wrap:wrap}.ck-fh-t{flex:1 1 calc(100% - 60px)}.ck-fh-seats{order:3;margin-left:54px}main:not([data-posti-al=""]) .ck-fh-seats{margin-left:0}}
 
 .ck-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ck-two article{background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:18px;padding:24px 26px;box-shadow:var(--o-sm)}
@@ -214,6 +211,20 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .ck-me a{color:var(--ink);font-weight:700}
 @media (max-width:640px){.ck-me{grid-template-columns:1fr}.ck-me img{max-width:200px}}
 
+/* posti: aperto / finiti (vedi data-posti su <main>) */
+main:not([data-posti="0"]) .se-chiuso,main[data-posti="0"] .se-aperto{display:none!important}
+.ck-fh-seats i.no{background:transparent;box-shadow:inset 0 0 0 1.5px var(--inchiostro)}
+main[data-posti="0"] .ck-fh-seats i{display:none}
+.ck-help{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.ck-hf{scroll-margin-top:16px}
+.ck-hf .ok b{color:var(--inchiostro)}.ck-hf .ok p + p{margin-top:12px}
+/* pulsante fisso sul telefono: solo quando il modulo non è a schermo */
+.sticky-cta{visibility:hidden;transition:transform .16s cubic-bezier(.25,.46,.45,.94),visibility 0s .16s}
+.sticky-cta.show{visibility:visible;transition-delay:0s}
+.sticky-cta .btn{justify-content:center}
+@media (max-width:760px){.lp-foot{padding-bottom:96px}}
+@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
 .ck-nobook{font-size:17px;color:var(--ink-2)}
 .ck-nobook a{color:var(--ink);font-weight:700}
 </style>
@@ -225,28 +236,30 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="lp-top"><div class="wrap"><a href="/" class="logo" aria-label="Hotel Positioning, home"><span class="logo-mark" aria-hidden="true">HP</span>Hotel Positioning</a></div></header>
 
-<main id="main">
+<!-- POSTI DEL REGALO: si cambia solo la riga qui sotto.
+     data-posti: vuoto = «3 posti» senza conteggio; 1, 2 o 3 = quanti ne restano davvero; 0 = posti finiti, il modulo diventa lista d'attesa.
+     data-posti-al: la data del conteggio, per esempio «22 dicembre». Senza data il conteggio non si vede. -->
+<main id="main" data-posti="" data-posti-al="">
 
 <section class="hero">
   <div class="wrap ck-hero">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Regalo di Natale · per chi ha il libro · 3 posti</span>
+      <span class="eyebrow"><span class="dot"></span>Regalo di Natale · per chi ha il libro<span class="se-aperto"> · 3 posti</span></span>
       <h1>Hai acquistato il mio libro? Allora ti faccio <span class="hl in">un regalo di Natale</span> <span class="ck-h1v">(del valore di 697&nbsp;€)</span></h1>
-      <p class="ck-sub">È l'<a href="/analisi/">analisi di posizionamento</a> che vendo a 697&nbsp;€ + IVA. Ti dico come sei posizionato e quali opportunità hai, con un piano marketing da usare subito. Gratis per i primi 3 hotel che compilano il form:</p>
-      <form class="form ck-hf" id="form" name="analisi-libro" action="/" method="post" data-hp-form data-netlify="true" netlify-honeypot="bot-field" data-nolead novalidate>
-      <input type="hidden" name="form-name" value="analisi-libro"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
+      <p class="ck-sub">È l'<a href="/analisi/">analisi di posizionamento</a> che vendo a 697&nbsp;€ + IVA. Ti dico come sei posizionato e quali opportunità hai, con un piano marketing da usare subito. <span class="se-aperto">Gratis per i primi 3 hotel che compilano il form:</span><span class="se-chiuso">I 3 posti sono presi. Se vuoi, ti metto in lista d'attesa:</span></p>
+      <form class="form ck-hf" id="form" name="analisi-libro" action="/" method="post" data-hp-form data-netlify="true" netlify-honeypot="bot-field" data-nolead data-sticky-stop novalidate>
+      <input type="hidden" name="form-name" value="analisi-libro"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="attesa" value=""><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
       <p hidden><label>Non compilare: <input name="bot-field"></label></p>
       <div class="fields">
-        <div class="ck-fh"><span class="ck-fh-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-3-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-2-6 1"/></svg></span><div class="ck-fh-t"><span class="ck-fh-k">Il tuo regalo di Natale</span><span class="ck-fh-p"><s>697&nbsp;€ + IVA</s> <b>0&nbsp;€</b></span></div><span class="ck-fh-seats" aria-label="3 posti in tutto"><i></i><i></i><i></i>3 posti</span></div>
+        <div class="ck-fh"><span class="ck-fh-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-3-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-2-6 1"/></svg></span><div class="ck-fh-t"><span class="ck-fh-k"><span class="se-aperto">Il tuo regalo di Natale</span><span class="se-chiuso">Lista d'attesa</span></span><span class="ck-fh-p"><s>697&nbsp;€ + IVA</s> <b>0&nbsp;€</b></span></div><span class="ck-fh-seats"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="se-aperto" data-posti-txt>3 posti in tutto</span><span class="se-chiuso">Posti finiti</span></span></div>
         <div class="field"><label for="k-nome">Nome</label><input id="k-nome" name="nome" autocomplete="given-name" required><span class="em">Mi serve per sapere a chi scrivo.</span></div>
         <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: ti mando qui il questionario per iniziare.</span></div>
         <div class="field"><label for="k-hotel">Hotel</label><input id="k-hotel" name="hotel" autocomplete="organization" required><span class="em">Scrivi il nome dell'hotel.</span></div>
-        <div class="field"><label for="k-sito">Sito dell'hotel</label><input id="k-sito" name="sito" type="url" inputmode="url" placeholder="https://" required><span class="em">Mi serve l'indirizzo completo, con https://</span></div>
-        <div class="field"><label for="k-ordine">Numero d'ordine Amazon</label><input id="k-ordine" name="ordine" autocomplete="off" autocapitalize="characters" placeholder="403-1234567-1234567" data-formato="[A-Za-z0-9]{3}[- ]?[0-9]{7}[- ]?[0-9]{7}" required><span class="em">Serve il numero completo, come 403-1234567-1234567. Lo trovi in «I miei ordini». Va bene anche l'ordine dell'ebook.</span></div>
-        <button class="btn dark" type="submit" style="margin-top:10px">Richiedi il tuo regalo <span class="arr">→</span></button>
+        <div class="field"><label for="k-sito">Sito dell'hotel</label><input id="k-sito" name="sito" type="url" inputmode="url" placeholder="www.tuohotel.it" data-formato="(?:[Hh]ttps?://)?[^\s/.]+(?:\.[^\s/.]+)+(?:/\S*)?" required><span class="em">Scrivi l'indirizzo del sito, per esempio www.tuohotel.it</span></div>
+        <div class="field"><label for="k-ordine">Numero d'ordine Amazon</label><p class="ck-help" id="k-ordine-aiuto">Lo trovi su Amazon, in «I miei ordini». Va bene anche l'ebook. Mi serve solo per verificare che hai il libro.</p><input id="k-ordine" name="ordine" autocomplete="off" autocapitalize="characters" placeholder="403-1234567-1234567" data-formato="[A-Za-z0-9]{3}[- ]?[0-9]{7}[- ]?[0-9]{7}" aria-describedby="k-ordine-aiuto" required><span class="em">Serve il numero completo, come <span style="white-space:nowrap">403-1234567-1234567</span>.</span></div>
+        <button class="btn dark" type="submit" style="margin-top:10px"><span class="se-aperto">Richiedi il tuo regalo</span><span class="se-chiuso">Mettimi in lista</span> <span class="arr">→</span></button>
         <ul class="ck-trust">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Niente da pagare.</b> Nessuna carta, nessun abbonamento.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>L'ordine serve solo a verificare</b> che hai il libro. Non lo uso per altro.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Nessun impegno dopo.</b> I due documenti restano tuoi, anche se non ci sentiamo più.</span></li>
           <li class="ck-trust-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Hai la mia garanzia soddisfatto o indennizzato!</b> <a href="#garanzia">Vedi sotto.</a></span></li>
         </ul>
@@ -255,7 +268,9 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <div class="ok" role="status">
         <div class="tick">✓</div>
         <p class="big">Richiesta ricevuta.</p>
-        <p>Controllo l'ordine e ti confermo il posto, con il questionario. Intanto ti ho scritto una mail.</p>
+        <p class="se-aperto"><b>Il posto non è ancora confermato.</b> Controllo l'ordine e ti scrivo io, con il questionario: ti prende dieci minuti. Due giorni dopo ricevi i due documenti.</p>
+        <p class="se-chiuso"><b>Sei in lista d'attesa.</b> Se si libera un posto, ti scrivo io.</p>
+        <p>Intanto ti ho mandato una mail. Se non la vedi, guarda nello spam.</p>
       </div>
     </form>
     </div>
@@ -292,45 +307,6 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 <section class="sec alt">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num-tag">Perché ti serve</span>
-      <h2>Se l'ospite non sa perché sceglierti, <em>sceglie il prezzo.</em></h2>
-    </div>
-    <p class="ck-intro rv">Pensa alla spiaggia ad agosto. Cento ombrelloni uguali. L'ospite prende quello che costa meno, o il più vicino al bar. Gli hotel funzionano così. E adesso a scegliere è sempre più spesso l'AI: all'ospite propone due o tre hotel, non cento. Entra chi ha un motivo chiaro, scritto e vero. Gli altri restano fuori.</p>
-    <figure class="ck-beach rv" aria-label="Infografica: cento hotel uguali, l'AI ne propone tre">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ombr" viewBox="0 0 24 24"><path d="M2 11a10 10 0 0 1 20 0z" fill="currentColor"/><path d="M12 11v9a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></svg>
-      <div class="ck-beach-a"><span class="ck-beach-k">Su Booking, ad agosto</span><div class="ck-grid"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg></div><span class="ck-beach-c">100 hotel uguali. Vince il prezzo.</span></div>
-      <div class="ck-beach-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M44 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>l'ospite chiede all'AI</span></div>
-      <div class="ck-beach-b"><span class="ck-beach-k">Nella risposta dell'AI</span><div class="ck-three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><em>Il tuo, se ha un motivo</em></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg></i></div><span class="ck-beach-c">Due o tre hotel. Entra chi ha un motivo chiaro.</span></div>
-    </figure>
-    <ol class="ck-docs ck-why rv">
-      <li><b>1</b><h3>Trovo il vero motivo per cui ti scelgono</h3><p>Una frase che l'ospite capisce in tre secondi e ripete agli amici. Non la inventi a tavolino: esce dalle recensioni, dal modo in cui lavori, dalle emozioni che generi.</p></li>
-      <li><b>2</b><h3>Alzi i prezzi</h3><p>Chi ha un motivo solido, vende valore e non deve fare ricorso a sconti. Chi non ce l'ha, fa promozioni e aspetta che squilli il telefono.</p></li>
-      <li><b>3</b><h3>Più ospiti prenotano direttamente da te</h3><p>Chi cerca il tuo hotel per nome arriva sul tuo sito. Chi cerca «hotel a Rimini» passa da Booking, e lì lasci il 15%. Almeno.</p><div class="ck-bars" role="img" aria-label="Costo di ogni ospite: 15 euro su 100 da Booking, 5,8 euro su 100 diretto al Silva Splendid"><div class="ck-bar"><span class="ck-bl">Da Booking</span><span class="ck-bt"><span class="ck-bf" style="width:100%"></span></span><span class="ck-bv">15%</span></div><div class="ck-bar dir"><span class="ck-bl">Diretto, al Silva</span><span class="ck-bt"><span class="ck-bf" style="width:38.7%"></span></span><span class="ck-bv">5,8%</span></div><span class="ck-bn">Quanto costa ogni ospite, su 100 € di soggiorno</span></div></li>
-      <li><b>4</b><h3>Sai cosa smettere di fare</h3><p>Gli ospiti sbagliati, le offerte che non servono, le foto e i testi che dicono le stesse cose del vicino. Prima di aggiungere ti serve togliere.</p></li>
-    </ol>
-    <div class="ck-io rv">
-      <h3>Perché è così importante?</h3>
-      <p>L'offerta alberghiera è sovrabbondante e spesso indifferenziata: per questo dominano le OTA e l'AI renderà tutto ancora più difficile per le strutture che non si differenziano. Il rischio è sparire completamente.</p>
-    </div>
-  </div>
-</section>
-<section class="sec white">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="num-tag">Come funziona</span>
-      <h2>Compila il form e <em>ricevi il mio questionario di posizionamento</em></h2>
-    </div>
-    <ol class="ck-steps rv">
-      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>1</b></span><h3>Compila il form</h3><p>Fallo prima degli altri, solo 3 posti disponibili.</p></li>
-      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><b>2</b></span><h3>Compili il questionario</h3><p>Dieci minuti. I fatti del tuo hotel, i tuoi ospiti, i vicini che ti portano via prenotazioni. Se hai letto il libro, le risposte le hai già in tasca.</p></li>
-      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></svg><b>3</b></span><h3>Scarti il regalo: due documenti</h3><p>Due giorni dopo il questionario. In ordine di arrivo, come dal fornaio la domenica mattina.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec alt">
-  <div class="wrap">
-    <div class="sec-head">
       <span class="num-tag">Cosa ricevi</span>
       <h2>Due documenti. <em>Da usare lunedì mattina.</em></h2>
     </div>
@@ -348,9 +324,25 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       </ul></article>
     </div>
     <p class="ck-more rv">Il dettaglio, con una pagina d'esempio, è nella <a href="/analisi/">pagina dell'analisi</a>. Lì costa 697&nbsp;€ + IVA. Qui no.</p>
+    <div class="ck-cta2 rv"><a href="#form" class="btn dark"><span class="se-aperto">Richiedi il tuo regalo</span><span class="se-chiuso">Entra in lista d'attesa</span> <span class="arr">→</span></a></div>
   </div>
 </section>
+
 <section class="sec white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-tag">Come funziona</span>
+      <h2>Compila il form e <em>ricevi il mio questionario di posizionamento</em></h2>
+    </div>
+    <ol class="ck-steps rv">
+      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>1</b></span><h3>Compila il form</h3><p>Cinque campi. Tieni a portata di mano il numero d'ordine di Amazon.</p></li>
+      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><b>2</b></span><h3>Compili il questionario</h3><p>Dieci minuti. I fatti del tuo hotel, i tuoi ospiti, i vicini che ti portano via prenotazioni. Se hai letto il libro, le risposte le hai già in tasca.</p></li>
+      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></svg><b>3</b></span><h3>Scarti il regalo: due documenti</h3><p>Due giorni dopo il questionario. In ordine di arrivo, come dal fornaio la domenica mattina.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt">
   <div class="wrap">
     <div class="sec-head">
       <span class="num-tag">Casi veri</span>
@@ -362,10 +354,31 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <figure><img src="/assets/img/foto/tocq-hotel-milano-camera-800.webp" width="800" height="510" loading="lazy" alt="Una camera del Tocq Hotel, Milano"><figcaption><span class="ck-n">7%</span><b>Tocq Hotel, Milano</b><p>Il costo di acquisizione di un hotel di città, che vive di aziende ed eventi.</p></figcaption></figure>
     </div>
     <p class="ck-more rv"><sup>1</sup> Al Silva è arrivata anche una ristrutturazione: il posizionamento ha dato la direzione, gli investimenti della proprietà l'hanno resa credibile. <a href="/casi/">I casi per intero ›</a></p>
+    <div class="ck-cta2 rv"><a href="#form" class="btn dark"><span class="se-aperto">Richiedi il tuo regalo</span><span class="se-chiuso">Entra in lista d'attesa</span> <span class="arr">→</span></a></div>
   </div>
 </section>
 
 <section class="sec white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-tag">Perché ti serve</span>
+      <h2>Se l'ospite non sa perché sceglierti, <em>sceglie il prezzo.</em></h2>
+    </div>
+    <p class="ck-intro rv">Pensa alla spiaggia ad agosto. Cento ombrelloni uguali: l'ospite prende quello che costa meno. Con gli hotel funziona così. E adesso a scegliere è sempre più spesso l'AI, che ne propone due o tre. Entra chi ha un motivo chiaro, scritto e vero.</p>
+    <figure class="ck-beach rv" aria-label="Infografica: cento hotel uguali, l'AI ne propone tre">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ombr" viewBox="0 0 24 24"><path d="M2 11a10 10 0 0 1 20 0z" fill="currentColor"/><path d="M12 11v9a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+      <div class="ck-beach-a"><span class="ck-beach-k">Su Booking, ad agosto</span><div class="ck-grid"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg></div><span class="ck-beach-c">100 hotel uguali. Vince il prezzo.</span></div>
+      <div class="ck-beach-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M44 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>l'ospite chiede all'AI</span></div>
+      <div class="ck-beach-b"><span class="ck-beach-k">Nella risposta dell'AI</span><div class="ck-three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg><em>Il tuo, se ha un motivo</em></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ombr"/></svg></i></div><span class="ck-beach-c">Due o tre hotel. Entra chi ha un motivo chiaro.</span></div>
+    </figure>
+    <ul class="ck-docs ck-why rv">
+      <li><h3>Alzi i prezzi</h3><p>Chi ha un motivo solido, vende valore e non deve fare ricorso a sconti. Chi non ce l'ha, fa promozioni e aspetta che squilli il telefono.</p></li>
+      <li><h3>Più ospiti prenotano direttamente da te</h3><p>Chi cerca il tuo hotel per nome arriva sul tuo sito. Chi cerca «hotel a Rimini» passa da Booking, e lì lasci il 15%. Almeno.</p><div class="ck-bars" role="img" aria-label="Costo di ogni ospite: 15 euro su 100 da Booking, 5,8 euro su 100 diretto al Silva Splendid"><div class="ck-bar"><span class="ck-bl">Da Booking</span><span class="ck-bt"><span class="ck-bf" style="width:100%"></span></span><span class="ck-bv">15%</span></div><div class="ck-bar dir"><span class="ck-bl">Diretto, al Silva</span><span class="ck-bt"><span class="ck-bf" style="width:38.7%"></span></span><span class="ck-bv">5,8%</span></div><span class="ck-bn">Quanto costa ogni ospite, su 100 € di soggiorno</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec alt">
   <div class="wrap ck-take rv">
     <div>
       <h3>Perché solo 3 posti</h3>
@@ -392,10 +405,10 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     <ul class="ck-tw-sent">
       <li>Chi ha un motivo tiene il prezzo.</li>
       <li>Chi non ce l'ha fa lo sconto.</li>
-      <li>Chi aspetta gennaio trova i posti presi.</li>
+      <li class="se-aperto">Chi aspetta gennaio trova i posti presi.</li>
     </ul>
-    <p class="ck-tw-end">Tre posti. Poi spengo il forno.</p>
-    <a href="#form" class="btn ck-tw-btn">Prendi uno dei 3 posti <span class="arr">→</span></a>
+    <p class="ck-tw-end se-aperto">Tre posti. Poi spengo il forno.</p>
+    <a href="#form" class="btn ck-tw-btn"><span class="se-aperto">Prendi uno dei 3 posti</span><span class="se-chiuso">Entra in lista d'attesa</span> <span class="arr">→</span></a>
   </div>
 </section>
 <section class="sec white">
@@ -428,6 +441,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     <p class="ck-more rv">Cartaceo o Kindle. Se non ti è utile, Amazon lo rimborsa entro 14 giorni.</p>
   </div>
 </section>
+<div class="sticky-cta" role="region" aria-label="Regalo di Natale"><a href="#form" class="btn dark"><span class="se-aperto">Richiedi il tuo regalo</span><span class="se-chiuso">Entra in lista d'attesa</span> <span class="arr">→</span></a></div>
 </main>
 
 <footer class="foot lp-foot"><div class="wrap"><div class="legal">
@@ -452,6 +466,24 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 </div>
 <script src="/assets/consent.js?v=8e7af5a8"></script>
 
-<script src="/assets/site.js?v=4cea947d"></script>
+<script>
+(function(){
+  var m = document.getElementById('main'), f = document.getElementById('form'), n = m.dataset.posti, al = m.dataset.postiAl;
+  if (n === '0') f.querySelector('[name="attesa"]').value = 'sì';
+  if (/^[1-3]$/.test(n) && al) {
+    f.querySelector('[data-posti-txt]').textContent = (n === '1' ? '1 posto libero' : n + ' posti liberi') + ' al ' + al;
+    f.querySelectorAll('.ck-fh-seats i').forEach(function(d, i){ if (i >= +n) d.className = 'no'; });
+  }
+  // chi esce a copiare il numero d'ordine ritrova i campi già scritti (solo in questa scheda del browser)
+  var K = 'hp-analisi-libro', campi = f.querySelectorAll('.field input');
+  try {
+    var v = JSON.parse(sessionStorage.getItem(K) || '{}');
+    campi.forEach(function(c){ if (v[c.name] && !c.value) c.value = v[c.name]; });
+    f.addEventListener('input', function(){ var o = {}; campi.forEach(function(c){ o[c.name] = c.value; }); try { sessionStorage.setItem(K, JSON.stringify(o)); } catch (e) {} });
+    addEventListener('pagehide', function(){ if (f.classList.contains('sent')) sessionStorage.removeItem(K); });
+  } catch (e) {}
+})();
+</script>
+<script src="/assets/site.js?v=26b4b029"></script>
 </body>
 </html>

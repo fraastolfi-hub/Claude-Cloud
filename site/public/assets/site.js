@@ -109,12 +109,16 @@
     function segna(el, w, b){
       if (el.type === 'hidden') return;
       var em = w && w.querySelector('.em');
+      var descr = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean); // può esserci già un testo di aiuto
       if (b) {
         el.setAttribute('aria-invalid', 'true');
-        if (em) { if (!em.id) em.id = 'em-' + (++segna.n) + '-' + Math.random().toString(36).slice(2, 7); el.setAttribute('aria-describedby', em.id); }
+        if (em) { if (!em.id) em.id = 'em-' + (++segna.n) + '-' + Math.random().toString(36).slice(2, 7); if (descr.indexOf(em.id) < 0) el.setAttribute('aria-describedby', descr.concat(em.id).join(' ')); }
       } else {
         el.removeAttribute('aria-invalid');
-        if (em && em.id && el.getAttribute('aria-describedby') === em.id) el.removeAttribute('aria-describedby');
+        if (em && em.id && descr.indexOf(em.id) > -1) {
+          descr = descr.filter(function(id){ return id !== em.id; });
+          if (descr.length) el.setAttribute('aria-describedby', descr.join(' ')); else el.removeAttribute('aria-describedby');
+        }
       }
     }
     segna.n = 0;
