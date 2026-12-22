@@ -82,6 +82,17 @@
     var d = new Date(), adesso = Math.max(0, Math.min(mesi.length - 1, (d.getFullYear() - 2026) * 12 + (d.getMonth() + 1 - 12))), vi = adesso;
     var NOMI = { fatto: "Fatto", saltato: "Non si fa" };
     function nomeMese(m) { return mesi[m].dataset.nome.split(" ")[0].toLowerCase(); }
+    /* 23-12-2026: la scadenza è il giorno scritto in «Entro il», non solo il mese. Il mese 0 è dicembre 2026. */
+    var MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+    var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    function scadenza(li) {
+      var m = +li.dataset.mese, e = (li.dataset.entro || "").trim().toLowerCase().match(/^(\d{1,2}) (\S+)$/);
+      if (!e || MESI_IT.indexOf(e[2]) < 0) return null;
+      var mm = (11 + m) % 12, y = 2026 + Math.floor((11 + m) / 12), em = MESI_IT.indexOf(e[2]);
+      if (em - mm > 6) y--; else if (mm - em > 6) y++;
+      return new Date(y, em, +e[1]);
+    }
+    function giorniFa(d) { var n = Math.round((oggi - d) / 864e5); return n === 1 ? "un giorno" : n + " giorni"; }
     function voci() {
       return items.map(function (li) {
         return { id: li.dataset.rg, mese: +li.dataset.mese, tipo: li.dataset.tipo, testo: li.querySelector(".rg-t").textContent, chi: li.dataset.chi, entro: li.dataset.entro };
@@ -91,12 +102,12 @@
     function draw() {
       var per = { da: [], fatto: [], no: [] }, late = 0;
       items.forEach(function (li) {
-        var st = stati[li.dataset.rg] || {}, s = st.s || "", m = +li.dataset.mese, isLate = !s && m < adesso;
+        var st = stati[li.dataset.rg] || {}, s = st.s || "", m = +li.dataset.mese, sc = scadenza(li), isLate = !s && (m < adesso || (!!sc && sc < oggi));
         li.dataset.state = s;
         li.classList.toggle("rg-late", isLate);
         li.querySelectorAll("[data-s]").forEach(function (b) { b.disabled = !online; });
         li.querySelector(".rg-who").textContent = s ? NOMI[s] + (st.chi ? " · " + st.chi : "") + (st.quando ? " · " + quando(st.quando) : "")
-          : (isLate ? "Rimasta indietro" + (m !== vi ? ", da " + nomeMese(m) : "") : "");
+          : (isLate ? (sc && sc < oggi ? "In ritardo di " + giorniFa(sc) : "Rimasta indietro" + (m !== vi ? ", da " + nomeMese(m) : "")) : "");
         if (isLate) late++;
         var dove = m === vi ? (s === "fatto" ? "fatto" : s === "saltato" ? "no" : "da") : (!s && m < vi && vi === adesso ? "da" : "");
         if (dove) per[dove].push(li);
@@ -301,11 +312,11 @@
     }
     // «Leggi» (9-12-2026, sera): il corpo della voce si apre qui, sotto le due righe; un link a #dd-… apre la voce e la porta in vista
     function apriRiga(li, fuoco) {
-      if (li.classList.contains("dd-has")) { li.classList.add("dd-open"); var lg = li.querySelector(".dd-leggi"); if (lg) lg.textContent = "Chiudi"; }
+      if (li.classList.contains("dd-has")) { li.classList.add("dd-open"); var lg = li.querySelector(".dd-leggi"); if (lg) { lg.textContent = "Chiudi"; if (lg.hasAttribute("aria-expanded")) lg.setAttribute("aria-expanded", "true"); } }
       if (fuoco) { inVista(li); li.querySelector(".dd-t").focus({ preventScroll: true }); }
     }
     function chiudiRiga(li) {
-      li.classList.remove("dd-open"); var lg = li.querySelector(".dd-leggi"); if (lg) lg.textContent = "Leggi";
+      li.classList.remove("dd-open"); var lg = li.querySelector(".dd-leggi"); if (lg) { lg.textContent = "Leggi"; if (lg.hasAttribute("aria-expanded")) lg.setAttribute("aria-expanded", "false"); }
     }
     var h = location.hash.match(/^#dd-(.+)$/), dal = -1;
     if (h) items.forEach(function (li, k) { if (li.dataset.dd === decodeURIComponent(h[1])) dal = k; });
@@ -660,6 +671,12 @@
     var FRASE = { si: "Hai detto Sì a ", no: "Hai detto No a ", cambia: "Hai chiesto di cambiare ", risposta: "Hai risposto a " };
     var DOM = { no: "Perché no? Si può lasciare vuoto.", cambia: "Cosa cambiare? Due righe bastano.", risposta: "La risposta" };
     function entro(e) { return (/^(8|11) /.test(e) ? "entro l'" : "entro il ") + e; }
+    /* 23-12-2026: la scadenza col giorno. ritardo(s) = giorni passati dalla data della tappa (0 il giorno stesso) */
+    var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    function ritardo(s) { var d = T[s].d ? new Date(T[s].d + "T00:00:00") : null; return d ? Math.round((oggi - d) / 864e5) : 0; }
+    function giorni(n) { return n === 1 ? "un giorno" : n + " giorni"; }
+    function scad(s) { return ritardo(s) > 0 ? "in ritardo, era " + entro(T[s].e) : entro(T[s].e); }
+    var lateP = box.querySelector(".df-coda-late");
     function fatta(v) { return !!(v.ok || (stati[v.i] && stati[v.i].s)); }
     function aperte() { return V.filter(function (v) { return !fatta(v); }); }
     function minuti(xs) { var m = xs.reduce(function (a, v) { return a + v.m; }, 0); return m ? Math.max(5, Math.ceil(m / 5) * 5) : 0; }
@@ -676,19 +693,26 @@
         b.querySelector(".df-coda-n").textContent = fatta(v) ? "✓" : k + 1;
         b.querySelector("b").textContent = v.t;
         b.querySelector("small").textContent = fatta(v) ? (st && st.s ? { si: "Sì", no: "No", cambia: "Da cambiare", risposta: "Risposto" }[st.s] || "Fatto" : "Fatto") + (st && st.chi ? " · " + st.chi : "")
-          : T[v.s].n + " · " + entro(T[v.s].e);
+          : T[v.s].n + " · " + scad(v.s);
+        if (!fatta(v) && ritardo(v.s) > 0) li.classList.add("df-coda-tardi");
         li.appendChild(b); ol.appendChild(li);
       });
       ol.hidden = !lotto.length;
       if (resta.length) {
-        sub.textContent = "Dieci cose da guardare, una alla volta, nell'ordine in cui servono. Ci vogliono circa " + minuti(resta) + " minuti; la prima serve " + entro(T[resta[0].s].e) + ".";
+        sub.textContent = "Dieci cose da guardare, una alla volta, nell'ordine in cui servono. Ci vogliono circa " + minuti(resta) + " minuti; la prima " + (ritardo(resta[0].s) > 0 ? "serviva " : "serve ") + entro(T[resta[0].s].e) + ".";
         go.textContent = resta.length < lotto.length ? "Riprendi" : "Comincia"; go.hidden = false;
       } else {
         go.hidden = true;
         sub.textContent = lotto.length ? "" : "Non resta niente da decidere.";
       }
+      var tardi = aperte().filter(function (v) { return ritardo(v.s) > 0; });
+      if (lateP) {
+        lateP.hidden = !tardi.length;
+        var max = tardi.reduce(function (a, v) { return Math.max(a, ritardo(v.s)); }, 0);
+        lateP.textContent = tardi.length === 1 ? "Una voce è in ritardo di " + giorni(max) + "." : tardi.length + " voci sono in ritardo: la più vecchia di " + giorni(max) + ".";
+      }
       fine.hidden = !lotto.length || !!resta.length;
-      fine.querySelector("span").textContent = prox.length ? "Fatto per oggi. Le prossime servono " + entro(T[prox[0].s].e) + "." : "Fatto. Non resta niente da decidere.";
+      fine.querySelector("span").textContent = prox.length ? "Fatto per oggi. Le prossime " + (ritardo(prox[0].s) > 0 ? "servivano " : "servono ") + entro(T[prox[0].s].e) + "." : "Fatto. Non resta niente da decidere.";
       altre.hidden = !prox.length;
     }
     function conti() { // la home e il numero nel menu seguono le risposte date qui
@@ -738,7 +762,7 @@
       var v = lotto[k]; if (!v) return;
       pos = k; msg(""); pform.hidden = true;
       pan.querySelector(".mk-pan-pos").textContent = (k + 1) + " di " + lotto.length;
-      pan.querySelector(".mk-pan-g").textContent = T[v.s].n + " · " + entro(T[v.s].e);
+      pan.querySelector(".mk-pan-g").textContent = T[v.s].n + " · " + scad(v.s);
       pb.innerHTML = '<p class="mk-pan-load">Un momento…</p>'; pact.textContent = "";
       if (!pan.open) pan.showModal();
       var li;
@@ -786,7 +810,7 @@
       pan.querySelector(".mk-pan-pos").textContent = ""; pan.querySelector(".mk-pan-g").textContent = "";
       pb.innerHTML = '<div class="mk-pan-end"><h2 class="mk-pan-t" id="mk-pan-t" tabindex="-1"></h2><p></p></div>';
       pb.querySelector("h2").textContent = "Fatto per oggi.";
-      pb.querySelector("p").textContent = prox.length ? "Le prossime servono " + entro(T[prox[0].s].e) + "." : "Non resta niente da decidere.";
+      pb.querySelector("p").textContent = prox.length ? "Le prossime " + (ritardo(prox[0].s) > 0 ? "servivano " : "servono ") + entro(T[prox[0].s].e) + "." : "Non resta niente da decidere.";
       var x = document.createElement("button"); x.type = "button"; x.className = "mk-btn"; x.textContent = "Chiudi";
       x.addEventListener("click", function () { pan.close(); }); pact.appendChild(x);
       if (prox.length) {
@@ -846,7 +870,7 @@
     pan.addEventListener("close", function () {
       pos = -1; pult.hidden = true; ultima = null; pb.textContent = ""; pact.textContent = "";
       draw();
-      var f = ol.querySelector(".df-coda-it:not(.df-coda-ok) button") || go; if (f && !f.hidden) f.focus({ preventScroll: true });
+      var f = go && !go.hidden ? go : ol.querySelector(".df-coda-it:not(.df-coda-ok) button"); if (f) f.focus({ preventScroll: true }); // 23-12-2026: si torna a «Comincia»
     });
     ol.addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) mostra(+b.dataset.k); });
     go.addEventListener("click", function () { var k = lotto.findIndex(function (v) { return !fatta(v); }); mostra(k < 0 ? 0 : k); });

@@ -334,11 +334,11 @@
               + '<div class="dd-fb"><button class="ck pri" data-ddok="1">Salva</button><button class="ck" data-ddx="1">Annulla</button></div></div>' : "")
           + '<div class="dd-a">' + az + '<a class="dd-l" href="' + esc(x.l) + '">Leggi</a></div></div>';
       };
-      h = '<h1 class="t" tabindex="-1">Da decidere</h1><p class="lead">Le ' + D.dd.length + " cose che servono per partire. Per ogni idea basta un Sì, un No o un Cambia con due righe; per ogni fatto, una risposta.</p>"
+      h = '<h1 class="t" tabindex="-1">Da decidere</h1><p class="lead">Le ' + D.dd.length + " voci di «Da approvare». Per ognuna basta un Sì, un No o un Cambia con due righe.</p>"
         + '<p class="dd-sum"><b>' + decise + "</b> su " + D.dd.length + " decise</p>"
         + (ddOn ? "" : '<p class="note dd-off">La lista non risponde: per non perdere le risposte, i bottoni tornano quando è raggiungibile. <button class="ck" data-riprova>Riprova</button></p>')
         + gruppi.map(function (g) { return '<h2 class="s">' + esc(g) + ' <span class="cnt">' + perG[g].length + "</span></h2>" + perG[g].map(riga).join(""); }).join("")
-        + '<p class="note" style="margin-top:18px">È la stessa lista della pagina «Da decidere» dell\'area: le risposte le vedono tutti, con il nome e la data.</p>';
+        + '<p class="note" style="margin-top:18px">È la stessa lista della pagina «Da approvare» dell\'area: le risposte le vedono tutti, con il nome e la data.</p>';
     }
 
     if (view === "fare") {
