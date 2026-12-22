@@ -5,9 +5,10 @@ Bozza del 22 dicembre 2026, da approvare prima dell'invio.
 
 ## Oggetto (scegline uno)
 
-1. Quest'anno il regalo lo faccio a chi ha letto il libro
-2. Hai il libro? Allora l'analisi da 697 € te la regalo
-3. Sotto l'albero, per 5 hotel
+1. L'AI ci riporta all'essenziale (e per Natale ti faccio un regalo)
+2. Quest'anno il regalo lo faccio a chi ha letto il libro
+3. Hai il libro? Allora l'analisi da 697 € te la regalo
+4. Sotto l'albero, per 5 hotel
 
 **Preheader:** L'analisi di posizionamento sul tuo hotel, gratis per chi ha Hotel Positioning. Cinque posti.
 
@@ -15,11 +16,13 @@ Bozza del 22 dicembre 2026, da approvare prima dell'invio.
 
 Ciao {{ contact.NOME | default: "" }},
 
-quest'anno il regalo di Natale lo faccio a chi ha letto il mio libro.
+più guardo come l'AI sta cambiando il modo in cui gli ospiti scelgono un hotel, più mi convinco di una cosa: ci farà tornare all'essenziale. Al prodotto, e alle basi del marketing.
 
-Hotel Positioning ti lascia una domanda a cui nessuno può rispondere al posto tuo: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino?
+Quando è un assistente a proporre due o tre hotel all'ospite, le foto col drone e gli aggettivi contano poco. Conta che il tuo hotel abbia un motivo chiaro per essere scelto, e che quel motivo sia vero.
 
-Per cinque hotel, la risposta la scrivo io.
+Se hai letto il libro, lo sai bene. Tutto parte da una domanda: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino?
+
+Per Natale, a cinque hotel la risposta la scrivo io.
 
 È l'analisi di posizionamento che vendo a 697 € + IVA. Leggo i fatti del tuo hotel e almeno 300 recensioni dei tuoi concorrenti, poi ti mando sei documenti:
 
@@ -47,7 +50,7 @@ P.S. Non hai ancora il libro? La versione Kindle la scarichi subito, anche la se
 
 **Oggetto:** Hai speso 19,90 €. Ti devo 677,10 € di resto.
 
-Apertura che sostituisce le prime due righe:
+Apertura che sostituisce il primo paragrafo (il resto, dall'AI in poi, resta uguale):
 
 > Ciao {{ contact.NOME | default: "" }},
 > se hai comprato Hotel Positioning hai speso 19,90 €. Per Natale ti restituisco il resto: 677,10 €, sotto forma dell'analisi di posizionamento che vendo a 697 €.
