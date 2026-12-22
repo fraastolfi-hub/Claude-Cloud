@@ -41,7 +41,9 @@
 /* come funziona */
 .ck-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
 .ck-steps li{background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:16px;padding:20px 20px 18px;box-shadow:var(--o-sm)}
-.ck-steps b{display:inline-block;font:800 13px var(--display);color:var(--muted);margin-bottom:8px}
+.ck-steps .ck-ico{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ck-steps .ck-ico svg{width:44px;height:44px;padding:9px;border:2px solid var(--inchiostro);border-radius:12px;background:var(--giallo,#f5c518);color:var(--inchiostro);box-sizing:border-box}
+.ck-steps b{font:800 13px var(--display);color:var(--muted)}
 .ck-steps h3{font-size:19px;line-height:1.25;margin-bottom:6px}
 .ck-steps p{font-size:16px;line-height:1.5;color:var(--ink-2)}
 @media (max-width:860px){.ck-steps{grid-template-columns:1fr}}
@@ -123,9 +125,9 @@
       <h2>Dieci minuti tuoi. <em>Il resto lo faccio io.</em></h2>
     </div>
     <ol class="ck-steps rv">
-      <li><b>1</b><h3>Mi mandi sito e ordine</h3><p>Due minuti di modulo. Il numero d'ordine mi dice che il libro ce l'hai già.</p></li>
-      <li><b>2</b><h3>Compili il questionario</h3><p>Dieci minuti sui fatti del tuo hotel, sui tuoi ospiti e sugli hotel che ti tolgono prenotazioni. Se hai letto il libro, a molte domande hai già pensato.</p></li>
-      <li><b>3</b><h3>Ricevi i sei documenti</h3><p>Due giorni dopo il questionario compilato, nell'ordine in cui arrivano le richieste.</p></li>
+      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>1</b></span><h3>Mi mandi sito e ordine</h3><p>Due minuti di modulo. Il numero d'ordine mi dice che il libro ce l'hai già.</p></li>
+      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><b>2</b></span><h3>Compili il questionario</h3><p>Dieci minuti sui fatti del tuo hotel, sui tuoi ospiti e sugli hotel che ti tolgono prenotazioni. Se hai letto il libro, a molte domande hai già pensato.</p></li>
+      <li><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></svg><b>3</b></span><h3>Ricevi i sei documenti</h3><p>Due giorni dopo il questionario compilato, nell'ordine in cui arrivano le richieste.</p></li>
     </ol>
   </div>
 </section>
