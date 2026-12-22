@@ -263,6 +263,14 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
 .ck-hf.sent .tick{animation-timing-function:cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.ck-hf [type=submit]:disabled .arr{animation:none}}
 .ck-fac{font-weight:400;color:var(--ink-2)}
+/* garanzia ampliata: tre risposte in colonna, separate da un filo */
+.ck-guar .ck-guar-l{max-width:56ch}
+.ck-guar-d{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);margin:4px 0 0}
+.ck-guar-d div{border-top:1px solid var(--inchiostro);padding-top:14px}
+.ck-guar-d dt{font:700 17px/1.3 var(--display);color:var(--inchiostro);margin-bottom:6px}
+.ck-guar-d dd{margin:0;font-size:16px;line-height:1.5;color:var(--inchiostro)}
+.ck-guar-d a{color:var(--inchiostro);font-weight:700;overflow-wrap:anywhere}
+@media (max-width:760px){.ck-guar-d{grid-template-columns:1fr}}
 </style>
 <!-- @include tema -->
 </head>
@@ -335,8 +343,13 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
     <div>
       <span class="ck-guar-k">La mia speciale garanzia</span>
       <h2>Se la mia analisi non ti porta valore, <em>ti pago io.</em></h2>
-      <p>Hai 7 giorni da quando ricevi i due documenti. Mi scrivi una semplice mail a <a href="mailto:consulting@francescoastolfi.net?subject=Garanzia%20analisi">consulting@francescoastolfi.net</a> e ti pago 200&nbsp;€.</p>
+      <p class="ck-guar-l">Un regalo che ti fa perdere tempo non è un regalo. Tu ci metti dieci minuti per il questionario e una sera per leggere i due documenti. Se alla fine non ti servono, quel tempo te lo pago: 200&nbsp;€.</p>
     </div>
+    <dl class="ck-guar-d">
+      <div><dt>Come si chiede</dt><dd>Hai 7 giorni da quando ricevi i due documenti. Mi scrivi una semplice mail a <a href="mailto:consulting@francescoastolfi.net?subject=Garanzia%20analisi">consulting@francescoastolfi.net</a> e ti pago. Niente moduli.</dd></div>
+      <div><dt>Cosa copre</dt><dd>Il mio lavoro: il motivo per sceglierti, le prove, le parole, il piano dei primi 90 giorni. Non le prenotazioni: quelle dipendono da cosa fai dopo.</dd></div>
+      <div><dt>Cosa rischi</dt><dd>Niente. Non hai pagato, i due documenti restano tuoi e i 200&nbsp;€ pure. Se il lavoro non vale, ci rimetto io.</dd></div>
+    </dl>
   </div>
 </section>
 <section class="sec alt">
