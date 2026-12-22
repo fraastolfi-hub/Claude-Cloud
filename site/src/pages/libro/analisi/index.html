@@ -200,11 +200,9 @@ main[data-posti="0"] .ck-fh-seats i{display:none}
 .ck-help{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .ck-hf{scroll-margin-top:16px}
 .ck-hf .ok b{color:var(--inchiostro)}.ck-hf .ok p + p{margin-top:12px}
-/* pulsante fisso sul telefono: solo quando il modulo non è a schermo */
 .sticky-cta{visibility:hidden;transition:transform .16s cubic-bezier(.25,.46,.45,.94),visibility 0s .16s}
 .sticky-cta.show{visibility:visible;transition-delay:0s}
 .sticky-cta .btn{justify-content:center}
-@media (max-width:760px){.lp-foot{padding-bottom:96px}}
 @media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
 
 .ck-nobook{font-size:17px;color:var(--ink-2)}
@@ -264,6 +262,54 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
 .ck-guar-d dd{margin:0;font-size:16px;line-height:1.5;color:var(--inchiostro)}
 .ck-guar-d a{color:var(--inchiostro);font-weight:700;overflow-wrap:anywhere}
 @media (max-width:760px){.ck-guar-d{grid-template-columns:1fr}}
+/* il modulo: il pacco si apre, il prezzo si cancella, resta 0 €. Una volta sola, quando il modulo è a schermo */
+.ck-fh-ico svg{overflow:visible}
+.ck-coperchio{transform-box:fill-box;transform-origin:0 100%}
+.ck-fh-p s,.ck-bar-p s{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 54%/100% 1.5px no-repeat}
+.ck-fh-p b{display:inline-block}
+.ck-fh.ck-arma s{background-size:0 1.5px}
+.ck-fh.ck-arma .ck-fh-p b{opacity:0}
+.ck-fh.ck-via .ck-coperchio{animation:ck-coperchio 1.1s cubic-bezier(.16,1,.3,1) .25s both}
+.ck-fh.ck-via s{animation:ck-cancella .45s cubic-bezier(.16,1,.3,1) .55s both}
+.ck-fh.ck-via .ck-fh-p b{animation:ck-zero .55s cubic-bezier(.16,1,.3,1) .9s both}
+@keyframes ck-coperchio{0%{transform:none}35%{transform:translateY(-5px) rotate(-16deg)}70%{transform:translateY(-5px) rotate(-16deg)}100%{transform:none}}
+@keyframes ck-cancella{from{background-size:0 1.5px}to{background-size:100% 1.5px}}
+@keyframes ck-zero{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* chi arriva da un bottone vede dove guardare */
+.ck-hf{outline:3px solid transparent;outline-offset:5px}
+.ck-hf.ck-qui{animation:ck-qui 1.8s ease-out}
+@keyframes ck-qui{0%,55%{outline-color:var(--inchiostro)}100%{outline-color:transparent}}
+/* campo giusto: spunta. Quando i campi obbligatori ci sono tutti, la freccia del bottone si muove una volta */
+.ck-hf .field.ck-bene:not(.err) input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231f7a4d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px;padding-right:42px}
+.ck-hf.ck-pronto [type=submit]:not(:disabled) .arr{animation:ck-pronto .5s cubic-bezier(.16,1,.3,1) 2}
+@keyframes ck-pronto{0%,100%{transform:none}45%{transform:translateX(7px)}}
+/* barra fissa: gialla come il regalo, su telefono e desktop, solo quando il modulo non è a schermo */
+.sticky-cta{display:block;left:0;right:0;bottom:0;background:var(--giallo);border-top:1px solid var(--inchiostro);padding:10px 0 calc(10px + env(safe-area-inset-bottom));transform:translateY(100%)}
+.sticky-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.sticky-cta .btn{width:auto;flex:none;padding:12px 20px;box-shadow:none!important}
+.ck-bar-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:0;font:500 16px/1.35 var(--display);color:var(--inchiostro)}
+.ck-bar-n{font-weight:700}
+.ck-bar-p b{font-weight:800;font-size:19px;margin-left:4px}
+.ck-bar-p,.ck-bar-s{white-space:nowrap}
+main:has(.ck-hf.sent) .sticky-cta{display:none}
+.lp-foot{padding-bottom:104px}
+@media (min-width:761px){body:has(.sticky-cta.show) .cc{bottom:88px}}
+@media (max-width:760px){
+  .sticky-cta .wrap{gap:12px}
+  .sticky-cta .btn{padding:12px 16px;font-size:16px}
+  .ck-bar-t{display:block;font-size:13.5px}.ck-bar-n,.ck-bar-p s{display:none}.ck-bar-p{display:block}.ck-bar-p b{margin:0;font-size:20px}
+  body:has(#cc:not([hidden])) .sticky-cta{display:none}
+}
+@media (max-width:359px){.ck-bar-t{display:none}.sticky-cta .btn{width:100%}}
+/* popup d'uscita: la stessa fascia gialla del modulo */
+.exit-card{padding:0 28px 22px!important;overflow:hidden;max-width:480px}
+.exit .exit-k{display:block!important;width:auto;max-width:none;margin:0 -28px;padding:18px 60px 17px 28px!important;background:var(--giallo)!important;border:0;border-bottom:1px solid var(--inchiostro);border-radius:0;color:var(--inchiostro)!important}
+.exit .exit-x{display:grid;place-items:center;top:4px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--inchiostro)}
+.exit .exit-t{margin:22px 0 10px;padding:0;text-wrap:balance}
+.exit .exit-p{margin-bottom:20px}
+.exit-btns{display:grid;gap:10px}
+.exit-btns .btn[hidden]{display:none}
+.exit .exit-no{min-height:44px;margin-top:6px;padding:0 16px}
 </style>
 <!-- @include tema -->
 </head>
@@ -287,7 +333,7 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
       <input type="hidden" name="form-name" value="analisi-libro"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="attesa" value=""><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
       <p hidden><label>Non compilare: <input name="bot-field"></label></p>
       <div class="fields">
-        <div class="ck-fh"><span class="ck-fh-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-3-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-2-6 1"/></svg></span><div class="ck-fh-t"><span class="ck-fh-k"><span class="se-aperto">Il tuo regalo di Natale</span><span class="se-chiuso">Lista d'attesa</span></span><span class="ck-fh-p se-aperto"><s>697&nbsp;€ + IVA</s> <b>0&nbsp;€</b></span></div><span class="ck-fh-seats"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="se-aperto" data-posti-txt>3 posti in tutto</span><span class="se-chiuso">Posti finiti</span></span></div>
+        <div class="ck-fh"><span class="ck-fh-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 12v9"/><g class="ck-coperchio"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v4M12 8c-2-3-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-2-6 1"/></g></svg></span><div class="ck-fh-t"><span class="ck-fh-k"><span class="se-aperto">Il tuo regalo di Natale</span><span class="se-chiuso">Lista d'attesa</span></span><span class="ck-fh-p se-aperto"><s>697&nbsp;€ + IVA</s> <b>0&nbsp;€</b></span></div><span class="ck-fh-seats"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="se-aperto" data-posti-txt>3 posti in tutto</span><span class="se-chiuso">Posti finiti</span></span></div>
         <div class="field"><label for="k-nome">Nome</label><input id="k-nome" name="nome" autocomplete="given-name" required><span class="em">Mi serve per sapere a chi scrivo.</span></div>
         <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: ti mando qui il questionario per iniziare.</span></div>
         <div class="field"><label for="k-hotel">Hotel</label><input id="k-hotel" name="hotel" autocomplete="organization" required><span class="em">Scrivi il nome dell'hotel.</span></div>
@@ -459,7 +505,21 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
     <p class="ck-more rv">Cartaceo o Kindle. Se non ti è utile, Amazon lo rimborsa entro 14 giorni.</p>
   </div>
 </section>
-<div class="sticky-cta" role="region" aria-label="Regalo di Natale"><a href="#form" class="btn dark"><span class="se-aperto">Richiedi la tua analisi</span><span class="se-chiuso">Entra in lista d'attesa</span> <span class="arr">→</span></a></div>
+<div class="sticky-cta" role="region" aria-label="Regalo di Natale"><div class="wrap">
+  <p class="ck-bar-t"><b class="ck-bar-n">L'analisi di posizionamento del tuo hotel</b><span class="ck-bar-p se-aperto"><s>697&nbsp;€ + IVA</s> <b>0&nbsp;€</b></span><span class="ck-bar-s"><span class="se-aperto" data-posti-barra>3 posti in tutto</span><span class="se-chiuso">Posti finiti</span></span></p>
+  <a href="#form" class="btn dark"><span class="se-aperto">Richiedi la tua analisi</span><span class="se-chiuso">Entra in lista d'attesa</span> <span class="arr">→</span></a>
+</div></div>
+<!-- popup d'uscita: testi nello script in fondo (cambiano con i posti), regole in site.js. Prova: ?exit=1 -->
+<div class="exit" id="exit" role="dialog" aria-modal="true" aria-labelledby="exit-t" aria-describedby="exit-p" hidden>
+  <div class="exit-card">
+    <button type="button" class="exit-x" data-exit-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="exit-k" id="exit-k"></span>
+    <p class="exit-t" id="exit-t"></p>
+    <p class="exit-p" id="exit-p"></p>
+    <div class="exit-btns"><a class="btn dark" id="exit-cta" href="#form"></a><a class="btn ghost" id="exit-libro" href="#libro">Non ho ancora il libro</a></div>
+    <button type="button" class="exit-no" data-exit-close id="exit-no"></button>
+  </div>
+</div>
 </main>
 
 <footer class="foot lp-foot"><div class="wrap"><div class="legal">
@@ -473,6 +533,7 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
   if (n === '0') f.querySelector('[name="attesa"]').value = 'sì';
   if (/^[1-3]$/.test(n) && al) {
     f.querySelector('[data-posti-txt]').textContent = (n === '1' ? '1 posto libero' : n + ' posti liberi') + ' al ' + al;
+    m.querySelector('[data-posti-barra]').textContent = n === '1' ? '1 posto libero' : n + ' posti liberi';
     f.querySelectorAll('.ck-fh-seats i').forEach(function(d, i){ if (i >= +n) d.className = 'no'; });
     if (n !== '3') {
       m.querySelector('[data-posti-resta]').textContent = n === '1' ? '. Ne resta 1' : '. Ne restano 2';
@@ -487,13 +548,31 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
     f.addEventListener('input', function(){ var o = { _t: Date.now() }; campi.forEach(function(c){ o[c.name] = c.value; }); try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} });
     new MutationObserver(function(){ if (f.classList.contains('sent')) localStorage.removeItem(K); }).observe(f, { attributes: true, attributeFilter: ['class'] });
   } catch (e) {}
+  // popup d'uscita: stessi fatti della pagina, con il conto dei posti di oggi
+  var chiusi = n === '0', restano = /^[12]$/.test(n) && al ? (n === '1' ? ' Al ' + al + ' resta un posto.' : ' Al ' + al + ' restano due posti.') : '';
+  window.HPexit = chiusi
+    ? ['Prima di andare', 'Ti metto in lista?', 'I tre regali sono andati. Se si libera un posto, ti scrivo io.', 'Entra in lista d\'attesa', '#form', 'No, grazie']
+    : ['Prima di andare', 'Se il regalo non ti serve, ti pago io.', 'L\'analisi che vendo a 697 € + IVA, gratis. Tu compili quattro campi. Se non ti serve, ti do 200 €.' + restano, 'Richiedi la tua analisi', '#form', 'No, grazie'];
+  var xl = document.getElementById('exit-libro');
+  if (chiusi) xl.hidden = true;
+  xl.addEventListener('click', function(){ document.getElementById('exit').hidden = true; });
+  // spunta sui campi giusti; quando i quattro obbligatori ci sono, il modulo è pronto
+  function bene(c){ var v = c.value.trim(); return !!v && (c.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) && (!c.dataset.formato || new RegExp('^(?:' + c.dataset.formato + ')$').test(v)); }
+  function spunte(){ var ok = true; campi.forEach(function(c){ var b = bene(c); c.closest('.field').classList.toggle('ck-bene', b); if (c.required && !b) ok = false; }); f.classList.toggle('ck-pronto', ok); }
+  f.addEventListener('input', spunte); f.addEventListener('change', spunte); spunte();
+  // da ogni bottone che porta al modulo: contorno sul modulo e, con il mouse, cursore già nel primo campo da riempire
+  document.addEventListener('click', function(e){
+    if (!e.target.closest || !e.target.closest('a[href="#form"]') || f.classList.contains('sent')) return;
+    f.classList.remove('ck-qui'); void f.offsetWidth; f.classList.add('ck-qui');
+    if (matchMedia('(pointer: fine)').matches) setTimeout(function(){ for (var i = 0; i < campi.length; i++) if (campi[i].required && !bene(campi[i])) { campi[i].focus({ preventScroll: true }); break; } }, 0);
+  });
   // animazioni: si preparano solo per ciò che è ancora sotto lo schermo, e partono una volta sola
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove('ck-arma'); e.target.classList.add('ck-via'); });
     }, { threshold: .6 });
-    document.querySelectorAll('.ck-beach,.ck-bars,.ck-tw-law').forEach(function(el){
-      if (el.getBoundingClientRect().top < innerHeight) return;
+    document.querySelectorAll('.ck-fh,.ck-beach,.ck-bars,.ck-tw-law').forEach(function(el){
+      if (el.getBoundingClientRect().top < innerHeight && !el.classList.contains('ck-fh')) return;
       el.classList.add('ck-arma'); io.observe(el);
     });
   }

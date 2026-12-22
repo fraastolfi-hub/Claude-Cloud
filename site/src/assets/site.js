@@ -274,7 +274,7 @@
   var key = Object.keys(EXIT).filter(function(k){ return k !== '/' && path.slice(-k.length) === k; })
     .sort(function(x, y){ return y.length - x.length; })[0];
   if (!key && document.querySelector('.hero-c') && document.getElementById('richiedi')) key = EN ? '/en/' : '/';
-  var cfg = EXIT[key];
+  var cfg = window.HPexit || EXIT[key]; // una pagina può portare i suoi testi (es. /libro/analisi/)
   function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function sstore(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   if (exitEl && cfg) {
@@ -295,8 +295,11 @@
       var a = document.activeElement; if (a && a.closest && a.closest('form')) return true;
       return false;
     };
+    // un clic su un link interno (#form) fa scorrere la pagina in fretta: non è qualcuno che se ne va
+    var quiet = 0;
+    document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('a[href^="#"]')) quiet = Date.now() + 2500; });
     var open = function(){
-      if (blocked()) return;
+      if (blocked() || Date.now() < quiet || !exitEl.hidden) return;
       sstore('hp-exit', '1'); lastFocus = document.activeElement;
       exitEl.hidden = false;
       if (cfg[3]) cta.focus(); else { card.setAttribute('tabindex', '-1'); card.focus(); }
