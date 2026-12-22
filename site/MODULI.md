@@ -109,15 +109,18 @@ Pagina non collegata al menu (noindex) per l'evento Riccione 2027 di Hospitality
 - PDF: `src/assets/riccione/indagine-ai-riccione.pdf`. Mail di consegna: `riccioneMail()` in `netlify/lib/brevo.mjs`.
 - Lista Brevo: variabile `BREVO_LIST_RICCIONE`. Dal 10 dicembre 2026 l'indirizzo è `/indagine-riccione/`: `/riccione`, `/riccione-2027/` e `/riccione-2027/grazie/` rimandano qui (301), così i link e i QR già condivisi funzionano.
 
-## Corso AI /corso-ai/ (dal 16 dicembre 2026)
+## Corso AI /corso-ai/ (dal 16 dicembre 2026, pre-lancio dal 17)
 
-Landing della lista d'attesa del corso «Il reparto marketing del tuo hotel, fatto con l'AI» (noindex, fuori dal menu, traffico da annunci Meta). Dal 16 dicembre 2026 nello stile del sito (tema editoriale), con foto di Francesco, copertina del libro e piccole animazioni. Origine: artifact claude.ai del corso e handoff in `materiali/corso-ai/`.
+Pagina di pre-lancio del corso AI per il marketing degli hotel: un solo compito, l'email in cambio della scheda dell'hotel (noindex, fuori dal menu, traffico da annunci Meta). Testo in `materiali/corso-ai/prelancio-copy-v2.md`. La pagina di lancio con il pagamento sarà `/corso-ai/iscrizione/`.
 
-- `/corso-ai/` · form `corso`: solo nome, email, hotel (privacy come campo nascosto «informativa letta»). Dopo l'invio porta a `/corso-ai/grazie/`, che fa partire l'evento `Lead` (stesso id della Conversions API).
+- `/corso-ai/` · form `corso`: nome, email, hotel (privacy come campo nascosto «informativa letta»). Dopo l'invio porta a `/corso-ai/grazie/`, che fa partire l'evento `Lead` (stesso id della Conversions API).
+- `/corso-ai/` · modulo in apertura: stesso form `corso` con la sola email, `data-pos="apertura"`. Nome e hotel si chiedono nella pagina di conferma.
 - `/corso-ai/` · pop-up d'uscita (`#exit`, testi in `EXIT['/corso-ai/']` di `site.js`): stesso form `corso` con la sola email, `data-pos="popup"`, stessa lista e stessa pagina di conferma.
-- `/corso-ai/grazie/` · form `corso-dettagli` (facoltativo): città, ruolo, nota, telefono. Email, nome e hotel arrivano nascosti da `sessionStorage hp-corso`; la sezione appare solo se c'è l'email. Ha `data-nolead`: `site.js` non manda un secondo `Lead`.
-- Contatore posti: `netlify/functions/corso-posti.mjs` legge gli iscritti della lista `BREVO_LIST_CORSO` (cache 5 min). La pagina mostra «Già N hotel in lista per 30 posti» solo da 5 iscritti in su; sotto, o senza variabile, resta nascosto.
-- Lista Brevo: variabile `BREVO_LIST_CORSO`. Mail di conferma: `corsoMail()` in `netlify/lib/brevo.mjs`. Attributi Brevo facoltativi CITTA, RUOLO, NOTA (solo se elencati in `BREVO_ATTRIBUTES` ed esistenti nell'account).
+- `/corso-ai/grazie/` · manda alla scheda. Sotto, form `corso-dettagli` in un clic: «Oggi chi fa il marketing del tuo hotel?», campo `chi_marketing` (Io · Una persona in hotel · Un'agenzia · Un po' e un po'). L'email arriva nascosta da `sessionStorage hp-corso`, con nome e hotel se ci sono; se mancano (apertura e pop-up) compaiono i due campi, facoltativi; la sezione appare solo se c'è l'email. Ha `data-nolead`: `site.js` non manda un secondo `Lead`.
+- `/corso-ai/scheda/` · la scheda dell'hotel, dieci campi. **Non è un modulo e non invia niente**: le risposte restano in `localStorage hp-scheda`. La pagina promette «a me non arriva niente», quindi non include il banner dei cookie né, di conseguenza, Google Tag Manager: il contenitore raccoglie in automatico email e telefoni dalle pagine. Non aggiungerli.
+- Privacy policy: dal 17 dicembre descrive la lista del corso (dati, finalità l, Conversions API, durata, memoria di sessione). Dice che **le email riguardano solo il corso**: per proporre altro a questa lista serve prima una casella facoltativa nel modulo. Alla pubblicazione controllare la data «Ultimo aggiornamento».
+- Contatore posti: `netlify/functions/corso-posti.mjs` legge gli iscritti della lista Brevo. In pagina compare solo da 5 in su; senza `BREVO_LIST_CORSO` resta nascosto.
+- Lista Brevo: variabile `BREVO_LIST_CORSO`. Mail che consegna la scheda: `corsoMail()` in `netlify/lib/brevo.mjs`. Attributo Brevo facoltativo CHI_MARKETING (solo se elencato in `BREVO_ATTRIBUTES` ed esistente nell'account); la risposta arriva comunque nella notifica.
 
 ## Check di posizionamento /libro/check/ (dal 22 dicembre 2026)
 

@@ -25,9 +25,9 @@ export const FORMS = {
   'capitolo': { label: 'Il primo capitolo (landing /capitolo/)', list: 'BREVO_LIST_CAPITOLO', optIn: 'BREVO_LIST_CAPITOLO_SEQUENZA', optInField: 'consenso_email' },
   // indagine «Quali hotel consiglia l'AI a Riccione?» (pagina /indagine-riccione/, evento Riccione 2027): una lista sola
   'riccione': { label: 'Indagine AI Riccione (/indagine-riccione/)', list: 'BREVO_LIST_RICCIONE' },
-  // corso «Il reparto marketing del tuo hotel, fatto con l'AI» (pagina /corso-ai/): lista d'attesa, nessun pagamento
+  // corso AI per il marketing degli hotel (pagina /corso-ai/): lista d'attesa, nessun pagamento
   'corso': { label: "Lista d'attesa corso AI (/corso-ai/)", list: 'BREVO_LIST_CORSO' },
-  // secondo passo facoltativo, nella pagina di conferma: città, ruolo, telefono, nota sullo stesso contatto (nessuna mail)
+  // secondo passo facoltativo, nella pagina di conferma: chi fa il marketing oggi, sullo stesso contatto (nessuna mail)
   'corso-dettagli': { label: 'Corso AI: dettagli dell\'hotel', list: 'BREVO_LIST_CORSO' },
   // bonus per chi ha comprato il libro (/libro/check/): check di posizionamento in videochiamata. Nessuna recensione richiesta in cambio
   'check-libro': { label: 'Check di posizionamento (bonus libro)', list: 'BREVO_LIST_CHECK' },
@@ -36,7 +36,7 @@ export const FORMS = {
 // etichette leggibili per l'email di notifica
 export const LABELS = {
   nome: 'Nome', nome_ruolo: 'Nome e ruolo', email: 'Email', telefono: 'Telefono',
-  citta: 'Città', ruolo: 'Ruolo', nota: 'Cosa vorrebbe smettere di pagare fuori',
+  citta: 'Città', ruolo: 'Ruolo', nota: 'Cosa vorrebbe smettere di pagare fuori', chi_marketing: 'Chi fa il marketing oggi',
   hotel: 'Struttura', struttura: 'Struttura', sito: 'Sito', url: 'Homepage', camere: 'Camere', categoria: 'Categoria',
   concorrenti: 'Concorrenti', tipologia: 'Tipologia', prezzo: 'Prezzo medio a notte', canali: 'Canali di prenotazione', unicita: 'Unicità più importante', pubblicazione: 'Pubblicazione', riga: "Cosa vorrebbe che l'ospite capisse",
   semafori: 'Semafori (messaggio · prove · velocità)', problema: 'Problema principale', esito: 'Esito',
@@ -77,7 +77,7 @@ export function contact(d, formName, form) {
     STRUTTURA: d.hotel || d.struttura || d.nome_localita || '', SITO: d.sito || d.url || d.sito_web || '', CAMERE: d.camere || d.numero_camere || '',
     CONCORRENTI: d.concorrenti || '', PROFILO: d.profilo || '', PUNTEGGIO: d.punteggio || '',
     FONTE: form.label, PAGINA: d.pagina || '',
-    CITTA: d.citta || '', RUOLO: d.ruolo || '', NOTA: d.nota || '',
+    CITTA: d.citta || '', RUOLO: d.ruolo || '', NOTA: d.nota || '', CHI_MARKETING: d.chi_marketing || '',
     TIPOLOGIA: d.tipologia || '', PREZZO: d.prezzo || '', CANALI: d.canali || '', UNICITA: d.unicita || '',
   };
   const want = (process.env.BREVO_ATTRIBUTES || '').trim();
@@ -259,7 +259,7 @@ export async function metaLead(d, headers = {}) {
   };
   const body = { data: [{
     event_name: 'Lead', event_time: Math.floor(Date.now() / 1000), action_source: 'website',
-    event_source_url: `https://hotelpositioning.com/${d['form-name'] === 'guida' && /\/guida\/conti\//.test(d.pagina || '') ? 'guida/conti' : d['form-name']}/grazie/`, ...(d.evento ? { event_id: d.evento } : {}),
+    event_source_url: `https://hotelpositioning.com/${d['form-name'] === 'guida' && /\/guida\/conti\//.test(d.pagina || '') ? 'guida/conti' : d['form-name'] === 'corso' ? 'corso-ai' : d['form-name']}/grazie/`, ...(d.evento ? { event_id: d.evento } : {}),
     user_data: user, custom_data: { form: d['form-name'], struttura: d.struttura || '', camere: d.camere || '' },
   }], ...(process.env.META_TEST_EVENT_CODE ? { test_event_code: process.env.META_TEST_EVENT_CODE } : {}) };
   const r = await fetch(`https://graph.facebook.com/v21.0/${pixel}/events?access_token=${encodeURIComponent(token)}`, {
@@ -315,24 +315,29 @@ export function guidaMail(d) {
   };
 }
 
-// Mail della lista d'attesa del corso AI: conferma, nessun link da scaricare.
+// Mail della lista d'attesa del corso AI: consegna la scheda dell'hotel (/corso-ai/scheda/). Un solo link, nessun prezzo.
 export function corsoMail(d) {
   const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
-  const testo = [
-    `Ciao${nome ? ' ' + nome : ''},\nsei nella lista d'attesa del corso «Il reparto marketing del tuo hotel, fatto con l'AI».`,
-    'Due mattine in webinar a febbraio 2027, a una settimana di distanza, massimo 30 hotel. Appena fisso le date ti scrivo, una volta, con il prezzo riservato a chi è in lista: 299 € + IVA invece di 599 €. Poi decidi tu. Nessun pagamento adesso.',
-    'Intanto, se ti va, rispondi a questa mail e raccontami il tuo hotel: cosa fai già da solo e cosa paghi fuori. Mi aiuta a preparare il corso su casi veri.',
+  const scheda = 'https://hotelpositioning.com/corso-ai/scheda/';
+  const prima = [`Ciao${nome ? ' ' + nome : ''},\nsei in lista. Come promesso, ecco la scheda del tuo hotel.`];
+  const dopo = [
+    'Sono dieci domande. I metri dalla spiaggia, l\'ora della colazione, perché chi torna torna. Tu le sai a memoria. ChatGPT no.',
+    'Aprila dal computer, se puoi. Ti serve mezz\'ora. Se oggi non ce l\'hai, fanne tre: il resto lo trovi dove l\'hai lasciato.',
+    'Poi provala. Chiedi a ChatGPT di descrivere il tuo hotel, prima senza scheda e poi con la scheda. Le frasi da incollare sono in fondo alla pagina.',
+    'Leggi le due risposte, una sopra l\'altra. In una ci sei tu.',
+    'Il 21 gennaio ti scrivo con le iscrizioni aperte, prima per chi è in lista. Fino ad allora la scheda è già tua.',
     'Francesco',
   ];
+  const ps = 'Una domanda non ti è chiara? Rispondi a questa mail. Se non la capisci tu, l\'ho scritta male io.';
   const para = (x) => `<p style="margin:0 0 14px">${esc(x).replace(/\n/g, '<br>')}</p>`;
   return {
     sender: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
     to: [{ email: d.email, ...(nome ? { name: nome } : {}) }],
     replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
-    subject: 'Sei in lista per il corso AI',
+    subject: 'Ecco la scheda del tuo hotel. Prima la spesa.',
     tags: ['corso-email-1'],
-    textContent: testo.join('\n\n'),
-    htmlContent: `<div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${testo.map(para).join('')}</div>`,
+    textContent: [...prima, `Apri la scheda → ${scheda}`, ...dopo, `P.S. ${ps}`].join('\n\n'),
+    htmlContent: `<div style="display:none;max-height:0;overflow:hidden;opacity:0">Dieci domande, mezz'ora. Stasera la provi.</div><div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${prima.map(para).join('')}<p style="margin:6px 0 22px"><a href="${scheda}" style="display:inline-block;background:#ffd22e;color:#0a0a0a;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;border:2px solid #0a0a0a">Apri la scheda →</a></p>${dopo.map(para).join('')}<p style="margin:0 0 14px"><strong>P.S.</strong> ${esc(ps)}</p></div>`,
   };
 }
 
