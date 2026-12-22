@@ -346,7 +346,7 @@ export function analisiLibroMail(d) {
   const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
   const testo = [
     `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per il tuo regalo di Natale: l'analisi di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
-    'Controllo l\'ordine e ti mando il questionario: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i sei documenti.',
+    'Controllo l\'ordine e ti mando il questionario: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i due documenti: l'analisi di posizionamento e il piano marketing.',
     'Se intanto vuoi prepararti, rileggi il primo passaggio del libro e prova a rispondere in una riga: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino? Partiamo da lì.',
     'Francesco',
   ];

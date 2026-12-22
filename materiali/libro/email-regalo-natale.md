@@ -24,13 +24,16 @@ Se hai letto il libro, lo sai bene. Tutto parte da una domanda: perché un ospit
 
 Per Natale, a tre hotel la risposta la scrivo io.
 
-È l'analisi di posizionamento che vendo a 697 € + IVA. Leggo i fatti del tuo hotel e almeno 300 recensioni dei tuoi concorrenti, poi ti mando sei documenti:
+È l'analisi di posizionamento che vendo a 697 € + IVA. Leggo i fatti del tuo hotel e almeno 300 recensioni dei tuoi concorrenti, poi ti mando due documenti.
 
+**L'analisi di posizionamento:**
 - la frase che dice perché un ospite sceglie te e non il vicino, con i fatti che la reggono;
 - l'ospite disposto a pagare per quel motivo, e quello che puoi smettere di rincorrere;
-- il titolo della homepage, il testo per Booking e Google e la mail di risposta alle richieste, già scritti;
 - come tenere la tua tariffa quando il vicino chiede meno;
-- cosa cambiare dentro l'hotel, perché la frase sia vera anche per chi arriva;
+- cosa cambiare dentro l'hotel, perché la frase sia vera anche per chi arriva.
+
+**Il piano marketing:**
+- il titolo della homepage, il testo per Booking e Google e la mail di risposta alle richieste, già scritti;
 - cosa dire nei primi 90 giorni, su quali canali e in che ordine.
 
 A te restano dieci minuti di questionario. I documenti arrivano due giorni dopo.
