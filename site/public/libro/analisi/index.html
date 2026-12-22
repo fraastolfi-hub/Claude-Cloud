@@ -81,6 +81,19 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .ck-gift{color:var(--pomodoro)!important;font-weight:800}
 .ck-book .tag{background:var(--pomodoro)!important;color:#fff!important}
 
+.ck-santa{position:relative;margin:0}
+.ck-santa img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:22px;box-shadow:var(--o-xl)}
+.ck-santa .tag{position:absolute;right:-12px;top:22px;background:var(--pomodoro);color:#fff;border:2px solid var(--inchiostro);border-radius:999px;padding:6px 14px;font:800 13px var(--display);box-shadow:var(--o-sm);transform:rotate(5deg)}
+.ck-visual .ck-book .tag{white-space:nowrap;left:-40px}
+.ck-visual .ck-book{max-width:190px;margin:-70px 0 0 auto;transform:rotate(4deg);position:relative;right:-10px}
+@media (max-width:860px){
+  .ck-visual{display:block!important;order:-1;position:relative;margin-bottom:4px}
+  .ck-santa img{aspect-ratio:4/3.4;object-fit:cover;object-position:50% 12%}
+  .ck-visual .ck-book{position:absolute;right:6px;bottom:-14px;max-width:96px;margin:0}
+  .ck-visual .ck-book .tag{display:none}
+  .ck-santa .tag{right:10px;top:12px}
+}
+
 /* chi */
 .ck-me{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,4vw,48px);align-items:center}
 .ck-me img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:18px;box-shadow:var(--o-md)}
@@ -129,9 +142,13 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     </form>
     </div>
     <div class="ck-visual">
+      <figure class="ck-santa">
+        <img src="/assets/img/francesco-natale-hero.webp" width="800" height="1000" fetchpriority="high" alt="Francesco Astolfi con il cappello da Babbo Natale">
+        <span class="tag">Buon Natale da Francesco</span>
+      </figure>
       <div class="ck-book">
-        <img src="/assets/img/libro-copertina.webp" width="420" height="658" fetchpriority="high" alt="Copertina del libro Hotel Positioning">
-        <span class="tag">Sotto l'albero: analisi da 697 €</span>
+        <img src="/assets/img/libro-copertina.webp" width="420" height="658" loading="lazy" alt="Copertina del libro Hotel Positioning">
+        <span class="tag">Sotto l'albero: analisi da 697&nbsp;€</span>
       </div>
     </div>
   </div>
@@ -190,7 +207,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 
 <section class="sec white">
   <div class="wrap ck-me">
-    <img src="/assets/img/francesco-natale.webp" width="560" height="627" loading="lazy" alt="Francesco Astolfi con il cappello da Babbo Natale">
+    <img src="/assets/img/francesco-libro.webp" width="560" height="627" loading="lazy" alt="Francesco Astolfi con il suo libro Hotel Positioning">
     <div>
       <div class="sec-head" style="margin-bottom:14px"><span class="num-tag">Chi fa l'analisi</span><h2>Francesco Astolfi.</h2></div>
       <p>Ho scritto <a aria-current="page" href="/libro/">Hotel Positioning</a> per chi un hotel lo gestisce ogni giorno. Nel libro il metodo lo applichi da solo, partendo da un esempio. Nell'analisi lo applico io, sui fatti del tuo hotel e sui tuoi concorrenti.</p>
