@@ -1,0 +1,55 @@
+# Email: il regalo di Natale per chi ha il libro
+
+Per la lista Brevo (account consulting@francescoastolfi.net). Link alla pagina /libro/analisi/.
+Bozza del 22 dicembre 2026, da approvare prima dell'invio.
+
+## Oggetto (scegline uno)
+
+1. Quest'anno il regalo lo faccio a chi ha letto il libro
+2. Hai il libro? Allora l'analisi da 697 € te la regalo
+3. Sotto l'albero, per 5 hotel
+
+**Preheader:** L'analisi di posizionamento sul tuo hotel, gratis per chi ha Hotel Positioning. Cinque posti.
+
+## Testo
+
+Ciao {{ contact.NOME | default: "" }},
+
+quest'anno il regalo di Natale lo faccio a chi ha letto il mio libro.
+
+Hotel Positioning ti lascia una domanda a cui nessuno può rispondere al posto tuo: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino?
+
+Per cinque hotel, la risposta la scrivo io.
+
+È l'analisi di posizionamento che vendo a 697 € + IVA. Leggo i fatti del tuo hotel e almeno 300 recensioni dei tuoi concorrenti, poi ti mando sei documenti:
+
+- la frase che dice perché un ospite sceglie te e non il vicino, con i fatti che la reggono;
+- l'ospite disposto a pagare per quel motivo, e quello che puoi smettere di rincorrere;
+- il titolo della homepage, il testo per Booking e Google e la mail di risposta alle richieste, già scritti;
+- come tenere la tua tariffa quando il vicino chiede meno;
+- cosa cambiare dentro l'hotel, perché la frase sia vera anche per chi arriva;
+- cosa dire nei primi 90 giorni, su quali canali e in che ordine.
+
+A te restano dieci minuti di questionario. I documenti arrivano due giorni dopo.
+
+Mi servono solo il sito del tuo hotel e il numero d'ordine Amazon del libro (va bene anche l'ebook). Non c'è niente da pagare e nessuna recensione da lasciare.
+
+**[Richiedi il tuo regalo →](https://hotelpositioning.com/libro/analisi/?utm_source=brevo&utm_medium=email&utm_campaign=regalo-natale)**
+
+I posti sono cinque perché ogni analisi la scrivo io, leggendo una per una le recensioni dei tuoi concorrenti. Prendo le richieste in ordine di arrivo e alla quinta chiudo la pagina.
+
+Buon Natale,
+Francesco
+
+P.S. Non hai ancora il libro? La versione Kindle la scarichi subito, anche la sera della Vigilia. Poi torni sulla pagina con il numero d'ordine e richiedi il regalo: [trovi il libro qui](https://hotelpositioning.com/libro/?utm_source=brevo&utm_medium=email&utm_campaign=regalo-natale).
+
+## Versione ironica (alternativa)
+
+**Oggetto:** Hai speso 19,90 €. Ti devo 677,10 € di resto.
+
+Apertura che sostituisce le prime due righe:
+
+> Ciao {{ contact.NOME | default: "" }},
+> se hai comprato Hotel Positioning hai speso 19,90 €. Per Natale ti restituisco il resto: 677,10 €, sotto forma dell'analisi di posizionamento che vendo a 697 €.
+
+Il resto del testo resta uguale.
