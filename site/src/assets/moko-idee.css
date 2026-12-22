@@ -161,7 +161,8 @@ h2.s .cnt{color:var(--ink);margin-left:4px}
 .dd-fb{display:flex;gap:6px;margin-top:8px}
 /* la barra in basso con quattro voci: etichetta e numero su una riga */
 .tabs button{white-space:nowrap;font-size:12.5px;padding-left:0;padding-right:0}
-.tabs .bd{min-width:16px;padding:1px 5px;font-size:10px;margin-left:4px;vertical-align:1px}
+.tabs .bd{min-width:16px;padding:1px 5px;font-size:11px;margin-left:4px;vertical-align:1px}
+.tabs button{min-height:44px}
 
 /* «La lineup» (6-12-2026): stesso carattere e stessi titoli dell'area; Archivo pesa meno del carattere di prima */
 @font-face{font-family:"Archivo";src:url("/assets/fonts/archivo-var.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap;
