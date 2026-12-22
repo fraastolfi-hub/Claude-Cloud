@@ -59,7 +59,8 @@ h1 em,h2 em,h3 em,.pmband h2 em,.sec.dark h1 em,.sec.dark h2 em,.hl,.hl.or{
 .photo-wrap .sticker{background-color:var(--e-foglio)!important;padding:8px 12px 8px 44px!important;background-position:12px 50%!important}
 .chip,.chip.y{font:600 12px/1 var(--display);letter-spacing:.1em;background:transparent!important;border:1px solid var(--e-linea-forte);border-radius:3px;color:var(--e-grafite)}
 .stamp-tag{font:600 12px/1 var(--display);letter-spacing:.1em;background:var(--e-foglio);border:1px solid var(--e-inchiostro);border-radius:3px;box-shadow:none}
-.micro,.form-foot,.proof-note,figcaption,.foot .legal{color:var(--e-nebbia)}
+.micro,.form-foot,.proof-note,figcaption{color:var(--e-nebbia)}
+.foot .legal{color:#8f99a3}
 
 /* ---------------------------------------------------------------- bottoni */
 .btn,.btn.dark,.form .btn[type=submit],.sec.dark .btn,.sec.dark .btn.dark{

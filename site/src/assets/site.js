@@ -92,6 +92,7 @@
       if (missing(el)) return true;
       if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) return true;
       if (el.type === 'number') { var n = parseFloat(el.value); if (isNaN(n) || (el.min !== '' && n < +el.min) || (el.max !== '' && n > +el.max)) return true; }
+      if (el.dataset.formato && !new RegExp('^(?:' + el.dataset.formato + ')$').test(el.value.trim())) return true;
       return false;
     }
     // gruppi «almeno uno»: <div data-any="id-del-campo-nascosto"> con più campi; il campo nascosto (required) si riempie se almeno uno è compilato
@@ -104,9 +105,22 @@
     var SAVE = f.dataset.save, saveReady = false;
     function save(){ if (!SAVE) return; try { var o = { step: cur, v: {} }; $$('[name]', f).forEach(function(el){ if (el.type === 'hidden' || el.name === 'bot-field') return; o.v[el.name] = (el.type === 'checkbox' || el.type === 'radio') ? (el.checked ? el.value || 'on' : (o.v[el.name] || '')) : el.value; }); localStorage.setItem(SAVE, JSON.stringify(o)); } catch (e) {} }
     function wrap(el){ return el.type === 'radio' ? el.closest('fieldset') : el.closest('.field,.check'); }
+    // errori leggibili anche con un lettore di schermo: il messaggio .em è collegato al campo solo mentre è visibile
+    function segna(el, w, b){
+      if (el.type === 'hidden') return;
+      var em = w && w.querySelector('.em');
+      if (b) {
+        el.setAttribute('aria-invalid', 'true');
+        if (em) { if (!em.id) em.id = 'em-' + (++segna.n) + '-' + Math.random().toString(36).slice(2, 7); el.setAttribute('aria-describedby', em.id); }
+      } else {
+        el.removeAttribute('aria-invalid');
+        if (em && em.id && el.getAttribute('aria-describedby') === em.id) el.removeAttribute('aria-describedby');
+      }
+    }
+    segna.n = 0;
     function check(list){
       var first = null;
-      list.forEach(function(el){ var b = bad(el), w = wrap(el); if (w) w.classList.toggle('err', b); if (b && !first) first = el; });
+      list.forEach(function(el){ var b = bad(el), w = wrap(el); if (w) w.classList.toggle('err', b); segna(el, w, b); if (b && !first) first = el; });
       return first;
     }
     // passi: <div class="fstep"> uno alla volta, «Avanti» controlla solo il passo corrente
@@ -156,7 +170,7 @@
       if (started || !e.target.matches('input:not([type=hidden]),select,textarea')) return;
       started = true; if (window.HPtrack) HPtrack('form_start', { form: f.getAttribute('name') || f.id, posizione: f.dataset.pos || (f.closest('#exit') ? 'popup' : 'pagina') });
     });
-    f.addEventListener('input', function(e){ progress(); var w = e.target.closest('fieldset,.field,.check'); if (w) w.classList.remove('err'); });
+    f.addEventListener('input', function(e){ progress(); var w = e.target.closest('fieldset,.field,.check'); if (w) { w.classList.remove('err'); $$('[aria-invalid]', w).forEach(function(el){ segna(el, w, false); }); } });
     f.addEventListener('change', progress);
     f.addEventListener('submit', function(e){
       if (steps.length && cur < steps.length - 1) { e.preventDefault(); next(); return; }
@@ -183,6 +197,8 @@
         }
         $$('[data-echo]', f).forEach(function(o){ var src = f.querySelector(o.dataset.echo); if (src && src.value.trim()) o.textContent = src.value.trim(); });
         if (bar) bar.style.width = '100%'; if (f.dataset.save) { try { localStorage.removeItem(f.dataset.save); } catch (e) {} } f.classList.add('sent'); f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        // il pulsante appena premuto sparisce: il fuoco passa alla conferma
+        var okBox = f.querySelector('.ok'); if (okBox) { okBox.setAttribute('tabindex', '-1'); okBox.style.outline = 'none'; okBox.focus({ preventScroll: true }); }
         // data-nolead: completamento di un contatto già contato (es. secondo passo del corso), niente evento Lead
         if (window.HPtrack && !f.hasAttribute('data-nolead')) HPtrack('lead', { form: f.getAttribute('name') || f.id });
       };

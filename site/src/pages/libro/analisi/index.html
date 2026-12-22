@@ -67,12 +67,12 @@
 .ck-cta2{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 @media (max-width:860px){.ck-why{grid-template-columns:1fr}}
 
-.ck-gift{color:var(--pomodoro)!important;font-weight:800}
-.ck-book .tag{background:var(--pomodoro)!important;color:#fff!important}
+.ck-gift{color:var(--cost-text)!important;font-weight:800}
+.ck-book .tag{background:var(--cost-text)!important;color:#fff!important}
 
 .ck-santa{position:relative;margin:0}
 .ck-santa img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:22px;box-shadow:var(--o-xl)}
-.ck-santa .tag{position:absolute;right:-12px;top:22px;background:var(--pomodoro);color:#fff;border:2px solid var(--inchiostro);border-radius:999px;padding:6px 14px;font:800 13px var(--display);box-shadow:var(--o-sm);transform:rotate(5deg)}
+.ck-santa .tag{position:absolute;right:-12px;top:22px;background:var(--cost-text);color:#fff;border:2px solid var(--inchiostro);border-radius:999px;padding:6px 14px;font:800 13px var(--display);box-shadow:var(--o-sm);transform:rotate(5deg)}
 .ck-visual .ck-book .tag{white-space:nowrap;left:-40px}
 .ck-visual .ck-book{max-width:190px;margin:-70px 0 0 auto;transform:rotate(4deg);position:relative;right:-10px}
 @media (max-width:860px){
@@ -86,7 +86,7 @@
 .ck-press{border-bottom:1px solid var(--line,#0a0a0a1a);padding:22px 0}
 .ck-press .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
 .ck-press-lbl{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ck-press ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin:0;padding:0}
+.ck-press ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 34px;margin:0;padding:0}
 .ck-press a{font-family:var(--serif);font-weight:600;font-style:italic;font-size:22px;color:var(--ink);text-decoration:none;opacity:.8}
 .ck-press a:hover{opacity:1;text-decoration:underline}
 .ck-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -98,10 +98,10 @@
 .ck-cases p{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
 @media (max-width:860px){.ck-cases{grid-template-columns:1fr}.ck-press a{font-size:19px}}
 
-.ck-intro{font-size:19px;line-height:1.6;max-width:760px;margin:0 0 26px;color:var(--ink-2)}
+.ck-intro{font-size:19px;line-height:1.6;max-width:50ch;margin:0 0 26px;color:var(--ink-2)}
 .ck-io{margin-top:22px;background:var(--giallo);border:2px solid var(--inchiostro);border-radius:16px;padding:22px 24px;box-shadow:var(--o-sm);max-width:860px}
 .ck-io h3{font-size:21px;margin-bottom:8px}
-.ck-io p{font-size:17px;line-height:1.6;color:var(--inchiostro)}
+.ck-io p{max-width:54ch;font-size:17px;line-height:1.6;color:var(--inchiostro)}
 
 .ck-beach{display:grid;grid-template-columns:1.3fr auto 1fr;align-items:center;gap:22px;margin:0 0 26px;background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:18px;padding:24px;box-shadow:var(--o-sm)}
 .ck-beach-k{display:block;font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
@@ -142,15 +142,15 @@
 
 .ck-h1v{white-space:nowrap;display:block;font-size:.6em;margin-top:.15em}
 
-.ck-hf{border:2px solid var(--inchiostro)!important;box-shadow:var(--o-xl)!important;border-radius:20px!important;position:relative}
-.ck-fh{display:flex;align-items:center;gap:12px;margin:-20px -22px 16px;padding:14px 22px;background:var(--giallo);border-bottom:2px solid var(--inchiostro);border-radius:18px 18px 0 0}
+.ck-hf{position:relative}
+.ck-fh{display:flex;align-items:center;gap:12px;margin:-20px -22px 16px;padding:14px 22px;background:var(--giallo);border-bottom:2px solid var(--inchiostro);border-radius:5px 5px 0 0}
 .ck-fh-ico{flex:none;width:42px;height:42px;display:grid;place-items:center;background:var(--pomodoro);color:#fff;border:2px solid var(--inchiostro);border-radius:12px}
 .ck-fh-ico svg{width:24px;height:24px}
 .ck-fh-t{flex:1;min-width:0}
 .ck-fh-k{display:block;font:700 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--inchiostro)}
 .ck-fh-p{display:block;font-size:15px;color:var(--inchiostro)}
 .ck-fh-p s{opacity:.65}
-.ck-fh-p b{font-size:24px;font-weight:800;margin-left:4px;color:var(--pomodoro)}
+.ck-fh-p b{font-size:24px;font-weight:800;margin-left:4px;color:var(--inchiostro)}
 .ck-fh-seats{flex:none;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--inchiostro);background:#fff;border:2px solid var(--inchiostro);border-radius:999px;padding:5px 10px}
 .ck-fh-seats i{width:9px;height:9px;border-radius:50%;background:var(--pomodoro)}
 .ck-fh-seats i:last-of-type{margin-right:4px}
@@ -171,13 +171,13 @@
 .ck-two li b{color:var(--inchiostro)}
 @media (max-width:860px){.ck-two{grid-template-columns:1fr}}
 
-.ck-trust-g b{color:var(--pomodoro)}
+.ck-trust-g b{color:var(--cost-text)}
 .ck-trust-g a{color:var(--inchiostro);font-weight:700}
 .ck-guar{background:var(--carta,#fbfaf6);padding:clamp(40px,6vw,64px) 0;border-bottom:1px solid #0a0a0a1a}
 .ck-guar .wrap{display:grid;grid-template-columns:150px 1fr;gap:clamp(20px,4vw,40px);align-items:center;max-width:980px}
 .ck-seal svg{width:100%;height:auto;display:block;transform:rotate(-8deg);filter:drop-shadow(4px 4px 0 var(--inchiostro))}
 .ck-seal text{font-family:var(--display)}
-.ck-guar-k{display:block;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--pomodoro);margin-bottom:8px}
+.ck-guar-k{display:block;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--cost-text);margin-bottom:8px}
 .ck-guar h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin-bottom:10px}
 .ck-guar p{font-size:19px;line-height:1.5;color:var(--ink-2)}
 @media (max-width:640px){.ck-guar .wrap{grid-template-columns:1fr}.ck-seal{width:120px}}
@@ -186,6 +186,8 @@
 
 .ck-press img{display:block;width:auto;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
 .ck-press a:hover img{filter:none;opacity:1!important}
+.ck-press li a{display:flex;align-items:center;min-height:44px}
+.ck-press li a:focus-visible img{filter:none;opacity:1!important}
 .ck-lg-carlino{height:24px}
 .ck-lg-corriere{height:22px;opacity:.55!important}
 .ck-lg-rimini{height:44px;border-radius:10px}
@@ -195,7 +197,7 @@
 /* chi */
 .ck-me{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,4vw,48px);align-items:center}
 .ck-me img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:18px;box-shadow:var(--o-md)}
-.ck-me p{font-size:18px;line-height:1.6;color:var(--ink-2)}
+.ck-me p{max-width:50ch;font-size:18px;line-height:1.6;color:var(--ink-2)}
 .ck-me p + p{margin-top:12px}
 .ck-me a{color:var(--ink);font-weight:700}
 @media (max-width:640px){.ck-me{grid-template-columns:1fr}.ck-me img{max-width:200px}}
@@ -226,7 +228,7 @@
         <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: ti mando qui il questionario per iniziare.</span></div>
         <div class="field"><label for="k-hotel">Hotel</label><input id="k-hotel" name="hotel" autocomplete="organization" required><span class="em">Scrivi il nome dell'hotel.</span></div>
         <div class="field"><label for="k-sito">Sito dell'hotel</label><input id="k-sito" name="sito" type="url" inputmode="url" placeholder="https://" required><span class="em">Mi serve l'indirizzo completo, con https://</span></div>
-        <div class="field"><label for="k-ordine">Numero d'ordine Amazon</label><input id="k-ordine" name="ordine" inputmode="numeric" placeholder="403-1234567-1234567" required><span class="em">Lo trovi in «I miei ordini». Va bene anche l'ordine dell'ebook.</span></div>
+        <div class="field"><label for="k-ordine">Numero d'ordine Amazon</label><input id="k-ordine" name="ordine" autocomplete="off" autocapitalize="characters" placeholder="403-1234567-1234567" data-formato="[A-Za-z0-9]{3}[- ]?[0-9]{7}[- ]?[0-9]{7}" required><span class="em">Serve il numero completo, come 403-1234567-1234567. Lo trovi in «I miei ordini». Va bene anche l'ordine dell'ebook.</span></div>
         <button class="btn dark" type="submit" style="margin-top:10px">Richiedi il tuo regalo <span class="arr">→</span></button>
         <ul class="ck-trust">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Niente da pagare.</b> Nessuna carta, nessun abbonamento.</span></li>
@@ -265,7 +267,7 @@
 </section>
 <section class="ck-guar" id="garanzia">
   <div class="wrap rv">
-    <div class="ck-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="var(--giallo)" stroke="var(--inchiostro)" stroke-width="3"/><circle cx="60" cy="60" r="46" fill="none" stroke="var(--inchiostro)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="60" y="44" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" fill="var(--inchiostro)">GARANZIA</text><text x="60" y="74" text-anchor="middle" font-size="30" font-weight="800" fill="var(--pomodoro)">200 €</text><text x="60" y="90" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="var(--inchiostro)">INDENNIZZO</text></svg></div>
+    <div class="ck-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="var(--giallo)" stroke="var(--inchiostro)" stroke-width="3"/><circle cx="60" cy="60" r="46" fill="none" stroke="var(--inchiostro)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="60" y="44" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" fill="var(--inchiostro)">GARANZIA</text><text x="60" y="74" text-anchor="middle" font-size="30" font-weight="800" fill="var(--inchiostro)">200 €</text><text x="60" y="90" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="var(--inchiostro)">INDENNIZZO</text></svg></div>
     <div>
       <span class="ck-guar-k">La mia speciale garanzia</span>
       <h2>Sono l'unico consulente di marketing per hotel che se non porta valore <em>paga l'albergatore!</em></h2>
