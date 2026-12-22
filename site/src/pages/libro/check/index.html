@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check di posizionamento per chi ha il libro · Hotel Positioning</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Hai comprato Hotel Positioning? Mandami il sito del tuo hotel: in 20 minuti di videochiamata ti dico le tre cose da cambiare per prime. Gratis, 20 posti.">
+<link rel="canonical" href="https://hotelpositioning.com/libro/check/">
+<meta property="og:title" content="Hai letto il libro. Adesso guardiamo il tuo hotel."><meta property="og:description" content="Check di posizionamento gratuito per chi ha comprato Hotel Positioning: 20 minuti, le tre cose da cambiare per prime."><meta property="og:type" content="website">
+<meta property="og:image" content="https://hotelpositioning.com/assets/img/libro-copertina@2x.webp">
+<!-- @include head -->
+<style>
+/* bonus per chi ha comprato il libro: check di posizionamento in videochiamata. Non collegata al menu */
+.lp-top{background:var(--surface-cream);border-bottom:1px solid var(--line-soft)}
+.lp-top .wrap{display:flex;align-items:center;min-height:64px}
+.lp-foot{padding:28px 0}.lp-foot .legal{border:0;padding:0;margin:0}
+
+.hero{padding-top:clamp(28px,4.5vw,64px)}
+.ck-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:start}
+.ck-hero h1{margin:16px 0 18px;font-size:clamp(38px,5vw,64px);max-width:15ch}
+.ck-sub{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink-2);max-width:46ch}
+.ck-book{position:relative;max-width:300px;margin:0 auto}
+.ck-book img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:8px;box-shadow:var(--o-xl)}
+.ck-book .tag{position:absolute;left:-18px;top:-16px;background:var(--yellow);border:2px solid var(--inchiostro);border-radius:999px;padding:6px 14px;font:800 13px var(--display);box-shadow:var(--o-sm);transform:rotate(-6deg)}
+
+.ck-hf{margin-top:22px;max-width:540px;padding:20px 22px!important}
+.ck-hf .form-head{margin-bottom:12px}
+.ck-hf .field{margin-bottom:10px}
+.ck-hf textarea{min-height:84px}
+.ck-hf .btn[type=submit]{width:100%;justify-content:center}
+.ck-hf .form-foot{margin-top:8px}
+
+@media (max-width:860px){
+  .hero{padding-top:18px}
+  .ck-hero{grid-template-columns:1fr;gap:24px}
+  .ck-visual{display:none}
+  .ck-hero h1{margin:10px 0 12px}
+}
+
+/* come funziona */
+.ck-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
+.ck-steps li{background:var(--surface-white);border:2px solid var(--inchiostro);border-radius:16px;padding:20px 20px 18px;box-shadow:var(--o-sm)}
+.ck-steps b{display:inline-block;font:800 13px var(--display);color:var(--muted);margin-bottom:8px}
+.ck-steps h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+.ck-steps p{font-size:16px;line-height:1.5;color:var(--ink-2)}
+@media (max-width:860px){.ck-steps{grid-template-columns:1fr}}
+
+/* cosa porti via */
+.ck-take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.ck-take ul{margin:0;padding-left:20px}
+.ck-take li{font-size:18px;line-height:1.55;color:var(--ink-2);margin-bottom:8px}
+.ck-take h3{font-size:20px;margin-bottom:10px}
+@media (max-width:760px){.ck-take{grid-template-columns:1fr}}
+
+/* chi */
+.ck-me{display:grid;grid-template-columns:200px 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.ck-me img{display:block;width:100%;height:auto;border:2px solid var(--inchiostro);border-radius:18px;box-shadow:var(--o-md)}
+.ck-me p{font-size:18px;line-height:1.6;color:var(--ink-2)}
+.ck-me p + p{margin-top:12px}
+.ck-me a{color:var(--ink);font-weight:700}
+@media (max-width:640px){.ck-me{grid-template-columns:1fr}.ck-me img{max-width:200px}}
+
+.ck-nobook{font-size:17px;color:var(--ink-2)}
+.ck-nobook a{color:var(--ink);font-weight:700}
+</style>
+<!-- @include tema -->
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="lp-top"><div class="wrap"><a href="/" class="logo" aria-label="Hotel Positioning, home"><span class="logo-mark" aria-hidden="true">HP</span>Hotel Positioning</a></div></header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap ck-hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Per chi ha comprato Hotel Positioning · 20 posti</span>
+      <h1>Hai letto il libro. Adesso guardiamo <span class="hl in">il tuo hotel.</span></h1>
+      <p class="ck-sub">Mandami il sito del tuo hotel e il numero d'ordine del libro. Lo leggo prima di sentirci e in 20 minuti di videochiamata ti dico le tre cose da cambiare per prime. Gratis.</p>
+      <form class="form ck-hf" id="form" name="check-libro" action="/" method="post" data-hp-form data-netlify="true" netlify-honeypot="bot-field" data-nolead novalidate>
+      <input type="hidden" name="form-name" value="check-libro"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
+      <p hidden><label>Non compilare: <input name="bot-field"></label></p>
+      <div class="fields">
+        <div class="form-head"><span>Check di posizionamento · 20 minuti</span><span>Gratis con il libro</span></div>
+        <div class="field"><label for="k-nome">Nome</label><input id="k-nome" name="nome" autocomplete="given-name" required><span class="em">Mi serve per sapere a chi scrivo.</span></div>
+        <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required><span class="em">Controlla l'indirizzo: ti scrivo qui per fissare la chiamata.</span></div>
+        <div class="field"><label for="k-hotel">Hotel</label><input id="k-hotel" name="hotel" autocomplete="organization" required><span class="em">Scrivi il nome dell'hotel.</span></div>
+        <div class="field"><label for="k-sito">Sito dell'hotel</label><input id="k-sito" name="sito" type="url" inputmode="url" placeholder="https://" required><span class="em">Mi serve l'indirizzo completo, con https://</span></div>
+        <div class="field"><label for="k-ordine">Numero d'ordine Amazon</label><input id="k-ordine" name="ordine" inputmode="numeric" placeholder="403-1234567-1234567" required><span class="em">Lo trovi in «I miei ordini». Va bene anche l'ordine dell'ebook.</span></div>
+        <div class="field"><label for="k-domanda">Cosa vorresti capire? <small>(facoltativo)</small></label><textarea id="k-domanda" name="domanda" rows="3" placeholder="Per esempio: perché a parità di prezzo scelgono l'hotel accanto"></textarea></div>
+        <button class="btn dark" type="submit" style="margin-top:10px">Prenota il mio check <span class="arr">→</span></button>
+        <p class="form-foot">Nessun pagamento e nessun impegno. Inviando il modulo dichiari di aver letto la <a href="/privacy-policy/">privacy policy</a>.</p>
+      </div>
+      <div class="ok" role="status">
+        <div class="tick">✓</div>
+        <p class="big">Ricevuto.</p>
+        <p>Controllo l'ordine, leggo il tuo sito e ti scrivo per fissare i 20 minuti. Ti ho mandato anche una mail di conferma.</p>
+      </div>
+    </form>
+    </div>
+    <div class="ck-visual">
+      <div class="ck-book">
+        <img src="/assets/img/libro-copertina.webp" width="420" height="658" fetchpriority="high" alt="Copertina del libro Hotel Positioning">
+        <span class="tag">Bonus per chi l'ha letto</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-tag">Come funziona</span>
+      <h2>Tre passi, <em>poi parli del tuo hotel.</em></h2>
+    </div>
+    <ol class="ck-steps rv">
+      <li><b>1</b><h3>Mi mandi sito e ordine</h3><p>Due minuti di modulo. Il numero d'ordine mi serve solo per sapere che il libro l'hai già in mano.</p></li>
+      <li><b>2</b><h3>Leggo il tuo hotel</h3><p>Prima della chiamata guardo la home, la scheda Booking e le recensioni, come le guarda un ospite che non ti conosce.</p></li>
+      <li><b>3</b><h3>20 minuti in videochiamata</h3><p>Ti dico le tre cose da cambiare per prime, in ordine, e il passo del libro da cui ripartire per ognuna.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap ck-take rv">
+    <div>
+      <h3>Cosa porti via</h3>
+      <ul>
+        <li>Le tre cose che oggi fanno scegliere un altro hotel al posto del tuo, viste da fuori.</li>
+        <li>L'ordine in cui sistemarle, con il passo del libro che serve a ognuna.</li>
+        <li>Una mail dopo la chiamata con i tre punti scritti, da girare a chi ti cura il sito.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Perché solo 20 posti</h3>
+      <ul>
+        <li>Ogni check lo faccio io, leggendo il tuo sito prima di sentirci. Venti è quanto riesco a fare bene.</li>
+        <li>Se dopo i 20 minuti vuoi andare a fondo, c'è <a href="/analisi/">l'analisi di posizionamento completa</a>. Te ne parlo solo se me lo chiedi.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap ck-me">
+    <img src="/assets/img/francesco-libro.webp" width="560" height="627" loading="lazy" alt="Francesco Astolfi con il suo libro Hotel Positioning">
+    <div>
+      <div class="sec-head" style="margin-bottom:14px"><span class="num-tag">Chi ti chiama</span><h2>Francesco Astolfi.</h2></div>
+      <p>Ho scritto <a href="/libro/">Hotel Positioning</a> per chi un hotel lo gestisce davvero. Il check è il libro applicato al tuo caso: le stesse domande, fatte sul tuo sito invece che su un esempio.</p>
+      <p class="ck-nobook">Non hai ancora il libro? <a href="/libro/">Lo trovi qui</a>, poi torna su questa pagina.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot lp-foot"><div class="wrap"><div class="legal">
+  <span>Francesco Astolfi · Hotel Positioning · Via Cupa 5, 47923 Rimini (RN) · P. IVA 04283940403</span>
+  <span><a href="/privacy-policy/">Privacy policy</a> · <button type="button" class="cc-link" data-cookie-prefs>Preferenze cookie</button></span>
+</div></div></footer>
+<!-- @include cookie-banner -->
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 //   BREVO_LIST_CAPITOLO, BREVO_LIST_CAPITOLO_SEQUENZA   liste del primo capitolo gratis /capitolo/ (stessa logica della cassetta)
 //   META_PIXEL_ID, META_CAPI_TOKEN, META_TEST_EVENT_CODE  Conversions API di Meta per l'evento Lead (facoltative)
 
-import { FORMS, brevo, saveContact, notification, confirmation, bonusMail, cassettaMail, guidaMail, capitoloMail, riccioneMail, corsoMail, metaLead } from '../lib/brevo.mjs';
+import { FORMS, brevo, saveContact, notification, confirmation, bonusMail, cassettaMail, guidaMail, capitoloMail, riccioneMail, corsoMail, checkMail, metaLead } from '../lib/brevo.mjs';
 
 const json = (statusCode, body) => ({ statusCode, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }, body: JSON.stringify(body) });
 
@@ -55,7 +55,7 @@ export const handler = async (event) => {
   if (saved.status === 'rejected') console.error(saved.reason);
   if (mailed.status === 'rejected') { console.error(mailed.reason); return json(502, { ok: false, errore: 'notifica' }); }
   // conferma a chi ha compilato: solo per la lettura; se non parte, la richiesta resta valida
-  const reply = d['form-name'] === 'revisione-homepage' ? confirmation(d) : d['form-name'] === 'strumenti-libro' ? bonusMail(d) : d['form-name'] === 'cassetta' ? cassettaMail(d) : d['form-name'] === 'guida' ? guidaMail(d) : d['form-name'] === 'capitolo' ? capitoloMail(d) : d['form-name'] === 'riccione' ? riccioneMail(d) : d['form-name'] === 'corso' ? corsoMail(d) : null;
+  const reply = d['form-name'] === 'revisione-homepage' ? confirmation(d) : d['form-name'] === 'strumenti-libro' ? bonusMail(d) : d['form-name'] === 'cassetta' ? cassettaMail(d) : d['form-name'] === 'guida' ? guidaMail(d) : d['form-name'] === 'capitolo' ? capitoloMail(d) : d['form-name'] === 'riccione' ? riccioneMail(d) : d['form-name'] === 'corso' ? corsoMail(d) : d['form-name'] === 'check-libro' ? checkMail(d) : null;
   if (reply) {
     try { await brevo('/smtp/email', reply); console.log('conferma inviata'); } catch (e) { console.error('conferma non inviata:', e.message); }
   }

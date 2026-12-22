@@ -118,3 +118,10 @@ Landing della lista d'attesa del corso «Il reparto marketing del tuo hotel, fat
 - `/corso-ai/grazie/` · form `corso-dettagli` (facoltativo): città, ruolo, nota, telefono. Email, nome e hotel arrivano nascosti da `sessionStorage hp-corso`; la sezione appare solo se c'è l'email. Ha `data-nolead`: `site.js` non manda un secondo `Lead`.
 - Contatore posti: `netlify/functions/corso-posti.mjs` legge gli iscritti della lista `BREVO_LIST_CORSO` (cache 5 min). La pagina mostra «Già N hotel in lista per 30 posti» solo da 5 iscritti in su; sotto, o senza variabile, resta nascosto.
 - Lista Brevo: variabile `BREVO_LIST_CORSO`. Mail di conferma: `corsoMail()` in `netlify/lib/brevo.mjs`. Attributi Brevo facoltativi CITTA, RUOLO, NOTA (solo se elencati in `BREVO_ATTRIBUTES` ed esistenti nell'account).
+
+## Check di posizionamento /libro/check/ (dal 22 dicembre 2026)
+
+Bonus per chi ha comprato *Hotel Positioning* (noindex, fuori dal menu): 20 minuti in videochiamata, 20 posti, gratis. Nessuna recensione chiesta in cambio (le regole Amazon vietano le recensioni incentivate).
+
+- Form `check-libro`: nome, email, hotel, sito, numero d'ordine Amazon, domanda facoltativa. Niente pagina di grazie: conferma nella pagina. `data-nolead`: nessun evento `Lead` (non sporca le campagne del libro).
+- Lista Brevo: variabile `BREVO_LIST_CHECK`. Mail di conferma: `checkMail()` in `netlify/lib/brevo.mjs`. La chiamata si fissa a mano rispondendo.

@@ -29,6 +29,8 @@ export const FORMS = {
   'corso': { label: "Lista d'attesa corso AI (/corso-ai/)", list: 'BREVO_LIST_CORSO' },
   // secondo passo facoltativo, nella pagina di conferma: città, ruolo, telefono, nota sullo stesso contatto (nessuna mail)
   'corso-dettagli': { label: 'Corso AI: dettagli dell\'hotel', list: 'BREVO_LIST_CORSO' },
+  // bonus per chi ha comprato il libro (/libro/check/): check di posizionamento in videochiamata. Nessuna recensione richiesta in cambio
+  'check-libro': { label: 'Check di posizionamento (bonus libro)', list: 'BREVO_LIST_CHECK' },
 };
 
 // etichette leggibili per l'email di notifica
@@ -50,7 +52,7 @@ export const LABELS = {
   obiettivo_12_mesi: 'Obiettivo a 12 mesi', chi_comunica: 'Chi comunica, con che tono',
   link_tripadvisor: 'Recensioni TripAdvisor', link_booking: 'Recensioni Booking', link_google: 'Recensioni Google',
   note_materiali: 'Note e materiali', nome_referente: 'Referente',
-  consenso_email: 'Mail successive (consenso)', sconto_anno: 'Sconto stimato (€/anno, dal calcolatore)',
+  consenso_email: 'Mail successive (consenso)', ordine: 'Ordine Amazon', domanda: 'Cosa vuole capire', sconto_anno: 'Sconto stimato (€/anno, dal calcolatore)',
 };
 export const SKIP = new Set(['form-name', 'bot-field', 'ip', 'user_agent', 'referrer', 'inviato', 'evento', 'mkt', 'fbp', 'fbc']);
 
@@ -329,6 +331,27 @@ export function corsoMail(d) {
     replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
     subject: 'Sei in lista per il corso AI',
     tags: ['corso-email-1'],
+    textContent: testo.join('\n\n'),
+    htmlContent: `<div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${testo.map(para).join('')}</div>`,
+  };
+}
+
+// Mail del check di posizionamento (bonus per chi ha il libro): conferma, la chiamata si fissa a mano.
+export function checkMail(d) {
+  const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
+  const testo = [
+    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per il check di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
+    'Controllo l\'ordine, leggo il sito, la scheda Booking e le recensioni, poi ti scrivo per fissare i 20 minuti in videochiamata.',
+    'Se intanto vuoi prepararti, rileggi il primo passo del libro e prova a rispondere in una riga: per chi è il tuo hotel? Partiamo da lì.',
+    'Francesco',
+  ];
+  const para = (x) => `<p style="margin:0 0 14px">${esc(x).replace(/\n/g, '<br>')}</p>`;
+  return {
+    sender: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
+    to: [{ email: d.email, ...(nome ? { name: nome } : {}) }],
+    replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
+    subject: 'Il tuo check di posizionamento',
+    tags: ['check-libro-email-1'],
     textContent: testo.join('\n\n'),
     htmlContent: `<div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${testo.map(para).join('')}</div>`,
   };
