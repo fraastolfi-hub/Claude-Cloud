@@ -8,9 +8,9 @@ Bozza del 22 dicembre 2026, da approvare prima dell'invio.
 1. L'AI ci riporta all'essenziale (e per Natale ti faccio un regalo)
 2. Quest'anno il regalo lo faccio a chi ha letto il libro
 3. Hai il libro? Allora l'analisi da 697 € te la regalo
-4. Sotto l'albero, per 5 hotel
+4. Sotto l'albero, per 3 hotel
 
-**Preheader:** L'analisi di posizionamento sul tuo hotel, gratis per chi ha Hotel Positioning. Cinque posti.
+**Preheader:** L'analisi di posizionamento sul tuo hotel, gratis per chi ha Hotel Positioning. Tre posti.
 
 ## Testo
 
@@ -22,7 +22,7 @@ Quando è un assistente a proporre due o tre hotel all'ospite, le foto col drone
 
 Se hai letto il libro, lo sai bene. Tutto parte da una domanda: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino?
 
-Per Natale, a cinque hotel la risposta la scrivo io.
+Per Natale, a tre hotel la risposta la scrivo io.
 
 È l'analisi di posizionamento che vendo a 697 € + IVA. Leggo i fatti del tuo hotel e almeno 300 recensioni dei tuoi concorrenti, poi ti mando sei documenti:
 
@@ -39,7 +39,7 @@ Mi servono solo il sito del tuo hotel e il numero d'ordine Amazon del libro (va 
 
 **[Richiedi il tuo regalo →](https://hotelpositioning.com/libro/analisi/?utm_source=brevo&utm_medium=email&utm_campaign=regalo-natale)**
 
-I posti sono cinque perché ogni analisi la scrivo io, leggendo una per una le recensioni dei tuoi concorrenti. Prendo le richieste in ordine di arrivo e alla quinta chiudo la pagina.
+I posti sono tre. Durante le feste i clienti chiudono gli uffici e io ho qualche giornata libera. Le analisi mi diverto a farle, e se c'è un hotel che ha bisogno di una mano per ripartire a gennaio, gliela do volentieri. Ogni analisi la scrivo io, leggendo una per una le recensioni dei tuoi concorrenti: prendo le richieste in ordine di arrivo e alla terza chiudo la pagina.
 
 Buon Natale,
 Francesco
