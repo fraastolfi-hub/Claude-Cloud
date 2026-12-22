@@ -22,6 +22,7 @@ INCLUDE = re.compile(r"<!--\s*@include\s+([\w-]+)\s*-->")
 
 # vecchi URL -> nuovi (le querystring UTM passano da sole con lo status 301 di Netlify/Cloudflare)
 REDIRECTS = {
+    "/libro/check/": "/libro/analisi/",
     "/bonus-worksheet": "/bonus/worksheet/",
     "/bonus-matrice": "/bonus/matrice/",
     "/bonus-attributi": "/bonus/attributi/",

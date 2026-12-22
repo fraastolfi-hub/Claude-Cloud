@@ -1,5 +1,6 @@
 /vai/amazon  /.netlify/functions/amazon  200
 /marketing-ideas/i/*  /.netlify/functions/swipe-condividi  200
+/libro/check/  /libro/analisi/  301
 /bonus-worksheet  /bonus/worksheet/  301
 /bonus-matrice  /bonus/matrice/  301
 /bonus-attributi  /bonus/attributi/  301

@@ -29,8 +29,8 @@ export const FORMS = {
   'corso': { label: "Lista d'attesa corso AI (/corso-ai/)", list: 'BREVO_LIST_CORSO' },
   // secondo passo facoltativo, nella pagina di conferma: chi fa il marketing oggi, sullo stesso contatto (nessuna mail)
   'corso-dettagli': { label: 'Corso AI: dettagli dell\'hotel', list: 'BREVO_LIST_CORSO' },
-  // bonus per chi ha comprato il libro (/libro/check/): check di posizionamento in videochiamata. Nessuna recensione richiesta in cambio
-  'check-libro': { label: 'Check di posizionamento (bonus libro)', list: 'BREVO_LIST_CHECK' },
+  // bonus per chi ha comprato il libro (/libro/analisi/): l'analisi di posizionamento completa in regalo. Nessuna recensione richiesta in cambio
+  'analisi-libro': { label: 'Analisi in regalo (bonus libro)', list: 'BREVO_LIST_ANALISI_LIBRO' },
 };
 
 // etichette leggibili per l'email di notifica
@@ -341,13 +341,13 @@ export function corsoMail(d) {
   };
 }
 
-// Mail del check di posizionamento (bonus per chi ha il libro): conferma, la chiamata si fissa a mano.
-export function checkMail(d) {
+// Mail dell'analisi in regalo (bonus per chi ha il libro): conferma, il questionario si manda a mano dopo aver controllato l'ordine.
+export function analisiLibroMail(d) {
   const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
   const testo = [
-    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per il check di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
-    'Controllo l\'ordine, leggo il sito, la scheda Booking e le recensioni, poi ti scrivo per fissare i 20 minuti in videochiamata.',
-    'Se intanto vuoi prepararti, rileggi il primo passo del libro e prova a rispondere in una riga: per chi è il tuo hotel? Partiamo da lì.',
+    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per l'analisi di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
+    'Controllo l\'ordine e ti mando il questionario: ti prende quaranta minuti. Dal questionario compilato, in 2 giorni ricevi i sei documenti.',
+    'Se intanto vuoi prepararti, rileggi il primo passaggio del libro e prova a rispondere in una riga: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino? Partiamo da lì.',
     'Francesco',
   ];
   const para = (x) => `<p style="margin:0 0 14px">${esc(x).replace(/\n/g, '<br>')}</p>`;
@@ -355,8 +355,8 @@ export function checkMail(d) {
     sender: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
     to: [{ email: d.email, ...(nome ? { name: nome } : {}) }],
     replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
-    subject: 'Il tuo check di posizionamento',
-    tags: ['check-libro-email-1'],
+    subject: 'La tua analisi di posizionamento',
+    tags: ['analisi-libro-email-1'],
     textContent: testo.join('\n\n'),
     htmlContent: `<div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${testo.map(para).join('')}</div>`,
   };

@@ -122,9 +122,9 @@ Pagina di pre-lancio del corso AI per il marketing degli hotel: un solo compito,
 - Contatore posti: `netlify/functions/corso-posti.mjs` legge gli iscritti della lista Brevo. In pagina compare solo da 5 in su; senza `BREVO_LIST_CORSO` resta nascosto.
 - Lista Brevo: variabile `BREVO_LIST_CORSO`. Mail che consegna la scheda: `corsoMail()` in `netlify/lib/brevo.mjs`. Attributo Brevo facoltativo CHI_MARKETING (solo se elencato in `BREVO_ATTRIBUTES` ed esistente nell'account); la risposta arriva comunque nella notifica.
 
-## Check di posizionamento /libro/check/ (dal 22 dicembre 2026)
+## Analisi in regalo /libro/analisi/ (dal 22 dicembre 2026)
 
-Bonus per chi ha comprato *Hotel Positioning* (noindex, fuori dal menu): 20 minuti in videochiamata, 20 posti, gratis. Nessuna recensione chiesta in cambio (le regole Amazon vietano le recensioni incentivate).
+Bonus per chi ha comprato *Hotel Positioning* (noindex, fuori dal menu): l'analisi di posizionamento completa (697 € + IVA, la stessa di /analisi/) gratis per i primi 10 hotel. Nessuna recensione chiesta in cambio (le regole Amazon vietano le recensioni incentivate). /libro/check/ (prima versione, check di 20 minuti) rimanda qui.
 
-- Form `check-libro`: nome, email, hotel, sito, numero d'ordine Amazon, domanda facoltativa. Niente pagina di grazie: conferma nella pagina. `data-nolead`: nessun evento `Lead` (non sporca le campagne del libro).
-- Lista Brevo: variabile `BREVO_LIST_CHECK`. Mail di conferma: `checkMail()` in `netlify/lib/brevo.mjs`. La chiamata si fissa a mano rispondendo.
+- Form `analisi-libro`: nome, email, hotel, sito, numero d'ordine Amazon, domanda facoltativa. Niente pagina di grazie: conferma nella pagina. `data-nolead`: nessun evento `Lead` (non sporca le campagne del libro).
+- Lista Brevo: variabile `BREVO_LIST_ANALISI_LIBRO`. Mail di conferma: `analisiLibroMail()` in `netlify/lib/brevo.mjs`. Il questionario (/questionario/) si manda a mano dopo aver controllato l'ordine.
