@@ -292,7 +292,9 @@
       if (Date.now() < armedAt || sstore('hp-exit') || $$('form.sent').length) return true;
       var snooze = parseInt(store('hp-exit-snooze') || '0', 10); if (snooze > Date.now()) return true;
       // non disturbare chi sta compilando un form
-      var a = document.activeElement; if (a && a.closest && a.closest('form')) return true;
+      // (con testi propri, HPexit, conta solo se ha già scritto: lì il cursore entra da solo nel primo campo)
+      var a = document.activeElement, m = a && a.closest && a.closest('form');
+      if (m && (!window.HPexit || $$('input:not([type=hidden]),textarea', m).some(function(i){ return i.value.trim(); }))) return true;
       return false;
     };
     // un clic su un link interno (#form) fa scorrere la pagina in fretta: non è qualcuno che se ne va
