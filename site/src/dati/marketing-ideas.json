@@ -1,0 +1,184 @@
+{
+ "idee": [
+  {
+   "id": "05ccc256-e74e-4ea7-bf4c-b03d294036f2",
+   "titolo": "Aperitivo in cucina con i proprietari, ogni domenica",
+   "brand": "Hotel La Perla, Corvara",
+   "perche": "Molti hotel scrivono «gestione familiare» e si fermano lì. Qui la famiglia ha un appuntamento: ogni domenica, dalle 19 alle 20, in cucina. Un orario fisso trasforma una promessa vaga in qualcosa che l'ospite può mettere in agenda e raccontare a casa."
+  },
+  {
+   "id": "71b1a0b8-474b-4023-888e-458592ff7dd5",
+   "titolo": "Adolescenti: il nemico è il telefono",
+   "brand": "Familienhotels Südtirol",
+   "perche": "Parla ai genitori di adolescenti, il cliente più difficile di un family hotel, e sceglie un nemico che conoscono bene: il telefono in camera, con la porta chiusa. L'apertura imita il ritmo dello scroll (swipe, swipe) e poi lo ribalta: l'inverno vero dura 7 giorni."
+  },
+  {
+   "id": "42f1bdce-7036-4ff1-8e87-589a19910aa3",
+   "titolo": "Un prezzo solo, nulla da pagare dopo",
+   "brand": "Eremito",
+   "perche": "Eremito trasforma il listino in un argomento di vendita: una pagina intera solo per dire che dopo l'arrivo non si paga più niente. L'elenco puntuale di cosa è incluso, fino alla jeep dal parcheggio e alla tassa di soggiorno di 1 euro, toglie il sospetto dei costi nascosti."
+  },
+  {
+   "id": "1e6908c7-d519-462b-b62e-76cf1a40fbb5",
+   "titolo": "Da B&B a hotel active-wellness: lezioni gratis incluse",
+   "brand": "SCHLOSS Zermatt (ex SchlossHotel Zermatt)",
+   "perche": "Si presentano come i primi in una nicchia («Switzerland's first CBD spa»). Il cambio di rotta non è uno slogan: hanno cambiato il prodotto prima del logo, con lezioni di yoga e fitness gratuite ogni giorno che danno a chi dorme un motivo per restare più notti."
+  },
+  {
+   "id": "48cbf98d-5d33-4a78-ac30-63d6da228354",
+   "titolo": "Cenone con 30 voucher invito e nemico comune",
+   "brand": "Antica Locanda dell'Angelo (Lucca)",
+   "perche": "La scarsità è concreta: 30 voucher, scadenza 15 dicembre, posti quasi esauriti. Niente è vago. Prima però costruisce il nemico comune: «un cenone qualunque, un bicchiere di spumante e poi via, a sparecchiare». Poi tre ragioni specifiche: dal 1414, vini con nome e annata, nessuno apparecchia e nessuno pulisce."
+  },
+  {
+   "id": "cb12b77f-020c-488a-b64e-b28fe20016a1",
+   "titolo": "Il buono regalo scritto come una ricetta medica",
+   "brand": "Unyoked",
+   "perche": "Il buono regalo è l'oggetto più anonimo che un hotel possa vendere; Unyoked lo trasforma in una «ricetta medica per la natura», con il design stampabile a forma di prescrizione e un copy che gioca sul farmaco."
+  },
+  {
+   "id": "43e780a5-9a41-4a9e-aa19-c863ded88b1d",
+   "titolo": "Le Olimpiadi come nemico: il lusso è lo spazio",
+   "brand": "Hotel La Perla, Corvara",
+   "perche": "Mentre tutti cavalcano le Olimpiadi di Milano-Cortina, l’hotel si mette contro la folla che le Olimpiadi portano: «silenzio e spazio» diventano il lusso, e Corvara (fuori dal circuito olimpico) un vantaggio."
+  },
+  {
+   "id": "ae2f5283-0adb-4e4a-bfb4-79664e5c80c0",
+   "titolo": "L'indipendente contro il colosso",
+   "brand": "Greenlight Bookstore",
+   "perche": "Non chiede di sostenere la libreria di quartiere: ribalta la scelta in una questione di identità. Amazon non è nominato ma è ovvio. Il lettore si sente dalla parte giusta e compra per quello."
+  },
+  {
+   "id": "2ea7bfb8-c8f1-4730-be56-3f598c4c3aac",
+   "titolo": "Un dettaglio minuscolo come prova della qualità",
+   "brand": "Rolls-Royce",
+   "perche": "Il titolo dell'annuncio non dice «silenziosa»: dà un fatto che il lettore può immaginare e verificare. Un dettaglio piccolo e preciso vale più di qualunque aggettivo, perché fa fare il lavoro di convincersi a chi legge."
+  },
+  {
+   "id": "842d7c39-87d4-45e5-9ddd-4c01ec4e098b",
+   "titolo": "Contro il concorrente, senza nominarlo",
+   "brand": "McCafé (McDonald's)",
+   "perche": "Tutti riconoscono Starbucks senza che venga scritto. La frase trasforma un difetto (niente latte art) in una scelta a favore del cliente, e il prezzo basso diventa un principio, non uno sconto. Una riga, un nemico, una posizione."
+  },
+  {
+   "id": "59c235d6-7692-4700-b42f-967f3a83da93",
+   "titolo": "La pagina «cosa non siamo» che seleziona gli ospiti",
+   "brand": "Bucuti & Tara Beach Resort",
+   "perche": "Una pagina intera di rinunce, e ogni rinuncia è una promessa per il cliente giusto. Niente bambini, niente gruppi, niente room service, niente rimborsi, niente plastica, nemmeno cinque stelle: dichiararlo prima seleziona chi prenota e azzera le recensioni deluse."
+  },
+  {
+   "id": "17fa5661-6e27-4f14-88fa-9361f061d3e1",
+   "titolo": "Difendere il prezzo con due paragoni",
+   "brand": "Wild Turkey",
+   "perche": "Ammette il prezzo alto nella prima riga, così toglie l'obiezione prima che arrivi. Poi lo difende con due paragoni che il lettore accetta già: nessuno vuole la bistecca sottile. Il prodotto non viene descritto: la qualità è implicita nel confronto."
+  },
+  {
+   "id": "29d0904e-96b1-4b3c-bfc5-89634a7a7672",
+   "titolo": "«La prima catena al mondo per...»: il primato come headline",
+   "brand": "Axel Hotels",
+   "perche": "La headline è un primato verificabile (la prima catena al mondo per la comunità LGBTQIA+): dice il segmento e la leadership in una frase. Tutto il resto parla la lingua di quel pubblico, anche il prenota diretto («prenotare qui è da belle») e l'iscrizione alla newsletter («spammatemi»)."
+  },
+  {
+   "id": "371fc2d8-b314-4246-8c93-afbe0fbfeff8",
+   "titolo": "Il «Non è per tutti» come filtro in home",
+   "brand": "Eremito",
+   "perche": "La headline dice in sette parole cosa sei e per chi: un eremo, per chi cerca il silenzio. Poi la pagina fa due cose che quasi nessun hotel ha il coraggio di fare: spiega la tariffa unica fino alla tassa di soggiorno (zero sorprese, zero extra) e dedica un blocco intero a respingere l'ospite sbagliato."
+  },
+  {
+   "id": "7fb5e561-a6ab-4b79-be27-de0736e518fd",
+   "titolo": "Il regalo al check-in che diventa il brand",
+   "brand": "DoubleTree by Hilton",
+   "perche": "Un biscotto caldo in mano al check-in costa centesimi e crea un debito di gratitudine nel primo minuto, quando l'ospite è più stanco e più critico."
+  },
+  {
+   "id": "ca125957-8a37-482f-9151-c66efec73f74",
+   "titolo": "Una pagina «perché prenotare da noi» con sei meccanismi con nome",
+   "brand": "The Hoxton (Lloyd Amsterdam)",
+   "perche": "È la pagina che quasi nessun hotel ha: una risposta diretta alla domanda «perché dovrei prenotare dal tuo sito?». Ogni motivo è un meccanismo con un nome proprio (Flexy Time, The Good Rate, Dis-loyalty, Hox Kids) e un numero (2pm, 20€, 15%, 365 caffè)."
+  },
+  {
+   "id": "6c88df16-1e75-4dad-aad4-f6f6e6abcb68",
+   "titolo": "Posizionarsi dicendo chi non può entrare",
+   "brand": "AVIVA make friends",
+   "perche": "Si presenta escludendo: garantito senza coppie e senza bambini. Chi è il cliente lo capisce in una riga, e chi non lo è se ne va, che è il punto. «Alleine anreisen, gemeinsam urlauben» risolve la paura vera (arrivare da soli) con una soluzione fisica: tavoli grandi, attività insieme."
+  },
+  {
+   "id": "16d5f528-38cf-4d01-b846-605913eb3d8d",
+   "titolo": "Un cinema in ogni camera: concetto in cinque parole",
+   "brand": "mk2 hotel paradiso",
+   "perche": "La promessa è una sola e si capisce senza foto: un cinema in ogni camera. Tutto il sito la declina: 34 camere e 2 suite cinema, proiezione laser, suono 3D."
+  },
+  {
+   "id": "5dfd0617-7137-4f60-8e39-2bfe414a57bd",
+   "titolo": "Black Friday al contrario: il silenzio come offerta",
+   "brand": "Telegraphenamt",
+   "perche": "Due frasi e hai il posizionamento: il Black Friday è rumore, l'hotel è il contrario. Usa il nemico comune (il frastuono delle promo) per fare la promo. Poi la meccanica è pulita: 30%, prenota entro il 3 dicembre, viaggia fino al 31 marzo. La finestra di viaggio lunga riempie proprio i mesi vuoti."
+  },
+  {
+   "id": "5a503c30-209b-4535-9d1d-e93f5749ff06",
+   "titolo": "Il vero vantaggio: a Capodanno non guidi",
+   "brand": "Hotel Amico, Città Sant'Angelo (Pescara)",
+   "perche": "Il concorrente qui non è un altro hotel: è la serata al ristorante con il ritorno in macchina di notte. L'annuncio racconta quella serata ora per ora e poi mostra la stessa notte senza guidare. Il prezzo arriva solo dopo, scomposto: 299 € a coppia, circa 150 a testa, contro 100 € del solo cenone."
+  },
+  {
+   "id": "1467f86e-8501-44cd-acd2-5f604d37d5c2",
+   "titolo": "La mezza pensione con un nome tutto suo",
+   "brand": "THE PIG",
+   "perche": "È una mezza pensione d'autunno, la formula più vecchia del mondo. Cambia il nome, un gioco su «bed & breakfast» che ricorda l'orto della casa, e il pacchetto diventa qualcosa che trovi solo lì. La bassa stagione è venduta per quello che ha in più: spiagge vuote, niente code, il camino acceso."
+  },
+  {
+   "id": "bda23755-463b-47d7-aee9-54dd470eee85",
+   "titolo": "Il viaggio lontano venduto a chi abita vicino",
+   "brand": "Hotel Jakarta Amsterdam",
+   "perche": "Camera, colazione, cena e parcheggio diventano un viaggio ai tropici senza aereo. Il titolo mette insieme due cose che non stanno insieme, andare a piedi e i tropici, e per questo si fa ricordare."
+  },
+  {
+   "id": "3e3e233f-5774-46d3-b502-0960670ef034",
+   "titolo": "Condizioni di prenotazione scritte con una battuta",
+   "brand": "Ace Hotel New York",
+   "perche": "Sono le offerte che hanno tutti: non rimborsabile, soggiorno lungo, notti infrasettimanali, cane. Cambia come sono raccontate. La tariffa non rimborsabile diventa un complimento a chi è schietto, come l'amico che ti avvisa degli spinaci tra i denti."
+  },
+  {
+   "id": "59f679f8-2f60-415a-b84a-90b6a280a69d",
+   "titolo": "«L'ultimo» come posizionamento, con due porte",
+   "brand": "Verdelago Resort (Algarve)",
+   "perche": "La headline non descrive il resort, lo colloca: «l'ultimo paradiso sulla spiaggia dell'Algarve», cioè una cosa che non si potrà più costruire, e lo ripete più sotto con un fatto («l'ultimo progetto di questo tipo sulla costa orientale»)."
+  },
+  {
+   "id": "fcf8ac3d-04b4-49af-adc5-21fbab5d77e4",
+   "titolo": "Un pacchetto per chi abita in città",
+   "brand": "The Fifth Avenue Hotel",
+   "perche": "Un hotel di lusso parla a chi abita già in città, un cliente che quasi tutti dimenticano. Il motivo non è il prezzo: è guardare la propria città con occhi nuovi, a due passi da casa."
+  },
+  {
+   "id": "86cb8aa0-fd56-419a-af2f-455db6f305ec",
+   "titolo": "Prenoti la camera, il weekend è già organizzato",
+   "brand": "The Standard, London",
+   "perche": "L'offerta non parte dallo sconto ma da un lavoro già fatto: il weekend è organizzato, così non devi pensarci tu. La guida del quartiere è la prima cosa nell'elenco, prima della camera superiore e della colazione. Costa poco all'hotel e vale molto per chi ha solo due giorni."
+  },
+  {
+   "id": "e5ce43d0-4127-48ba-a065-bc91f3ee0918",
+   "titolo": "Nove artisti al posto degli auguri",
+   "brand": "Aparium Hotel Group",
+   "perche": "Invece dei soliti auguri, un artista di ogni città dipinge l'hotel come lo vede a Natale. Ogni mattina esce un'opera con la sua storia e in palio ci sono due notti proprio in quell'hotel: c'è un motivo per tornare a guardare il giorno dopo. I dettagli sono piccoli e veri, il tavolo d'angolo che si riempie due volte."
+  },
+  {
+   "id": "83aff5ae-1cb6-407a-90c1-59adbf0553a7",
+   "titolo": "Resti di più? Scegli tu il regalo",
+   "brand": "Hotel Castello di Reschio",
+   "perche": "Lo sconto c'è, ma non è il protagonista. Chi resta cinque notti sceglie anche un'esperienza: una lezione di ricamo, mezza giornata nella tenda in piscina, un'ora con l'allenatore. A sette notti arriva un credito da spendere nella tenuta."
+  },
+  {
+   "id": "590ddb63-b18b-43c4-acba-0b9e715756cb",
+   "titolo": "Tre notti, quattro locali: la giornata è scritta",
+   "brand": "25hours Hotel The Olympia",
+   "perche": "Lo sconto c'è, metà prezzo sulla terza notte, ma il titolo parla d'altro: tre notti, quattro locali da provare. Il testo ti accompagna dal caffè del mattino al cocktail della sera, e la terza notte sembra necessaria per fare tutto. Il credito di 200 dollari si spende in casa, quindi una parte del regalo torna all'hotel."
+  },
+  {
+   "id": "c613126f-d3b7-4e94-90b9-b9b886b98119",
+   "titolo": "Il bottone delle camere con la voce del posto",
+   "brand": "Volkshotel Amsterdam",
+   "perche": "Il blocco che porta alle camere non elenca metri quadri e servizi: invita una galleria di personaggi, amici, nemici, sognatori e cowboy, e chiude con un doppio senso. In tre secondi capisci che tipo di posto è e se fa per te."
+  }
+ ]
+}

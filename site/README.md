@@ -29,3 +29,11 @@ Il file `public/_redirects` porta i vecchi indirizzi `/landing-*` sulle nuove pa
    metti l'URL in `action=""` e aggiungi `data-endpoint="1"` al tag `<form>`.
 2. Completa i segnaposto evidenziati in giallo tratteggiato (classe `.todo`).
 3. Estendi la privacy policy ai nuovi form.
+
+## Motori di ricerca e assistenti AI
+
+`seo.py` (chiamato da `build.py`) aggiunge alle pagine pubbliche dati strutturati, date e `/llms.txt`.
+
+- **Date:** `src/dati/date.json` si aggiorna da solo quando cambia il testo di una pagina. Va messo nel commit insieme alla pagina.
+- **Marketing ideas:** le 30 schede scritte nella pagina si aggiornano con `python3 tools/aggiorna-idee.py && python3 build.py`.
+- **Nuova pagina importante:** aggiungerla a `INDICE` in `seo.py`.

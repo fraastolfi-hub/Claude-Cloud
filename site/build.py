@@ -14,6 +14,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import seo
+
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 OUT = Path(os.environ.get("HP_OUT", ROOT / "public"))  # HP_OUT: cartella di uscita alternativa (anteprime parallele)
@@ -68,7 +70,7 @@ REDIRECTS = {
 
 # versione inglese: pagina italiana -> pagina inglese (selettore IT/EN e tag hreflang)
 IT2EN = {
-    "/": "/en/", "/metodo/": "/en/method/", "/analisi/": "/en/analysis/", "/casi/": "/en/cases/",
+    "/": "/en/", "/metodo/": "/en/method/", "/analisi/": "/en/analysis/", "/casi/": "/en/cases/", "/domande/": "/en/questions/",
     "/libro/": "/en/book/", "/risorse/": "/en/resources/", "/quiz/": "/en/quiz/", "/smontaggio/": "/en/teardown/",
     "/tagliando/": "/en/tagliando/", "/library/": "/en/library/", "/francesco/": "/en/francesco/",
     "/privacy-policy/": "/en/privacy-policy/", "/bonus/": "/en/tools/",
@@ -149,28 +151,35 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
-    urls = []
+    urls, pagine, date = [], {}, seo.Date()
     versions = asset_versions()
     esistenti = {url_for(p.relative_to(SRC / "pages")) for p in (SRC / "pages").rglob("*.html")}
     for page in sorted((SRC / "pages").rglob("*.html")):
         rel = page.relative_to(SRC / "pages")
         url = url_for(rel)
-        html = render(page.read_text(), partials, url)
+        sorgente = page.read_text()
+        html = render(sorgente, partials, url)
         html = bust(social_image(lingue(html, url, esistenti)), versions)
+        if 'name="robots" content="noindex' not in html:  # pagine per i motori: date, dati strutturati, indice per le AI (seo.py)
+            data = date.di(url, sorgente)
+            html = html.replace("<!-- @data -->", seo.a_parole(data, url.startswith("/en/"))).replace("<!-- @idee -->", seo.schede())
+            html = seo.arricchisci(html, url, data)
+            urls.append((url, data))
+            pagine[url] = html
         missing = INCLUDE.findall(html)
         if missing:
             sys.exit(f"{rel}: include mancanti {missing}")
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html)
-        if 'name="robots" content="noindex' not in html:
-            urls.append(url)
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls)
+        + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
         + "</urlset>\n"
     )
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    (OUT / "llms.txt").write_text(seo.llms(pagine))
+    date.salva()
     # /vai/amazon: passaggio che conta i clic verso Amazon (funzione netlify/functions/amazon.mjs)
     # /marketing-ideas/i/<id>: link di condivisione di una scheda (anteprima social, poi la pagina; netlify/functions/swipe-condividi.mjs)
     (OUT / "_redirects").write_text("/vai/amazon  /.netlify/functions/amazon  200\n"
