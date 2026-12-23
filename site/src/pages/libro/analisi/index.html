@@ -285,7 +285,9 @@ h2 em.ck-costa{background-image:linear-gradient(var(--pomodoro),var(--pomodoro))
 @keyframes ck-pronto{0%,100%{transform:none}45%{transform:translateX(7px)}}
 /* chi non ha il libro: bottone secondario prima del modulo, più leggero di «Richiedi la tua analisi» */
 .ck-senza{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:20px 0 0;font-size:17px;color:var(--ink-2)}
-.ck-senza .btn{min-height:44px;padding:9px 16px;font-size:15.5px}
+.ck-senza span{flex:1 1 280px;line-height:1.45}.ck-senza b{color:var(--inchiostro)}
+.ck-senza{max-width:540px}
+.ck-senza .btn{flex:none;min-height:44px;padding:9px 16px;font-size:15.5px}
 /* barra fissa: gialla come il regalo, su telefono e desktop, solo quando il modulo non è a schermo */
 .sticky-cta{display:block;left:0;right:0;bottom:0;background:var(--giallo);border-top:1px solid var(--inchiostro);padding:10px 0 calc(10px + env(safe-area-inset-bottom));transform:translateY(100%)}
 .sticky-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -332,7 +334,7 @@ main:has(.ck-hf.sent) .sticky-cta{display:none}
       <span class="eyebrow"><span class="dot"></span>Regalo di Natale 2026</span>
       <h1><span class="se-aperto">Se hai il mio libro, <span class="hl in">ho un regalo per te.</span></span><span class="se-chiuso">I tre regali sono andati. <span class="hl in">Ti metto in lista?</span></span></h1>
       <p class="ck-sub">È l'analisi di posizionamento che vendo a 697&nbsp;€ + IVA. Trovo il motivo per cui un ospite dovrebbe scegliere te, e ti scrivo cosa dire e dove dirlo. <span class="se-aperto">Gratis per 3 hotel, in ordine di arrivo<span data-posti-resta></span>.</span><span class="se-chiuso">Se si libera un posto, ti scrivo io. Lasciami i tuoi dati:</span></p>
-      <p class="ck-senza se-aperto"><span>Non hai ancora il libro?</span> <a href="/vai/amazon?da=libro-analisi-alto" class="btn ghost" target="_blank" rel="noopener">Ordinalo su Amazon · 19,90&nbsp;€</a></p>
+      <p class="ck-senza se-aperto"><span><b>Non hai il libro?</b> 19,90&nbsp;€ per averne 697. In Romagna si chiama affare.</span> <a href="/vai/amazon?da=libro-analisi-alto" class="btn ghost" target="_blank" rel="noopener">Ordinalo su Amazon</a></p>
       <form class="form ck-hf" id="form" name="analisi-libro" action="/" method="post" data-hp-form data-netlify="true" netlify-honeypot="bot-field" data-nolead data-sticky-stop novalidate>
       <input type="hidden" name="form-name" value="analisi-libro"><input type="hidden" name="inviato" value="funzione"><input type="hidden" name="attesa" value=""><input type="hidden" name="pagina" value=""><input type="hidden" name="evento" value=""><input type="hidden" name="mkt" value=""><input type="hidden" name="fbp" value=""><input type="hidden" name="fbc" value=""><input type="hidden" name="privacy" value="informativa letta (invio del modulo)">
       <p hidden><label>Non compilare: <input name="bot-field"></label></p>
