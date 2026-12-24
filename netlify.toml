@@ -20,12 +20,6 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-# Il questionario per chi ha comprato la guida non va indicizzato
-[[headers]]
-  for = "/feedback/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
 # Il diario di bordo dei viaggi è privato: non va indicizzato
 [[headers]]
   for = "/amsterdam/*"
