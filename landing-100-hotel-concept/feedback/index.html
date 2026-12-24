@@ -86,14 +86,14 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
   </section>
 
   <section class="card">
-    <h2>Racconta la guida a un collega</h2>
-    <p class="intro">Facoltativa. Senza la tua autorizzazione qui sotto, resta tra te e Nicola.</p>
-    <div class="q"><label for="collega">Un collega ti chiede se vale la pena leggerla. Cosa gli rispondi?</label><textarea id="collega" maxlength="2000"></textarea></div>
+    <h2>Lascia una recensione</h2>
+    <p class="intro">Facoltativa. Due righe sulla guida, con parole tue: se ci dai il permesso, le pubblichiamo sul sito di 100 Hotel Concept per chi sta pensando di prenderla.</p>
+    <div class="q"><label for="collega">La tua recensione</label><textarea id="collega" maxlength="2000"></textarea></div>
     <div class="due">
       <div class="q"><label for="nome">Nome e cognome</label><input type="text" id="nome" maxlength="80" autocomplete="name"></div>
       <div class="q"><label for="ruolo">Ruolo e hotel o studio</label><input type="text" id="ruolo" maxlength="160" placeholder="Es. titolare, Hotel Bellavista"></div>
     </div>
-    <label class="ok"><input type="checkbox" id="consenso"><span>Nicola può pubblicare la mia risposta al collega, con nome, ruolo e hotel o studio, sul sito di 100 Hotel Concept e sui social.</span></label>
+    <label class="ok"><input type="checkbox" id="consenso"><span>Nicola può pubblicare la mia recensione, con nome, ruolo e hotel o studio, sul sito di 100 Hotel Concept e sui social.</span></label>
     <div class="trappola" aria-hidden="true"><label for="sito">Sito</label><input type="text" id="sito" tabindex="-1" autocomplete="off"></div>
   </section>
 
@@ -105,7 +105,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
 <section class="card" id="grazie" hidden>
   <h2>Le tue risposte sono arrivate</h2>
   <div id="condividi" hidden>
-    <p class="intro">Se ti va, raccontala anche su LinkedIn e tagga Nicola Delvecchio: aiuta altri albergatori e architetti a capire se fa per loro. Ti ho preparato il tuo testo, basta incollarlo.</p>
+    <p class="intro">Se ti va, pubblica la tua recensione anche su LinkedIn e tagga Nicola Delvecchio. Il testo è già pronto, basta incollarlo.</p>
     <p class="citazione" id="testo"></p>
     <button class="btn sec" type="button" id="copia">Copia il testo</button>
     <a class="btn" id="linkedin" target="_blank" rel="noopener">Condividi su LinkedIn →</a>
@@ -145,8 +145,8 @@ $('modulo').addEventListener('submit', async (e) => {
   e.preventDefault(); $('err').hidden = true;
   const voto = document.querySelector('[name=voto]:checked');
   if (!voto) return errore('Manca il voto da 0 a 10.', document.querySelector('[name=voto]'));
-  if ($('consenso').checked && !v('collega')) return errore('Hai dato il consenso a pubblicare: scrivi cosa diresti a un collega.', $('collega'));
-  if ($('consenso').checked && !v('nome')) return errore('Per pubblicare la tua risposta serve il tuo nome.', $('nome'));
+  if ($('consenso').checked && !v('collega')) return errore('Hai dato il consenso a pubblicare: scrivi la tua recensione.', $('collega'));
+  if ($('consenso').checked && !v('nome')) return errore('Per pubblicare la recensione serve il tuo nome.', $('nome'));
   $('invia').disabled = true; $('invia').textContent = 'Invio in corso';
   try {
     await api('invia', { feedback: {
@@ -172,7 +172,7 @@ $('copia').addEventListener('click', async () => {
 });
 
 // ---------- risultati, solo con la chiave di Nicola (?admin=…) ----------
-const CAMPI = [['data', 'Data'], ['voto', 'Voto'], ['perche', 'Perché'], ['scheda', 'Hotel rimasto in testa'], ['manca', 'Cosa vorrebbe nell\'edizione completa'], ['collega', 'Cosa direbbe a un collega'], ['nome', 'Nome'], ['ruolo', 'Ruolo e hotel o studio'], ['pubblicabile', 'Pubblicabile'], ['fonte', 'Arrivato da']];
+const CAMPI = [['data', 'Data'], ['voto', 'Voto'], ['perche', 'Perché'], ['scheda', 'Hotel rimasto in testa'], ['manca', 'Cosa vorrebbe nell\'edizione completa'], ['collega', 'Recensione'], ['nome', 'Nome'], ['ruolo', 'Ruolo e hotel o studio'], ['pubblicabile', 'Pubblicabile'], ['fonte', 'Arrivato da']];
 function csv(campi, voci) {
   const c = (s) => { s = String(s ?? ''); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const b = el('button', 'Scarica le risposte (CSV)', 'btn'); b.type = 'button';
@@ -189,7 +189,7 @@ if (admin) (async () => {
     $('sotto').textContent = f.length ? 'Voto medio ' + media + ' · NPS ' + nps + ' · ' + f.length + (f.length === 1 ? ' risposta' : ' risposte') : 'Ancora nessuna risposta';
     const righe = f.map((x) => ({ ...x, data: new Date(x.ts).toLocaleDateString('it-IT'), pubblicabile: x.collega ? (x.consenso ? 'sì' : 'no') : '' }));
     const pub = righe.filter((x) => x.pubblicabile === 'sì');
-    $('admin').append(el('h2', 'Testimonianze pubblicabili (' + pub.length + ')'));
+    $('admin').append(el('h2', 'Recensioni pubblicabili (' + pub.length + ')'));
     pub.forEach((r) => { const d = el('div', null, 'voce'); d.append(el('div', '«' + r.collega + '»'), el('small', [r.nome, r.ruolo].filter(Boolean).join(' · '))); $('admin').append(d); });
     $('admin').append(el('br'), el('h2', 'Tutte le risposte (' + f.length + ')'));
     righe.forEach((r) => { const d = el('div', null, 'voce'); CAMPI.forEach(([k, l]) => { if (r[k] !== '' && r[k] != null) d.append(el('small', l), el('div', r[k])); }); $('admin').append(d); });
