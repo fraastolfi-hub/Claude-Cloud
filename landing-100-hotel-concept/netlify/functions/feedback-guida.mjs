@@ -8,7 +8,6 @@
 import { t, json, leggiCorpo, adminOk, modifica, store, v2 } from '../lib/voyager.mjs';
 
 const CHIAVE = '100-hotel-concept/feedback';
-const PROFILI = ['albergatore', 'architetto', 'consulente', 'altro', ''];
 const MAX = 3000;
 
 const gestisci = async (event) => {
@@ -28,10 +27,9 @@ const gestisci = async (event) => {
     if (t(f.sito)) return json(200, { ok: true }); // campo trappola: lo compilano solo i bot
     if (!Number.isInteger(f.voto) || f.voto < 0 || f.voto > 10) return json(400, { ok: false, errore: 'Manca il voto da 0 a 10.' });
     const voce = {
-      voto: f.voto, perche: t(f.perche, 2000), profilo: PROFILI.includes(f.profilo) ? f.profilo : '',
-      scheda: t(f.scheda, 300), applicato: t(f.applicato, 2000), manca: t(f.manca, 2000),
-      collega: t(f.collega, 2000), nome: t(f.nome, 80), ruolo: t(f.ruolo, 120), struttura: t(f.struttura, 160),
-      citta: t(f.citta, 80), email: t(f.email, 160), consenso: f.consenso === true, fonte: t(f.fonte, 40), ts: Date.now(),
+      voto: f.voto, perche: t(f.perche, 2000), scheda: t(f.scheda, 300), manca: t(f.manca, 2000),
+      collega: t(f.collega, 2000), nome: t(f.nome, 80), ruolo: t(f.ruolo, 160),
+      consenso: f.consenso === true, fonte: t(f.fonte, 40), ts: Date.now(),
     };
     await modifica(CHIAVE, (s) => {
       if (s.voci.length >= MAX) throw new Error('archivio pieno');

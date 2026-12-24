@@ -69,7 +69,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
     <p class="eyebrow">100 Hotel Concept · Edizione 2026</p>
     <h1 id="titolo" tabindex="-1">Com'è andata con la guida?</h1>
     <div class="firma"><div class="ritratto" id="ritratto" role="img" aria-label="Nicola Delvecchio"></div>
-    <p id="sotto">Sto lavorando all'edizione completa con 100 casi e voglio costruirla partendo da chi l'ha avuta tra le mani, anche solo sfogliata. Bastano 3 minuti.<br>Nicola</p></div>
+    <p id="sotto">Sto lavorando all'edizione completa con 100 casi e voglio costruirla partendo da chi l'ha avuta tra le mani, anche solo sfogliata. Bastano 2 minuti.<br>Nicola</p></div>
   </div>
 </header>
 <main class="wrap">
@@ -81,15 +81,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
       <div class="voti" id="voti"></div>
       <div class="estremi"><span>0 = per niente</span><span>10 = subito</span></div></fieldset>
     <div class="q"><label for="perche">Perché questo voto?</label><textarea id="perche" maxlength="2000"></textarea></div>
-    <fieldset class="q"><legend>Di cosa ti occupi?</legend>
-      <div class="scelte" id="profilo">
-        <label><input type="radio" name="profilo" value="albergatore"><span>Gestisco un hotel</span></label>
-        <label><input type="radio" name="profilo" value="architetto"><span>Progetto hotel</span></label>
-        <label><input type="radio" name="profilo" value="consulente"><span>Consulenza</span></label>
-        <label><input type="radio" name="profilo" value="altro"><span>Altro</span></label>
-      </div></fieldset>
-    <div class="q"><label for="scheda">Quale hotel o scheda ti è rimasta in testa?</label><input type="text" id="scheda" maxlength="300"></div>
-    <div class="q"><label for="applicato">Hai già portato qualcosa nel tuo hotel o in un progetto?<span class="aiuto">Anche solo una domanda fatta al team o all'architetto.</span></label><textarea id="applicato" maxlength="2000"></textarea></div>
+    <div class="q"><label for="scheda">Quale hotel ti è rimasto in testa?</label><input type="text" id="scheda" maxlength="300"></div>
     <div class="q"><label for="manca">Cosa vorresti trovare nell'edizione completa?</label><textarea id="manca" maxlength="2000"></textarea></div>
   </section>
 
@@ -99,12 +91,9 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
     <div class="q"><label for="collega">Un collega ti chiede se vale la pena leggerla. Cosa gli rispondi?</label><textarea id="collega" maxlength="2000"></textarea></div>
     <div class="due">
       <div class="q"><label for="nome">Nome e cognome</label><input type="text" id="nome" maxlength="80" autocomplete="name"></div>
-      <div class="q"><label for="ruolo">Ruolo</label><input type="text" id="ruolo" maxlength="120" placeholder="Es. titolare, architetto"></div>
-      <div class="q"><label for="struttura">Hotel o studio</label><input type="text" id="struttura" maxlength="160" autocomplete="organization"></div>
-      <div class="q"><label for="citta">Città</label><input type="text" id="citta" maxlength="80"></div>
+      <div class="q"><label for="ruolo">Ruolo e hotel o studio</label><input type="text" id="ruolo" maxlength="160" placeholder="Es. titolare, Hotel Bellavista"></div>
     </div>
-    <div class="q"><label for="email">Email<span class="aiuto">Facoltativa: se vuoi che Nicola ti risponda.</span></label><input type="email" id="email" maxlength="160" autocomplete="email"></div>
-    <label class="ok"><input type="checkbox" id="consenso"><span>Nicola può pubblicare la mia risposta al collega, con nome, ruolo, hotel o studio, sul sito di 100 Hotel Concept e sui social.</span></label>
+    <label class="ok"><input type="checkbox" id="consenso"><span>Nicola può pubblicare la mia risposta al collega, con nome, ruolo e hotel o studio, sul sito di 100 Hotel Concept e sui social.</span></label>
     <div class="trappola" aria-hidden="true"><label for="sito">Sito</label><input type="text" id="sito" tabindex="-1" autocomplete="off"></div>
   </section>
 
@@ -155,15 +144,14 @@ function errore(msg, campo) { $('err').textContent = msg; $('err').hidden = fals
 $('modulo').addEventListener('submit', async (e) => {
   e.preventDefault(); $('err').hidden = true;
   const voto = document.querySelector('[name=voto]:checked');
-  const profilo = document.querySelector('[name=profilo]:checked');
   if (!voto) return errore('Manca il voto da 0 a 10.', document.querySelector('[name=voto]'));
   if ($('consenso').checked && !v('collega')) return errore('Hai dato il consenso a pubblicare: scrivi cosa diresti a un collega.', $('collega'));
   if ($('consenso').checked && !v('nome')) return errore('Per pubblicare la tua risposta serve il tuo nome.', $('nome'));
   $('invia').disabled = true; $('invia').textContent = 'Invio in corso';
   try {
     await api('invia', { feedback: {
-      voto: Number(voto.value), perche: v('perche'), profilo: profilo ? profilo.value : '', scheda: v('scheda'), applicato: v('applicato'), manca: v('manca'),
-      collega: v('collega'), nome: v('nome'), ruolo: v('ruolo'), struttura: v('struttura'), citta: v('citta'), email: v('email'),
+      voto: Number(voto.value), perche: v('perche'), scheda: v('scheda'), manca: v('manca'),
+      collega: v('collega'), nome: v('nome'), ruolo: v('ruolo'),
       consenso: $('consenso').checked, sito: v('sito'), fonte: (q.get('da') || '').slice(0, 40),
     } });
     $('modulo').hidden = true; $('grazie').hidden = false;
@@ -184,8 +172,7 @@ $('copia').addEventListener('click', async () => {
 });
 
 // ---------- risultati, solo con la chiave di Nicola (?admin=…) ----------
-const PROFILI = { albergatore: 'Gestisce un hotel', architetto: 'Progetta hotel', consulente: 'Consulenza', altro: 'Altro' };
-const CAMPI = [['data', 'Data'], ['voto', 'Voto'], ['perche', 'Perché'], ['profilo', 'Di cosa si occupa'], ['scheda', 'Scheda rimasta in testa'], ['applicato', 'Cosa ha applicato'], ['manca', 'Cosa vorrebbe nell\'edizione completa'], ['collega', 'Cosa direbbe a un collega'], ['nome', 'Nome'], ['ruolo', 'Ruolo'], ['struttura', 'Hotel o studio'], ['citta', 'Città'], ['email', 'Email'], ['pubblicabile', 'Pubblicabile'], ['fonte', 'Arrivato da']];
+const CAMPI = [['data', 'Data'], ['voto', 'Voto'], ['perche', 'Perché'], ['scheda', 'Hotel rimasto in testa'], ['manca', 'Cosa vorrebbe nell\'edizione completa'], ['collega', 'Cosa direbbe a un collega'], ['nome', 'Nome'], ['ruolo', 'Ruolo e hotel o studio'], ['pubblicabile', 'Pubblicabile'], ['fonte', 'Arrivato da']];
 function csv(campi, voci) {
   const c = (s) => { s = String(s ?? ''); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const b = el('button', 'Scarica le risposte (CSV)', 'btn'); b.type = 'button';
@@ -200,10 +187,10 @@ if (admin) (async () => {
     const promotori = f.filter((x) => x.voto >= 9).length, detrattori = f.filter((x) => x.voto <= 6).length;
     const nps = f.length ? Math.round((promotori - detrattori) / f.length * 100) : null;
     $('sotto').textContent = f.length ? 'Voto medio ' + media + ' · NPS ' + nps + ' · ' + f.length + (f.length === 1 ? ' risposta' : ' risposte') : 'Ancora nessuna risposta';
-    const righe = f.map((x) => ({ ...x, data: new Date(x.ts).toLocaleDateString('it-IT'), profilo: PROFILI[x.profilo] || '', pubblicabile: x.collega ? (x.consenso ? 'sì' : 'no') : '' }));
+    const righe = f.map((x) => ({ ...x, data: new Date(x.ts).toLocaleDateString('it-IT'), pubblicabile: x.collega ? (x.consenso ? 'sì' : 'no') : '' }));
     const pub = righe.filter((x) => x.pubblicabile === 'sì');
     $('admin').append(el('h2', 'Testimonianze pubblicabili (' + pub.length + ')'));
-    pub.forEach((r) => { const d = el('div', null, 'voce'); d.append(el('div', '«' + r.collega + '»'), el('small', [r.nome, r.ruolo, r.struttura, r.citta].filter(Boolean).join(' · '))); $('admin').append(d); });
+    pub.forEach((r) => { const d = el('div', null, 'voce'); d.append(el('div', '«' + r.collega + '»'), el('small', [r.nome, r.ruolo].filter(Boolean).join(' · '))); $('admin').append(d); });
     $('admin').append(el('br'), el('h2', 'Tutte le risposte (' + f.length + ')'));
     righe.forEach((r) => { const d = el('div', null, 'voce'); CAMPI.forEach(([k, l]) => { if (r[k] !== '' && r[k] != null) d.append(el('small', l), el('div', r[k])); }); $('admin').append(d); });
     if (f.length) $('admin').append(csv(CAMPI, righe));
