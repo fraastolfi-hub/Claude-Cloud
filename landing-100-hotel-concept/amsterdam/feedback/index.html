@@ -61,7 +61,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 
   <section class="card">
     <h2>Aiutami a migliorare</h2>
-    <p class="intro">Questa parte arriva a Nicola senza il tuo nome. Sii sincero, soprattutto su quello che non ha funzionato.</p>
+    <p class="intro">Le risposte le legge solo Nicola. Sii sincero, soprattutto su quello che non ha funzionato.</p>
+    <div class="q"><label for="nome">Chi sei?</label><select id="nome"><option value="">Scegli il tuo nome</option></select></div>
     <fieldset class="q"><legend>Da 0 a 10, quanto consiglieresti questo viaggio a un collega?</legend>
       <div class="voti" id="voti"></div>
       <div class="estremi"><span>0 = per niente</span><span>10 = subito</span></div></fieldset>
@@ -74,16 +75,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 
   <section class="card">
     <h2>Racconta la tua esperienza</h2>
-    <p class="intro">Facoltativa e firmata: qui Nicola vede chi sei.</p>
+    <p class="intro">Facoltativa. Senza la tua autorizzazione qui sotto, resta tra te e Nicola.</p>
     <div class="q"><label for="cambiato">Cosa hai cambiato, o messo in programma, da quando sei tornato?</label><textarea id="cambiato" maxlength="2000"></textarea></div>
     <div class="q"><label for="collega">Un collega ti chiede se ne vale la pena. Cosa gli rispondi?</label><textarea id="collega" maxlength="2000"></textarea></div>
-    <div class="q"><label for="nome">Nome e cognome</label><input type="text" id="nome" maxlength="60" autocomplete="name"></div>
     <div class="q"><label for="ruolo">Ruolo</label><input type="text" id="ruolo" maxlength="120" placeholder="Es. titolare, direttore"></div>
     <div class="q"><label for="struttura">Struttura</label><input type="text" id="struttura" maxlength="160"></div>
     <label class="ok"><input type="checkbox" id="consenso"><span>Nicola può pubblicare queste due risposte, con nome, ruolo e struttura, sul sito e sui social.</span></label>
   </section>
 
-  <p class="micro">Le risposte le legge Nicola Delvecchio e servono a migliorare i viaggi. Senza la spunta qui sopra non viene pubblicato niente. Per far cancellare la tua testimonianza basta scrivergli.</p>
+  <p class="micro">Le risposte le legge Nicola Delvecchio e servono a migliorare i viaggi. Senza la spunta qui sopra non viene pubblicato niente. Per far cancellare le tue risposte basta scrivergli.</p>
   <p class="err" id="err" role="alert" hidden></p>
   <button class="btn" id="invia">Invia le risposte</button>
 </form>
@@ -103,12 +103,33 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 const LINK_RECENSIONE = '';
 const VIAGGIO = 'amsterdam', API = '/.netlify/functions/voyager';
 const TAPPE = ['The Social Hub', 'Hotel Arena', 'Zoku', 'Rosewood', 'Nhow', 'Jakarta Hotel', 'Volkshotel', 'CitizenM', 'Hoxton'];
+const PARTECIPANTI = [
+  ['Silvia Amistadi', 'Arco Bed&Camping'],
+  ['Valentina Amistadi', 'Arco Bed&Camping'],
+  ['Andrea Zambanini', 'Ambassador Suite Hotel'],
+  ['Alessia Nicolli', 'Villa Nicolli'],
+  ['Andrea Modena', 'Hotel Brione'],
+  ['Gregorio Moreschi', 'Giardino Verdi'],
+  ['Gemma Santi', 'Villaggio Val Molini'],
+  ['Sara Morandi', 'Residence Alle Palme'],
+  ['Alessandro Trufelli', 'Astoria Resort'],
+  ['Mattia Detoni', ''],
+  ['Daniele Tonelli', ''],
+  ['Oskar Schwazer', ''],
+  ['Silvio Rigatti', ''],
+];
 const $ = (id) => document.getElementById(id);
 const el = (tag, testo, cls) => { const e = document.createElement(tag); if (testo != null) e.textContent = testo; if (cls) e.className = cls; return e; };
 const q = new URLSearchParams(location.search);
 const codice = q.get('c') || '', admin = q.get('admin') || '';
 $('boxCodice').hidden = !!codice;
 TAPPE.forEach((n) => { $('utile').append(el('option', n)); $('togliere').append(el('option', n)); });
+const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+PARTECIPANTI.forEach(([n]) => $('nome').append(el('option', n)));
+const riempi = () => { const x = PARTECIPANTI.find(([n]) => n === $('nome').value); $('struttura').value = x ? x[1] : ''; };
+$('nome').addEventListener('change', riempi);
+const io = PARTECIPANTI.find(([n]) => slug(n) === q.get('p')); // link personale: ?p=nome-cognome
+if (io) { $('nome').value = io[0]; riempi(); }
 for (let i = 0; i <= 10; i++) {
   const l = el('label'), r = el('input'); r.type = 'radio'; r.name = 'voto'; r.value = i;
   l.append(r, el('span', i)); $('voti').append(l);
@@ -126,13 +147,13 @@ $('modulo').addEventListener('submit', async (e) => {
   e.preventDefault(); $('err').hidden = true;
   const voto = document.querySelector('[name=voto]:checked');
   if (!codice && !v('codice')) return errore('Scrivi il codice del viaggio.', $('codice'));
+  if (!v('nome')) return errore('Scegli il tuo nome.', $('nome'));
   if (!voto) return errore('Manca il voto da 0 a 10.', document.querySelector('[name=voto]'));
-  if ((v('cambiato') || v('collega')) && !v('nome')) return errore('Per la testimonianza serve il tuo nome.', $('nome'));
   $('invia').disabled = true; $('invia').textContent = 'Invio in corso';
   try {
     await api('feedback', {
-      feedback: { voto: Number(voto.value), perche: v('perche'), utile: v('utile'), togliere: v('togliere'), cambiare: v('cambiare'), prossima: v('prossima') },
-      testimonianza: { cambiato: v('cambiato'), collega: v('collega'), nome: v('nome'), ruolo: v('ruolo'), struttura: v('struttura'), consenso: $('consenso').checked },
+      feedback: { nome: v('nome'), voto: Number(voto.value), perche: v('perche'), utile: v('utile'), togliere: v('togliere'), cambiare: v('cambiare'), prossima: v('prossima'),
+        cambiato: v('cambiato'), collega: v('collega'), ruolo: v('ruolo'), struttura: v('struttura'), consenso: $('consenso').checked },
     });
     $('modulo').hidden = true; $('grazie').hidden = false;
     $('titolo').textContent = 'Grazie, mi hai dato una mano vera.'; $('sotto').textContent = 'Nicola';
@@ -142,8 +163,7 @@ $('modulo').addEventListener('submit', async (e) => {
 });
 
 // ---------- risultati, solo con la chiave di Nicola ----------
-const CAMPI_F = [['voto', 'Voto'], ['perche', 'Perché'], ['utile', 'Tappa più utile'], ['togliere', 'Tappa da togliere'], ['cambiare', 'Cosa cambierebbe'], ['prossima', 'Prossima meta']];
-const CAMPI_T = [['nome', 'Nome'], ['ruolo', 'Ruolo'], ['struttura', 'Struttura'], ['cambiato', 'Cosa ha cambiato'], ['collega', 'Cosa direbbe a un collega'], ['pubblicabile', 'Pubblicabile']];
+const CAMPI = [['nome', 'Nome'], ['struttura', 'Struttura'], ['ruolo', 'Ruolo'], ['voto', 'Voto'], ['perche', 'Perché'], ['utile', 'Tappa più utile'], ['togliere', 'Tappa da togliere'], ['cambiare', 'Cosa cambierebbe'], ['prossima', 'Prossima meta'], ['cambiato', 'Cosa ha cambiato'], ['collega', 'Cosa direbbe a un collega'], ['pubblicabile', 'Testimonianza pubblicabile']];
 function csv(nome, campi, voci) {
   const c = (s) => { s = String(s ?? ''); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const b = el('button', 'Scarica ' + nome + ' (CSV)', 'btn'); b.type = 'button';
@@ -162,8 +182,9 @@ if (admin) (async () => {
     const j = await api('feedback-lista', { admin });
     const f = j.feedback, media = f.length ? (f.reduce((s, x) => s + x.voto, 0) / f.length).toFixed(1).replace('.', ',') : null;
     $('sotto').textContent = f.length ? 'Voto medio ' + media + ' su ' + f.length + (f.length === 1 ? ' risposta' : ' risposte') : 'Ancora nessuna risposta';
-    elenco($('admin'), 'Feedback senza nome', 'feedback', CAMPI_F, f);
-    elenco($('admin'), 'Testimonianze', 'testimonianze', CAMPI_T, j.testimonianze.map((x) => ({ ...x, pubblicabile: x.consenso ? 'sì' : 'no' })));
+    const mancano = PARTECIPANTI.map(([n]) => n).filter((n) => !f.some((x) => x.nome === n));
+    $('admin').append(el('h2', 'Non hanno ancora risposto (' + mancano.length + ')'), el('p', mancano.join(', ') || 'Hanno risposto tutti.'), el('br'));
+    elenco($('admin'), 'Hanno risposto', 'feedback', CAMPI, f.map((x) => ({ ...x, pubblicabile: x.cambiato || x.collega ? (x.consenso ? 'sì' : 'no') : '' })));
   } catch { $('sotto').textContent = 'Chiave non valida, oppure servizio non raggiungibile.'; }
 })();
 </script>
