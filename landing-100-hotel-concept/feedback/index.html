@@ -45,11 +45,6 @@ textarea{min-height:92px;resize:vertical}
 .scelte span{display:block;padding:12px;border:1.5px solid var(--rule);font-weight:500}
 input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.voti input:focus-visible+span,.scelte input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
 @media(max-width:480px){.voti{grid-template-columns:repeat(6,1fr)}}
-.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
-.due .q{margin-top:18px}
-@media(max-width:480px){.due{grid-template-columns:minmax(0,1fr)}}
-.ok{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:15px;cursor:pointer}
-.ok input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
 .trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--cta);color:#fff;border:0;padding:18px;font-family:var(--fd);font-weight:800;font-size:15px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer;margin-top:16px;transition:background .18s}
 .btn:hover{background:var(--cta-h)}
@@ -57,7 +52,6 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
 .btn.sec:hover{background:var(--blue);color:#fff}
 .btn[disabled]{opacity:.5}
 .err{color:var(--err);font-weight:600;margin:14px 0 0}
-.citazione{margin:18px 0 0;padding:14px 16px;border-left:4px solid var(--blue);background:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere}
 .voce{border-left:4px solid var(--blue);padding-left:12px;margin:20px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .voce small{display:block;color:var(--soft);margin-top:8px;font-size:13px}
 </style>
@@ -83,52 +77,27 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
     <div class="q"><label for="perche">Perché questo voto?</label><textarea id="perche" maxlength="2000"></textarea></div>
     <div class="q"><label for="scheda">Quale hotel ti è rimasto in testa?</label><input type="text" id="scheda" maxlength="300"></div>
     <div class="q"><label for="manca">Cosa vorresti trovare nell'edizione completa?</label><textarea id="manca" maxlength="2000"></textarea></div>
-  </section>
-
-  <section class="card">
-    <h2>Lascia una recensione</h2>
-    <p class="intro">Facoltativa. Due righe sulla guida, con parole tue: se ci dai il permesso, le pubblichiamo sul sito di 100 Hotel Concept per chi sta pensando di prenderla.</p>
-    <div class="q"><label for="collega">La tua recensione</label><textarea id="collega" maxlength="2000"></textarea></div>
-    <div class="due">
-      <div class="q"><label for="nome">Nome e cognome</label><input type="text" id="nome" maxlength="80" autocomplete="name"></div>
-      <div class="q"><label for="ruolo">Ruolo e hotel o studio</label><input type="text" id="ruolo" maxlength="160" placeholder="Es. titolare, Hotel Bellavista"></div>
-    </div>
-    <label class="ok"><input type="checkbox" id="consenso"><span>Nicola può pubblicare la mia recensione, con nome, ruolo e hotel o studio, sul sito di 100 Hotel Concept e sui social.</span></label>
     <div class="trappola" aria-hidden="true"><label for="sito">Sito</label><input type="text" id="sito" tabindex="-1" autocomplete="off"></div>
   </section>
 
-  <p class="micro">Le risposte le legge Nicola Delvecchio e servono a migliorare la guida. Senza la spunta qui sopra non viene pubblicato niente. Per far cancellare le tue risposte basta rispondere all'email con cui hai ricevuto questo link.</p>
+  <p class="micro">Le risposte sono anonime: non ti chiediamo né nome né email.</p>
   <p class="err" id="err" role="alert" hidden></p>
   <button class="btn" id="invia">Invia le risposte →</button>
 </form>
 
 <section class="card" id="grazie" hidden>
   <h2>Le tue risposte sono arrivate</h2>
-  <div id="condividi" hidden>
-    <p class="intro">Se ti va, pubblica la tua recensione anche su LinkedIn e tagga Nicola Delvecchio. Il testo è già pronto, basta incollarlo.</p>
-    <p class="citazione" id="testo"></p>
-    <button class="btn sec" type="button" id="copia">Copia il testo</button>
-    <a class="btn" id="linkedin" target="_blank" rel="noopener">Condividi su LinkedIn →</a>
-  </div>
-  <div id="google" hidden>
-    <p class="intro">Puoi anche lasciare due righe su Google, con parole tue.</p>
-    <a class="btn sec" id="linkGoogle" target="_blank" rel="noopener">Lascia una recensione su Google</a>
-  </div>
+  <p class="intro">Le leggo una per una e le uso per scegliere i casi dell'edizione completa.</p>
   <a class="btn sec" href="/guida/">Torna alla guida</a>
 </section>
 <section class="card" id="admin" hidden></section>
 </main>
 <script>
-// Link «Chiedi recensioni» di un profilo Google. Finché è vuoto il pulsante non compare.
-// Va mostrato a tutti, qualunque voto abbiano dato: Google vieta di invitare solo i clienti soddisfatti.
-const LINK_RECENSIONE = '';
-const PAGINA = 'https://100hotelconcept.com/';
 const API = '/.netlify/functions/feedback-guida';
 const $ = (id) => document.getElementById(id);
 const el = (tag, testo, cls) => { const e = document.createElement(tag); if (testo != null) e.textContent = testo; if (cls) e.className = cls; return e; };
 const q = new URLSearchParams(location.search);
 const admin = q.get('admin') || '';
-if (q.get('nome')) $('nome').value = q.get('nome').slice(0, 80); // dall'email: ?nome=…
 for (let i = 0; i <= 10; i++) {
   const l = el('label'), r = el('input'); r.type = 'radio'; r.name = 'voto'; r.value = i;
   l.append(r, el('span', i)); $('voti').append(l);
@@ -145,34 +114,19 @@ $('modulo').addEventListener('submit', async (e) => {
   e.preventDefault(); $('err').hidden = true;
   const voto = document.querySelector('[name=voto]:checked');
   if (!voto) return errore('Manca il voto da 0 a 10.', document.querySelector('[name=voto]'));
-  if ($('consenso').checked && !v('collega')) return errore('Hai dato il consenso a pubblicare: scrivi la tua recensione.', $('collega'));
-  if ($('consenso').checked && !v('nome')) return errore('Per pubblicare la recensione serve il tuo nome.', $('nome'));
   $('invia').disabled = true; $('invia').textContent = 'Invio in corso';
   try {
     await api('invia', { feedback: {
-      voto: Number(voto.value), perche: v('perche'), scheda: v('scheda'), manca: v('manca'),
-      collega: v('collega'), nome: v('nome'), ruolo: v('ruolo'),
-      consenso: $('consenso').checked, sito: v('sito'), fonte: (q.get('da') || '').slice(0, 40),
+      voto: Number(voto.value), perche: v('perche'), scheda: v('scheda'), manca: v('manca'), sito: v('sito'), fonte: (q.get('da') || '').slice(0, 40),
     } });
     $('modulo').hidden = true; $('grazie').hidden = false;
     $('titolo').textContent = 'Grazie, mi hai dato una mano vera.'; $('sotto').textContent = 'Nicola';
-    const testo = v('collega');
-    if (testo) {
-      $('testo').textContent = testo + '\n\n100 Hotel Concept, l\'atlante del prodotto alberghiero di Nicola Delvecchio: ' + PAGINA;
-      $('linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(PAGINA);
-      $('condividi').hidden = false;
-    }
-    if (LINK_RECENSIONE) { $('linkGoogle').href = LINK_RECENSIONE; $('google').hidden = false; }
     scrollTo(0, 0); $('titolo').focus({ preventScroll: true });
   } catch (x) { errore(x instanceof TypeError ? 'Connessione assente. Le risposte sono ancora qui: riprova tra poco.' : x.message); $('invia').disabled = false; $('invia').textContent = 'Invia le risposte →'; }
 });
-$('copia').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('testo').textContent); $('copia').textContent = 'Testo copiato'; }
-  catch { const r = document.createRange(); r.selectNodeContents($('testo')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copia').textContent = 'Selezionato: copialo'; }
-});
 
 // ---------- risultati, solo con la chiave di Nicola (?admin=…) ----------
-const CAMPI = [['data', 'Data'], ['voto', 'Voto'], ['perche', 'Perché'], ['scheda', 'Hotel rimasto in testa'], ['manca', 'Cosa vorrebbe nell\'edizione completa'], ['collega', 'Recensione'], ['nome', 'Nome'], ['ruolo', 'Ruolo e hotel o studio'], ['pubblicabile', 'Pubblicabile'], ['fonte', 'Arrivato da']];
+const CAMPI = [['data', 'Data'], ['voto', 'Voto'], ['perche', 'Perché'], ['scheda', 'Hotel rimasto in testa'], ['manca', 'Cosa vorrebbe nell\'edizione completa'], ['fonte', 'Arrivato da']];
 function csv(campi, voci) {
   const c = (s) => { s = String(s ?? ''); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const b = el('button', 'Scarica le risposte (CSV)', 'btn'); b.type = 'button';
@@ -187,11 +141,8 @@ if (admin) (async () => {
     const promotori = f.filter((x) => x.voto >= 9).length, detrattori = f.filter((x) => x.voto <= 6).length;
     const nps = f.length ? Math.round((promotori - detrattori) / f.length * 100) : null;
     $('sotto').textContent = f.length ? 'Voto medio ' + media + ' · NPS ' + nps + ' · ' + f.length + (f.length === 1 ? ' risposta' : ' risposte') : 'Ancora nessuna risposta';
-    const righe = f.map((x) => ({ ...x, data: new Date(x.ts).toLocaleDateString('it-IT'), pubblicabile: x.collega ? (x.consenso ? 'sì' : 'no') : '' }));
-    const pub = righe.filter((x) => x.pubblicabile === 'sì');
-    $('admin').append(el('h2', 'Recensioni pubblicabili (' + pub.length + ')'));
-    pub.forEach((r) => { const d = el('div', null, 'voce'); d.append(el('div', '«' + r.collega + '»'), el('small', [r.nome, r.ruolo].filter(Boolean).join(' · '))); $('admin').append(d); });
-    $('admin').append(el('br'), el('h2', 'Tutte le risposte (' + f.length + ')'));
+    const righe = f.map((x) => ({ ...x, data: new Date(x.ts).toLocaleDateString('it-IT') }));
+    $('admin').append(el('h2', 'Tutte le risposte (' + f.length + ')'));
     righe.forEach((r) => { const d = el('div', null, 'voce'); CAMPI.forEach(([k, l]) => { if (r[k] !== '' && r[k] != null) d.append(el('small', l), el('div', r[k])); }); $('admin').append(d); });
     if (f.length) $('admin').append(csv(CAMPI, righe));
   } catch { $('sotto').textContent = 'Chiave non valida, oppure servizio non raggiungibile.'; }
