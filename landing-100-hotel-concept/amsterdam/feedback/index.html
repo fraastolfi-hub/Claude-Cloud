@@ -100,6 +100,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
   </div>
 </section>
 <section class="card" id="admin" hidden></section>
+<!-- Modulo nascosto: serve solo a Netlify per riconoscere i campi di «feedback-amsterdam» al momento del deploy -->
+<form name="feedback-amsterdam" data-netlify="true" hidden><input name="subject"><input name="nome"><input name="voto"><textarea name="perche_del_voto"></textarea><input name="tappa_piu_utile"><input name="tappa_da_togliere"><textarea name="cosa_cambierebbe"></textarea><input name="prossima_meta"><textarea name="cosa_ha_cambiato"></textarea><textarea name="cosa_direbbe_a_un_collega"></textarea><input name="ruolo"><input name="struttura"><input name="pubblicabile"></form>
 </main>
 <script>
 // Link «Chiedi recensioni» del profilo Google. Finché è vuoto il pulsante non compare.
@@ -146,6 +148,10 @@ async function api(azione, dati) {
   return j;
 }
 const v = (id) => $(id).value.trim();
+// Copia della risposta a Netlify Forms: Netlify la mostra nel pannello Forms e manda l'email a Nicola
+// (Forms → Form notifications). Non blocca mai l'invio: se non riesce, la risposta è comunque salvata sopra.
+const avvisaNicola = (form, campi) => fetch('/', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+  body: new URLSearchParams({ 'form-name': form, ...campi }).toString() }).catch(() => {});
 function errore(msg, campo) { $('err').textContent = msg; $('err').hidden = false; if (campo) { campo.focus(); campo.scrollIntoView({ block: 'center' }); } }
 $('modulo').addEventListener('submit', async (e) => {
   e.preventDefault(); $('err').hidden = true;
@@ -158,6 +164,11 @@ $('modulo').addEventListener('submit', async (e) => {
     await api('feedback', {
       feedback: { nome: v('nome'), voto: Number(voto.value), perche: v('perche'), utile: v('utile'), togliere: v('togliere'), cambiare: v('cambiare'), prossima: v('prossima'),
         cambiato: v('cambiato'), collega: v('collega'), ruolo: v('ruolo'), struttura: v('struttura'), consenso: $('consenso').checked },
+    });
+    avvisaNicola('feedback-amsterdam', {
+      subject: 'Amsterdam: risposta di ' + v('nome') + ', voto ' + voto.value,
+      nome: v('nome'), voto: voto.value, perche_del_voto: v('perche'), tappa_piu_utile: v('utile'), tappa_da_togliere: v('togliere'), cosa_cambierebbe: v('cambiare'), prossima_meta: v('prossima'),
+      cosa_ha_cambiato: v('cambiato'), cosa_direbbe_a_un_collega: v('collega'), ruolo: v('ruolo'), struttura: v('struttura'), pubblicabile: $('consenso').checked ? 'sì' : 'no',
     });
     $('modulo').hidden = true; $('grazie').hidden = false;
     $('titolo').textContent = 'Grazie, mi hai dato una mano vera.'; $('sotto').textContent = 'Nicola';
