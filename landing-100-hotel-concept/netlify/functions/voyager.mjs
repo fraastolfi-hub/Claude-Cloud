@@ -192,6 +192,39 @@ const gestisci = async (event) => {
         return json(200, { ok: true, voci: tst.voci });
       }
 
+      // Questionario dopo il viaggio (/amsterdam/feedback/). Le due parti restano in documenti separati:
+      // il feedback arriva senza nome, senza ora e in posizione casuale; la testimonianza è firmata.
+      case 'feedback': {
+        const f = d.feedback || {}, tm = d.testimonianza || {};
+        const voto = f.voto;
+        if (!Number.isInteger(voto) || voto < 0 || voto > 10) return json(400, { ok: false, errore: 'Manca il voto da 0 a 10.' });
+        const firmata = { cambiato: t(tm.cambiato, 2000), collega: t(tm.collega, 2000) };
+        const nome = t(tm.nome, 60);
+        const haTestimonianza = !!(firmata.cambiato || firmata.collega);
+        if (haTestimonianza && !nome) return json(400, { ok: false, errore: 'Per la testimonianza serve il tuo nome.' });
+        if (haTestimonianza) {
+          await modifica(`${viaggio}/feedback-testimonianze`, (s) => {
+            s.voci = s.voci.filter((v) => v.nome.toLowerCase() !== nome.toLowerCase()); // l'ultima versione vince
+            if (s.voci.length >= 200) throw new Error('archivio pieno');
+            s.voci.push({ nome, ruolo: t(tm.ruolo, 120), struttura: t(tm.struttura, 160), ...firmata, consenso: tm.consenso === true, ts });
+          }, () => ({ voci: [] }));
+        }
+        await modifica(`${viaggio}/feedback`, (s) => {
+          if (s.voci.length >= 200) throw new Error('archivio pieno');
+          s.voci.splice(Math.floor(Math.random() * (s.voci.length + 1)), 0, {
+            voto, perche: t(f.perche, 2000), utile: t(f.utile, 100), togliere: t(f.togliere, 100),
+            cambiare: t(f.cambiare, 2000), prossima: t(f.prossima, 500),
+          });
+        }, () => ({ voci: [] }));
+        return json(200, { ok: true });
+      }
+
+      case 'feedback-lista': {
+        if (!admin) return json(403, { ok: false });
+        const leggi = async (k) => ((await store().get(`${viaggio}/${k}`, { type: 'json' })) || { voci: [] }).voci;
+        return json(200, { ok: true, feedback: await leggi('feedback'), testimonianze: await leggi('feedback-testimonianze') });
+      }
+
       default:
         return json(400, { ok: false, errore: 'azione' });
     }
