@@ -22,6 +22,9 @@ header{background:var(--black);color:#fff;padding:calc(28px + env(safe-area-inse
 header img{width:200px;max-width:60%;height:auto;display:block;margin-bottom:28px}
 header h1{font-size:clamp(28px,8vw,40px);font-weight:600}
 header p{margin:12px 0 0;opacity:.9}
+header .firma{display:flex;gap:16px;align-items:center;margin-top:22px}
+header .firma p{margin:0}
+.ritratto{flex:none;width:92px;height:92px;border-radius:50%;background:#EDE6D3 url(/img/nicola.png) 8% 12%/150% no-repeat;border:2px solid var(--gold)}
 .card{background:#fff;border-radius:14px;padding:20px 16px;margin-bottom:12px}
 .card h2{font-size:20px;color:var(--blue)}
 .intro,.micro{color:var(--soft);font-size:14.5px;margin:6px 0 0}
@@ -51,7 +54,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 <header><div class="wrap">
   <img src="/amsterdam/logo-hotel-voyager.png" alt="Hotel Voyager">
   <h1 id="titolo" tabindex="-1">Amsterdam, cosa è rimasto?</h1>
-  <p id="sotto">Poche domande per migliorare i prossimi viaggi. Bastano 4 minuti.</p>
+  <div class="firma"><div class="ritratto" id="ritratto" role="img" aria-label="Nicola Delvecchio"></div>
+  <p id="sotto">Sto preparando i prossimi viaggi e vorrei migliorarli partendo da te. Bastano 4 minuti.<br>Nicola</p></div>
 </div></header>
 <main class="wrap">
 <form id="modulo" novalidate>
@@ -177,7 +181,7 @@ function elenco(box, titolo, nome, campi, voci) {
   box.append(csv(nome, campi, voci), el('br'));
 }
 if (admin) (async () => {
-  $('modulo').hidden = true; $('admin').hidden = false; $('titolo').textContent = 'Le risposte'; $('sotto').textContent = 'Carico';
+  $('modulo').hidden = true; $('ritratto').hidden = true; $('admin').hidden = false; $('titolo').textContent = 'Le risposte'; $('sotto').textContent = 'Carico';
   try {
     const j = await api('feedback-lista', { admin });
     const f = j.feedback, media = f.length ? (f.reduce((s, x) => s + x.voto, 0) / f.length).toFixed(1).replace('.', ',') : null;
