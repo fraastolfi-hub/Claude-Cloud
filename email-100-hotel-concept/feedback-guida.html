@@ -1,30 +1,32 @@
 <!-- Email di richiesta feedback per chi ha comprato 100 Hotel Concept.
-     Da mandare 7-10 giorni dopo l'acquisto (Brevo: campagna alla lista acquirenti, oppure automazione con attesa di 7 giorni).
+     Invio unico a tutti gli acquirenti (quasi tutti di ottobre, nei giorni dell'Hospitality Day):
+     Brevo → Campagne → Email, destinatari la lista acquirenti. Consigliato: dopo le feste, verso il 7-8 gennaio.
      Volutamente sobria, come una mail scritta a mano: finisce più spesso in «Principale» che in «Promozioni».
      {{ contact.FIRSTNAME }} è il nome del contatto in Brevo: se nell'account l'attributo si chiama NOME, scrivi {{ contact.NOME }}.
 
      OGGETTO (scegline uno):
-       Quale scheda ti è rimasta in testa?
-       Una domanda su 100 Hotel Concept
-       Mi aiuti a scegliere i prossimi casi?
+       Ti ricordi ottobre?
+       Anche se l'hai solo sfogliata
+       Quale hotel ti è rimasto in testa?
      PREHEADER:
-       Tre minuti, e l'edizione completa la costruisco anche con le tue risposte.
+       Sono passati un po' di mesi. Ti chiedo tre minuti, non un complimento.
      MITTENTE: Nicola Delvecchio (indirizzo a cui si può rispondere) -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;">
   <tr><td align="center" style="padding:24px 16px;">
     <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
       <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#141821;">
         <p style="margin:0 0 16px;">Ciao {{ contact.FIRSTNAME | default : "" }},</p>
-        <p style="margin:0 0 16px;">qualche giorno fa hai preso <strong>100 Hotel Concept</strong>. Spero che almeno una scheda ti abbia fatto guardare il tuo hotel, o il tuo prossimo progetto, con occhi diversi.</p>
-        <p style="margin:0 0 16px;">Sto lavorando all'edizione completa e voglio costruirla partendo da chi l'ha letta davvero. Per questo ti chiedo tre minuti:</p>
-        <p style="margin:0 0 6px;">&middot; quale hotel ti è rimasto in testa</p>
-        <p style="margin:0 0 6px;">&middot; se hai già portato qualcosa nel tuo lavoro</p>
-        <p style="margin:0 0 22px;">&middot; cosa vorresti trovare nei prossimi casi</p>
+        <p style="margin:0 0 16px;">a ottobre, nei giorni dell'Hospitality Day, hai preso <strong>100 Hotel Concept</strong>. Da allora sono passati quasi tre mesi, e so bene che mesi sono stati: la stagione da chiudere, i conti da rifare, i lavori da programmare, le feste con l'hotel pieno o con il cantiere aperto.</p>
+        <p style="margin:0 0 16px;">Magari la guida l'hai letta tutta in una sera. Magari è ancora lì, con due schede sfogliate e la promessa di riprenderla. Va bene in entrambi i casi: è un atlante, non un compito.</p>
+        <p style="margin:0 0 16px;">Ti scrivo perché sto lavorando all'edizione completa e voglio costruirla partendo da chi l'ha avuta tra le mani, anche solo per un'ora. Ti chiedo tre minuti:</p>
+        <p style="margin:0 0 6px;">&middot; quale hotel ti è rimasto in testa, anche uno solo</p>
+        <p style="margin:0 0 6px;">&middot; se qualcosa è arrivato nel tuo lavoro, anche solo come domanda</p>
+        <p style="margin:0 0 22px;">&middot; cosa ti è mancato e vorresti trovare nei prossimi casi</p>
         <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#e35d12;">
           <a href="https://100hotelconcept.com/feedback/?da=email" style="display:inline-block;padding:15px 24px;font-family:'Courier New',Courier,monospace;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;text-transform:uppercase;">Rispondi in 3 minuti &rarr;</a>
         </td></tr></table>
-        <p style="margin:22px 0 16px;">Sii sincero, soprattutto su quello che non ti ha convinto: mi serve più di un complimento. E se invece la guida ti è servita, alla fine trovi lo spazio per raccontarlo a un collega. Lo pubblico solo se mi dai il permesso.</p>
-        <p style="margin:0 0 16px;">Preferisci scrivermi due righe? Rispondi pure a questa email, la leggo io.</p>
+        <p style="margin:22px 0 16px;">Sii sincero, soprattutto su quello che non ti ha convinto: mi serve più di un complimento. Se invece la guida ti è stata utile, alla fine trovi lo spazio per raccontarlo a un collega. Lo pubblico solo se mi dai il permesso.</p>
+        <p style="margin:0 0 16px;">Preferisci scrivermi due righe? Rispondi a questa email: la leggo io, e ti rispondo io.</p>
         <p style="margin:0 0 4px;">Grazie,</p>
         <p style="margin:0 0 28px;"><strong>Nicola Delvecchio</strong><br><span style="color:#4a5162;font-size:14px;">100 Hotel Concept · Hotel Voyager</span></p>
         <p style="margin:0;padding-top:16px;border-top:1px solid #dde3f3;font-size:13px;line-height:1.5;color:#4a5162;">Hai perso il link alla guida? <a href="https://100hotelconcept.com/guida/" style="color:#054bc7;">Lo ritrovi qui</a>.</p>
