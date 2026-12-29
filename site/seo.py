@@ -28,7 +28,7 @@ LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 INDICE = [
     ("Metodo e analisi", ["/domande/", "/metodo/", "/analisi/", "/smontaggio/", "/casi/", "/francesco/", "/libro/"]),
     ("Problemi degli hotel", [f"/problemi/{p}/" for p in ("booking", "prezzi", "sostituibili", "agenzie", "valore", "apertura")]),
-    ("Risorse gratuite", ["/stadi-di-consapevolezza/", "/library/", "/marketing-ideas/", "/quiz/", "/tagliando/", "/idee/", "/bonus/", "/risorse/"]),
+    ("Risorse gratuite", ["/stadi-di-consapevolezza/", "/annunci-meta-hotel/", "/library/", "/marketing-ideas/", "/quiz/", "/tagliando/", "/idee/", "/bonus/", "/risorse/"]),
     ("English", ["/en/", "/en/questions/", "/en/method/", "/en/analysis/", "/en/cases/", "/en/library/", "/en/francesco/"]),
 ]
 
