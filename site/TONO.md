@@ -1,5 +1,7 @@
 # Hotel Positioning · guida di tono
 
+> **Aggiornamento 29 dicembre 2026: revisione del copy.** «I consulenti vendono consigli. Gli operatori vendono cicatrici.» sta solo su /francesco/. Le sei pagine dei problemi hanno ognuna un caso e una prova sua: non copiare il blocco da una all'altra. Una sola rassicurazione per pagina («non insisto», «decidi tu»). Booking: «dal 15 al 18%». Il metodo e il Canvas sono nel capitolo 7 del libro. «Gratis la diagnosi, a pagamento la cura» è diventato «Vedere il problema è gratis. Risolverlo si paga.»
+
 > **Aggiornamento 7 novembre 2026: hotel 4 e 5 stelle.** Il sito parla a hotel e resort 4 e 5 stelle indipendenti (prima: dalle 40 camere in su). Il filtro è la categoria, non il numero di camere; il modulo chiede la categoria. Lo «smontaggio della homepage» si chiama **«lettura del posizionamento»** (femminile: la lettura, gratuita, fatta a mano, la ricevi in 3 giorni); in inglese «positioning read». L'indirizzo /smontaggio/ resta (con /lettura/ che ci porta). Bottone: «Richiedi la lettura gratuita» (se stretto: «Richiedi la lettura»). Restano su tutti gli hotel: il libro, gli strumenti, il quiz, le landing delle campagne (guida, guida Romagna, Tagliando) e /hday/. Prezzo dell'analisi: invariato (€697 + IVA) finché Francesco non decide.
 >
 > **Aggiornamento 7 ottobre 2026: si dà del tu.** Le regole qui sotto valgono con questi cambiamenti, che prevalgono su tutto il resto:
