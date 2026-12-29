@@ -4,6 +4,7 @@
   percorso di navigazione, domande frequenti prese dal testo visibile, date
 - date: src/dati/date.json. La data di una pagina cambia da sola quando cambia il testo dentro <main>
 - /marketing-ideas/: le schede scritte nella pagina (src/dati/marketing-ideas.json, si aggiorna con tools/aggiorna-idee.py)
+- /marketing-ideas/<slug>/: una pagina per ogni idea a 5 stelle (src/dati/idee-pagine.json, stesso script)
 - /llms.txt: indice delle pagine principali
 """
 import datetime
@@ -92,6 +93,43 @@ def schede() -> str:
         for i in idee()["idee"])
 
 
+def pagine_idee() -> list:
+    return [{**p, "url": f"/marketing-ideas/{p['slug']}/"} for p in json.loads((DATI / "idee-pagine.json").read_text())["pagine"]]
+
+
+def accorcia(t: str, massimo=158) -> str:
+    """frasi intere finché ci stanno; se già la prima è lunga, taglia a fine parola"""
+    out = ""
+    for f in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", t)):
+        if len(f"{out} {f}".strip()) > massimo:
+            break
+        out = f"{out} {f}".strip()
+    return out or t[:massimo].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def link_idee(pagine: list) -> str:
+    e = H.escape
+    return "".join(f'<li style="--t:{p["tinta"]}"><a href="{p["url"]}"><small>{e(p["brand"])}</small><b>{e(p["titolo"])}</b></a></li>' for p in pagine)
+
+
+def pagina_idea(modello: str, p: dict, tutte: list) -> str:
+    """una pagina per idea: src/modelli/idea.html compilato con i dati di idee-pagine.json"""
+    e, (w, h) = H.escape, p["misure"]
+    img, descr = f"/.netlify/functions/swipe?img={p['img']}", accorcia(p["perche"])
+    i = tutte.index(p)
+    giro = tutte[i + 1:] + tutte[:i]
+    altre = ([x for x in giro if x["famiglia"] == p["famiglia"]][:2] + [x for x in giro if x["famiglia"] != p["famiglia"]])[:3]
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["titolo"], "description": descr, "image": img, "inLanguage": "it",
+          "datePublished": p["data"], "mainEntityOfPage": DOMAIN + p["url"], "about": p["brand"],
+          "author": {"@type": "Person", "name": "Francesco Astolfi"}, "publisher": {"@type": "Organization", "name": "Hotel Positioning", "url": DOMAIN + "/"}}
+    campi = {"seo": e(p["seo"]), "descr": e(descr), "url": p["url"], "titolo": e(p["titolo"]), "img": img, "ld": script(ld), "tinta": p["tinta"],
+             "alta": " alta" if h > w else "", "w": str(w), "h": str(h), "alt": e(f"{p['brand']}: lo screenshot originale"), "famiglia": e(p["famiglia"]),
+             "brand": e(p["brand"]), "why": "<br>".join(e(r) for r in p["perche"].split("\n") if r.strip()), "id": p["id"],
+             "steal": "".join(f"<li>{e(m)}</li>" for m in p["mosse"]), "data": a_parole(p["data"], False), "altre": link_idee(altre),
+             "fonte": f' <a href="{e(p["fonte"])}" target="_blank" rel="noopener">Guarda la fonte originale</a>.' if p["fonte"].startswith("http") else ""}
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: campi[m[1]], modello)
+
+
 # ---------- dati strutturati ----------
 def identita(o, dettagli=False):
     """Stesso @id ovunque per Francesco e per lo studio; indirizzi delle immagini completi."""
@@ -130,10 +168,12 @@ def arricchisci(html: str, url: str, data: str) -> str:
 
     html = LD.sub(sistema, html)
     nuovi = []
+    dentro = url.startswith("/marketing-ideas/") and url != "/marketing-ideas/"
     if url not in ("/", "/en/"):
         nuovi.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + ("/en/" if en else "/")},
-            {"@type": "ListItem", "position": 2, "name": titolo(html), "item": DOMAIN + url}]})
+            *([{"@type": "ListItem", "position": 2, "name": "Marketing ideas", "item": DOMAIN + "/marketing-ideas/"}] if dentro else []),
+            {"@type": "ListItem", "position": 3 if dentro else 2, "name": titolo(html), "item": DOMAIN + url}]})
     faq = re.search(r'<div class="faq">(.*?)</section>', html, re.S)
     qa = re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", faq[1], re.S) if faq else []
     qa += re.findall(r'<article class="qa"[^>]*>\s*<h3>(.*?)</h3>(.*?)</article>', html, re.S)
@@ -151,4 +191,7 @@ def llms(pagine: dict) -> str:
         r += [f"## {sezione}", ""]
         r += [f"- [{titolo(pagine[u])}]({DOMAIN}{u}): {descrizione(pagine[u])}" for u in urls]  # KeyError = pagina tolta o nascosta: aggiornare INDICE
         r.append("")
+    r += ["## Idee di marketing spiegate, una per pagina", ""]
+    r += [f"- [{p['titolo']} ({p['brand']})]({DOMAIN}{p['url']}): {accorcia(p['perche'])}" for p in pagine_idee()]
+    r.append("")
     return "\n".join(r)

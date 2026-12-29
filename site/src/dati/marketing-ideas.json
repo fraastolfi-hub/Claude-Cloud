@@ -1,6 +1,30 @@
 {
  "idee": [
   {
+   "id": "513e987a-3a96-441a-906f-3b96330231a4",
+   "titolo": "Noi o la zona accanto? Il confronto onesto",
+   "brand": "Edgecamp Sporting Club",
+   "perche": "La domanda «qui o là?» gli sposi se la fanno comunque. Edgecamp risponde per primo e comincia dai pregi degli altri: «per molte coppie il nord è la risposta giusta». Dopo una frase così ti fidi anche di quello che dice di sé."
+  },
+  {
+   "id": "f98a5670-c56e-45be-b36d-8ff2680f5a79",
+   "titolo": "Il meccanico personale, dall'arrivo alla partenza",
+   "brand": "Rocacorba Cycling",
+   "perche": "Chi viaggia con la bici ha un pensiero fisso: montarla, pulirla, rismontarla. L'hotel prende quel fastidio e se lo carica lui, dal primo minuto all'ultimo. Il nome fa la differenza: non «officina a disposizione» ma «il tuo meccanico personale»."
+  },
+  {
+   "id": "e72913a0-e3d3-49ec-897f-55bd910fb47e",
+   "titolo": "La piscina tutta per due, dalle 22",
+   "brand": "Hotel Oderberger Berlin",
+   "perche": "Due ore di sera, dalle 22 a mezzanotte, diventano un prodotto da 299 € con un nome proprio. Non si vende l'ingresso in piscina ma il fatto di averla tutta per sé. I dettagli tengono su il prezzo: le luci del colore che scegli, gli accappatoi, uno spumante imbottigliato apposta per l'hotel."
+  },
+  {
+   "id": "23a7246a-2dc3-4b1e-823a-b6c1e60ae6da",
+   "titolo": "Il Wi-Fi è lento, e lo scrivono loro",
+   "brand": "The Lost Kitchen",
+   "perche": "Il difetto che di solito finisce nelle recensioni qui sta nella pagina, detto dal padrone di casa: Wi-Fi lento, telefono che prende poco. Chi cerca silenzio lo legge come un pregio, chi deve lavorare capisce che non è il posto per lui."
+  },
+  {
    "id": "05ccc256-e74e-4ea7-bf4c-b03d294036f2",
    "titolo": "Domenica alle 19, aperitivo in cucina coi padroni di casa",
    "brand": "Hotel La Perla, Corvara",
@@ -115,70 +139,46 @@
    "perche": "Due frasi e hai il posizionamento: il Black Friday è rumore, l'hotel è il contrario. Usa il nemico comune (il frastuono delle promo) per fare la promo. Poi la meccanica è pulita: 30%, prenota entro il 3 dicembre, viaggia fino al 31 marzo. La finestra di viaggio lunga riempie proprio i mesi vuoti."
   },
   {
+   "id": "d8850b0a-100b-4034-b853-7d261cdd7d19",
+   "titolo": "Vendere l'apertura con il primo tuffo dell'anno",
+   "brand": "Verdelago Resort",
+   "perche": "È un annuncio di dicembre che dice una cosa semplice: riapriamo a marzo. Ma non lo dice così. Parla dei «primi bagni del 2027», e la data di apertura diventa un momento che vuoi vivere. Chi legge in pieno inverno si vede già in acqua, prima di tutti gli altri."
+  },
+  {
+   "id": "ed61fffc-a40d-4507-b5f4-9ea43c9a14d8",
+   "titolo": "Vendere il racconto che farai al ritorno",
+   "brand": "Eleven",
+   "perche": "«Nessuno ti crederà, e va bene così». Non parla di camere, né di lusso, né di natura: parla di te, a cena con gli amici, che racconti una cosa incredibile. Porta chi legge a dopo la vacanza, quando resta solo il ricordo. Il video dietro fa il resto e la frase non ha bisogno di spiegare."
+  },
+  {
+   "id": "3528a30f-a3db-4185-a3e6-8a63c14a8b07",
+   "titolo": "Il check-in si fa in sella alla bici",
+   "brand": "Onomichi U2 · Hotel Cycle",
+   "perche": "Tanti hotel si dicono «amici dei ciclisti». Qui basta un gesto per crederci: arrivi al banco senza scendere dalla sella. È una scena che si ricorda, si fotografa e si racconta, e l'hotel dice di essere stato il primo in Giappone a farla."
+  },
+  {
+   "id": "2f2ce10f-13d8-4a9d-9e39-b058b3ad4142",
+   "titolo": "La pagina firmata dal proprietario",
+   "brand": "Gstaad Palace",
+   "perche": "Un cinque stelle svizzero si presenta con la lettera del proprietario, la sua foto in bianco e nero e la sua firma. La prova che l'hotel funziona è una sola e molto forte: ospiti venuti da bambini che ora tornano con figli e nipoti."
+  },
+  {
+   "id": "f3a3be7b-b06e-4c0d-a4db-bc8b327d3d7b",
+   "titolo": "Una notte in regalo a chi torna",
+   "brand": "Kamalaya Koh Samui",
+   "perche": "Quasi tutti gli hotel fanno sconti per attirare chi non è mai venuto. Qui l'offerta migliore è riservata a chi è già stato ospite, ed è scritta sul sito dove la vedono anche i nuovi. Il messaggio è doppio: a chi torna dice grazie, a chi arriva dice che qui la gente torna."
+  },
+  {
+   "id": "ae3ad138-473b-4ed5-ad5a-a6ec21eec608",
+   "titolo": "Il permesso di fare tardi, a Capodanno",
+   "brand": "Treehouse Hotels",
+   "perche": "«Considera questa email il tuo permesso di fare tardi»: non annuncia un cenone, tocca la voglia di tornare un po' ragazzini. Il tono regge fino in fondo, dai foglietti di quaderno strappati ai bottoni, che dicono cosa succede («Balliamo») invece del solito «Prenota»."
+  },
+  {
    "id": "775ce4b1-d97c-4e9c-a1a9-cf3ebc4b2d4b",
    "titolo": "Auguri che brindano al tempo perso bene",
    "brand": "MOB Hotel",
    "perche": "È un biglietto di auguri senza offerte, eppure racconta che tipo di posto è MOB. Lo fa con scene che tutti hanno vissuto: dire «dobbiamo proprio andare» e restare altre due ore, la colazione che scivola nel pranzo. Chi legge sorride e si riconosce."
-  },
-  {
-   "id": "5a503c30-209b-4535-9d1d-e93f5749ff06",
-   "titolo": "Il vero vantaggio: a Capodanno non guidi",
-   "brand": "Hotel Amico, Città Sant'Angelo (Pescara)",
-   "perche": "Il concorrente qui non è un altro hotel: è la serata al ristorante con il ritorno in macchina di notte. L'annuncio racconta quella serata ora per ora e poi mostra la stessa notte senza guidare. Il prezzo arriva solo dopo, scomposto: 299 € a coppia, circa 150 a testa, contro 100 € del solo cenone."
-  },
-  {
-   "id": "1467f86e-8501-44cd-acd2-5f604d37d5c2",
-   "titolo": "La mezza pensione con un nome tutto suo",
-   "brand": "THE PIG",
-   "perche": "È una mezza pensione d'autunno, la formula più vecchia del mondo. Cambia il nome, un gioco su «bed & breakfast» che ricorda l'orto della casa, e il pacchetto diventa qualcosa che trovi solo lì. La bassa stagione è venduta per quello che ha in più: spiagge vuote, niente code, il camino acceso."
-  },
-  {
-   "id": "bda23755-463b-47d7-aee9-54dd470eee85",
-   "titolo": "Il viaggio lontano venduto a chi abita vicino",
-   "brand": "Hotel Jakarta Amsterdam",
-   "perche": "Camera, colazione, cena e parcheggio diventano un viaggio ai tropici senza aereo. Il titolo mette insieme due cose che non stanno insieme, andare a piedi e i tropici, e per questo si fa ricordare."
-  },
-  {
-   "id": "3e3e233f-5774-46d3-b502-0960670ef034",
-   "titolo": "Condizioni di prenotazione scritte con una battuta",
-   "brand": "Ace Hotel New York",
-   "perche": "Sono le offerte che hanno tutti: non rimborsabile, soggiorno lungo, notti infrasettimanali, cane. Cambia come sono raccontate. La tariffa non rimborsabile diventa un complimento a chi è schietto, come l'amico che ti avvisa degli spinaci tra i denti."
-  },
-  {
-   "id": "59f679f8-2f60-415a-b84a-90b6a280a69d",
-   "titolo": "«L'ultimo» come posizionamento, con due porte",
-   "brand": "Verdelago Resort (Algarve)",
-   "perche": "La headline non descrive il resort, lo colloca: «l'ultimo paradiso sulla spiaggia dell'Algarve», cioè una cosa che non si potrà più costruire, e lo ripete più sotto con un fatto («l'ultimo progetto di questo tipo sulla costa orientale»)."
-  },
-  {
-   "id": "fcf8ac3d-04b4-49af-adc5-21fbab5d77e4",
-   "titolo": "Un pacchetto per chi abita in città",
-   "brand": "The Fifth Avenue Hotel",
-   "perche": "Un hotel di lusso parla a chi abita già in città, un cliente che quasi tutti dimenticano. Il motivo non è il prezzo: è guardare la propria città con occhi nuovi, a due passi da casa."
-  },
-  {
-   "id": "86cb8aa0-fd56-419a-af2f-455db6f305ec",
-   "titolo": "Prenoti la camera, il weekend è già organizzato",
-   "brand": "The Standard, London",
-   "perche": "L'offerta non parte dallo sconto ma da un lavoro già fatto: il weekend è organizzato, così non devi pensarci tu. La guida del quartiere è la prima cosa nell'elenco, prima della camera superiore e della colazione. Costa poco all'hotel e vale molto per chi ha solo due giorni."
-  },
-  {
-   "id": "e5ce43d0-4127-48ba-a065-bc91f3ee0918",
-   "titolo": "Nove artisti al posto degli auguri",
-   "brand": "Aparium Hotel Group",
-   "perche": "Invece dei soliti auguri, un artista di ogni città dipinge l'hotel come lo vede a Natale. Ogni mattina esce un'opera con la sua storia e in palio ci sono due notti proprio in quell'hotel: c'è un motivo per tornare a guardare il giorno dopo. I dettagli sono piccoli e veri, il tavolo d'angolo che si riempie due volte."
-  },
-  {
-   "id": "83aff5ae-1cb6-407a-90c1-59adbf0553a7",
-   "titolo": "Resti di più? Scegli tu il regalo",
-   "brand": "Hotel Castello di Reschio",
-   "perche": "Lo sconto c'è, ma non è il protagonista. Chi resta cinque notti sceglie anche un'esperienza: una lezione di ricamo, mezza giornata nella tenda in piscina, un'ora con l'allenatore. A sette notti arriva un credito da spendere nella tenuta."
-  },
-  {
-   "id": "590ddb63-b18b-43c4-acba-0b9e715756cb",
-   "titolo": "Tre notti, quattro locali: la giornata è scritta",
-   "brand": "25hours Hotel The Olympia",
-   "perche": "Lo sconto c'è, metà prezzo sulla terza notte, ma il titolo parla d'altro: tre notti, quattro locali da provare. Il testo ti accompagna dal caffè del mattino al cocktail della sera, e la terza notte sembra necessaria per fare tutto. Il credito di 200 dollari si spende in casa, quindi una parte del regalo torna all'hotel."
   }
  ]
 }

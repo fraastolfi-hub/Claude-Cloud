@@ -269,6 +269,15 @@ body{background:var(--e-carta)}
 .sw-pick-f{margin:12px 0 14px}
 .sw-pick-f h4{font:500 13px/1.3 var(--display);color:var(--e-grafite);margin:0 0 7px}
 
+.sw-cinque{border-top:1px solid var(--e-linea-forte);padding:clamp(32px,5vw,56px) 0}
+.sw-cinque h2{font-size:clamp(26px,3vw,36px)!important;margin:0 0 16px}
+.sw-cinque ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.sw-cinque li{break-inside:avoid;border-top:1px solid var(--e-linea)}
+.sw-cinque a{display:block;padding:14px 0;color:var(--e-inchiostro);text-decoration:none}
+.sw-cinque a:hover b{text-decoration:underline;text-decoration-color:var(--e-giallo);text-decoration-thickness:3px;text-underline-offset:4px}
+.sw-cinque b{display:block;font:500 20px/1.25 var(--serif-t)}
+.sw-cinque small{display:block;font:500 14px/1.3 var(--display);color:var(--e-grafite);margin-bottom:4px}
+@media (max-width:760px){.sw-cinque ul{columns:1}}
 .sw-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;background:var(--e-inchiostro);color:var(--e-carta);border-radius:4px;padding:11px 18px;font-size:15px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -351,6 +360,9 @@ body{background:var(--e-carta)}
     <div id="grid" class="sw-grid"><!-- @idee --></div>
   </div>
 </div>
+<section class="sw-cinque">
+  <div class="wrap"><h2>Le idee a cinque stelle, spiegate una per una</h2><ul><!-- @idee-pagine --></ul></div>
+</section>
 </main>
 <button type="button" class="sw-fab" id="segnalaBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Manda un'idea</span></button>
 <div id="modalRoot"></div>
@@ -615,7 +627,8 @@ async function toggleCuore(id){
 
 /* ---------- Condividi: link alla scheda (/marketing-ideas/i/<id>, con anteprima per i social) o l'immagine stessa ---------- */
 function condividiBtn(it,lg){ if(statoDi(it)!=='pubblicato') return ''; return `<button type="button" class="sw-share ${lg?'sw-share--lg':''}" data-share="${esc(it.id)}" aria-label="Condividi" title="Condividi">${SHARE_SVG}${lg?'<span>Condividi</span>':''}</button>`; }
-const linkIdea = id => `${location.origin}/marketing-ideas/i/${id}`;
+const SLUG = /*@slug*/{};   // id -> pagina propria (idee a 5 stelle, scritto da build.py)
+const linkIdea = id => location.origin+'/marketing-ideas/'+(SLUG[id]?SLUG[id]+'/':'i/'+id);
 function chiudiPop(){ document.querySelectorAll('.sw-pop,.sw-pop-scrim').forEach(e=>e.remove()); }
 async function fileIdea(it){
   const img=(it.images||[])[0]; if(!img) return null;

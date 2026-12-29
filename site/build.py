@@ -8,6 +8,7 @@ Poi copia src/assets, segna la voce di menu attiva, scrive sitemap.xml e _redire
 Uso:  python3 build.py            (build)
       python3 build.py --serve    (build + anteprima su http://localhost:8000)
 """
+import json
 import os
 import re
 import shutil
@@ -154,15 +155,17 @@ def build():
     urls, pagine, date = [], {}, seo.Date()
     versions = asset_versions()
     esistenti = {url_for(p.relative_to(SRC / "pages")) for p in (SRC / "pages").rglob("*.html")}
-    for page in sorted((SRC / "pages").rglob("*.html")):
-        rel = page.relative_to(SRC / "pages")
+    da_fare = [(p.relative_to(SRC / "pages"), p.read_text()) for p in (SRC / "pages").rglob("*.html")]
+    idee, modello = seo.pagine_idee(), (SRC / "modelli" / "idea.html").read_text()  # una pagina per ogni idea a 5 stelle
+    da_fare += [(Path(p["url"].strip("/")) / "index.html", seo.pagina_idea(modello, p, idee)) for p in idee]
+    for rel, sorgente in sorted(da_fare):
         url = url_for(rel)
-        sorgente = page.read_text()
         html = render(sorgente, partials, url)
         html = bust(social_image(lingue(html, url, esistenti)), versions)
         if 'name="robots" content="noindex' not in html:  # pagine per i motori: date, dati strutturati, indice per le AI (seo.py)
             data = date.di(url, sorgente)
             html = html.replace("<!-- @data -->", seo.a_parole(data, url.startswith("/en/"))).replace("<!-- @idee -->", seo.schede())
+            html = html.replace("<!-- @idee-pagine -->", seo.link_idee(idee)).replace("/*@slug*/{}", json.dumps({p["id"]: p["slug"] for p in idee}))
             html = seo.arricchisci(html, url, data)
             urls.append((url, data))
             pagine[url] = html
