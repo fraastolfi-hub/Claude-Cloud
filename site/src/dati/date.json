@@ -257,11 +257,15 @@
  },
  "/risorse/": {
   "data": "2026-12-29",
-  "impronta": "b54f475532fd"
+  "impronta": "1f4cd127bdec"
  },
  "/smontaggio/": {
   "data": "2026-12-29",
   "impronta": "e4925f4aa858"
+ },
+ "/stadi-di-consapevolezza/": {
+  "data": "2026-12-29",
+  "impronta": "adffc07d72cb"
  },
  "/tagliando/": {
   "data": "2026-11-02",
