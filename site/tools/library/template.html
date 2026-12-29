@@ -3,631 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Library dei posizionamenti per hotel: 69 pattern e 19 categorie · Hotel Positioning</title>
-<meta name="description" content="69 pattern e 19 categorie emergenti per differenziare un hotel indipendente, con esempi reali verificati. Filtri, ricerca e combinazioni di 2-3 pattern dentro una categoria.">
+<title>Come distinguere un hotel: 69 modi, con esempi veri · Hotel Positioning</title>
+<meta name="description" content="%%DESC%%">
 <link rel="canonical" href="https://hotelpositioning.com/library/">
-<meta property="og:title" content="La library dei posizionamenti: 69 pattern + 19 categorie per hotel indipendenti">
-<meta property="og:description" content="Come differenziarsi e in quale mercato competere. Con esempi reali verificati e i casi mancanti dichiarati. Di Francesco Astolfi."><meta property="og:type" content="website">
+<meta property="og:title" content="69 modi per distinguere il tuo hotel, con esempi veri">
+<meta property="og:description" content="Guarda come hanno fatto altri hotel: chi sono, dove sono, cosa fanno. Di Francesco Astolfi."><meta property="og:type" content="website">
 <!-- @include head -->
 <script type="application/ld+json">
 %%LDJSON%%
 </script>
 <style>
-/* --- hero --- */
-.lib-hero .lead{max-width:40ch}
-.formula{background:var(--white);border:1px solid var(--e-linea-forte);border-radius:6px;box-shadow:none;padding:clamp(20px,2.6vw,30px);position:relative}
-.formula .f-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 13px/1.3 var(--text);color:var(--muted);margin-bottom:16px}
-.formula .f-top span:last-child{color:var(--ink)}
-.f-cat{background:var(--giallo);padding:18px;border:1px solid var(--e-linea-forte);border-radius:6px}
-.f-lab{display:inline-flex;align-items:center;gap:8px;font:600 13px/1.2 var(--text);color:var(--muted);margin-bottom:8px}
-.f-lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-.f-cat > b{display:block;font:500 clamp(22px,2.3vw,30px)/1.08 var(--serif-t);letter-spacing:-.03em;margin-bottom:16px}
-.f-pats{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
-.f-p{background:var(--white);border:1px solid var(--e-linea-forte);padding:12px;font:600 15px/1.25 var(--display);letter-spacing:-.015em;border-radius:var(--r-sm)}
-.f-p span{display:block;font:800 22px/1 var(--display);letter-spacing:-.04em;color:var(--ink);margin-bottom:8px}
-.f-pats .plus{display:grid;place-items:center;font:700 22px var(--display);color:var(--ink)}
-@media (max-width:560px){.f-pats{grid-template-columns:1fr}.f-pats .plus{line-height:.6}}
-.f-eq{margin-top:18px;font:500 clamp(20px,2vw,26px)/1.15 var(--serif-t);letter-spacing:-.03em}
-.f-eq span{background:var(--giallo);border-radius:6px;padding:0 .1em}
-.f-cap{margin-top:10px;font:400 14px/1.55 var(--text);color:var(--muted)}
-.lib-hero .stat-row{margin-top:clamp(48px,6vw,72px)}
+.lib-hero .lead{max-width:42ch}
+.es{background:var(--e-foglio);border:1px solid var(--e-linea-forte);border-radius:6px;padding:clamp(22px,2.8vw,34px)}
+.es h2{font-size:clamp(25px,2.4vw,32px);margin:0}
+.es .dove{font:400 15px/1.4 var(--text);color:var(--ink-2);margin:4px 0 18px}
+.es ul{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--e-linea)}
+.es li a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--e-linea);font:600 17px/1.3 var(--display);color:var(--ink)}
+.es li a:hover{text-decoration:underline;text-underline-offset:4px}
+.es p:last-child{font-size:16px;line-height:1.5;color:var(--ink-2);margin:0}
 
-/* --- pattern vs categoria --- */
-.pvc{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
-@media (max-width:760px){.pvc{grid-template-columns:1fr}}
-.pvc .card.y{box-shadow:none}
-.pvc .card .q{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--inchiostro-2);display:block;margin-bottom:12px}
-.rule{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;font:600 clamp(19px,1.8vw,24px)/1.3 var(--display);letter-spacing:-.02em;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:20px 0;margin-bottom:clamp(40px,5vw,64px)}
-.rule .sticker{flex:none}
-
-/* --- layout library --- */
-.lib-wrap{max-width:1560px}
-.lib{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(22px,3vw,36px);align-items:start}
-.filters{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;background:var(--surface-cream);border:1px solid var(--line-soft);border-radius:6px;padding:20px 18px 22px;overscroll-behavior:contain}
-.filters-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
-.filters-head h2{font:800 20px/1 var(--display);letter-spacing:-.02em}
-.f-close{display:none}
-.fg{padding:16px 0;border-top:1px solid var(--line-soft)}
-.fg:first-of-type{border-top:0}
-.fg-t{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--inchiostro-2);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
-.fg-t small{font:400 12px var(--text);text-transform:none;letter-spacing:0;color:var(--muted)}
-.fchips{display:flex;flex-wrap:wrap;gap:6px}
-.fchip{font:600 13px/1.2 var(--display);letter-spacing:0;border:1px solid var(--e-linea-forte);background:var(--white);color:var(--ink);padding:6px 11px;text-align:left;transition:background .15s,color .15s;border-radius:999px}
-.fchip:hover{background:var(--yellow-soft)}
-.fchip[aria-pressed="true"]{background:var(--giallo);color:#262521}
-.fchips.fam{gap:4px}
-.fchips.fam .fchip{width:100%;border-radius:6px;padding:6px 10px}
-.fchip .k{display:inline-block;min-width:1.4em}
-.toggle{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;border:1px solid var(--e-linea-forte);background:var(--white);padding:9px 10px 9px 12px;font:500 14px/1.2 var(--text);text-align:left;border-radius:6px}
-.toggle .sw{width:42px;height:24px;border-radius:999px;background:var(--mist-2);border:1px solid var(--e-linea-forte);box-sizing:border-box;position:relative;flex:none;transition:background .2s}
-.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--inchiostro);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.toggle[aria-pressed="true"] .sw{background:var(--giallo)}
-.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
-.f-foot{display:none}
-.f-reset{font:500 13px var(--text);color:var(--muted);background:none;border:0;padding:4px 0}
-.f-reset:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.f-backdrop{display:none}
-
-/* --- toolbar --- */
-.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;margin-bottom:16px;position:sticky;top:56px;z-index:20;background:rgba(255,255,255,.96);padding:20px 0 12px}
-.search{position:relative}
-.search label{position:absolute;left:-9999px}
-.search input{width:100%;font:400 17px/1.3 var(--text);color:var(--ink);background:var(--white);border:1px solid var(--e-linea-forte);padding:12px 18px 12px 46px;border-radius:999px;box-shadow:none;-webkit-appearance:none;appearance:none;transition:box-shadow .15s}
-.search input::placeholder{color:var(--inchiostro-3)}
-.search input:focus{outline:0;box-shadow:0 0 0 3px var(--focus)}
-.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.search::before{content:"";z-index:1;position:absolute;left:18px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='%23262521' stroke-width='1.9'/%3E%3Cpath d='M13 13l4.5 4.5' stroke='%23262521' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.tools-r{display:flex;gap:10px;align-items:center}
-.tools-r .btn.ghost{background:var(--white)}
-.f-open{display:none}
-.tools-meta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:400 13px/1.4 var(--text);color:var(--muted)}
-.count{font:400 14px/1.2 var(--text);color:var(--muted);padding:4px 2px}
-.count [data-n]{font-weight:600;color:var(--ink)}
-.active-f{display:flex;flex-wrap:wrap;gap:6px}
-.active-f button{font:600 12px/1 var(--display);background:var(--yellow-tint);border:1px solid var(--e-linea-forte);color:var(--ink);padding:6px 10px;border-radius:999px}
-.active-f button:hover{background:var(--giallo)}
-.active-f button::after{content:" ✕";color:var(--ink)}
-
-/* --- schede --- */
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:stretch}
-.lc{background:var(--surface-cream);border:1px solid var(--line-soft);border-radius:6px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;scroll-margin-top:230px}
-.lc:hover{transform:translateY(-3px);border-color:var(--inchiostro);box-shadow:none}
-.lc[hidden]{display:none}
-.lc.pinned{background:var(--yellow-soft);border-color:var(--inchiostro);box-shadow:inset 0 0 0 1px var(--ink)}
-.lc.pinned:hover{box-shadow:inset 0 0 0 1px var(--ink),var(--o-md)}
-.lc.flash{animation:flash 1.2s}
-@keyframes flash{0%,60%{background:var(--yellow-tint);box-shadow:inset 0 0 0 1px var(--ink),var(--o-md)}}
-.lc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
-.lc-code{font:500 clamp(40px,3.6vw,52px)/.9 var(--serif-t);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.lc.cat .lc-code{color:var(--ink)}
-.lc.cat .lc-code small{display:block;font:700 13px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--inchiostro-2);margin:2px 0 8px}
-.pin{flex:none;font:600 13px/1 var(--display);border:1px solid var(--e-linea-forte);background:var(--white);color:var(--ink);padding:7px 12px;border-radius:999px;box-shadow:none;transition:background .15s,color .15s}
-.pin:hover{background:var(--yellow-soft)}
-.pin:active{transform:scale(.97)}
-.pin[aria-pressed="true"]{background:var(--giallo);color:#262521}
-.pin .on{display:none}.pin[aria-pressed="true"] .on{display:inline}.pin[aria-pressed="true"] .off{display:none}
+/* barra: cerca, argomento, solo italiani */
+.tools{position:sticky;top:56px;z-index:20;background:var(--e-foglio);border-bottom:1px solid var(--e-linea);padding:14px 0 12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:10px 14px;align-items:center}
+.tools input[type=search],.tools select{width:100%;box-sizing:border-box;height:48px;font:400 16px/1.2 var(--text);color:var(--ink);background-color:var(--e-foglio);border:1px solid var(--e-nebbia);border-radius:4px;padding:0 14px;margin:0}
+.tools select{appearance:none;-webkit-appearance:none;padding-right:40px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2315181c' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
+.tools input:focus-visible,.tools select:focus-visible{outline:3px solid var(--e-giallo);outline-offset:1px}
+.tools .ita{display:flex;align-items:center;gap:10px;min-height:48px;font:500 16px/1.2 var(--text);cursor:pointer;white-space:nowrap}
+.tools .ita input{width:22px;height:22px;margin:0;accent-color:var(--e-inchiostro)}
+.quanti{grid-column:1/-1;display:flex;gap:14px;align-items:center;font:400 15px/1.3 var(--text);color:var(--ink-2);margin:0}
+.quanti button{font:600 15px/1.3 var(--text);background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lc-fam{font:500 13px/1.3 var(--text);color:var(--muted)}
-.lc h3{font-size:clamp(21px,1.8vw,24px);margin:0}
-.lc-desc{font-size:16px;line-height:1.5;color:var(--ink-2)}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.badges .mat,.legend .mat{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--text);color:var(--ink);background:var(--white);border:1px solid var(--line-field);padding:6px 11px 6px 10px;border-radius:999px;white-space:nowrap}
-.mat::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:var(--ink)}
-.mat.s-nascente::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.mat.s-emergente::before{background:var(--lilac)}
-.mat.s-consolidato::before{background:var(--teal)}
-.mat.s-maturo::before{background:var(--ink)}
-.mat.ita::before{display:none}
-.badges .mat.ita{background:var(--teal-soft);border-color:var(--teal-soft)}
-.ex{margin-top:auto;border-top:1px solid var(--line-soft);padding-top:14px}
-.ex-h{font:500 13px/1.2 var(--text);color:var(--muted);margin-bottom:10px}
-.ex ul{list-style:none;display:grid;gap:8px}
-.ex li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:15px;line-height:1.25}
-.ex li b{font-weight:600;margin-right:2px}
-.tg{display:inline-flex;align-items:center;font:600 11px/1 var(--text);color:var(--ink);background:var(--white);border:1px solid var(--line-soft);padding:4px 7px;border-radius:999px}
-.tg.t{background:var(--yellow-tint);border-color:var(--yellow-tint);color:var(--ink);font-weight:700}
-.tg.it{background:var(--teal-soft);border-color:var(--teal-soft)}
-.tg.warn{background:var(--cost-soft);border-color:var(--cost-soft);color:var(--ink)}
-.tg.gone{background:var(--mist-2);color:var(--muted)}
-.more{font:400 12px/1 var(--text);color:var(--muted)}
-.lc .pioneer{border:1.5px dashed var(--inchiostro)}
-.pioneer{margin-top:auto;background:var(--yellow-soft);border-radius:6px;padding:14px 16px;font:400 14px/1.5 var(--text);color:var(--ink-2)}
-.pioneer b{display:block;font:600 14px/1.3 var(--text);color:var(--ink);margin-bottom:4px}
-.lc .cex{border:1px solid var(--line-soft)}
-.cex{margin-top:auto;background:var(--white);padding:16px;border-radius:6px}
-.cex .ex-h{margin-bottom:6px}
-.cex a{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--inchiostro-3)}
-.cex a:hover{text-decoration-color:var(--yellow);text-decoration-thickness:3px}
-.cex .place{display:block;font:400 13px/1.4 var(--text);color:var(--muted);margin:4px 0 8px}
-.cex p{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
-.rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 13px var(--text);color:var(--muted)}
-.rel span{margin-right:2px}
-.rel button{font:600 12px/1 var(--display);border:1px solid var(--e-linea-forte);background:var(--white);color:var(--ink);padding:5px 9px;border-radius:999px;transition:background .15s,color .15s}
-.rel button:hover{background:var(--yellow-soft)}
-.empty{background:var(--surface-cream);border:1px solid var(--line-soft);padding:clamp(28px,4vw,48px);text-align:center;display:grid;gap:14px;justify-items:center;border-radius:6px}
-.empty[hidden]{display:none}
-.empty h3{font-size:clamp(24px,2.6vw,34px)}
-.empty p{max-width:46ch;color:var(--ink-2)}
 
-/* --- combinazione (dock) --- */
-.dock{position:fixed;right:16px;bottom:16px;z-index:55;width:min(420px,calc(100vw - 32px));background:var(--white);border:1px solid var(--e-linea-forte);border-radius:6px;box-shadow:none;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.dock[hidden]{display:none}
-.dock.bump{animation:none}
-.dock-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--giallo);color:#262521;border:0;border-bottom:1px solid var(--e-linea-forte);padding:15px 18px;font:700 15px/1.2 var(--display);text-align:left}
-.dock-bar b{font:700 12px/1 var(--display);background:#fff;color:#262521;border:1.5px solid var(--inchiostro);padding:4px 9px;border-radius:999px}
-.dock-bar .codes{flex:1;font:400 14px/1.2 var(--text);color:var(--inchiostro-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dock-bar .ar{font-size:10px;color:#262521;transition:transform .2s}
-.dock-bar[aria-expanded="true"] .ar{transform:rotate(180deg)}
-.dock-panel{padding:18px;max-height:min(70vh,560px);overflow:auto}
-.dock-panel[hidden]{display:none}
-.combo{list-style:none;display:grid;gap:8px;margin-bottom:14px}
-.combo li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 10px 10px 14px;background:var(--white);font-size:15px;line-height:1.25;border-radius:6px}
-.combo li.slot-cat{background:var(--yellow-soft)}
-.dock .combo li.empty-slot{background:transparent;border:1.5px dashed var(--line-field);box-shadow:none;color:var(--muted);font:400 13px/1.35 var(--text);padding:12px 14px}
+.lg{padding-top:clamp(44px,5vw,68px)}
+.lg-t{max-width:62ch;margin-bottom:24px}
+.lg-t h2{font-size:clamp(28px,3vw,40px);margin:0 0 8px}
+.lg-t p{font-size:18px;line-height:1.5;color:var(--ink-2);margin:0}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.lc{position:relative;display:flex;flex-direction:column;gap:9px;background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:6px;padding:22px 22px 20px;scroll-margin-top:190px;transition:border-color .15s}
+.lc:hover{border-color:var(--e-inchiostro)}
+.lc[hidden],.lg[hidden]{display:none}
+.lc>h3{margin:0;font-size:23px}
+.lc>h3 a{color:var(--ink);text-decoration:none}
+.lc>h3 a::after{content:"";position:absolute;inset:0;border-radius:6px}
+.lc>h3 a:focus-visible{outline:0}
+.lc>h3 a:focus-visible::after{outline:3px solid var(--e-giallo);outline-offset:2px}
+.lc-d{font-size:16px;line-height:1.5;color:var(--ink-2);margin:0}
+.lc-h{font:400 15px/1.4 var(--text);color:var(--ink-2);margin:auto 0 0;padding-top:12px}
+.lc-v{font:600 15px/1.3 var(--text);color:var(--ink)}
+.lc:hover .lc-v{text-decoration:underline;text-underline-offset:4px}
+.lc-piu{display:none}
+.vuoto{padding:56px 0}
+.altre{display:none}
+#library{padding-top:clamp(28px,4vw,48px)}
 
-.combo .c{font:800 16px/1 var(--display);letter-spacing:-.02em}
-.combo .x{border:1.5px solid var(--inchiostro);background:var(--white);width:28px;height:28px;font:600 12px var(--text);color:var(--ink);display:grid;place-items:center;border-radius:50%}
-.combo .x:hover{background:var(--giallo)}
-.verdict{font:400 14.5px/1.5 var(--text);color:var(--ink);background:var(--yellow-soft);border-radius:6px;padding:12px 14px;margin-bottom:14px}
-.dock .btn{width:100%;font-size:16px;padding:15px 16px}
-.dock-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font:400 12px/1.4 var(--text);color:var(--muted)}
-.dock-foot button{font:500 12px var(--text);background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
-.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-12px);z-index:80;background:var(--giallo);color:#262521;border:1px solid var(--e-linea-forte);border-radius:999px;box-shadow:none;padding:12px 20px;font:500 14px/1.4 var(--text);max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* --- legenda --- */
-.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:clamp(48px,6vw,80px)}
-@media (max-width:980px){.legend{grid-template-columns:1fr}}
-.legend .card{background:var(--surface-white)}
-.legend dl{display:grid;gap:10px}
-.legend dt{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.legend dt:first-child{margin-top:0}
-.legend dd{font-size:15.5px;line-height:1.5;color:var(--ink-2);margin-bottom:6px}
-.legend h3{margin-bottom:18px}
-
-/* --- mobile: filtri a scomparsa --- */
-@media (max-width:900px){
-  .lib{grid-template-columns:1fr}
-  .f-open{display:inline-flex}
-  .filters{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;max-height:86vh;border:1px solid var(--e-linea-forte);border-bottom:0;border-radius:6px 24px 0 0;box-shadow:none;background:var(--surface-cream);padding:0 18px;transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.9,.2,1),visibility 0s linear .3s;display:flex;flex-direction:column}
-  .filters.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.9,.2,1)}
-  .filters-head{position:sticky;top:0;background:var(--surface-cream);padding:16px 0 12px;border-bottom:1px solid var(--line-soft);margin:0;z-index:1}
-  .f-reset{margin-left:auto}
-  .f-close{display:grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--inchiostro);background:#fff;color:var(--ink);font:400 15px var(--text);border-radius:50%}
-  .f-body{flex:1;overflow:auto;padding-bottom:8px}
-  .f-foot{display:block;position:sticky;bottom:0;background:var(--surface-cream);border-top:1px solid var(--line-soft);padding:12px 0 16px}
-  .f-foot .btn{width:100%;padding:15px}
-  .f-backdrop{position:fixed;inset:0;z-index:65;background:rgba(38,37,33,.5);display:block;opacity:0;pointer-events:none;transition:opacity .25s}
-  .f-backdrop.show{opacity:1;pointer-events:auto}
-  .fchips.fam .fchip{width:auto;border-radius:999px;padding:6px 11px}
-  .dock{left:12px;right:12px;bottom:12px;width:auto}
+/* scheda aperta */
+.sch{width:min(720px,100%);max-width:none;max-height:min(88vh,900px);margin:auto;padding:0;border:0;border-radius:8px;background:var(--e-carta);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 2px 32px rgba(18,26,34,.3)}
+.sch::backdrop{background:rgba(18,26,34,.6)}
+.sch-x{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0}
+.sch-x button{margin:12px 12px 0 0;height:44px;padding:0 16px;border:1px solid var(--e-linea-forte);border-radius:4px;background:var(--e-foglio);color:var(--ink);font:600 15px/1 var(--text);cursor:pointer}
+.sch-x button:hover{border-color:var(--e-inchiostro)}
+.sch-c{padding:26px clamp(20px,5vw,44px) 34px}
+.sch .gr{font:500 15px/1.4 var(--text);color:var(--ink-2);margin:0 96px 12px 0;min-height:32px}
+.sch h2{font-size:clamp(30px,4vw,42px);margin:0 0 12px}
+.sch h2:focus{outline:0}
+.sch .sp{font-size:19px;line-height:1.5;margin:0}
+.sch h3{font-size:24px;margin:34px 0 10px}
+.sch p{font-size:17px;line-height:1.55}
+.ho{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ho>li{background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:6px;padding:20px 22px}
+.ho h4{font:600 20px/1.25 var(--display);margin:0}
+.ho p{margin:8px 0 0}
+.ho .dove{font-size:15px;color:var(--ink-2);margin-top:3px}
+.ho .nota{font-size:15px;color:var(--ink-2);font-style:italic}
+.ho .sito a{display:inline-block;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.rim{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rim span{width:100%;font:400 15px/1.4 var(--text);color:var(--ink-2)}
+.rim a{font:500 15px/1.3 var(--text);color:var(--ink);background:var(--e-sabbia);border-radius:4px;padding:10px 13px}
+.rim a:hover{text-decoration:underline;text-underline-offset:3px}
+.sch-f{border-top:1px solid var(--e-linea);margin-top:36px;padding-top:24px}
+.sch-f p{margin:0 0 16px}
+.sch-n{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--e-linea)}
+.sch-n a{padding:18px clamp(20px,5vw,44px);font:600 16px/1.3 var(--text);color:var(--ink)}
+.sch-n a+a,.sch-n span+a{text-align:right;border-left:1px solid var(--e-linea)}
+.sch-n small{display:block;font:400 14px/1.3 var(--text);color:var(--ink-2);margin-bottom:4px}
+.sch-n a:hover{background:var(--e-sabbia)}
+@media (max-width:900px){.tools{grid-template-columns:1fr 1fr}.tools .cerca{grid-column:1/-1}}
+@media (max-width:640px){
+  .tools{position:static;grid-template-columns:1fr}
+  .js .breve .lg:not(.tutte) .lc:nth-child(n+4){display:none}
+  .js .breve .lg:not(.tutte) .altre{display:flex;width:100%;justify-content:center;margin-top:14px;min-height:48px}
+  .quanti{justify-content:space-between}
+  .sch{width:100%;height:100%;max-height:none;border-radius:0}
 }
-@media (max-width:560px){
-  .lib-hero .stat-row{grid-template-columns:1fr 1fr}
-  .lib-hero .stat{padding:18px}
-  .lib-hero .stat:last-child{grid-column:1/-1}
-  .tools{grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}
-  .search{grid-column:1/-1}
-  .search input{padding:11px 14px 11px 42px;font-size:16px}
-  .search::before{left:16px;width:16px;height:16px}
-  .tools-r{display:contents}
-  .tools-r .btn{padding:10px 12px}
-  .tools-meta{gap:6px}
-  .count{font-size:13px}
-  .lc{padding:20px}
-  .lc-code{font-size:44px}
-}
-body.lock{overflow:hidden}
 </style>
+<noscript><style>.lc-piu{display:block;position:relative;z-index:1}.tools{display:none}</style></noscript>
 <!-- @include tema -->
 </head>
 <body>
 <!-- @include header -->
-<main id="main">
-
-<!-- ================= HERO ================= -->
+<main>
 <section class="hero lib-hero">
   <div class="wrap">
     <div class="split">
       <div>
-        <span class="eyebrow"><span class="dot"></span>Library · v4.0 · accesso libero</span>
-        <h1>
-          <span class="line"><span>La library</span></span>
-          <span class="line"><span>dei <span class="hl or in">posizionamenti.</span></span></span>
-        </h1>
-        <p class="lead">69 pattern e 19 categorie emergenti per distinguere il tuo hotel, con esempi reali verificati. Dove manca un caso convincente, te lo dico.</p>
+        <span class="eyebrow"><span class="dot"></span>Library · gratis, senza iscrizione</span>
+        <h1>69 modi per <span class="hl or in">distinguere</span> il tuo hotel.</h1>
+        <p class="lead">Per ognuno trovi gli hotel che l'hanno fatto: chi sono, dove sono, cosa fanno di diverso. Dove non ho trovato un buon esempio, te lo dico.</p>
         <div class="btn-row">
-          <a href="#library" class="btn">Apri la library ↓</a>
-          <a href="/#richiedi" class="btn ghost">Richiedi la lettura gratuita <span class="arr">→</span></a>
+          <a href="#library" class="btn">Guarda gli esempi ↓</a>
         </div>
-        <p class="micro"><b>Filtri, ricerca e fino a 3 pattern da fissare.</b> La tua combinazione resta salvata in questo browser.</p>
+        <p class="micro">Di <a href="/francesco/">Francesco Astolfi</a>. Aggiornata il <!-- @data -->.</p>
       </div>
-
-      <figure class="formula rv d1" aria-label="Esempio di combinazione dalla library: tre pattern dentro una categoria">
-        <figcaption class="f-top"><span>Come si legge una combinazione</span><span>Caso: Eremito</span></figcaption>
-        <div class="f-cat">
-          <span class="f-lab">Categoria · #12</span>
-          <b>Base per il turismo lento</b>
-          <div class="f-pats">
-            <div class="f-p"><span>I03</span>Ritmi lenti obbligatori</div>
-            <span class="plus" aria-hidden="true">+</span>
-            <div class="f-p"><span>D03</span>Si viene per il silenzio</div>
-            <span class="plus" aria-hidden="true">+</span>
-            <div class="f-p"><span>K04</span>Cucina solo vegetale</div>
-          </div>
-        </div>
-        <p class="f-eq">= <span>Eremito</span>, Parrano (TR)</p>
-        <p class="f-cap">Celle singole, niente wifi né tv, cena in silenzio, cucina vegetariana. Ogni pattern, da solo, si copia. Insieme fanno una posizione.</p>
-      </figure>
-    </div>
-
-    <div class="stat-row rv">
-      <div class="stat"><b data-count="%%N_PAT%%">0</b><span>pattern: come differenziarsi</span></div>
-      <div class="stat"><b data-count="%%N_CAT%%">0</b><span>categorie emergenti: in quale mercato competere</span></div>
-      <div class="stat"><b data-count="%%N_FAM%%">0</b><span>famiglie di pattern, da A a L</span></div>
-      <div class="stat"><b data-count="%%N_ITA%%">0</b><span>elementi con almeno un caso italiano</span></div>
-      <div class="stat"><b data-count="%%N_PIONEER%%">0</b><span>pattern ancora senza un caso iconico</span></div>
+      <div class="es">
+        <h2>Prendi Eremito.</h2>
+        <p class="dove">Un piccolo hotel a Parrano, in Umbria</p>
+        <ul>
+          <li><a href="#D03" data-apri="D03">Si viene per il silenzio <span aria-hidden="true">→</span></a></li>
+          <li><a href="#I03" data-apri="I03">Ritmi lenti, per tutti <span aria-hidden="true">→</span></a></li>
+          <li><a href="#K04" data-apri="K04">Cucina senza carne né pesce <span aria-hidden="true">→</span></a></li>
+        </ul>
+        <p>Una cosa sola te la copiano in fretta. Tre che stanno bene insieme, molto meno. Gli hotel più riconoscibili ne uniscono due o tre.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= N°01 LA LIBRARY ================= -->
 <section class="sec alt" id="library">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num-tag">N°01</span>
-      <h2>Due domande. <em>Non una.</em></h2>
-      <p class="lead">Quasi tutti gli hotel rispondono solo alla prima.</p>
+    <div id="elenco" class="breve">
+    <div class="tools" role="search">
+      <div class="cerca"><label class="sr" for="q">Cerca una parola o un hotel</label><input type="search" id="q" placeholder="Cerca: famiglie, silenzio, Berlino…" autocomplete="off"></div>
+      <div><label class="sr" for="arg">Scegli un argomento</label><select id="arg"><option value="">Tutti gli argomenti</option>%%VOCI%%</select></div>
+      <label class="ita"><input type="checkbox" id="ita"> Solo con hotel italiani</label>
+      <p class="quanti"><span id="count" aria-live="polite">88 schede. Tocca una scheda per aprirla.</span><button type="button" data-reset hidden>Mostra tutto</button></p>
     </div>
-    <div class="pvc">
-      <div class="card rv"><span class="q">Pattern · 69</span><h3>Come ti distingui.</h3><p>Il meccanismo. Contro chi ti metti, quale limite trasformi in promessa, per quale ospite è pensato il tuo hotel, cosa vendi davvero. Dodici famiglie, da A a L.</p></div>
-      <div class="card y rv d1"><span class="q">Categoria · 19</span><h3>In quale mercato giochi.</h3><p>Il mercato. Hotel della longevità, turismo del sonno, club privato con camere. Ogni mercato ha un caso reale e i pattern vicini.</p></div>
+%%GRUPPI%%
     </div>
-    <p class="rule rv"><span class="sticker">La regola</span><span>I posizionamenti più forti combinano <span class="hl in"><span style="white-space:nowrap">2-3 pattern</span> dentro una categoria chiara.</span></span></p>
-  </div>
-  <div class="wrap lib-wrap">
-    <div class="lib">
-      <div class="f-backdrop" id="fBackdrop" aria-hidden="true"></div>
-      <aside class="filters" id="filters" aria-labelledby="fTitle">
-        <div class="filters-head">
-          <h2 id="fTitle">Filtri</h2>
-          <button type="button" class="f-reset" data-reset>Azzera tutto</button>
-          <button type="button" class="f-close" id="fClose" aria-label="Chiudi i filtri">✕</button>
-        </div>
-        <div class="f-body">
-          <div class="fg">
-            <p class="fg-t" id="g-type">Tipo</p>
-            <div class="fchips" role="group" aria-labelledby="g-type">
-              <button type="button" class="fchip" data-f="type" data-v="all" aria-pressed="true">Tutti · %%N_ALL%%</button>
-              <button type="button" class="fchip" data-f="type" data-v="pattern" aria-pressed="false">Pattern · %%N_PAT%%</button>
-              <button type="button" class="fchip" data-f="type" data-v="categoria" aria-pressed="false">Categorie · %%N_CAT%%</button>
-            </div>
-          </div>
-          <div class="fg">
-            <p class="fg-t" id="g-ita">Provenienza</p>
-            <button type="button" class="toggle" data-f="ita" aria-pressed="false" aria-describedby="g-ita"><span>🇮🇹 Solo casi italiani</span><span class="sw" aria-hidden="true"></span></button>
-          </div>
-          <div class="fg">
-            <p class="fg-t" id="g-stage">Maturità</p>
-            <div class="fchips" role="group" aria-labelledby="g-stage">
-%%STAGE_CHIPS%%
-            </div>
-          </div>
-          <div class="fg">
-            <p class="fg-t" id="g-fam">Famiglia <small>solo pattern</small></p>
-            <div class="fchips fam" role="group" aria-labelledby="g-fam">
-%%FAM_CHIPS%%
-            </div>
-          </div>
-        </div>
-        <div class="f-foot"><button type="button" class="btn" id="fApply">Mostra <span data-n>%%N_ALL%%</span> elementi</button></div>
-      </aside>
-
-      <div>
-        <div class="tools">
-          <div class="search">
-            <label for="q">Cerca nella library</label>
-            <input type="search" id="q" placeholder="Cerca: silenzio, famiglie, Sextantio, D04…" autocomplete="off">
-          </div>
-          <div class="tools-r">
-            <button type="button" class="btn sm ghost f-open" id="fOpen" aria-expanded="false" aria-controls="filters">Filtri <span id="fOpenN"></span></button>
-            <button type="button" class="btn sm" id="shuffle">Rimescola ⤨</button>
-          </div>
-          <div class="tools-meta">
-            <p class="count" id="count" aria-live="polite"><span data-n>%%N_ALL%%</span> di %%N_ALL%% elementi</p>
-            <div class="active-f" id="activeF"></div>
-          </div>
-        </div>
-
-        <div class="lgrid" id="lgrid">
-%%CARDS%%
-        </div>
-        <div class="empty" id="empty" hidden>
-          <h3>Nessun risultato.</h3>
-          <p>Nessuna scheda corrisponde a questi filtri. Prova a toglierne uno o a cercare un'altra parola.</p>
-          <button type="button" class="btn sm" data-reset>Azzera i filtri <span class="arr">→</span></button>
-        </div>
-      </div>
+    <div class="vuoto" id="vuoto" hidden>
+      <h3>Qui non ho trovato niente.</h3>
+      <p>Prova con un'altra parola, oppure riparti da tutte le schede.</p>
+      <button type="button" class="btn sm" data-reset>Mostra tutto</button>
     </div>
   </div>
 </section>
 
-<!-- ================= N°02 COME SI LEGGE ================= -->
-<section class="sec white" id="legenda">
+<section class="sec white">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num-tag">N°02</span>
-      <h2>Come si legge <em>una scheda.</em></h2>
-      <p class="lead">Ogni etichetta dice una cosa precisa. Anche quando dice “non lo so ancora”.</p>
-    </div>
-    <div class="legend">
-      <div class="card rv">
-        <h3>Maturità</h3>
-        <dl>
-          <dt><span class="mat s-consolidato">Consolidato</span><span class="mat s-maturo">Maturo</span></dt>
-          <dd>Esiste da tempo e ha casi riconoscibili. Funziona, ma qualcuno ci è già arrivato.</dd>
-          <dt><span class="mat s-emergente">Emergente</span></dt>
-          <dd>Ci sono casi reali, ancora pochi. Il terreno è aperto.</dd>
-          <dt><span class="mat s-nascente">Nascente</span></dt>
-          <dd>Quasi nessuno lo fa. Dove leggi “Nessun caso iconico verificato” c'è uno spazio libero, ma nessun caso dimostra ancora che funziona.</dd>
-        </dl>
-      </div>
-      <div class="card rv d1">
-        <h3>Esempi</h3>
-        <dl>
-          <dt><span class="tg t">T1</span><span class="tg t">T2</span><span class="tg t">T3</span></dt>
-          <dd>Il livello di verifica assegnato a ogni esempio.</dd>
-          <dt><span class="tg it">🇮🇹 ITA</span></dt>
-          <dd>Caso italiano. Il filtro “Solo casi italiani” tiene le schede con almeno uno.</dd>
-          <dt><span class="more">+2 pattern</span></dt>
-          <dd>Lo stesso hotel compare in altri pattern. Gli hotel più riconoscibili ne combinano più di uno.</dd>
-        </dl>
-      </div>
-      <div class="card rv d2">
-        <h3>Avvertenze</h3>
-        <dl>
-          <dt><span class="tg warn">Da verificare</span></dt>
-          <dd>Il caso è segnalato, ma il dato va ricontrollato. Lo lascio visibile e lo dico.</dd>
-          <dt><span class="tg gone">Acquisito</span><span class="tg gone">Venduto</span></dt>
-          <dd>Il marchio è passato di mano. Il pattern resta valido, ma leggi il caso tenendo conto della data.</dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="rv">
-        <h3 style="margin-bottom:18px">Cosa questa library non è.</h3>
-        <ul class="check-list no">
-          <li>Un menù. Non scegli il pattern più bello, ma quello che gli ospiti già riconoscono al tuo hotel.</li>
-          <li>Una classifica. Consolidato non vuol dire migliore. Spesso vuol dire affollato.</li>
-          <li>Una garanzia. Copiare il pattern di Aman non rende il tuo hotel simile ad Aman.</li>
-        </ul>
-      </div>
-      <div class="rv d1">
-        <h3 style="margin-bottom:18px">Note metodologiche.</h3>
-        <div class="note-box">
-          <p>Versione 4.0. 69 pattern in 12 famiglie, 19 categorie emergenti, esempi con livello di verifica. Se un caso non è verificato, non lo invento: lo scrivo.</p>
-        </div>
-      </div>
+    <div class="sec-head"><h2>Prima di scegliere, <em>tre cose.</em></h2></div>
+    <div class="grid-3">
+      <div><h3>Parti dai tuoi ospiti.</h3><p>Non scegliere l'idea più bella. Scegli quella che i tuoi ospiti ti riconoscono già: la trovi nelle recensioni.</p></div>
+      <div><h3>Guarda chi hai vicino.</h3><p>Se l'hotel accanto dice già la stessa cosa, per chi prenota siete uguali. Cercane un'altra.</p></div>
+      <div><h3>Copiare non basta.</h3><p>Fare come Aman non rende il tuo hotel un Aman. Prendi l'idea e falla diventare tua.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= FINALE ================= -->
 <section class="sec orange">
   <div class="wrap narrow">
     <div class="sec-head" style="margin-bottom:26px">
-      <h2>Una combinazione sulla carta <em>è un'ipotesi.</em></h2>
-      <p class="lead">Diventa posizionamento solo se gli ospiti la confermano nelle recensioni e nessun concorrente vicino la occupa già. Il primo controllo è la lettura: metto la tua homepage accanto a quella dei concorrenti e ti dico se è sostituibile e dove cercare il motivo. La verifica completa la fa <a href="/analisi/">l'analisi completa</a>.</p>
+      <h2>Non sai quale <em>va bene per te?</em></h2>
+      <p class="lead">Metto la tua homepage accanto a quella dei tuoi concorrenti e ti dico se dite le stesse cose, e dove cercare il motivo per scegliere te.</p>
     </div>
     <div class="btn-row">
       <a href="/#richiedi" class="btn dark">Richiedi la lettura gratuita <span class="arr">→</span></a>
-      <a href="/libro/" class="btn ghost">Le 12 vie e i 200 attributi sono nel libro <span class="arr">→</span></a>
+      <a href="/libro/" class="btn ghost">Il metodo completo è nel libro <span class="arr">→</span></a>
     </div>
     <p class="micro" style="color:var(--ink)"><b>Gratis, fatta a mano da me.</b> Massimo 6 al mese, per hotel e resort 4 e 5 stelle. La ricevi in 3 giorni lavorativi.</p>
   </div>
 </section>
-
 </main>
 
-<aside class="dock" id="dock" hidden aria-label="La combinazione">
-  <button type="button" class="dock-bar" id="dockBar" aria-expanded="false" aria-controls="dockPanel">
-    <span>Combinazione</span><span class="codes" id="dockCodes"></span><b id="dockN">0/3</b><span class="ar" aria-hidden="true">▲</span>
-  </button>
-  <div class="dock-panel" id="dockPanel" hidden>
-    <ol class="combo" id="combo"></ol>
-    <p class="verdict" id="verdict"></p>
-    <a href="/#richiedi" class="btn">Richiedi la lettura <span class="arr">→</span></a>
-    <div class="dock-foot"><span>Salvata in questo browser.</span><button type="button" id="dockClear">Svuota</button></div>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script type="application/json" id="lib-data">%%DATA%%</script>
-
+<dialog class="sch" id="sch" aria-labelledby="schT">
+  <div class="sch-x"><button type="button" id="schX">Chiudi ✕</button></div>
+  <div id="schC"></div>
+</dialog>
 <!-- @include footer -->
 <script>
 (function(){
   var $ = function(s,c){ return (c||document).querySelector(s); };
   var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
-  var reduce = window.HP ? HP.reduce : false;
-  var DATA = JSON.parse($('#lib-data').textContent), TOTAL = DATA.length, byId = {};
-  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  DATA.forEach(function(d){
-    byId[d.id] = d;
-    var ex = (d.examples||[]).map(function(e){ return e.name; }).join(' ');
-    if (d.example) ex += ' ' + d.example.name + ' ' + d.example.place + ' ' + d.example.note;
-    d.q = norm([d.id, d.type, d.title, d.desc, d.family, ex, d.note, (d.related||[]).join(' ')].join(' '));
-  });
-  var grid = $('#lgrid'), cards = {};
-  $$('.lc', grid).forEach(function(c){ cards[c.id] = c; });
-  var order = DATA.map(function(d){ return d.id; });
-
-  /* ---------- filtri ---------- */
-  var st = { type:'all', fam:[], stage:[], ita:false, q:'' };
-  var LABEL = { pattern:'Pattern', categoria:'Categorie' };
-  function setPressed(){
-    $$('[data-f]').forEach(function(b){
-      var f = b.dataset.f, v = b.dataset.v, on;
-      if (f === 'type') on = st.type === v;
-      else if (f === 'ita') on = st.ita;
-      else on = st[f].indexOf(v) > -1;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  function apply(){
-    var terms = norm(st.q).split(/\s+/).filter(Boolean), n = 0;
-    DATA.forEach(function(d){
-      var ok = (st.type === 'all' || d.type === st.type)
-        && (!st.fam.length || st.fam.indexOf(d.fam) > -1)
-        && (!st.stage.length || st.stage.indexOf(d.stage) > -1)
-        && (!st.ita || d.ita)
-        && terms.every(function(t){ return d.q.indexOf(t) > -1; });
-      cards[d.id].hidden = !ok; if (ok) n++;
-    });
-    $$('[data-n]').forEach(function(el){ el.textContent = n; });
-    $('#empty').hidden = n > 0;
-    setPressed(); chipsActive();
-  }
-  function chipsActive(){
-    var box = $('#activeF'), out = [], k = 0;
-    if (st.type !== 'all') out.push(['type', st.type, LABEL[st.type]]);
-    if (st.ita) out.push(['ita', '', 'Solo italiani']);
-    st.stage.forEach(function(v){ out.push(['stage', v, v]); });
-    st.fam.forEach(function(v){ out.push(['fam', v, 'Famiglia ' + v]); });
-    if (st.q) out.push(['q', '', '“' + st.q + '”']);
-    box.innerHTML = '';
-    out.forEach(function(o){
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = o[2];
-      b.setAttribute('aria-label', 'Togli il filtro ' + o[2]);
-      b.addEventListener('click', function(){ unset(o[0], o[1]); apply(); });
-      box.appendChild(b); k++;
-    });
-    $('#fOpenN').textContent = (out.length - (st.q ? 1 : 0)) ? '· ' + (out.length - (st.q ? 1 : 0)) : '';
-  }
-  function unset(f, v){
-    if (f === 'type') st.type = 'all';
-    else if (f === 'ita') st.ita = false;
-    else if (f === 'q') { st.q = ''; $('#q').value = ''; }
-    else st[f] = st[f].filter(function(x){ return x !== v; });
-  }
-  $$('[data-f]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var f = b.dataset.f, v = b.dataset.v;
-      if (f === 'type') st.type = v;
-      else if (f === 'ita') st.ita = !st.ita;
-      else { var i = st[f].indexOf(v); if (i > -1) st[f].splice(i, 1); else st[f].push(v); }
-      apply();
-    });
-  });
-  function resetAll(){
-    st = { type:'all', fam:[], stage:[], ita:false, q:'' }; $('#q').value = '';
-    order = DATA.map(function(d){ return d.id; }); place(); apply();
-  }
-  $$('[data-reset]').forEach(function(b){ b.addEventListener('click', resetAll); });
-  var tq;
-  $('#q').addEventListener('input', function(e){
-    clearTimeout(tq); tq = setTimeout(function(){ st.q = e.target.value.trim(); apply(); }, 120);
+  var norm = function(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
+  var schede = $$('.lc'), q = $('#q'), arg = $('#arg'), ita = $('#ita');
+  schede.forEach(function(c){
+    // si cerca nel titolo, nella spiegazione e negli hotel, non nei rimandi ad altre schede
+    var copia = c.cloneNode(true); $$('.rim,.sito,.lc-v', copia).forEach(function(x){ x.remove(); });
+    c.q = norm(c.id + ' ' + copia.textContent + ' ' + $('.lg-t', c.closest('.lg')).textContent);
   });
 
-  /* ---------- rimescola ---------- */
-  function place(){ order.forEach(function(id){ grid.appendChild(cards[id]); }); }
-  $('#shuffle').addEventListener('click', function(){
-    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
-    place(); toast('Ordine rimescolato.');
-  });
+  // sul telefono: tre schede per argomento, le altre con un tocco
+  document.documentElement.classList.add('js');
+  $$('.altre').forEach(function(b){ b.addEventListener('click', function(){ var g = b.closest('.lg'); g.classList.add('tutte'); $$('.lc h3 a', g)[3].focus({ preventScroll:true }); }); });
 
-  /* ---------- pattern affini ---------- */
-  $$('[data-goto]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var c = cards[b.dataset.goto]; if (!c) return;
-      if (c.hidden) resetAll();
-      c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
-      c.setAttribute('tabindex', '-1'); c.focus({ preventScroll: true });
+  /* ---------- cerca e filtra ---------- */
+  function filtra(){
+    var parole = norm(q.value).split(/\s+/).filter(Boolean), n = 0;
+    schede.forEach(function(c){
+      var ok = (!arg.value || c.dataset.g === arg.value) && (!ita.checked || c.hasAttribute('data-ita'))
+        && parole.every(function(p){ return c.q.indexOf(p) > -1; });
+      c.hidden = !ok; if (ok) n++;
     });
-  });
+    $$('.lg').forEach(function(g){ g.hidden = !$('.lc:not([hidden])', g); });
+    $('#elenco').classList.toggle('breve', !q.value.trim() && !arg.value && !ita.checked);
+    $('#count').textContent = n === 1 ? '1 scheda' : n + ' schede' + (n === schede.length ? '. Tocca una scheda per aprirla.' : '');
+    $('.quanti [data-reset]').hidden = n === schede.length; $('#vuoto').hidden = n > 0;
+  }
+  function inCima(){ var t = $('#library'); if (t.getBoundingClientRect().top < 0) t.scrollIntoView(); }
+  var tq; q.addEventListener('input', function(){ clearTimeout(tq); tq = setTimeout(function(){ filtra(); inCima(); }, 150); });
+  arg.addEventListener('change', function(){ filtra(); inCima(); });
+  ita.addEventListener('change', function(){ filtra(); inCima(); });
+  $$('[data-reset]').forEach(function(b){ b.addEventListener('click', function(){ q.value = ''; arg.value = ''; ita.checked = false; filtra(); inCima(); q.focus({ preventScroll:true }); }); });
 
-  /* ---------- filtri su mobile ---------- */
-  var panel = $('#filters'), opener = $('#fOpen'), back = $('#fBackdrop'), mq = window.matchMedia('(max-width:900px)');
-  function openF(){
-    panel.classList.add('open'); back.classList.add('show'); document.body.classList.add('lock');
-    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');
-    opener.setAttribute('aria-expanded', 'true'); $('#fClose').focus();
-  }
-  function closeF(){
-    if (!panel.classList.contains('open')) return;
-    panel.classList.remove('open'); back.classList.remove('show'); document.body.classList.remove('lock');
-    panel.removeAttribute('role'); panel.removeAttribute('aria-modal');
-    opener.setAttribute('aria-expanded', 'false'); opener.focus();
-  }
-  opener.addEventListener('click', openF);
-  $('#fClose').addEventListener('click', closeF);
-  back.addEventListener('click', closeF);
-  $('#fApply').addEventListener('click', function(){ closeF(); $('#library .lib').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeF(); } });
-  (mq.addEventListener ? mq.addEventListener('change', closeF) : mq.addListener(closeF));
-
-  /* ---------- combinazione: fino a 3 pattern + 1 categoria ---------- */
-  var KEY = 'hp-library-pins', MAX = 3, pins = [];
-  try { pins = JSON.parse(localStorage.getItem(KEY) || '[]').filter(function(id){ return byId[id]; }); } catch (e) { pins = []; }
-  function pats(){ return pins.filter(function(id){ return byId[id].type === 'pattern'; }); }
-  function cat(){ return pins.filter(function(id){ return byId[id].type === 'categoria'; })[0]; }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(pins)); } catch (e) {} }
-  var toastT;
-  function toast(msg){
-    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2600);
-  }
-  function togglePin(id){
-    var d = byId[id], i = pins.indexOf(id);
-    if (i > -1) { pins.splice(i, 1); }
-    else if (d.type === 'categoria') {
-      var old = cat(); if (old) { pins.splice(pins.indexOf(old), 1); toast('Una categoria alla volta: ' + d.title + ' sostituisce ' + byId[old].title + '.'); }
-      pins.push(id);
-    } else if (pats().length >= MAX) {
-      toast('Il limite è di 3 pattern: oltre tre non è un posizionamento, è un elenco.');
-      return;
-    } else pins.push(id);
-    save(); renderPins();
-    var dock = $('#dock'); if (!reduce && !dock.hidden) { dock.classList.remove('bump'); void dock.offsetWidth; dock.classList.add('bump'); }
-  }
-  $$('.pin').forEach(function(b){ b.addEventListener('click', function(){ togglePin(b.dataset.pin); }); });
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
-  function row(id, cls){
-    var d = byId[id];
-    return '<li class="' + cls + '"><span class="c">' + (d.type === 'categoria' ? '#' + d.num : d.id) + '</span><span>' + esc(d.title) + '</span>'
-      + '<button type="button" class="x" data-unpin="' + id + '" aria-label="Togli ' + esc(d.title) + ' dalla combinazione">✕</button></li>';
-  }
-  function renderPins(){
-    var P = pats(), C = cat(), dock = $('#dock');
-    Object.keys(cards).forEach(function(id){
-      var on = pins.indexOf(id) > -1; cards[id].classList.toggle('pinned', on);
-      var b = cards[id].querySelector('.pin'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  /* ---------- la scheda si apre: l'indirizzo cambia (#A04), così si può mandare a un collega e «indietro» funziona ---------- */
+  var dlg = $('#sch'), box = $('#schC'), da = null;
+  function el(t, cls, testo){ var x = document.createElement(t); if (cls) x.className = cls; if (testo) x.textContent = testo; return x; }
+  function mostra(id){
+    var c = document.getElementById(id); if (!c || !c.classList.contains('lc')) return false;
+    var titolo = function(x){ return $('h3 a', x).textContent; };
+    var corpo = el('div', 'sch-c'), piu = $('.lc-piu', c).cloneNode(true), h = el('h2', '', titolo(c));
+    h.id = 'schT'; h.tabIndex = -1;
+    corpo.appendChild($('.gr', piu)); corpo.appendChild(h); corpo.appendChild(el('p', 'sp', $('.lc-d', c).textContent));
+    while (piu.firstChild) corpo.appendChild(piu.firstChild);
+    var f = el('div', 'sch-f'), a = el('a', 'btn', 'Richiedi la lettura gratuita →'); a.href = '/#richiedi';
+    f.appendChild(el('p', '', 'Va bene per il tuo hotel? Guardo la tua homepage e quelle dei tuoi concorrenti, e te lo dico io.')); f.appendChild(a); corpo.appendChild(f);
+    var vis = schede.filter(function(x){ return !x.hidden; }), i = vis.indexOf(c), nav = el('div', 'sch-n');
+    [[vis[i-1], '← Prima'], [vis[i+1], 'Dopo →']].forEach(function(v){
+      if (i < 0 || !v[0]) { nav.appendChild(el('span')); return; }
+      var l = el('a', '', ''); l.href = '#' + v[0].id; l.dataset.apri = v[0].id; l.appendChild(el('small', '', v[1])); l.appendChild(document.createTextNode(titolo(v[0]))); nav.appendChild(l);
     });
-    dock.hidden = pins.length === 0;
-    if (!pins.length) { $('#dockPanel').hidden = true; $('#dockBar').setAttribute('aria-expanded', 'false'); return; }
-    $('#dockN').textContent = P.length + '/3';
-    $('#dockCodes').textContent = P.join(' + ') + (C ? (P.length ? ' in ' : '') + '#' + byId[C].num : '');
-    var html = C ? row(C, 'slot-cat') : '<li class="empty-slot slot-cat" style="grid-template-columns:1fr">Categoria: fissane una per indicare il mercato.</li>';
-    P.forEach(function(id){ html += row(id, ''); });
-    for (var i = P.length; i < MAX; i++) html += '<li class="empty-slot" style="grid-template-columns:1fr">Pattern ' + (i + 1) + ': ' + (i < 2 ? 'da scegliere' : 'facoltativo') + '</li>';
-    $('#combo').innerHTML = html;
-    $$('[data-unpin]', $('#combo')).forEach(function(b){ b.addEventListener('click', function(){ togglePin(b.dataset.unpin); }); });
-    var v;
-    if (P.length === 0) v = 'Una categoria senza pattern è un mercato, non una posizione. Aggiungi 2-3 pattern.';
-    else if (P.length === 1) v = 'Un pattern da solo si copia in una stagione. Aggiungine almeno un altro.';
-    else if (!C) v = P.length + ' pattern. Manca il mercato: fissa una categoria.';
-    else v = P.length + ' pattern dentro una categoria. Sulla carta è coerente. Resta da verificare se gli ospiti la riconoscono e se un concorrente vicino la occupa già.';
-    $('#verdict').textContent = v;
+    box.innerHTML = ''; box.appendChild(corpo); box.appendChild(nav);
+    if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = 'hidden'; }
+    dlg.scrollTop = 0; h.focus({ preventScroll:true });
+    return true;
   }
-  $('#dockBar').addEventListener('click', function(){
-    var open = this.getAttribute('aria-expanded') !== 'true';
-    this.setAttribute('aria-expanded', open ? 'true' : 'false'); $('#dockPanel').hidden = !open;
+  function idDaUrl(){ return decodeURIComponent(location.hash.slice(1)); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-apri]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (!dlg.open) da = a;
+    history.pushState(null, '', '#' + a.dataset.apri); mostra(a.dataset.apri);
   });
-  $('#dockClear').addEventListener('click', function(){ pins = []; save(); renderPins(); toast('Combinazione svuotata.'); });
-
-  renderPins(); apply();
+  dlg.addEventListener('close', function(){
+    document.documentElement.style.overflow = '';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (da) da.focus({ preventScroll:true }); da = null;
+  });
+  $('#schX').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('mousedown', function(e){ if (e.target === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
+  function daUrl(){ var id = idDaUrl(); if (!(id && mostra(id)) && dlg.open) dlg.close(); }
+  window.addEventListener('popstate', daUrl);
+  daUrl(); if (dlg.open) da = $('h3 a', document.getElementById(idDaUrl()));
 })();
 </script>
 </body>
