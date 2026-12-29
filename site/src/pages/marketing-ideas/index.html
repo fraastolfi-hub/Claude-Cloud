@@ -65,7 +65,7 @@ body{background:var(--e-carta)}
 .sw-foto input{position:absolute;width:1px;height:1px;opacity:0}
 .sw-oppure{text-align:center;font:600 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--e-nebbia);margin:12px 0}
 .sw-credito{font-size:14px;color:var(--e-grafite);margin:0 0 4px}
-.sw-voto{font-size:13px;line-height:1.45;color:var(--e-nebbia);margin:0 0 10px;max-width:52ch}
+
 .sw-segnala .sw-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .sw-ok{background:var(--e-sabbia);border-radius:6px;padding:18px;font-size:16px;line-height:1.5}
 .sw-segn-box{margin-top:18px;border-left:3px solid var(--e-giallo);padding:10px 14px;background:var(--e-foglio);border-radius:0 4px 4px 0;font-size:14px}
@@ -139,9 +139,8 @@ body{background:var(--e-carta)}
 .sw-libro a{background:var(--e-giallo);color:var(--e-inchiostro);border-radius:4px;padding:15px 22px;font:600 16px/1.2 var(--display);text-decoration:none}
 .sw-libro a:hover{background:#ffd84f}
 .sw-altre{grid-column:1/-1;justify-self:center}
-/* immagine verticale (prima schermata da telefono, fatta dal radar): sotto gli 860 px prende il posto di quella larga; nella scheda aperta compare in testa solo da telefono */
-.sw-img-v{display:none}
-@media (max-width:860px){ .sw-v .sw-stage img{object-position:50% 0} .sw-img-v{display:block} }
+/* immagine verticale (prima schermata da telefono, fatta dal radar): sotto gli 860 px prende il posto di quella larga; nella scheda aperta è la prima immagine, solo da telefono */
+@media (max-width:860px){ .sw-v .sw-stage img{object-position:50% 0} }
 .sw-quote{padding:22px 24px;font:400 17px/1.45 var(--serif-t);letter-spacing:-.01em;white-space:pre-line;overflow:hidden}
 /* schede scritte nella pagina (seo.py): si vedono finché l'archivio non arriva */
 .sw-card--statica{cursor:default;align-self:stretch;background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:12px;padding:22px 24px}
@@ -199,11 +198,51 @@ body{background:var(--e-carta)}
 .btn.sw-danger{--fg:#a12a2a;border-color:#a12a2a}
 .btn.sw-danger.armed{--bg:#a12a2a;--fg:#fff}
 
-.sw-detail{display:grid;grid-template-columns:1.1fr 1fr;gap:32px}
-.sw-imgs img{display:block;width:100%;border:1px solid var(--e-linea);border-radius:4px;margin-bottom:12px}
+/* scheda aperta: immagine grande in alto sul colore della famiglia, testo sotto in una colonna */
+.sw-dbar{position:sticky;top:0;z-index:3;height:0;display:flex;justify-content:flex-end;gap:8px;padding:0 14px}
+.sw-dbar .btn,.sw-dbar .sw-x{margin-top:12px;height:44px;box-sizing:border-box}
+.sw-dbar .sw-x{width:44px}
+.sw-dbar .btn.ghost{background:var(--e-foglio)}
+.sw-dbar .btn.sw-danger.armed{background:#a12a2a}
+.sw-palco{background:var(--t);border-radius:8px 8px 0 0;padding:72px clamp(20px,7vw,72px) 0;text-align:center}
+.sw-quadro{position:relative;overflow:hidden;max-height:min(60vh,640px);margin:0 auto;border-radius:6px 6px 0 0;background:var(--e-foglio);box-shadow:0 0 0 1px rgba(18,26,34,.1),0 2px 32px rgba(18,26,34,.14);width:100%}
+.sw-quadro.alta{max-width:600px}
+.sw-quadro.aperto{max-height:none}
+.sw-quadro img{display:block;width:100%;height:auto}
+.sw-quadro .sw-copybox{background:none;text-align:left;padding:32px clamp(20px,5vw,44px);font-size:20px}
+.sw-tutta{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:70px 16px 18px;background:linear-gradient(transparent,rgba(18,26,34,.55))}
+.sw-tutta button{min-height:44px;border:0;border-radius:4px;background:var(--e-foglio);color:var(--e-inchiostro);font:600 15px/1 var(--display);padding:0 18px;cursor:pointer}
+.sw-scatti{display:flex;justify-content:center;gap:8px;padding:14px 0;flex-wrap:wrap}
+.sw-scatti button{width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:var(--e-foglio);cursor:pointer}
+.sw-scatti button.on{border-color:var(--e-inchiostro)}
+.sw-scatti img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.sw-dtesto{max-width:720px;margin:0 auto;padding:clamp(26px,4vw,44px) 22px 40px}
+.sw-dtesto>.sw-meta{font-size:15px;color:var(--e-grafite)}
+.sw-dtesto>.sw-meta b{background:var(--t);color:var(--e-inchiostro);border-radius:999px;padding:6px 12px;font:600 13px/1.1 var(--display)}
+.sw-dtesto>h2{font-size:clamp(32px,4.6vw,50px)!important;line-height:1.06;margin:16px 0 0;text-wrap:balance}
+.sw-dtesto>h3,.sw-ruba h3{font-size:24px!important;line-height:1.2;margin:0 0 10px}
+.sw-dtesto>h3{margin-top:34px}
+.sw-perche{font-size:19px;line-height:1.6;color:var(--e-inchiostro);white-space:pre-wrap;margin:0}
+.sw-ruba{background:var(--t);border-radius:12px;padding:clamp(22px,4vw,34px);margin-top:34px}
+.sw-ruba ul{list-style:none;margin:0;padding:0}
+.sw-ruba li{font-size:18px;line-height:1.5;padding:14px 0;border-top:1px solid rgba(18,26,34,.22);color:var(--e-inchiostro)}
+.sw-ruba li:last-child{padding-bottom:0}
+.sw-dtesto .sw-acts{margin-top:20px;flex-wrap:wrap}
+.sw-dtesto .sw-adatta{margin-top:16px;border-radius:12px;padding:clamp(22px,4vw,34px)}
+.sw-dtesto .sw-adatta h3{font-size:24px!important}
+.sw-orig{margin-top:26px;border-top:1px solid var(--e-linea-forte);border-bottom:1px solid var(--e-linea-forte)}
+.sw-orig summary{cursor:pointer;padding:16px 0;font:600 16px/1.4 var(--display);color:var(--e-inchiostro)}
+.sw-orig-az{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:12px}
+.sw-orig .sw-copybox{margin-bottom:18px}
+.sw-orig .sw-trad{margin:0 0 14px}
+.sw-dtesto .sw-chips{margin-top:10px}
+.sw-avanti{display:grid;grid-template-columns:1fr 1.6fr;border-top:1px solid var(--e-linea-forte)}
+.sw-avanti button{border:0;background:none;text-align:left;padding:22px clamp(16px,3vw,32px);cursor:pointer;color:var(--e-inchiostro);font:500 clamp(17px,2vw,22px)/1.2 var(--serif-t);min-height:88px;transition:background-color .15s}
+.sw-avanti button:hover{background:var(--e-sabbia)}
+.sw-avanti button+button,.sw-avanti span+button{text-align:right;border-left:1px solid var(--e-linea-forte)}
+.sw-avanti small{display:block;font:600 13px/1.3 var(--display);color:var(--e-grafite);margin-bottom:5px}
 .sw-fl{display:flex;justify-content:space-between;align-items:center;margin:20px 0 7px}
 .sw-fl:first-child{margin-top:0}
-.sw-prose{white-space:pre-wrap;color:var(--e-inchiostro)}
 .sw-copybox{background:var(--e-sabbia);border-radius:4px;padding:14px 16px;white-space:pre-wrap;font:400 17px/1.45 var(--serif-t)}
 .sw-src{color:var(--e-inchiostro);word-break:break-all;text-decoration:none;background-image:linear-gradient(var(--e-giallo),var(--e-giallo));background-size:100% 2px;background-position:0 100%;background-repeat:no-repeat}
 
@@ -239,10 +278,10 @@ body{background:var(--e-carta)}
   .sw-bar .wrap{gap:8px}
   .sw-add-l{display:none}
   .sw-layout{padding-top:20px}
-  .sw-detail,.sw-form{grid-template-columns:minmax(0,1fr)}
+  .sw-form{grid-template-columns:minmax(0,1fr)}
   .sw-scrim{padding:0}
   .sw-modal{margin:0;min-height:100%;border-radius:0}
-  .sw-mhead,.sw-mfoot{border-radius:0}
+  .sw-mhead,.sw-mfoot,.sw-palco{border-radius:0}
 }
 @media (max-width:600px){
   .sw-hero{padding:22px 0 0}
@@ -263,6 +302,9 @@ body{background:var(--e-carta)}
   .sw-card--xl .sw-stage img{border-radius:6px 6px 0 0}
   .sw-card--xl .sw-body{padding:22px 24px 26px}
   .sw-libro{padding:28px 24px}
+  .sw-avanti{grid-template-columns:1fr}
+  .sw-avanti button+button,.sw-avanti span+button{border-left:0;border-top:1px solid var(--e-linea-forte)}
+  .sw-avanti button:first-child{order:2;border-top:1px solid var(--e-linea-forte)}.sw-avanti button+button{border-top:0}
   .sw-toolbar{gap:8px}
 }
 </style>
@@ -665,7 +707,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ if(document.querySelector('.sw-pop')){ chiudiPop(); return; } closeModal(); apriFiltri(false); }
   if(e.key==='Enter' && e.target.matches('.sw-card[data-open]')) openDetail(e.target.dataset.open);
-  if(e.key==='/' && !e.target.closest('input,textarea,select')){e.preventDefault();$('#q').focus();}
+  if(APERTA && !e.altKey && !e.metaKey && !e.ctrlKey && !e.target.closest('input,textarea,select')){ if(e.key==='ArrowRight') $('#dDopo')?.click(); if(e.key==='ArrowLeft') $('#dPrima')?.click(); }
+  if(e.key==='/' && !APERTA && !e.target.closest('input,textarea,select')){e.preventDefault();$('#q').focus();}
 });
 
 /* ---------- Modali ---------- */
@@ -677,6 +720,7 @@ function openModal(html, nudo){
 }
 function closeModal(){
   chiudiPop();
+  const vista=APERTA; APERTA=null;
   if(new URLSearchParams(location.search).has('idea')) history.replaceState(null,'',location.pathname);
   if(EDIT){
     const nuove=EDIT.imgs.filter(i=>i.nuova&&i.id).map(i=>i.id);
@@ -685,38 +729,46 @@ function closeModal(){
     EDIT.chiuso=true; EDIT=null;
   }
   $('#modalRoot').innerHTML=''; document.body.style.overflow='';
+  if(vista) document.querySelector(`.sw-card[data-open="${CSS.escape(vista)}"]`)?.focus({preventScroll:true});
 }
 
+// la precedente e la prossima, nell'ordine in cui si vedono nell'elenco; arrivati in fondo a quelle caricate, ne carica altre
+let APERTA=null;
+function vicine(id){
+  const el=()=>[...document.querySelectorAll('.sw-card[data-open]')].map(c=>c.dataset.open);
+  let l=el(), i=l.indexOf(id); if(i<0) return [];
+  if(i===l.length-1&&document.querySelector('[data-act=altre]')){ S.quante+=PASSO; renderGrid(); l=el(); i=l.indexOf(id); }
+  return [l[i-1],l[i+1]].map(x=>S.items.find(e=>e.id===x));
+}
 function openDetail(id){
   const it=S.items.find(x=>x.id===id); if(!it) return;
   if(statoDi(it)==='pubblicato') history.replaceState(null,'',`${location.pathname}?idea=${encodeURIComponent(id)}`);
   const groups=TAX.map(f=>({f,vals:(it.tags||[]).filter(t=>tagFacet(t)===f.key)})).filter(g=>g.vals.length);
   const free=(it.tags||[]).filter(t=>tagFacet(t)==='tag');
   const date=it.created_at?new Date(it.created_at).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'';
-  const imgs=it.images||[];
-  openModal(`
-    <div class="sw-mhead"><h2>${esc(it.title||'Senza titolo')}</h2>
-      ${CHIAVE&&statoDi(it)==='da_valutare'?'<button class="btn sm ghost sw-danger" id="dDrop" type="button">Scarta</button><button class="btn sm" id="dPub" type="button">Pubblica</button>':''}
-      ${CHIAVE&&statoDi(it)==='pubblicato'?`<button class="btn sm ghost" id="dCover" type="button">${it.copertina?'Togli dalla copertina':'In copertina'}</button>`:''}
-      ${CHIAVE?'<button class="btn sm ghost" id="dEdit" type="button">Modifica</button>':''}<button class="sw-x" id="dClose" aria-label="Chiudi">✕</button></div>
-    <div class="sw-mbody"><div class="sw-detail">
-      <div class="sw-imgs">${it.verticale?`<a class="sw-img-v" href="${imgUrl(it.verticale)}" target="_blank" rel="noopener"><img src="${imgUrl(it.verticale)}" alt=""></a>`:''}${imgs.map(a=>`<a href="${imgUrl(a)}" target="_blank" rel="noopener"><img src="${imgUrl(a)}" alt=""></a>`).join('')||
-        (it.copy?`<div class="sw-copybox">${esc(it.copy)}</div>`:'<div class="sw-empty">Nessuna immagine</div>')}</div>
-      <div>
-        <div class="sw-meta" style="margin-bottom:6px">${it.brand?`<b style="color:var(--e-inchiostro)">${esc(it.brand)}</b>`:''}${it.rating?`<span class="sw-stars">${stars(it.rating)}</span>`:''}${date?`<span>Aggiunto il ${date}</span>`:''}</div>
-        ${it.rating?`<p class="sw-voto">Le stelle sono il voto di Francesco, da 1 a 5: quanto l'idea è rubabile e quanto insegna. I cuori sono dei lettori.</p>`:''}
-        <div class="sw-acts" style="margin:4px 0 10px;flex-wrap:wrap">${cuoreBtn(it,true)}${condividiBtn(it,true)}</div>
-        ${it.url?`<div class="sw-fl"><span class="sw-lab" style="margin:0">Fonte</span></div><a class="sw-src" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.url)}</a>`:''}
-        ${it.why?`<div class="sw-fl"><span class="sw-lab" style="margin:0">Perché funziona</span></div><div class="sw-prose">${esc(it.why)}</div>`:''}
-        ${it.steal?`<div class="sw-fl"><span class="sw-lab" style="margin:0">Come rubarlo</span></div><div class="sw-prose">${esc(it.steal)}</div>`:''}
-        ${it.copy&&imgs.length?`<div class="sw-fl"><span class="sw-lab" style="margin:0">Copy trascritto</span><button class="sw-link" id="dCopy">Copia</button></div><div class="sw-copybox">${esc(it.copy)}</div>`:''}
-        ${it.copy&&statoDi(it)==='pubblicato'&&!sembraItaliano(it.copy)?`<div style="margin-top:8px"><button type="button" class="sw-link" id="dTrad">Traduci in italiano</button> <span class="sw-wait" id="dTradSt"></span></div><div id="dTradOut"></div>`:''}
-        ${groups.map(g=>`<div class="sw-fl"><span class="sw-lab" style="margin:0">${esc(g.f.label)}</span></div><div class="sw-chips">${g.vals.map(t=>`<button class="sw-chip" data-ftag="${esc(t)}">${esc(tagValue(t))}</button>`).join('')}</div>`).join('')}
-        ${free.length?`<div class="sw-fl"><span class="sw-lab" style="margin:0">Tag liberi</span></div><div class="sw-chips">${free.map(t=>`<button class="sw-chip free" data-ftag="${esc(t)}">${esc(tagLabel(t))}</button>`).join('')}</div>`:''}
-        ${it.credito?`<p class="sw-credito">Segnalata da <b>${esc(it.credito)}</b></p>`:''}
-        ${CHIAVE&&it.segnalazione?`<div class="sw-segn-box"><b>Segnalata da ${esc(it.segnalazione.nome||'un lettore')}${it.segnalazione.email?' · '+esc(it.segnalazione.email):''}</b><br>${esc(it.segnalazione.nota||'')}</div>`:''}
-        ${CHIAVE&&FONTE[it.fonte]&&!it.segnalazione?`<p class="sw-hint" style="margin-top:20px">Trovato dal radar (${FONTE[it.fonte]}). Controlla testo e tag prima di pubblicarlo.</p>`:''}
-        ${statoDi(it)==='pubblicato'?`<div class="sw-adatta" id="dAdatta">
+  const imgs=it.images||[], f=famDi(it), nuova=statoDi(it)==='da_valutare';
+  const foto=[...(it.verticale&&matchMedia('(max-width:860px)').matches?[it.verticale]:[]),...imgs];
+  const mosse=(it.steal||'').split(/(?:^|\n)\s*[-•]\s+/).map(x=>x.trim()).filter(Boolean);
+  const straniera=!!it.copy&&!nuova&&!sembraItaliano(it.copy);
+  const trad=straniera?'<button type="button" class="sw-link" id="dTrad">Traduci in italiano</button><span class="sw-wait" id="dTradSt"></span>':'';
+  const [prima,dopo]=vicine(id);
+  openModal(`<div style="--t:${f.tinta}">
+    <div class="sw-dbar">
+      ${CHIAVE&&nuova?'<button class="btn sm ghost sw-danger" id="dDrop" type="button">Scarta</button><button class="btn sm" id="dPub" type="button">Pubblica</button>':''}
+      ${CHIAVE&&!nuova?`<button class="btn sm ghost" id="dCover" type="button">${it.copertina?'Togli dalla copertina':'In copertina'}</button>`:''}
+      ${CHIAVE?'<button class="btn sm ghost" id="dEdit" type="button">Modifica</button>':''}<button class="sw-x" id="dClose" type="button" aria-label="Chiudi">✕</button></div>
+    <div class="sw-palco">
+      <div class="sw-quadro${foto.length?'':' alta'}" id="dQuadro">${foto.length?`<a href="${imgUrl(foto[0])}" target="_blank" rel="noopener"><img src="${imgUrl(foto[0])}" alt="${esc('Lo screenshot originale'+(it.brand?': '+it.brand:''))}"></a>`:`<div class="sw-copybox">${esc(it.copy||'Nessuna immagine')}</div>`}
+        <div class="sw-tutta hidden" id="dTutta"><button type="button">Vedi tutta l'immagine</button></div></div>
+      ${foto.length>1?`<div class="sw-scatti" id="dScatti">${foto.map((a,n)=>`<button type="button" data-foto="${a}" class="${n?'':'on'}" aria-label="Immagine ${n+1} di ${foto.length}"><img src="${imgUrl(a)}" alt=""></button>`).join('')}</div>`:''}
+    </div>
+    <div class="sw-dtesto">
+      <div class="sw-meta"><b>${esc(f.nome)}</b>${it.brand?`<span>${esc(it.brand)}</span>`:''}${it.rating?`<span class="sw-stars" role="img" aria-label="Voto di Francesco: ${it.rating} su 5" title="Il voto di Francesco: quanto l'idea è rubabile e quanto insegna">${stars(it.rating)}</span>`:''}</div>
+      <h2 id="dTitolo">${esc(it.title||'Senza titolo')}</h2>
+      <div class="sw-acts">${cuoreBtn(it,true)}${condividiBtn(it,true)}</div>
+      ${it.why?`<h3>Perché funziona</h3><p class="sw-perche">${esc(it.why)}</p>`:''}
+      ${mosse.length?`<div class="sw-ruba"><h3>Come rubarla</h3><ul>${mosse.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`:''}
+      ${nuova?'':`<div class="sw-adatta" id="dAdatta">
           <h3>Adattala al tuo hotel</h3>
           <p>Dimmi che struttura hai e ti riscrivo questa idea in tre modi pronti da usare.</p>
           <div class="field"><label for="aStruttura">La tua struttura</label><input id="aStruttura" type="text" maxlength="200" placeholder="es. hotel 3 stelle in montagna, 40 camere, famiglie"></div>
@@ -724,9 +776,29 @@ function openDetail(id){
           <label class="sw-chk"><input type="checkbox" id="aPrivacy"> <span>Ho letto la <a href="/privacy-policy/" target="_blank" rel="noopener" style="text-decoration:underline">privacy policy</a>. Riceverò la risposta qui e potrò ricevere altre idee via email.</span></label>
           <button type="button" class="btn sm" id="aGo">Adatta l'idea</button> <span class="sw-wait" id="aSt"></span>
           <div class="sw-adatta-out" id="aOut"></div>
-        </div>`:''}
-        <p class="sw-hint" style="margin-top:20px">Tocca un tag per vedere tutti gli esempi con quel tag.</p>
-      </div></div></div>`);
+        </div>`}
+      ${it.copy&&foto.length?`<details class="sw-orig"${nuova?' open':''}><summary>${straniera?'Leggi il testo originale, o traducilo':'Leggi il testo originale'}</summary>
+        <div class="sw-orig-az"><button type="button" class="sw-link" id="dCopy">Copia il testo</button>${trad}</div><div id="dTradOut"></div><div class="sw-copybox">${esc(it.copy)}</div></details>`:trad?`<div class="sw-orig-az" style="margin-top:22px">${trad}</div><div id="dTradOut"></div>`:''}
+      ${it.url?`<h3>Fonte</h3><a class="sw-src" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.url)}</a>`:''}
+      ${it.credito?`<p class="sw-credito" style="margin-top:16px">Segnalata da <b>${esc(it.credito)}</b></p>`:''}
+      ${CHIAVE&&it.segnalazione?`<div class="sw-segn-box"><b>Segnalata da ${esc(it.segnalazione.nome||'un lettore')}${it.segnalazione.email?' · '+esc(it.segnalazione.email):''}</b><br>${esc(it.segnalazione.nota||'')}</div>`:''}
+      ${CHIAVE&&FONTE[it.fonte]&&!it.segnalazione?`<p class="sw-hint" style="margin-top:20px">Trovato dal radar (${FONTE[it.fonte]}). Controlla testo e tag prima di pubblicarlo.</p>`:''}
+      ${groups.length||free.length?`<h3>Altre idee come questa</h3><div class="sw-chips">${[...groups.flatMap(g=>g.vals),...free].map(t=>`<button type="button" class="sw-chip${tagFacet(t)==='tag'?' free':''}" data-ftag="${esc(t)}">${esc(tagLabel(t))}</button>`).join('')}</div>`:''}
+      ${date?`<p class="sw-hint" style="margin-top:22px">Aggiunta il ${date}</p>`:''}
+    </div>
+    ${prima||dopo?`<div class="sw-avanti">${prima?`<button type="button" id="dPrima"><small>← Precedente</small>${esc(prima.title)}</button>`:'<span></span>'}${dopo?`<button type="button" id="dDopo"><small>Prossima idea →</small>${esc(dopo.title)}</button>`:''}</div>`:''}
+  </div>`);
+  APERTA=id;
+  const dlg=document.querySelector('#scrim .sw-modal'); dlg.setAttribute('aria-labelledby','dTitolo'); $('#dClose').focus({preventScroll:true});
+  // immagini alte (email, pagine intere): colonna stretta, tagliate a circa tre quarti di schermo, con il bottone per aprirle
+  const quadro=$('#dQuadro'), scatto=quadro.querySelector('img');
+  const misura=()=>{ if(scatto){ quadro.classList.toggle('alta',scatto.naturalHeight>scatto.naturalWidth); quadro.style.maxWidth=quadro.classList.contains('alta')?'':Math.max(560,scatto.naturalWidth*1.25)+'px'; }
+    $('#dTutta')?.classList.toggle('hidden',quadro.classList.contains('aperto')||quadro.scrollHeight<=quadro.clientHeight+24); };
+  if(scatto){ scatto.onload=misura; if(scatto.complete) misura(); } else misura();
+  $('#dTutta').querySelector('button').onclick=()=>{ quadro.classList.add('aperto'); misura(); (quadro.querySelector('a')||$('#dClose')).focus({preventScroll:true}); };
+  if($('#dScatti')) $('#dScatti').onclick=e=>{ const b=e.target.closest('[data-foto]'); if(!b) return; document.querySelectorAll('#dScatti button').forEach(x=>x.classList.toggle('on',x===b)); quadro.classList.remove('aperto'); scatto.src=imgUrl(b.dataset.foto); quadro.querySelector('a').href=scatto.src; };
+  if($('#dPrima')) $('#dPrima').onclick=()=>openDetail(prima.id);
+  if($('#dDopo')) $('#dDopo').onclick=()=>openDetail(dopo.id);
   $('#dClose').onclick=closeModal;
   if($('#dEdit')) $('#dEdit').onclick=()=>openEditor(it);
   if($('#dCover')) $('#dCover').onclick=async()=>{ const off=!!it.copertina; const r=await api('copertina',{id:it.id,off}); if(!r.ok) return toast(errore(r.errore)); if(!off) S.items.forEach(x=>x.copertina=false); upsert(r.esempio); closeModal(); render(); window.scrollTo({top:0}); toast(off?'Tolta dalla copertina':'In copertina'); };
