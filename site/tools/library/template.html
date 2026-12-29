@@ -60,6 +60,14 @@
 .lc:hover{border-color:var(--e-inchiostro)}
 .lc>.ic{height:112px;margin:-22px -22px 10px;border-radius:5px 5px 0 0}
 .lc>.ic svg{width:52px}
+.lc>.ic{height:auto;aspect-ratio:16/10}
+.lc-f{position:relative;margin:-22px -22px 10px;aspect-ratio:16/10;border-radius:5px 5px 0 0;overflow:hidden;background:var(--e-sabbia)}
+.lc-f img,.ho-f img{display:block;width:100%;height:100%;object-fit:cover}
+.ho-f img{object-position:50% 0}
+.fonte-foto{font-size:15px;color:var(--ink-2);margin:44px 0 0}
+.lc-f .ic{position:absolute;left:0;bottom:0;width:56px;height:56px;border-radius:0 6px 0 0}
+.ho-f{display:block;margin:-20px -22px 18px;aspect-ratio:2/1;overflow:hidden;border-radius:5px 5px 0 0;border-bottom:1px solid var(--e-linea)}
+.ho-f:focus-visible{outline:3px solid var(--e-giallo);outline-offset:-3px}
 .lc[hidden],.lg[hidden]{display:none}
 .lc>h3{margin:0;font-size:23px}
 .lc>h3 a{color:var(--ink);text-decoration:none}
@@ -116,8 +124,10 @@
   .lg-t{grid-template-columns:56px minmax(0,1fr);column-gap:14px}
   .lg-t .ic{width:56px;height:56px;grid-row:auto}
   .lg-t p{grid-column:1/-1;margin-top:8px}
-  .lc{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:16px}
-  .lc>.ic{width:56px;height:56px;margin:0;border-radius:6px;align-self:center}.lc>.ic svg{width:30px}
+  .lc{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:16px;padding:16px}
+  .lc>.ic,.lc-f{width:128px;height:auto;aspect-ratio:4/3;margin:0;border-radius:6px;align-self:center}.lc>.ic svg{width:38px}
+  .lc-f .ic{width:34px;height:34px}
+  .lc>h3{font-size:21px}
   .lc>h3{align-self:center}
   .lc-d,.lc-h,.lc-v{grid-column:1/-1}.lc-h{padding-top:4px}
   .sch-i{height:104px}.sch-i svg{width:52px}
@@ -172,6 +182,7 @@
     </div>
 %%GRUPPI%%
     </div>
+    <p class="fonte-foto">Le immagini sono schermate delle home page degli hotel, prese il 29 dicembre 2026. I diritti sono dei rispettivi hotel. Se una è tua e vuoi che la tolga, scrivimi.</p>
     <div class="vuoto" id="vuoto" hidden>
       <h3>Qui non ho trovato niente.</h3>
       <p>Prova con un'altra parola, oppure riparti da tutte le schede.</p>
