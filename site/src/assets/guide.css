@@ -1,4 +1,4 @@
-/* Guide (/stadi-di-consapevolezza/, /annunci-meta-hotel/): testo, tabelle e annunci finti dell'Hotel Nettuno */
+/* Guide (/stadi-di-consapevolezza/, /annunci-meta-hotel/): testo, tabelle e annunci finti di hotel inventati */
 .sc-short{list-style:none;padding:0;margin:clamp(28px,3vw,40px) 0 0;border-top:1px solid var(--line);max-width:860px}
 .sc-short a{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink-2);font-size:17.5px;line-height:1.45}
 .sc-short b{color:var(--ink);font-weight:600}
@@ -82,3 +82,7 @@
 .mt-q li{grid-template-columns:34px minmax(0,1fr)}
 }
 @media (max-width:520px){.mt-ads{grid-template-columns:minmax(0,1fr)}}
+/* la frase di posizionamento, dentro la guida agli stadi */
+.sc-frase{margin:clamp(40px,5vw,64px) 0 clamp(28px,3vw,40px)}
+.sc-frase p{font-size:17px;color:var(--ink-2);margin:0 0 10px}
+.sc-frase h3{font-size:clamp(29px,3.6vw,48px);line-height:1.1;max-width:20ch;margin:0;text-wrap:balance}
