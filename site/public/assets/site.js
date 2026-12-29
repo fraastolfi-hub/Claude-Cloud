@@ -371,3 +371,16 @@
   window.addEventListener('load', fit);
   window.addEventListener('resize', later);
 })();
+
+/* [data-condividi="url"]: da telefono e tablet apre il menu di condivisione (WhatsApp, email…), altrimenti copia il link */
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-condividi]'); if (!b) return;
+    var url = b.getAttribute('data-condividi'), testo = b.getAttribute('data-testo') || '', s = b.querySelector('span') || b;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: document.title, text: testo, url: url }).catch(function(){}); return; }
+    var prima = b.dataset.prima || (b.dataset.prima = s.textContent);
+    function dico(t){ s.textContent = t; clearTimeout(b._t); b._t = setTimeout(function(){ s.textContent = prima; }, 3000); }
+    try { navigator.clipboard.writeText(url).then(function(){ dico('Link copiato, incollalo dove vuoi'); }, function(){ prompt('Copia il link:', url); }); }
+    catch (x) { prompt('Copia il link:', url); }
+  });
+})();

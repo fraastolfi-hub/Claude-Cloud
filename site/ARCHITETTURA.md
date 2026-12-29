@@ -125,3 +125,8 @@ Vedi [TONO.md](TONO.md), e prima di tutto gli aggiornamenti del 7 e 9 ottobre 20
 `/marketing-ideas/<slug>/` nasce da `src/modelli/idea.html` e `src/dati/idee-pagine.json`; la costruisce `build.py` (testi e dati strutturati in `seo.py`).
 Per aggiornarle: `python3 tools/aggiorna-idee.py && python3 build.py`. Un'idea nuova a 5 stelle riceve slug e titolo per Google dal titolo: si correggono a mano nel JSON prima di pubblicare, poi lo slug non si cambia più (se serve, redirect in `build.py`).
 Il testo originale delle pubblicità non va in queste pagine.
+
+## Marketing ideas: tipo di hotel e condivisione
+
+Il menu «Che hotel hai?» usa le etichette `settore:` (elenco in `TIPI_HOTEL`, nella pagina). Una voce compare solo da 8 idee pubblicate in su (`MIN_TIPO`): «Lusso» è già previsto e si accende da solo quando le idee vengono etichettate.
+Il bottone per condividere è `[data-condividi="url"]` in `site.js`: apre il menu di condivisione su telefono e tablet, copia il link su computer.

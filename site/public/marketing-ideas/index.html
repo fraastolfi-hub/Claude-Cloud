@@ -93,6 +93,8 @@ body{background:var(--e-carta)}
 .sw-search input{width:100%;font:400 16px/1.3 var(--display);color:var(--e-inchiostro);background:var(--e-foglio);border:1px solid var(--e-linea-forte);border-radius:4px;padding:11px 14px 11px 40px;outline:0;appearance:none}
 .sw-search input:focus{border-color:var(--e-inchiostro);box-shadow:0 0 0 3px var(--focus)}
 .sw-bar .btn{flex:none}
+.sw-tipo{flex:0 0 auto;min-width:0;min-height:44px;font:600 15px/1.3 var(--display);color:var(--e-inchiostro);border:1px solid var(--e-linea-forte);border-radius:4px;padding:10px 38px 10px 14px;cursor:pointer;appearance:none;background:var(--e-foglio) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23121a22' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.sw-tipo.on{background-color:var(--e-giallo);border-color:var(--e-inchiostro)}
 .sw-tabs{display:inline-flex;border:1px solid var(--e-linea-forte);border-radius:4px;overflow:hidden;flex:none}
 .sw-tabs button{font:600 14px/1 var(--display);border:0;background:var(--e-foglio);color:var(--e-grafite);padding:12px 14px;cursor:pointer}
 .sw-tabs button+button{border-left:1px solid var(--e-linea-forte)}
@@ -294,6 +296,8 @@ body{background:var(--e-carta)}
 .sw-cinque b{display:block;font:500 20px/1.25 var(--serif-t)}
 .sw-cinque small{display:block;font:500 14px/1.3 var(--display);color:var(--e-grafite);margin-bottom:4px}
 @media (max-width:760px){.sw-cinque ul{columns:1}}
+.sw-manda{margin:28px 0 0;font-size:16px;color:var(--e-grafite)}
+.sw-manda .sw-link{font-size:16px;padding:10px 0}
 .sw-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;background:var(--e-inchiostro);color:var(--e-carta);border-radius:4px;padding:11px 18px;font-size:15px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -301,6 +305,8 @@ body{background:var(--e-carta)}
 @media (prefers-reduced-motion:reduce){.sw-stage img,.sw-path,.sw-chip,.sw-drop{transition:none}.sw-card:hover .sw-stage img{transform:none}}
 @media (max-width:860px){
   .sw-bar .wrap{gap:8px}
+  .sw-search{flex:1 1 100%}
+  .sw-tipo{flex:1 1 0}
   .sw-add-l{display:none}
   .sw-layout{padding-top:20px}
   .sw-form{grid-template-columns:minmax(0,1fr)}
@@ -392,6 +398,7 @@ body{background:var(--e-carta)}
     <div class="sw-tabs hidden" id="tabs" role="group" aria-label="Vista">
       <button type="button" data-vista="pubblicato" class="on">Pubblicati</button><button type="button" data-vista="da_valutare">Da valutare</button>
     </div>
+    <select class="sw-tipo hidden" id="tipo" aria-label="Che hotel hai?"></select>
     <button class="btn sm ghost sw-filters-btn" id="filtersBtn" type="button">Filtri</button>
     <button class="btn sm hidden" id="addBtn" type="button">+<span class="sw-add-l">&nbsp;Aggiungi</span></button>
   </div>
@@ -440,10 +447,11 @@ body{background:var(--e-carta)}
   </div>
 </div>
 <section class="sw-cinque">
-  <div class="wrap"><h2>Le idee a cinque stelle, spiegate una per una</h2><ul><li style="--t:#c6d9bd"><a href="/marketing-ideas/noi-o-la-zona-accanto-edgecamp/"><small>Edgecamp Sporting Club</small><b>Noi o la zona accanto? Il confronto onesto</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/bike-hotel-meccanico-personale-rocacorba/"><small>Rocacorba Cycling</small><b>Il meccanico personale, dall&#x27;arrivo alla partenza</b></a></li><li style="--t:#f3bfa9"><a href="/marketing-ideas/piscina-privata-di-notte-hotel-oderberger/"><small>Hotel Oderberger Berlin</small><b>La piscina tutta per due, dalle 22</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/wifi-lento-the-lost-kitchen/"><small>The Lost Kitchen</small><b>Il Wi-Fi è lento, e lo scrivono loro</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/aperitivo-in-cucina-hotel-la-perla/"><small>Hotel La Perla, Corvara</small><b>Domenica alle 19, aperitivo in cucina coi padroni di casa</b></a></li><li style="--t:#bcd7e6"><a href="/marketing-ideas/email-famiglie-adolescenti-familienhotels/"><small>Familienhotels Südtirol</small><b>Come staccare un quindicenne dal telefono</b></a></li><li style="--t:#f3bfa9"><a href="/marketing-ideas/tariffa-unica-senza-supplemento-singola-eremito/"><small>Eremito</small><b>L&#x27;hotel dove il supplemento singola non esiste</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/yoga-gratis-ogni-giorno-schloss-zermatt/"><small>SCHLOSS Zermatt (ex SchlossHotel Zermatt)</small><b>Yoga gratis ogni giorno, per chi dorme qui</b></a></li><li style="--t:#f7dc7c"><a href="/marketing-ideas/annuncio-cenone-capodanno-antica-locanda-dell-angelo/"><small>Antica Locanda dell&#x27;Angelo (Lucca)</small><b>Il cenone dove non sparecchi tu</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/buono-regalo-hotel-unyoked/"><small>Unyoked</small><b>Il buono regalo scritto come una ricetta medica</b></a></li><li style="--t:#f7dc7c"><a href="/marketing-ideas/annuncio-olimpiadi-hotel-la-perla/"><small>Hotel La Perla, Corvara</small><b>Tutti alle Olimpiadi. Loro vendono il silenzio</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/cartello-libreria-contro-amazon/"><small>Greenlight Bookstore</small><b>La libreria che prende in giro Amazon senza nominarlo</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/annuncio-rolls-royce-orologio/"><small>Rolls-Royce</small><b>Il rumore più forte? L&#x27;orologio</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/mccafe-contro-starbucks/"><small>McCafé (McDonald&#x27;s)</small><b>Niente disegnini sul latte. E costa meno</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/pagina-cosa-non-siamo-bucuti-tara/"><small>Bucuti &amp; Tara Beach Resort</small><b>La pagina che elenca tutto quello che l&#x27;hotel non è</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/difendere-il-prezzo-wild-turkey/"><small>Wild Turkey</small><b>«Esistono anche bistecche più sottili»</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/homepage-axel-hotels-lgbtqia/"><small>Axel Hotels</small><b>La prima catena di hotel al mondo per la comunità LGBTQIA+</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/hotel-senza-wifi-eremito/"><small>Eremito</small><b>Niente Wi-Fi e cena in silenzio</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/biscotto-doubletree-check-in/"><small>DoubleTree by Hilton</small><b>Un biscotto caldo al check-in, 30 milioni l&#x27;anno</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/perche-prenotare-da-noi-the-hoxton/"><small>The Hoxton (Lloyd Amsterdam)</small><b>«Perché prenotare da noi?» Una pagina che risponde</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/hotel-per-chi-viaggia-solo-aviva/"><small>AVIVA make friends</small><b>Vietato alle coppie</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/cinema-in-camera-mk2-hotel-paradiso/"><small>mk2 hotel paradiso</small><b>Un cinema in ogni camera</b></a></li><li style="--t:#f7dc7c"><a href="/marketing-ideas/black-friday-hotel-telegraphenamt/"><small>Telegraphenamt</small><b>Black Friday al contrario: il silenzio come offerta</b></a></li></ul></div>
+  <div class="wrap"><h2>Le idee a cinque stelle, spiegate una per una</h2><ul><li style="--t:#c6d9bd"><a href="/marketing-ideas/noi-o-la-zona-accanto-edgecamp/"><small>Edgecamp Sporting Club</small><b>Noi o la zona accanto? Il confronto onesto</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/bike-hotel-meccanico-personale-rocacorba/"><small>Rocacorba Cycling</small><b>Il meccanico personale, dall&#x27;arrivo alla partenza</b></a></li><li style="--t:#f3bfa9"><a href="/marketing-ideas/piscina-privata-di-notte-hotel-oderberger/"><small>Hotel Oderberger Berlin</small><b>La piscina tutta per due, dalle 22</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/wifi-lento-the-lost-kitchen/"><small>The Lost Kitchen</small><b>Il Wi-Fi è lento, e lo scrivono loro</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/aperitivo-in-cucina-hotel-la-perla/"><small>Hotel La Perla, Corvara</small><b>Domenica alle 19, aperitivo in cucina coi padroni di casa</b></a></li><li style="--t:#bcd7e6"><a href="/marketing-ideas/email-famiglie-adolescenti-familienhotels/"><small>Familienhotels Südtirol</small><b>Come staccare un quindicenne dal telefono</b></a></li><li style="--t:#f3bfa9"><a href="/marketing-ideas/tariffa-unica-senza-supplemento-singola-eremito/"><small>Eremito</small><b>L&#x27;hotel dove il supplemento singola non esiste</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/yoga-gratis-ogni-giorno-schloss-zermatt/"><small>SCHLOSS Zermatt (ex SchlossHotel Zermatt)</small><b>Yoga gratis ogni giorno, per chi dorme qui</b></a></li><li style="--t:#f7dc7c"><a href="/marketing-ideas/annuncio-cenone-capodanno-antica-locanda-dell-angelo/"><small>Antica Locanda dell&#x27;Angelo (Lucca)</small><b>Il cenone dove non sparecchi tu</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/buono-regalo-hotel-unyoked/"><small>Unyoked</small><b>Il buono regalo scritto come una ricetta medica</b></a></li><li style="--t:#f7dc7c"><a href="/marketing-ideas/annuncio-olimpiadi-hotel-la-perla/"><small>Hotel La Perla, Corvara</small><b>Tutti alle Olimpiadi. Loro vendono il silenzio</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/cartello-libreria-contro-amazon/"><small>Greenlight Bookstore</small><b>La libreria che prende in giro Amazon senza nominarlo</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/annuncio-rolls-royce-orologio/"><small>Rolls-Royce</small><b>Il rumore più forte? L&#x27;orologio</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/mccafe-contro-starbucks/"><small>McCafé (McDonald&#x27;s)</small><b>Niente disegnini sul latte. E costa meno</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/pagina-cosa-non-siamo-bucuti-tara/"><small>Bucuti &amp; Tara Beach Resort</small><b>La pagina che elenca tutto quello che l&#x27;hotel non è</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/difendere-il-prezzo-wild-turkey/"><small>Wild Turkey</small><b>«Esistono anche bistecche più sottili»</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/homepage-axel-hotels-lgbtqia/"><small>Axel Hotels</small><b>La prima catena di hotel al mondo per la comunità LGBTQIA+</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/hotel-senza-wifi-eremito/"><small>Eremito</small><b>Niente Wi-Fi e cena in silenzio</b></a></li><li style="--t:#d3c5e6"><a href="/marketing-ideas/biscotto-doubletree-check-in/"><small>DoubleTree by Hilton</small><b>Un biscotto caldo al check-in, 30 milioni l&#x27;anno</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/perche-prenotare-da-noi-the-hoxton/"><small>The Hoxton (Lloyd Amsterdam)</small><b>«Perché prenotare da noi?» Una pagina che risponde</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/hotel-per-chi-viaggia-solo-aviva/"><small>AVIVA make friends</small><b>Vietato alle coppie</b></a></li><li style="--t:#c6d9bd"><a href="/marketing-ideas/cinema-in-camera-mk2-hotel-paradiso/"><small>mk2 hotel paradiso</small><b>Un cinema in ogni camera</b></a></li><li style="--t:#f7dc7c"><a href="/marketing-ideas/black-friday-hotel-telegraphenamt/"><small>Telegraphenamt</small><b>Black Friday al contrario: il silenzio come offerta</b></a></li></ul>
+  <p class="sw-manda">Hai visto un'idea che merita di stare qui? <button type="button" class="sw-link" id="segnalaBtn">Mandamela</button></p></div>
 </section>
 </main>
-<button type="button" class="sw-fab" id="segnalaBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Manda un'idea</span></button>
+<button type="button" class="sw-fab" data-condividi="https://hotelpositioning.com/marketing-ideas/" data-testo="Un archivio di idee di marketing per hotel e ristoranti, con il perché funzionano:"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7h14v-7" stroke-linejoin="round"/></svg><span aria-live="polite">Condividi con un collega</span></button>
 <div id="modalRoot"></div>
 <div id="toast" class="sw-toast hidden" role="status"></div>
 <footer class="foot">
@@ -525,7 +533,7 @@ body{background:var(--e-carta)}
   </div>
 </div>
 
-<script src="/assets/site.js?v=67d7c57c"></script>
+<script src="/assets/site.js?v=c7bde624"></script>
 
 
 <script>
@@ -533,7 +541,7 @@ body{background:var(--e-carta)}
 /* ---------- Tassonomia (unica fonte: la funzione di analisi la riceve da qui) ---------- */
 const TAX = [
   {key:'formato', label:'Formato', values:['Meta Ads','Google Ads','Email / DEM','Oggetto email','Landing page','Homepage','Pagina camere','Pagina pacchetto','Post Instagram','Reel / Video','Carosello','Stories','LinkedIn','TikTok','Menu','Brochure / Print','Scheda OTA','Scheda Google','Risposta a recensione','Messaggio pre-arrivo','WhatsApp / SMS','Comunicato stampa','Signage / In struttura','Gadget / Packaging']},
-  {key:'settore', label:'Settore', values:['Hotel città','Resort','Family hotel','SPA & wellness','Boutique hotel','Hotel di catena','Agriturismo','B&B','Ristorante','Pizzeria','Bar / Cocktail','Wedding','MICE','Destinazione / DMO','Fuori settore']},
+  {key:'settore', label:'Settore', values:['Hotel città','Resort','Family hotel','SPA & wellness','Boutique hotel','Hotel di catena','Agriturismo','B&B','Ristorante','Pizzeria','Bar / Cocktail','Wedding','MICE','Destinazione / DMO','Lusso','Fuori settore']},
   {key:'leva', label:'Leva persuasiva', values:['Headline','Hook / Apertura','Social proof','Recensioni','Autorità','Scarsità','Urgenza','Garanzia / Rischio zero','Offerta / Bundle','Ancoraggio prezzo','Specificità / Numeri','Storytelling','Nemico comune','Posizionamento','Meccanismo unico','Prima / Dopo','Sensoriale','Umorismo','Esclusività','Reciprocità','Personalizzazione','Prenota diretto','CTA']},
   {key:'consapevolezza', label:'Consapevolezza (Schwartz)', values:['Inconsapevole','Consapevole del problema','Consapevole della soluzione','Consapevole del prodotto','Pienamente consapevole']},
   {key:'viaggio', label:"Viaggio dell'ospite", values:['Ispirazione','Valutazione','Prenotazione','Pre-arrivo','Soggiorno','Post-soggiorno','Fidelizzazione']},
@@ -670,7 +678,17 @@ function filtered(){
 }
 
 /* ---------- Render ---------- */
-function render(){ S.quante=PASSO; renderFam(); renderPercorso(); renderAside(); renderGrid(); }
+// «Che hotel hai?»: i tipi in vista, con le parole di un albergatore. Uno con meno di MIN_TIPO idee non compare
+const TIPI_HOTEL = [['Boutique hotel','Boutique hotel'],['Hotel città','Hotel in città'],['Resort','Resort'],['SPA & wellness','Hotel con spa'],['Family hotel','Family hotel'],['Lusso','Hotel di lusso'],['Ristorante','Ristorante']];
+const MIN_TIPO = 8;
+function renderTipo(){
+  const el=$('#tipo'), pub=S.vista==='pubblicato', scelto=TIPI_HOTEL.find(([v])=>S.sel.has('settore:'+v))?.[0]||'';
+  el.classList.toggle('hidden',!S.loaded||!pub); el.classList.toggle('on',!!scelto);
+  const n=v=>S.items.filter(it=>statoDi(it)==='pubblicato'&&(it.tags||[]).includes('settore:'+v)).length;
+  el.innerHTML=`<option value="">${scelto?'Tutti i tipi di hotel':'Che hotel hai?'}</option>`+TIPI_HOTEL.map(([v,nome])=>[v,nome,n(v)]).filter(([v,,q])=>q>=MIN_TIPO||v===scelto).map(([v,nome,q])=>`<option value="${esc(v)}">${nome} (${q})</option>`).join('');
+  el.value=scelto;
+}
+function render(){ S.quante=PASSO; renderFam(); renderTipo(); renderPercorso(); renderAside(); renderGrid(); }
 /* ---------- La copertina apre la griglia (solo con l'archivio pulito) ---------- */
 const pulito = () => S.vista==='pubblicato' && !S.q && !S.fam && S.sort==='recent' && !S.sel.size && !S.percorso && !S.minRating && !S.onlyImg;
 const conImg = it => (it.images||[]).length>0;
@@ -849,6 +867,7 @@ $('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.t
 $('#aside').addEventListener('change',e=>{ if(e.target.id==='sort'){ S.sort=e.target.value; render(); $('#sort').focus(); } });
 $('#addBtn').addEventListener('click',()=>openEditor());
 $('#segnalaBtn').addEventListener('click',apriSegnala);
+$('#tipo').addEventListener('change',e=>{ const v=e.target.value; [...S.sel].filter(t=>tagFacet(t)==='settore').forEach(t=>S.sel.delete(t)); if(v) S.sel.add('settore:'+v); render(); });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-vista]'); if(!b) return; S.vista=b.dataset.vista; S.sel.clear(); S.fam=null; S.percorso=null; render(); });
 const apriFiltri=o=>{ $('#aside').classList.toggle('open',o); $('#asideScrim').classList.toggle('on',o); };
 $('#filtersBtn').addEventListener('click',()=>apriFiltri(true));
