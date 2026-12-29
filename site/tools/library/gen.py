@@ -5,7 +5,9 @@ here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
 import testi as T
 out = os.path.join(here, '../../src/pages/library/index.html')
 D = json.load(open(here + '/data.json', encoding='utf-8')); X = json.load(open(here + '/extra.json', encoding='utf-8'))
+I = json.load(open(here + '/icone.json', encoding='utf-8'))
 e = lambda s: html.escape(str(s), quote=True)
+def ico(i): return '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>' % I[i]
 tit = lambda i: T.IDEE[i][0]
 ITA, FLAG, DOVE = set(), {}, {}
 for d in D:
@@ -31,7 +33,7 @@ def scheda(d):
     if not hs: sotto = 'Nessun esempio, per ora'
     else: sotto = ('Per esempio: ' if len(hs) > 2 else '') + ', '.join(hs[:2]) + ('' if len(hs) <= 2 else ' e altri %d' % (len(hs) - 2) if len(hs) > 3 else ' e un altro')
     ita = any(h in ITA for h in hs)
-    s = '<article class="lc" id="%s" data-g="%s"%s><h3><a href="#%s" data-apri="%s">%s</a></h3><p class="lc-d">%s</p>' % (i, d.get('fam', 'T'), ' data-ita' if ita else '', i, i, e(t), e(sp))
+    s = '<article class="lc" id="%s" data-g="%s"%s>%s<h3><a href="#%s" data-apri="%s">%s</a></h3><p class="lc-d">%s</p>' % (i, d.get('fam', 'T'), ' data-ita' if ita else '', ico(i), i, i, e(t), e(sp))
     s += '<p class="lc-h">%s%s</p><span class="lc-v" aria-hidden="true">%s</span>' % ('🇮🇹\u00a0 ' if ita else '', e(sotto), 'Guarda come fanno →' if hs else 'Apri la scheda →')
     s += '<div class="lc-piu"><p class="gr">%s</p>' % e(gruppo)
     if hs: s += '<h3>%s</h3><ul class="ho">%s</ul>' % ('Chi lo fa' if len(hs) > 1 else "L'hotel da guardare", ''.join(hotel(n, i) for n in hs))
@@ -40,12 +42,13 @@ def scheda(d):
     if vicine: s += '<h3>Da guardare insieme</h3><div class="rim">%s</div>' % rimandi(vicine)
     return s + '</div></article>'
 gruppi = [(k, v) for k, v in T.FAM.items()] + [('T', T.TIPI)]
-corpo, voci = '', ''
+corpo, voci, temi = '', '', ''
 def altre(n): return '' if n < 1 else '<button type="button" class="btn sm ghost altre">%s</button>' % ('Vedi le altre %d' % n if n > 1 else "Vedi l'altra")
 for k, (nome, sp) in gruppi:
     # chi non ha ancora un esempio va in fondo al gruppo
     ds = sorted((d for d in D if d.get('fam', 'T') == k), key=lambda d: not (d.get('examples') or d.get('example')))
-    corpo += '<section class="lg" data-gruppo="%s" aria-labelledby="g-%s"><div class="lg-t"><h2 id="g-%s">%s</h2><p>%s</p></div><div class="lgrid">\n%s\n</div>%s</section>\n' % (k, k, k, e(nome), e(sp), '\n'.join(map(scheda, ds)), altre(len(ds) - 3))
+    corpo += '<section class="lg" data-gruppo="%s" aria-labelledby="g-%s"><div class="lg-t">%s<h2 id="g-%s">%s</h2><p>%s</p></div><div class="lgrid">\n%s\n</div>%s</section>\n' % (k, k, ico(k), k, e(nome), e(sp), '\n'.join(map(scheda, ds)), altre(len(ds) - 3))
+    temi += '<button type="button" data-g="%s" aria-pressed="false">%s<b>%s</b></button>' % (k, ico(k), e(nome))
     voci += '<option value="%s">%s</option>' % (k, e(nome) + ('' if k == 'T' else ' (%d)' % len(ds)))
 desc = "69 modi per distinguere un hotel e 19 tipi di hotel da conoscere, con esempi veri: chi sono, dove sono, cosa fanno. Gratis, senza iscrizione."
 ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "69 modi per distinguere il tuo hotel, con esempi veri", "description": desc,
@@ -58,6 +61,6 @@ ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "69 m
 P = open(here + '/template.html', encoding='utf-8').read()
 vuote = sum(d['type'] == 'pattern' and not d.get('examples') for d in D)
 assert (sum(d['type'] == 'pattern' for d in D), len(D), vuote) == (69, 88, 12)
-for k, v in {'%%LDJSON%%': json.dumps(ld, ensure_ascii=False), '%%DESC%%': e(desc), '%%GRUPPI%%': corpo, '%%VOCI%%': voci}.items(): P = P.replace(k, v)
+for k, v in {'%%LDJSON%%': json.dumps(ld, ensure_ascii=False), '%%DESC%%': e(desc), '%%GRUPPI%%': corpo, '%%VOCI%%': voci, '%%TEMI%%': temi}.items(): P = P.replace(k, v)
 assert '%%' not in P
 open(out, 'w', encoding='utf-8').write(P); print('ok', len(P))

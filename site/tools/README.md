@@ -3,6 +3,7 @@
 - `library/`: la pagina /library/ nasce dai dati.
   Le parole stanno in `testi.py` (idee, argomenti, racconti degli hotel), gli abbinamenti in `data.json`,
   i siti e le idee vicine in `extra.json`. Dalla cartella `site/`: `python3 -B tools/library/gen.py`.
+  Le icone (Lucide, licenza ISC) sono in `icone.json`: una per argomento e una per scheda, stesso codice della scheda. I colori per argomento sono in `template.html`.
   La versione inglese (`en/`) ha ancora la struttura di prima.
 - `problemi/`: le sei pagine /problemi/*. Il modello comune è in `common.py`, i contenuti
   di ogni pagina in `p_<slug>.py`. `python3 build_all.py` riscrive tutte e sei le pagine.

@@ -33,13 +33,33 @@
 .quanti button{font:600 15px/1.3 var(--text);background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* icone (Lucide, licenza ISC: tools/library/icone.json) e un colore per argomento */
+[data-g=A],[data-gruppo=A],[data-g=F],[data-gruppo=F],[data-g=K],[data-gruppo=K]{--t:#f7dc7c}
+[data-g=B],[data-gruppo=B],[data-g=G],[data-gruppo=G],[data-g=L],[data-gruppo=L]{--t:#bcd7e6}
+[data-g=C],[data-gruppo=C],[data-g=H],[data-gruppo=H],[data-g=T],[data-gruppo=T]{--t:#f3bfa9}
+[data-g=D],[data-gruppo=D],[data-g=I],[data-gruppo=I]{--t:#c6d9bd}
+[data-g=E],[data-gruppo=E],[data-g=J],[data-gruppo=J]{--t:#d3c5e6}
+.ic{display:grid;place-items:center;flex:none;background:var(--t);color:#15181c}
+.ic svg{width:50%;height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.temi{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:22px}
+.temi button{display:flex;align-items:center;gap:14px;text-align:left;min-height:64px;padding:0 14px 0 0;border:1px solid var(--e-linea);border-radius:6px;background:var(--e-foglio);color:var(--ink);font:600 16px/1.25 var(--text);cursor:pointer;overflow:hidden;transition:border-color .15s,background-color .15s}
+.temi b{font-weight:600}
+@media (min-width:641px){.temi button:last-child{grid-column:1/-1}}
+.temi .ic{width:64px;align-self:stretch}
+.temi button:hover{border-color:var(--e-inchiostro)}
+.temi button[aria-pressed=true]{background:var(--t);border-color:var(--e-inchiostro)}
+.temi button:focus-visible{outline:3px solid var(--e-inchiostro);outline-offset:2px}
+
 .lg{padding-top:clamp(44px,5vw,68px)}
-.lg-t{max-width:62ch;margin-bottom:24px}
+.lg-t{max-width:760px;margin-bottom:24px;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:20px;align-items:center}
+.lg-t .ic{width:72px;height:72px;border-radius:6px;grid-row:1/3}
 .lg-t h2{font-size:clamp(28px,3vw,40px);margin:0 0 8px}
 .lg-t p{font-size:18px;line-height:1.5;color:var(--ink-2);margin:0}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
 .lc{position:relative;display:flex;flex-direction:column;gap:9px;background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:6px;padding:22px 22px 20px;scroll-margin-top:190px;transition:border-color .15s}
 .lc:hover{border-color:var(--e-inchiostro)}
+.lc>.ic{height:112px;margin:-22px -22px 10px;border-radius:5px 5px 0 0}
+.lc>.ic svg{width:52px}
 .lc[hidden],.lg[hidden]{display:none}
 .lc>h3{margin:0;font-size:23px}
 .lc>h3 a{color:var(--ink);text-decoration:none}
@@ -61,6 +81,7 @@
 .sch-x{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0}
 .sch-x button{margin:12px 12px 0 0;height:44px;padding:0 16px;border:1px solid var(--e-linea-forte);border-radius:4px;background:var(--e-foglio);color:var(--ink);font:600 15px/1 var(--text);cursor:pointer}
 .sch-x button:hover{border-color:var(--e-inchiostro)}
+.sch-i{height:136px}.sch-i svg{width:68px}
 .sch-c{padding:26px clamp(20px,5vw,44px) 34px}
 .sch .gr{font:500 15px/1.4 var(--text);color:var(--ink-2);margin:0 96px 12px 0;min-height:32px}
 .sch h2{font-size:clamp(30px,4vw,42px);margin:0 0 12px}
@@ -88,6 +109,18 @@
 .sch-n a:hover{background:var(--e-sabbia)}
 @media (max-width:900px){.tools{grid-template-columns:1fr 1fr}.tools .cerca{grid-column:1/-1}}
 @media (max-width:640px){
+  .temi{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(50% - 50vw);padding:3px calc(50vw - 50%) 10px;gap:8px}
+  .temi button{flex:0 0 132px;flex-direction:column;align-items:stretch;gap:0;padding:0;scroll-snap-align:center;font-size:15px}
+  .temi .ic{width:auto;height:64px;align-self:auto}.temi .ic svg{width:32px}
+  .temi b{padding:10px 12px 12px}
+  .lg-t{grid-template-columns:56px minmax(0,1fr);column-gap:14px}
+  .lg-t .ic{width:56px;height:56px;grid-row:auto}
+  .lg-t p{grid-column:1/-1;margin-top:8px}
+  .lc{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:16px}
+  .lc>.ic{width:56px;height:56px;margin:0;border-radius:6px;align-self:center}.lc>.ic svg{width:30px}
+  .lc>h3{align-self:center}
+  .lc-d,.lc-h,.lc-v{grid-column:1/-1}.lc-h{padding-top:4px}
+  .sch-i{height:104px}.sch-i svg{width:52px}
   .tools{position:static;grid-template-columns:1fr}
   .js .breve .lg:not(.tutte) .lc:nth-child(n+4){display:none}
   .js .breve .lg:not(.tutte) .altre{display:flex;width:100%;justify-content:center;margin-top:14px;min-height:48px}
@@ -95,7 +128,7 @@
   .sch{width:100%;height:100%;max-height:none;border-radius:0}
 }
 </style>
-<noscript><style>.lc-piu{display:block;position:relative;z-index:1}.tools{display:none}</style></noscript>
+<noscript><style>.lc-piu{display:block;position:relative;z-index:1}.tools,.temi{display:none}</style></noscript>
 <!-- @include tema -->
 </head>
 <body>
@@ -130,6 +163,7 @@
 <section class="sec alt" id="library">
   <div class="wrap">
     <div id="elenco" class="breve">
+    <div class="temi" role="group" aria-label="Scegli un argomento">%%TEMI%%</div>
     <div class="tools" role="search">
       <div class="cerca"><label class="sr" for="q">Cerca una parola o un hotel</label><input type="search" id="q" placeholder="Cerca: famiglie, silenzio, Berlino…" autocomplete="off"></div>
       <div><label class="sr" for="arg">Scegli un argomento</label><select id="arg"><option value="">Tutti gli argomenti</option>%%VOCI%%</select></div>
@@ -194,7 +228,10 @@
   $$('.altre').forEach(function(b){ b.addEventListener('click', function(){ var g = b.closest('.lg'); g.classList.add('tutte'); $$('.lc h3 a', g)[3].focus({ preventScroll:true }); }); });
 
   /* ---------- cerca e filtra ---------- */
+  var temi = $$('.temi button');
+  temi.forEach(function(b){ b.addEventListener('click', function(){ arg.value = arg.value === b.dataset.g ? '' : b.dataset.g; filtra(); }); });
   function filtra(){
+    temi.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.g === arg.value); });
     var parole = norm(q.value).split(/\s+/).filter(Boolean), n = 0;
     schede.forEach(function(c){
       var ok = (!arg.value || c.dataset.g === arg.value) && (!ita.checked || c.hasAttribute('data-ita'))
@@ -229,7 +266,8 @@
       if (i < 0 || !v[0]) { nav.appendChild(el('span')); return; }
       var l = el('a', '', ''); l.href = '#' + v[0].id; l.dataset.apri = v[0].id; l.appendChild(el('small', '', v[1])); l.appendChild(document.createTextNode(titolo(v[0]))); nav.appendChild(l);
     });
-    box.innerHTML = ''; box.appendChild(corpo); box.appendChild(nav);
+    var fascia = $('.ic', c).cloneNode(true); fascia.classList.add('sch-i'); fascia.dataset.g = c.dataset.g;
+    box.innerHTML = ''; box.appendChild(fascia); box.appendChild(corpo); box.appendChild(nav);
     if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = 'hidden'; }
     dlg.scrollTop = 0; h.focus({ preventScroll:true });
     return true;
