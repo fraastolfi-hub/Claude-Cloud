@@ -21,7 +21,7 @@
 .sc-ad__top b{font-size:15px}
 .sc-ad__top small{font-size:13px;color:var(--e-grafite)}
 .sc-ad__txt{padding:12px 16px 14px;margin:0;font-size:17px;line-height:1.45}
-.sc-ad svg{display:block;width:100%;height:auto}
+.sc-ad svg,.sc-ad img{display:block;width:100%;height:auto}
 .sc-ad__bot{padding:12px 16px 14px;background:var(--e-sabbia);color:var(--e-grafite);font-size:14.5px;line-height:1.4;margin:0}
 .sc-ad__bot b{display:block;color:var(--e-inchiostro);font-size:16px}
 .sc-tab{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45}
@@ -88,8 +88,9 @@
 .sc-frase h3{font-size:clamp(29px,3.6vw,48px);line-height:1.1;max-width:20ch;margin:0;text-wrap:balance}
 /* introduzione su Schwartz: testo e due immagini */
 .sc-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px clamp(40px,6vw,88px);align-items:start}
-.sc-img{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sc-img{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
 .sc-img figure{margin:0}
-.sc-img svg,.sc-img img{display:block;width:100%;height:auto;aspect-ratio:341/500;object-fit:cover;border-radius:6px}
+.sc-img img{display:block;width:100%;height:auto;aspect-ratio:341/500;object-fit:cover;border-radius:6px}
+.sc-img .sc-tondo{aspect-ratio:1;border-radius:50%}
 .sc-img figcaption{margin-top:10px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
 @media (max-width:980px){.sc-intro{grid-template-columns:minmax(0,1fr)}.sc-img{max-width:440px}}
