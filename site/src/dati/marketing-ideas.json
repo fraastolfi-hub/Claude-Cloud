@@ -13,6 +13,12 @@
    "perche": "Chi viaggia con la bici ha un pensiero fisso: montarla, pulirla, rismontarla. L'hotel prende quel fastidio e se lo carica lui, dal primo minuto all'ultimo. Il nome fa la differenza: non «officina a disposizione» ma «il tuo meccanico personale»."
   },
   {
+   "id": "360871c7-b3e9-4d8a-9f3f-c16b89dee225",
+   "titolo": "Due modi di farlo, noi il secondo",
+   "brand": "Nessie Viaggi",
+   "perche": "Mette sul tavolo solo due scelte e dice con onestà che quella più economica va bene per molti. Così chi legge si fida e si riconosce da solo nel secondo gruppo. Il prezzo alto arriva dopo, quando è già chiaro perché costa di più. Chiude con prove concrete: 30 anni, sede, garanzie, richiamata in 24 ore."
+  },
+  {
    "id": "e72913a0-e3d3-49ec-897f-55bd910fb47e",
    "titolo": "La piscina tutta per due, dalle 22",
    "brand": "Hotel Oderberger Berlin",
@@ -139,6 +145,12 @@
    "perche": "Due frasi e hai il posizionamento: il Black Friday è rumore, l'hotel è il contrario. Usa il nemico comune (il frastuono delle promo) per fare la promo. Poi la meccanica è pulita: 30%, prenota entro il 3 dicembre, viaggia fino al 31 marzo. La finestra di viaggio lunga riempie proprio i mesi vuoti."
   },
   {
+   "id": "a79c2a9e-2401-4987-a036-5c556f2856fa",
+   "titolo": "Dieci cose su cui l'hotel non tratta",
+   "brand": "Axel Hotels",
+   "perche": "Quasi tutti gli hotel hanno una pagina «i nostri valori» che nessuno legge. Axel, catena nata per la comunità LGBTQIA+, la trasforma in dieci regole corte su cui non tratta. La parola «non trattiamo» cambia tutto: dice chi è il benvenuto e anche chi farebbe meglio a scegliere un altro posto."
+  },
+  {
    "id": "d8850b0a-100b-4034-b853-7d261cdd7d19",
    "titolo": "Vendere l'apertura con il primo tuffo dell'anno",
    "brand": "Verdelago Resort",
@@ -157,28 +169,16 @@
    "perche": "Tanti hotel si dicono «amici dei ciclisti». Qui basta un gesto per crederci: arrivi al banco senza scendere dalla sella. È una scena che si ricorda, si fotografa e si racconta, e l'hotel dice di essere stato il primo in Giappone a farla."
   },
   {
+   "id": "3fc30fc1-dc6b-4eae-8dc5-31b7cb097193",
+   "titolo": "Più sconto a chi prova un posto nuovo",
+   "brand": "SO/ Hotels & Resorts",
+   "perche": "Rovescia il solito programma fedeltà già dal nome. Niente punti da accumulare: paghi 15 euro al mese e lo sconto è subito tuo. Lo sconto più alto va a chi prova un hotel nuovo, quello più basso a chi torna. Il caffè gratis ogni giorno, anche nella tua città, ti fa entrare in hotel quando non sei in viaggio."
+  },
+  {
    "id": "2f2ce10f-13d8-4a9d-9e39-b058b3ad4142",
    "titolo": "La pagina firmata dal proprietario",
    "brand": "Gstaad Palace",
    "perche": "Un cinque stelle svizzero si presenta con la lettera del proprietario, la sua foto in bianco e nero e la sua firma. La prova che l'hotel funziona è una sola e molto forte: ospiti venuti da bambini che ora tornano con figli e nipoti."
-  },
-  {
-   "id": "f3a3be7b-b06e-4c0d-a4db-bc8b327d3d7b",
-   "titolo": "Una notte in regalo a chi torna",
-   "brand": "Kamalaya Koh Samui",
-   "perche": "Quasi tutti gli hotel fanno sconti per attirare chi non è mai venuto. Qui l'offerta migliore è riservata a chi è già stato ospite, ed è scritta sul sito dove la vedono anche i nuovi. Il messaggio è doppio: a chi torna dice grazie, a chi arriva dice che qui la gente torna."
-  },
-  {
-   "id": "ae3ad138-473b-4ed5-ad5a-a6ec21eec608",
-   "titolo": "Il permesso di fare tardi, a Capodanno",
-   "brand": "Treehouse Hotels",
-   "perche": "«Considera questa email il tuo permesso di fare tardi»: non annuncia un cenone, tocca la voglia di tornare un po' ragazzini. Il tono regge fino in fondo, dai foglietti di quaderno strappati ai bottoni, che dicono cosa succede («Balliamo») invece del solito «Prenota»."
-  },
-  {
-   "id": "775ce4b1-d97c-4e9c-a1a9-cf3ebc4b2d4b",
-   "titolo": "Auguri che brindano al tempo perso bene",
-   "brand": "MOB Hotel",
-   "perche": "È un biglietto di auguri senza offerte, eppure racconta che tipo di posto è MOB. Lo fa con scene che tutti hanno vissuto: dire «dobbiamo proprio andare» e restare altre due ore, la colazione che scivola nel pranzo. Chi legge sorride e si riconosce."
   }
  ]
 }
