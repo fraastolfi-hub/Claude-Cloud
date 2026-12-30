@@ -116,7 +116,7 @@ def page(p):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{p["title"]} · Hotel Positioning</title>
+<title>{p["title"]}</title>
 <meta name="description" content="{p["desc"]}">
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{p["og_title"]}"><meta property="og:description" content="{p["desc"]}"><meta property="og:type" content="website">

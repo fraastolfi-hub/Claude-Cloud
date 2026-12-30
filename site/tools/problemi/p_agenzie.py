@@ -3,7 +3,7 @@ from p_sostituibili import WORDS_JS
 
 P = dict(
     slug="agenzie",
-    title="Agenzie marketing per hotel: perché cambiarle non basta",
+    title="Agenzia di marketing per hotel: perché cambiarla non basta",
     og_title="Agenzie diverse, risultati simili. La causa è nelle istruzioni.",
     desc="Hai cambiato più agenzie e i risultati sono simili? Quando cambia chi esegue e il risultato no, la causa è nelle istruzioni. Fai il test del tuo brief.",
     eyebrow="Il problema · Agenzie che non bastano",

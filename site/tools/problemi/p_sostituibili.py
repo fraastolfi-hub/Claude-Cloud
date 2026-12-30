@@ -15,7 +15,7 @@ WORDS_JS = r'''
 
 P = dict(
     slug="sostituibili",
-    title="Differenziare un hotel che somiglia agli altri",
+    title="Come differenziare un hotel · Hotel Positioning",
     og_title="Gli ospiti ti apprezzano, ma non sanno spiegare perché.",
     desc="Molti hotel curati si somigliano. Fai il test del logo coperto sulla tua homepage e scopri il motivo per cui l'ospite sceglie te.",
     eyebrow="Il problema · Un hotel uguale agli altri",

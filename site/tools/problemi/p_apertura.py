@@ -16,7 +16,7 @@ dec_html = "\n".join(
 
 P = dict(
     slug="apertura",
-    title="Aprire un hotel: il posizionamento prima dell'apertura",
+    title="Come aprire un hotel: cosa decidere prima dell'apertura",
     og_title="Il posizionamento si decide prima dell'apertura.",
     desc="Stai aprendo un hotel? Il posizionamento si decide prima del cantiere: dopo l'apertura ogni correzione costa il triplo. Guarda cosa puoi ancora decidere adesso.",
     eyebrow="Il problema · Un hotel da aprire",

@@ -2,7 +2,7 @@ from common import memo, rng, RANGE_JS
 
 P = dict(
     slug="prezzi",
-    title="Alzare le tariffe senza perdere prenotazioni",
+    title="Come alzare i prezzi dell'hotel senza perdere prenotazioni",
     og_title="Il prodotto migliora ogni anno. La tariffa no.",
     desc="Il tuo hotel migliora, ma la tariffa resta ferma? Il prezzo segue il motivo per cui l'ospite sceglie, non il prodotto. Fai il calcolo con i tuoi numeri.",
     eyebrow="Il problema · Tariffe che non salgono",

@@ -2,7 +2,7 @@ from common import memo, rng, RANGE_JS
 
 P = dict(
     slug="booking",
-    title="Ridurre le commissioni OTA e vendere diretto",
+    title="Come ridurre le commissioni di Booking nel tuo hotel",
     og_title="Commissioni OTA: il calcolo con i numeri del tuo hotel.",
     desc="Un hotel di 80 camere lascia a Booking circa €150.000 l'anno di commissioni. Fai il calcolo con i tuoi numeri e scopri perché l'ospite non prenota diretto.",
     eyebrow="Il problema · Troppe commissioni OTA",
