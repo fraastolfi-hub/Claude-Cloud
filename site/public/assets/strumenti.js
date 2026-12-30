@@ -66,8 +66,8 @@
     box.innerHTML = '<div class="t-gate__card">'
       + '<span class="t-gate__n" aria-hidden="true">' + esc(b.toolN || '') + '</span>'
       + '<h1 class="t-title t-gate__title" id="t-gate-title">' + esc(b.toolName || (EN ? 'Tool' : 'Strumento')) + '</h1>'
-      + '<p class="t-lead">' + (EN ? 'This tool is inside the library. Sign up once and you stay in for good.' : 'Questo strumento sta dentro la library. Entra una volta, resti dentro per sempre.') + '</p>'
-      + '<a class="t-btn t-btn--lg t-gate__cta" href="' + (EN ? '/en/tools/#strumenti' : '/bonus/#strumenti') + '">' + (EN ? 'Go to the library →' : 'Vai alla library →') + '</a>'
+      + '<p class="t-lead">' + (EN ? 'This tool is inside the library. Sign up once and you stay in for good.' : 'Questo è uno degli 8 strumenti del libro. Entra una volta, resti dentro per sempre.') + '</p>'
+      + '<a class="t-btn t-btn--lg t-gate__cta" href="' + (EN ? '/en/tools/#strumenti' : '/bonus/#strumenti') + '">' + (EN ? 'Go to the library →' : 'Vai agli strumenti →') + '</a>'
       + '</div>';
     tool.parentNode.insertBefore(box, tool);
   }
