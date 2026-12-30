@@ -77,6 +77,6 @@ P = dict(
         ("Nella mia zona il mercato non accetta tariffe più alte.", "Spesso nella stessa zona c'è un hotel simile che chiede di più e resta pieno. Il prezzo che regge dipende dal motivo che l'ospite riconosce, più che dalle camere."),
         ("Se alzo le tariffe, perdo prenotazioni?", "Con un motivo chiaro perdi soprattutto quelle meno adatte al tuo hotel. Senza, le perdi e basta. Per questo il posizionamento viene prima del listino."),
         ("Non basta un revenue manager?", "Il revenue manager lavora sul prezzo che il mercato accetta. Il posizionamento cambia il prezzo che il mercato considera giusto. Prima la bussola, poi la regolazione fine."),
-        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori. Io do la direzione, i testi e gli script. Nell'analisi completa c'è anche come gestire l'obiezione sul prezzo."),
+        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori. Io do la direzione, i testi e gli script. Nell'analisi completa c'è anche come gestire l'obiezione sul prezzo. Ne parliamo in una chiamata di 45 minuti e dopo 30 giorni rileggo la nuova homepage."),
     ],
 )

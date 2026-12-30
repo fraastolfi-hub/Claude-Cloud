@@ -100,7 +100,7 @@ P = dict(
     faq=[
         ("Devo cambiare agenzia?", "Non per forza. Devi darle istruzioni chiare. Il posizionamento è il brief che le serve, e molte agenzie, con quello in mano, lavorano molto meglio."),
         ("Come capisco se l'agenzia è davvero inadeguata?", "Da un segnale: non fa domande. Se le fa e mancano le risposte, cambiarla non serve. Servono le risposte."),
-        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori, con una direzione chiara. Io do il posizionamento, i testi chiave e gli script; loro eseguono."),
+        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori, con una direzione chiara. Io do il posizionamento, i testi chiave e gli script; loro eseguono. Con l'analisi completa ne parliamo anche in una chiamata di 45 minuti, e dopo 30 giorni rileggo la nuova homepage."),
         ("Devo rifare il sito?", "Quasi mai da zero. Va rivisto ciò che dice: costa meno e conta di più."),
     ],
 )
