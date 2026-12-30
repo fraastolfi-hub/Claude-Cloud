@@ -52,13 +52,14 @@ def scheda(d):
     if vicine: s += '<h3>Da guardare insieme</h3><div class="rim">%s</div>' % rimandi(vicine)
     return s + '</div></article>'
 gruppi = [(k, v) for k, v in T.FAM.items()] + [('T', T.TIPI)]
-corpo, voci, temi = '', '', ''
+corpo, temi = '', ''
+TUTTE = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>'
 for k, (nome, sp) in gruppi:
     # chi non ha ancora un esempio va in fondo al gruppo
     ds = sorted((d for d in D if d.get('fam', 'T') == k), key=lambda d: not (d.get('examples') or d.get('example')))
     corpo += '<section class="lg" data-gruppo="%s" aria-labelledby="g-%s"><div class="lg-t">%s<h2 id="g-%s">%s</h2><p>%s</p></div><div class="lgrid">\n%s\n</div></section>\n' % (k, k, ico(k), k, e(nome), e(sp), '\n'.join(map(scheda, ds)))
-    temi += '<button type="button" data-g="%s" aria-pressed="false">%s<small>%d</small></button>' % (k, 'Tipi di hotel' if k == 'T' else e(nome), len(ds))
-    voci += '<option value="%s">%s</option>' % (k, e(nome) + ('' if k == 'T' else ' (%d)' % len(ds)))
+    temi += '<button type="button" data-g="%s" aria-pressed="false">%s<b>%s</b></button>' % (k, ico(k), e(nome))
+temi += '<button type="button" data-g="*" aria-pressed="false">%s<b>Tutte le schede insieme</b></button>' % TUTTE
 desc = "69 modi per distinguere un hotel e 19 tipi di hotel da conoscere, con esempi veri: chi sono, dove sono, cosa fanno. Gratis, senza iscrizione."
 ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "69 modi per distinguere il tuo hotel, con esempi veri", "description": desc,
       "url": "https://hotelpositioning.com/library/", "inLanguage": "it", "version": "4.1",
@@ -70,6 +71,6 @@ ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "69 m
 P = open(here + '/template.html', encoding='utf-8').read()
 vuote = sum(d['type'] == 'pattern' and not d.get('examples') for d in D)
 assert (sum(d['type'] == 'pattern' for d in D), len(D), vuote) == (69, 88, 12)
-for k, v in {'%%LDJSON%%': json.dumps(ld, ensure_ascii=False), '%%DESC%%': e(desc), '%%GRUPPI%%': corpo, '%%VOCI%%': voci, '%%TEMI%%': temi}.items(): P = P.replace(k, v)
+for k, v in {'%%LDJSON%%': json.dumps(ld, ensure_ascii=False), '%%DESC%%': e(desc), '%%GRUPPI%%': corpo, '%%TEMI%%': temi}.items(): P = P.replace(k, v)
 assert '%%' not in P
 open(out, 'w', encoding='utf-8').write(P); print('ok', len(P))

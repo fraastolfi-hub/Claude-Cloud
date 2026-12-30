@@ -29,14 +29,13 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .uniti{margin:36px 0 0;padding-top:26px;border-top:1px solid var(--e-linea);font-size:18px;line-height:1.6;max-width:70ch}
 .uniti a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
-/* a sinistra gli argomenti, a destra le schede di quello scelto. Sul telefono gli argomenti sono un menu a tendina */
-.lib{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(28px,3.6vw,52px);align-items:start}
-.scegli{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;padding:3px}
-.scegli input[type=search],.scegli select{width:100%;box-sizing:border-box;height:48px;font:400 16px/1.2 var(--text);color:var(--ink);background-color:var(--e-foglio);border:1px solid var(--e-nebbia);border-radius:4px;padding:0 14px;margin:0}
-.scegli select{display:none;appearance:none;-webkit-appearance:none;font-weight:600;padding-right:40px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2315181c' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
-.scegli input:focus-visible,.scegli select:focus-visible{outline:3px solid var(--e-giallo);outline-offset:1px}
-.scegli .ita{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.2 var(--text);cursor:pointer}
-.scegli .ita input{width:20px;height:20px;margin:0;accent-color:var(--e-inchiostro)}
+/* sotto gli argomenti: cerca e «solo italiani» */
+.scegli{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:0 0 clamp(32px,4vw,48px)}
+.scegli .cerca{flex:0 1 380px}
+.scegli input[type=search]{width:100%;box-sizing:border-box;height:48px;font:400 16px/1.2 var(--text);color:var(--ink);background-color:var(--e-foglio);border:1px solid var(--e-nebbia);border-radius:4px;padding:0 14px;margin:0}
+.scegli input:focus-visible{outline:3px solid var(--e-giallo);outline-offset:1px}
+.scegli .ita{display:flex;align-items:center;gap:10px;min-height:48px;font:500 16px/1.2 var(--text);cursor:pointer}
+.scegli .ita input{width:22px;height:22px;margin:0;accent-color:var(--e-inchiostro)}
 .quanti{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:400 17px/1.4 var(--text);margin:0 0 20px}
 .quanti[hidden]{display:none}
 .quanti button{font:600 16px/1.3 var(--text);background:none;border:0;padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -50,13 +49,16 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 [data-g=E],[data-gruppo=E],[data-g=J],[data-gruppo=J]{--t:#d3c5e6}
 .ic{display:grid;place-items:center;flex:none;background:var(--t);color:#15181c}
 .ic svg{width:50%;height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.temi{display:grid;border-top:1px solid var(--e-linea);margin-top:6px}
-.temi button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:42px;padding:7px 12px;border:0;border-bottom:1px solid var(--e-linea);background:none;color:var(--ink);font:500 16px/1.25 var(--text);cursor:pointer;transition:background-color .15s}
-.temi small{font:400 14px/1 var(--text);color:var(--ink-2)}
-.temi button:hover{background:var(--e-sabbia)}
-.temi button[aria-pressed=true]{background:var(--t,var(--e-sabbia));font-weight:600}
-.temi button[aria-pressed=true] small{color:var(--ink)}
-.temi button:focus-visible{outline:3px solid var(--e-inchiostro);outline-offset:-3px}
+.temi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.temi button{display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:0 10px 0 0;border:1px solid var(--e-linea);border-radius:6px;background:var(--e-foglio);color:var(--ink);font:600 15px/1.25 var(--text);cursor:pointer;overflow:hidden;transition:border-color .15s,background-color .15s}
+.temi b{font-weight:600}
+.temi .ic{width:56px;align-self:stretch}
+.temi [data-g="*"]{--t:var(--e-sabbia)}
+.temi button:hover{border-color:var(--e-inchiostro)}
+.temi button[aria-pressed=true]{background:var(--t);border-color:var(--e-inchiostro)}
+.temi button:focus-visible{outline:3px solid var(--e-inchiostro);outline-offset:2px}
+@media (min-width:1001px){.temi button:nth-last-child(-n+2){grid-column:span 2}}
+@media (max-width:1000px){.temi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .lg+.lg:not([hidden]){padding-top:clamp(44px,5vw,68px)}
 .lg[hidden]+.lg{padding-top:0}
@@ -129,8 +131,12 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .sch-n a+a,.sch-n span+a{text-align:right;border-left:1px solid var(--e-linea)}
 .sch-n small{display:block;font:400 14px/1.3 var(--text);color:var(--ink-2);margin-bottom:4px}
 .sch-n a:hover{background:var(--e-sabbia)}
-@media (max-width:900px){.lib{grid-template-columns:minmax(0,1fr);gap:26px}.scegli{position:static;max-height:none;overflow:visible;display:grid;gap:10px;padding:0}.scegli select{display:block;order:-1;height:54px;font-size:17px}.temi{display:none}}
 @media (max-width:640px){
+  .temi{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(50% - 50vw);padding:3px calc(50vw - 50%) 10px;gap:8px}
+  .temi button{flex:0 0 132px;flex-direction:column;align-items:stretch;gap:0;padding:0;scroll-snap-align:center}
+  .temi .ic{width:auto;height:64px;align-self:auto}.temi .ic svg{width:32px}
+  .temi b{padding:10px 12px 12px}
+  .scegli .cerca{flex:1 1 100%}
   .lg-t{grid-template-columns:56px minmax(0,1fr);column-gap:14px}
   .lg-t .ic{width:56px;height:56px;grid-row:auto}
   .lg-t p{grid-column:1/-1;margin-top:8px}
@@ -143,7 +149,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   .sch{width:100%;height:100%;max-height:none;border-radius:0}
 }
 </style>
-<noscript><style>.lc-piu{display:block;position:relative;z-index:1}.scegli,.avanti{display:none}.lib{display:block}</style></noscript>
+<noscript><style>.lc-piu{display:block;position:relative;z-index:1}.temi,.scegli,.avanti{display:none}</style></noscript>
 <link rel="stylesheet" href="/assets/soft.css?v=3d102e34">
 <link rel="stylesheet" href="/assets/editoriale.css?v=889195ab">
 
@@ -199,15 +205,13 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 
 <section class="sec alt" id="library">
   <div class="wrap">
-    <div class="lib">
-      <div class="scegli" role="search" aria-label="Scegli o cerca un'idea">
-        <div><label class="sr" for="q">Cerca una parola o un hotel</label><input type="search" id="q" placeholder="Cerca: famiglie, silenzio…" autocomplete="off"></div>
-        <label class="sr" for="arg">Scegli un argomento</label><select id="arg"><option value="A">Fai il contrario di qualcuno (5)</option><option value="B">Trasforma un limite in un motivo per venire (5)</option><option value="C">Pensa a un ospite preciso (8)</option><option value="D">Dai un motivo più forte della camera (7)</option><option value="E">Unisci l&#x27;hotel a un&#x27;altra attività (6)</option><option value="F">Fai del luogo il protagonista (5)</option><option value="G">Metti una persona al centro (4)</option><option value="H">Cambia un servizio che tutti danno uguale (7)</option><option value="I">Cambia orari e stagioni (3)</option><option value="J">Rinuncia a quello che fanno tutti (4)</option><option value="K">Prendi una posizione, con le prove (7)</option><option value="L">Accogli solo qualcuno (8)</option><option value="T">19 tipi di hotel</option><option value="*">Tutte le schede insieme</option></select>
-        <label class="ita"><input type="checkbox" id="ita"> Solo con hotel italiani</label>
-        <div class="temi" role="group" aria-label="Argomenti"><button type="button" data-g="A" aria-pressed="false">Fai il contrario di qualcuno<small>5</small></button><button type="button" data-g="B" aria-pressed="false">Trasforma un limite in un motivo per venire<small>5</small></button><button type="button" data-g="C" aria-pressed="false">Pensa a un ospite preciso<small>8</small></button><button type="button" data-g="D" aria-pressed="false">Dai un motivo più forte della camera<small>7</small></button><button type="button" data-g="E" aria-pressed="false">Unisci l&#x27;hotel a un&#x27;altra attività<small>6</small></button><button type="button" data-g="F" aria-pressed="false">Fai del luogo il protagonista<small>5</small></button><button type="button" data-g="G" aria-pressed="false">Metti una persona al centro<small>4</small></button><button type="button" data-g="H" aria-pressed="false">Cambia un servizio che tutti danno uguale<small>7</small></button><button type="button" data-g="I" aria-pressed="false">Cambia orari e stagioni<small>3</small></button><button type="button" data-g="J" aria-pressed="false">Rinuncia a quello che fanno tutti<small>4</small></button><button type="button" data-g="K" aria-pressed="false">Prendi una posizione, con le prove<small>7</small></button><button type="button" data-g="L" aria-pressed="false">Accogli solo qualcuno<small>8</small></button><button type="button" data-g="T" aria-pressed="false">Tipi di hotel<small>19</small></button><button type="button" data-g="*" aria-pressed="false">Tutte insieme<small>88</small></button></div>
-      </div>
-      <div id="elenco">
-        <p class="quanti" id="quanti" hidden><span id="count" aria-live="polite"></span><button type="button" data-reset>Torna agli argomenti</button></p>
+    <div class="temi" role="group" aria-label="Scegli un argomento"><button type="button" data-g="A" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span><b>Fai il contrario di qualcuno</b></button><button type="button" data-g="B" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></span><b>Trasforma un limite in un motivo per venire</b></button><button type="button" data-g="C" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><b>Pensa a un ospite preciso</b></button><button type="button" data-g="D" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><b>Dai un motivo più forte della camera</b></button><button type="button" data-g="E" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><b>Unisci l&#x27;hotel a un&#x27;altra attività</b></button><button type="button" data-g="F" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><b>Fai del luogo il protagonista</b></button><button type="button" data-g="G" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><b>Metti una persona al centro</b></button><button type="button" data-g="H" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M20 16a8 8 0 1 0-16 0"/><path d="M12 4v4"/><path d="M10 4h4"/></svg></span><b>Cambia un servizio che tutti danno uguale</b></button><button type="button" data-g="I" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span><b>Cambia orari e stagioni</b></button><button type="button" data-g="J" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><b>Rinuncia a quello che fanno tutti</b></button><button type="button" data-g="K" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Prendi una posizione, con le prove</b></button><button type="button" data-g="L" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></svg></span><b>Accogli solo qualcuno</b></button><button type="button" data-g="T" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg></span><b>19 tipi di hotel</b></button><button type="button" data-g="*" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><b>Tutte le schede insieme</b></button></div>
+    <div class="scegli" role="search">
+      <div class="cerca"><label class="sr" for="q">Cerca una parola o un hotel</label><input type="search" id="q" placeholder="Cerca: famiglie, silenzio, Berlino…" autocomplete="off"></div>
+      <label class="ita"><input type="checkbox" id="ita"> Solo con hotel italiani</label>
+    </div>
+    <div id="elenco">
+      <p class="quanti" id="quanti" hidden><span id="count" aria-live="polite"></span><button type="button" data-reset>Torna agli argomenti</button></p>
 <section class="lg" data-gruppo="A" aria-labelledby="g-A"><div class="lg-t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span><h2 id="g-A">Fai il contrario di qualcuno</h2><p>Scegli un modo di fare albergo che ai tuoi ospiti non piace, e prometti l&#x27;opposto.</p></div><div class="lgrid">
 <article class="lc" id="A02" data-g="A"><div class="lc-f"><img src="/assets/library/ace-hotel.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></div><h3><a href="#A02" data-apri="A02">L&#x27;indipendente contro le catene</a></h3><p class="lc-d">L&#x27;hotel è tuo e ha un carattere suo. Lo racconti a chi è stanco degli hotel tutti uguali.</p><p class="lc-h">Ace Hotel</p><span class="lc-v" aria-hidden="true">Guarda come fanno →</span><div class="lc-piu"><p class="gr">Fai il contrario di qualcuno</p><h3>L'hotel da guardare</h3><ul class="ho"><li><a class="ho-f" href="https://www.acehotel.com" target="_blank" rel="noopener"><img src="/assets/library/ace-hotel.webp" width="720" height="450" alt="La home page di Ace Hotel" loading="lazy" decoding="async"></a><h4>Ace Hotel</h4><p class="dove">Nato a Seattle nel 1999</p><p>Alex Calderwood ha trasformato l&#x27;ingresso in un punto di ritrovo, con musica e arte scelte con cura.</p><p class="sito"><a href="https://www.acehotel.com" target="_blank" rel="noopener">Vai al sito dell'hotel ↗</a></p><div class="rim"><span>Lo stesso hotel fa anche:</span><a href="#G03" data-apri="G03">I gusti di chi l&#x27;ha creato</a></div></li></ul><h3>Quanto è diffuso</h3><p>Lo fanno ancora in pochi. C&#x27;è spazio.</p><h3>Da guardare insieme</h3><div class="rim"><a href="#G03" data-apri="G03">I gusti di chi l&#x27;ha creato</a></div></div></article>
 <article class="lc" id="A03" data-g="A"><div class="lc-f"><img src="/assets/library/citizenm.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></div><h3><a href="#A03" data-apri="A03">Contro il solito hotel per lavoro</a></h3><p class="lc-d">Niente hall fredda. L&#x27;ingresso è un salotto dove si lavora, e ci viene anche il quartiere.</p><p class="lc-h">citizenM, The Hoxton</p><span class="lc-v" aria-hidden="true">Guarda come fanno →</span><div class="lc-piu"><p class="gr">Fai il contrario di qualcuno</p><h3>Chi lo fa</h3><ul class="ho"><li><a class="ho-f" href="https://www.citizenm.com" target="_blank" rel="noopener"><img src="/assets/library/citizenm.webp" width="720" height="450" alt="La home page di citizenM" loading="lazy" decoding="async"></a><h4>citizenM</h4><p class="dove">In tutto il mondo</p><p>Una sola camera, compatta. Il check-in lo fai da solo e l&#x27;ingresso è un grande soggiorno. Dal 2025 è di Marriott.</p><p class="sito"><a href="https://www.citizenm.com" target="_blank" rel="noopener">Vai al sito dell'hotel ↗</a></p><div class="rim"><span>Lo stesso hotel fa anche:</span><a href="#H01" data-apri="H01">Check-in da soli</a><a href="#H03" data-apri="H03">Una sola camera, un solo prezzo</a></div></li><li><a class="ho-f" href="https://thehoxton.com" target="_blank" rel="noopener"><img src="/assets/library/the-hoxton.webp" width="720" height="450" alt="La home page di The Hoxton" loading="lazy" decoding="async"></a><h4>The Hoxton</h4><p class="dove">Europa e Stati Uniti</p><p>L&#x27;ingresso è un salotto dove chiunque può sedersi a lavorare gratis, anche chi abita nel quartiere.</p><p class="sito"><a href="https://thehoxton.com" target="_blank" rel="noopener">Vai al sito dell'hotel ↗</a></p></li></ul><h3>Quanto è diffuso</h3><p>Lo fanno già diversi hotel. Funziona, ma non sei il primo.</p><h3>Da guardare insieme</h3><div class="rim"><a href="#H01" data-apri="H01">Check-in da soli</a></div></div></article>
@@ -323,11 +327,10 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 <article class="lc" id="CAT19" data-g="T"><div class="lc-f"><img src="/assets/library/now-now-noho.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></div><h3><a href="#CAT19" data-apri="CAT19">Micro-camere in città</a></h3><p class="lc-d">Cabine minuscole in centro, a un prezzo che molti possono permettersi.</p><p class="lc-h">Now Now NoHo</p><span class="lc-v" aria-hidden="true">Guarda come fanno →</span><div class="lc-piu"><p class="gr">Tipi di hotel</p><h3>L'hotel da guardare</h3><ul class="ho"><li><a class="ho-f" href="https://www.dovetailandco.com/a-bowery-hotel" target="_blank" rel="noopener"><img src="/assets/library/now-now-noho.webp" width="720" height="450" alt="La home page di Now Now NoHo" loading="lazy" decoding="async"></a><h4>Now Now NoHo</h4><p class="dove">New York</p><p>Aperto nel 2025 in un vecchio dormitorio. Circa 180 cabine singole da 4,5 metri quadri, da 125 dollari a notte, e una bacheca per conoscersi.</p><p class="sito"><a href="https://www.dovetailandco.com/a-bowery-hotel" target="_blank" rel="noopener">Vai al sito dell'hotel ↗</a></p><div class="rim"><span>Lo stesso hotel fa anche:</span><a href="#C02" data-apri="C02">Pensato per chi viaggia da solo</a><a href="#D04" data-apri="D04">Si viene per conoscere gente</a><a href="#H06" data-apri="H06">Meno servizi, prezzo più basso</a></div></li></ul><h3>Quanto è diffuso</h3><p>Lo fanno ancora in pochi. C&#x27;è spazio.</p><h3>Da guardare insieme</h3><div class="rim"><a href="#C02" data-apri="C02">Pensato per chi viaggia da solo</a><a href="#H06" data-apri="H06">Meno servizi, prezzo più basso</a></div></div></article>
 </div></section>
 
-        <p class="avanti"><button type="button" class="btn ghost" id="avanti"></button></p>
-        <div class="vuoto" id="vuoto" hidden>
-          <h3>Qui non ho trovato niente.</h3>
-          <p>Prova con un'altra parola, oppure torna agli argomenti.</p>
-        </div>
+      <p class="avanti"><button type="button" class="btn ghost" id="avanti"></button></p>
+      <div class="vuoto" id="vuoto" hidden>
+        <h3>Qui non ho trovato niente.</h3>
+        <p>Prova con un'altra parola, oppure torna agli argomenti.</p>
       </div>
     </div>
     <p class="fonte-foto">Le immagini sono schermate delle home page degli hotel, prese il 29 dicembre 2026. I diritti sono dei rispettivi hotel. Se una è tua e vuoi che la tolga, scrivimi.</p>
@@ -453,7 +456,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
   var $ = function(s,c){ return (c||document).querySelector(s); };
   var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
   var norm = function(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
-  var schede = $$('.lc'), q = $('#q'), arg = $('#arg'), ita = $('#ita');
+  var schede = $$('.lc'), q = $('#q'), ita = $('#ita');
   schede.forEach(function(c){
     // si cerca nel titolo, nella spiegazione e negli hotel, non nei rimandi ad altre schede
     var copia = c.cloneNode(true); $$('.rim,.sito,.lc-v', copia).forEach(function(x){ x.remove(); });
@@ -471,7 +474,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     });
     gruppi.forEach(function(g){ g.hidden = !$('.lc:not([hidden])', g); });
     temi.forEach(function(b){ b.setAttribute('aria-pressed', !cerca && b.dataset.g === scelto); });
-    arg.value = scelto; $('#elenco').classList.toggle('trovate', cerca);
+    $('#elenco').classList.toggle('trovate', cerca);
     $('#quanti').hidden = !cerca; $('#vuoto').hidden = n > 0;
     $('#count').textContent = cerca ? (n === 1 ? '1 scheda trovata.' : n + ' schede trovate.') : '';
     var i = gruppi.findIndex(function(g){ return g.dataset.gruppo === scelto; }), dopo = gruppi[(i + 1) % gruppi.length];
@@ -479,9 +482,14 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
     avanti.dataset.g = dopo.dataset.gruppo; avanti.textContent = 'Avanti: ' + $('h2', dopo).textContent + ' →';
   }
   function scegli(g){ scelto = g; q.value = ''; ita.checked = false; filtra(); }
-  function inCima(){ var t = $('#library'); if (t.getBoundingClientRect().top < 0) t.scrollIntoView(); }
+  // le schede devono restare in vista: se sono troppo in basso, o già passate, si torna agli argomenti
+  function inCima(){
+    var t = $('#library');
+    if (t.getBoundingClientRect().top < 0 || $('#elenco').getBoundingClientRect().top > innerHeight * .6) t.scrollIntoView();
+    var f = $('.temi'), b = $('.temi [aria-pressed=true]');
+    if (b && f.scrollWidth > f.clientWidth) f.scrollLeft = b.offsetLeft - f.offsetLeft - (f.clientWidth - b.offsetWidth) / 2;
+  }
   temi.concat(avanti).forEach(function(b){ b.addEventListener('click', function(){ scegli(b.dataset.g); inCima(); }); });
-  arg.addEventListener('change', function(){ scegli(arg.value); });
   var tq; q.addEventListener('input', function(){ clearTimeout(tq); tq = setTimeout(function(){ filtra(); inCima(); }, 150); });
   ita.addEventListener('change', function(){ filtra(); inCima(); });
   $('[data-reset]').addEventListener('click', function(){ scegli(scelto); inCima(); q.focus({ preventScroll:true }); });
