@@ -35,7 +35,8 @@ P = dict(
     ag_prose='''        <p>Logo corretto. Foto corrette. Materiali corretti.</p>
         <p>È tutto corretto. <strong>Ed è proprio questo il punto.</strong></p>
         <p>Oggi il corretto è lo standard: ogni boutique hotel ha un bel logo, ogni resort ha belle foto.</p>
-        <p>La differenza non sta in come il tuo hotel appare. Sta nel motivo per cui esiste, detto in modo che l'ospite lo riconosca.</p>''',
+        <p>La differenza non sta in come il tuo hotel appare. Sta nel motivo per cui esiste, detto in modo che l'ospite lo riconosca.</p>
+        <p>La stessa prova vale per i preventivi che mandi. Copri il nome e rileggine uno. E se l'ospite non risponde più, ecco <a href="/preventivo-senza-risposta/">cosa scrivergli dopo il preventivo</a>.</p>''',
     tool='''      <div class="tool rv d1">
         <div class="tool-head"><span>Il test del logo coperto</span><em>Con la tua homepage</em></div>
         <div class="tool-body">
