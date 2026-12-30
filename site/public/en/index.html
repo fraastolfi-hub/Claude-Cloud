@@ -68,6 +68,16 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 .report-fig{margin:0;border-radius:var(--r);overflow:hidden;background:var(--white)}
 .report-fig img{width:100%;height:auto}
 .report-fig figcaption{padding:16px 22px 20px;font:400 14px/1.5 var(--text);color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.duo .card{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,34px)}
+.duo .price{font-family:var(--serif-t);font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.012em}
+.duo .price small{font:500 15px var(--text);letter-spacing:0;margin-left:8px;opacity:.7}
+.duo h3{font-size:clamp(22px,2.2vw,28px)}
+.duo .check-list{gap:10px}
+.duo .check-list li{font-size:16px}
+.duo .btn{margin-top:auto;align-self:stretch}
+.duo .card.ink .btn{--bg:var(--e-carta);--fg:var(--e-inchiostro)}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
 .next-box{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .next-box h3{font-size:clamp(22px,2.2vw,28px)}
 .next-box p{font-size:17px;line-height:1.5}
@@ -237,7 +247,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 <link rel="alternate" hreflang="it" href="https://hotelpositioning.com/">
 <link rel="alternate" hreflang="en" href="https://hotelpositioning.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://hotelpositioning.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"The comparison costs nothing: no contract, no paid second part to read the verdict. If you want to go further, the full analysis has a clear price, €697 + VAT with the call and the review included, and a guarantee: if it doesn’t convince you, I refund everything and give you another €500."}},{"@type":"Question","name":"Why don’t you just give me a new line straight away?","acceptedAnswer":{"@type":"Answer","text":"Because a line written without reading the reviews and the competitors is just another hotel line. First you find the reason: that’s the job of the full analysis."}},{"@type":"Question","name":"Do you need access to the PMS, the booking engine or Analytics?","acceptedAnswer":{"@type":"Answer","text":"No. I work on what guests see: your website, your competitors’ websites, the reviews."}},{"@type":"Question","name":"How much of my time does it take?","acceptedAnswer":{"@type":"Answer","text":"One minute for the request. I do the rest: you receive the comparison within 3 working days."}},{"@type":"Question","name":"Why only 6 a month?","acceptedAnswer":{"@type":"Answer","text":"Because I do them myself, by hand, site by site. More than that, done properly, isn’t possible."}},{"@type":"Question","name":"What if my hotel is a three-star?","acceptedAnswer":{"@type":"Answer","text":"The comparison is designed for 4 and 5-star hotels and resorts. For other properties there’s the book, the positioning test and the free tools."}},{"@type":"Question","name":"Does it work for a boutique hotel with few rooms?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it’s a 4 or 5-star. What counts is the level, not the number of rooms."}},{"@type":"Question","name":"Does it work for a city hotel that lives on corporate business and events?","acceptedAnswer":{"@type":"Answer","text":"Yes. At Tocq Hotel in Milan the acquisition cost is 7%."}},{"@type":"Question","name":"Do you work in English?","acceptedAnswer":{"@type":"Answer","text":"Yes. I deliver the comparison and the analysis in English too, for international owners and management."}},{"@type":"Question","name":"What if I don’t want to go any further?","acceptedAnswer":{"@type":"Answer","text":"The page is yours to keep. I won’t chase you: if you want the full analysis, you tell me."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"The comparison costs nothing: no contract, no paid second part to read the verdict. If you want to go further, the analysis has a clear price, €697 + VAT with the call and the review included, and a guarantee: if it doesn’t convince you, I refund everything and give you another €500."}},{"@type":"Question","name":"Why don’t you just give me a new line straight away?","acceptedAnswer":{"@type":"Answer","text":"Because a line written without reading the reviews and the competitors is just another hotel line. First you find the reason: that’s the job of the analysis."}},{"@type":"Question","name":"Do you need access to the PMS, the booking engine or Analytics?","acceptedAnswer":{"@type":"Answer","text":"No. I work on what guests see: your website, your competitors’ websites, the reviews."}},{"@type":"Question","name":"How much of my time does it take?","acceptedAnswer":{"@type":"Answer","text":"One minute for the request. I do the rest: you receive the comparison within 3 working days."}},{"@type":"Question","name":"Why only 6 a month?","acceptedAnswer":{"@type":"Answer","text":"Because I do them myself, by hand, site by site. More than that, done properly, isn’t possible."}},{"@type":"Question","name":"What if my hotel is a three-star?","acceptedAnswer":{"@type":"Answer","text":"The comparison is designed for 4 and 5-star hotels and resorts. For other properties there’s the book, the positioning test and the free tools."}},{"@type":"Question","name":"Does it work for a boutique hotel with few rooms?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it’s a 4 or 5-star. What counts is the level, not the number of rooms."}},{"@type":"Question","name":"Does it work for a city hotel that lives on corporate business and events?","acceptedAnswer":{"@type":"Answer","text":"Yes. At Tocq Hotel in Milan the acquisition cost is 7%."}},{"@type":"Question","name":"Do you work in English?","acceptedAnswer":{"@type":"Answer","text":"Yes. I deliver the comparison and the analysis in English too, for international owners and management."}},{"@type":"Question","name":"What if I don’t want to go any further?","acceptedAnswer":{"@type":"Answer","text":"The page is yours to keep. I won’t chase you: if you want the analysis, you tell me."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -411,7 +421,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
           </g>
           <text class="pm-you-t" id="pmYouT" x="430" y="452" text-anchor="middle">Your hotel</text>
         </svg>
-      <figcaption>Example. In the full analysis I build the map around your hotel and your real competitors.</figcaption>
+      <figcaption>Example. In the analysis I build the map around your hotel and your real competitors.</figcaption>
     </figure>
   </div>
 </section>
@@ -472,31 +482,37 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
 <section class="sec" id="smontaggio">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num-tag">What you get, free</span>
-      <h2>In three days you know how a guest reads you. <em>With the logo covered.</em></h2>
-      <p class="lead">I cover the logos and read your homepage next to your competitors’. Then I read the reviews: where guests keep repeating the same thing, that’s usually your reason. One page, written by me. No logins, no passwords.</p>
+      <span class="num-tag">What you get</span>
+      <h2>The comparison tells you whether you have a problem. <em>The analysis writes what to say to solve it.</em></h2>
+      <p class="lead">The first is free and I do it by hand. The second you buy only if you need it.</p>
     </div>
-    <div class="get-grid">
-      <ol class="parts rv">
-        <li><span class="n">1</span><div><h3>The comparison</h3><p>The opening line of your homepage next to those of 2-3 competitors, with the logo covered.</p></div></li>
-        <li><span class="n">2</span><div><h3>The verdict</h3><p>Positioned, replaceable or invisible. With the reasons, line by line.</p></div></li>
-        <li><span class="n">3</span><div><h3>The clue</h3><p>Where your reason probably lies: what guests keep repeating in their reviews.</p></div></li>
-      </ol>
-      <div class="card rv d1 next-box">
-        <span class="num-tag">If you want to go further · Hotel Positioning Analysis</span>
-        <h3>The full analysis finds the reason and puts it into words.</h3>
-        <p>The comparison shows you the problem. I don’t hand out ready-made lines: a line written without reading the reviews and the competitors is just another hotel line.</p>
-        <p>The full analysis is six documents: the reason in one sentence, the guest who believes in it, the words ready for your homepage, Booking and the phone, how to sell without discounting, what to change in the hotel itself, and the first 90 days already written. Delivered in English. Then a 45-minute call and, after 30 days, a review of your new homepage.</p>
-        <p><strong>With a guarantee: if it doesn’t convince you, I refund everything. And I give you another €500.</strong></p>
-        <a href="/en/analysis/" class="btn ghost">How the analysis works <span class="arr">→</span></a>
+    <div class="duo">
+      <div class="card rv">
+        <p class="kicker"><b>The free comparison</b> · up to 6 a month</p>
+        <p class="price">Free</p>
+        <h3>Do you stand out or blend in?</h3>
+        <p>In three days you know how a guest reads you, with the logo covered.</p>
+        <ul class="check-list">
+          <li>The opening line of your homepage next to those of two or three competitors.</li>
+          <li>A verdict: positioned, replaceable or invisible. With the reasons, line by line.</li>
+          <li>A clue on where your reason lies, taken from the reviews.</li>
+          <li>One page, in English, within 3 working days. No logins, no passwords.</li>
+        </ul>
+        <a href="#richiedi" class="btn">Start here <span class="arr">→</span></a>
       </div>
-    </div>
-    <div class="terms rv">
-      <span class="chip y">Free</span>
-      <span class="chip">Done by hand</span>
-      <span class="chip">Up to 6 a month</span>
-      <span class="chip">4 and 5-star hotels</span>
-      <span class="chip">Within 3 working days</span>
+      <div class="card ink rv d1">
+        <p class="kicker"><b>Hotel Positioning Analysis</b> · the analysis</p>
+        <p class="price">€697<small>+ VAT</small></p>
+        <h3>Why should a guest pay you more?</h3>
+        <p>I read your hotel’s facts and at least 1,500 of your competitors’ reviews. Then I write the answer.</p>
+        <ul class="check-list">
+          <li>Six documents: the reason, who believes it, the words, the price, what to change in the hotel, the first 90 days.</li>
+          <li>Ready in 2 days from the questionnaire, in English.</li>
+          <li>A 45-minute call and, after 30 days, a review of your new homepage.</li>
+          <li>If it doesn’t convince you, I refund everything. And I give you another €500.</li>
+        </ul>
+        <a href="/en/analysis/" class="btn">How the analysis works <span class="arr">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -524,7 +540,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <span class="num-tag">A fair question</span>
       <h3>Why it’s free.</h3>
       <p>Because the comparison shows you the problem, not the solution. It’s how I introduce myself: instead of telling you how I work, I show you on your own homepage.</p>
-      <p>If the verdict convinces you, the solution is the full analysis. If not, you keep the page, and that’s fine.</p>
+      <p>If the verdict convinces you, the solution is the analysis. If not, you keep the page, and that’s fine.</p>
       <span class="no-sell">No surprise quotes, no chasing. If you want to go further, you tell me.</span>
     </div>
     <div>
@@ -534,7 +550,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       </div>
       <div class="tl"><div class="n">1</div><div><span class="when">One minute</span><h3>Ask for the comparison</h3><p>Your hotel, website and two or three competitors.</p></div></div>
       <div class="tl"><div class="n">2</div><div><span class="when">Within 3 working days</span><h3>Receive the comparison</h3><p>One page: the comparison, the verdict, the clue on where to look for your reason.</p></div></div>
-      <div class="tl"><div class="n">3</div><div><span class="when">Your call</span><h3>The full analysis, or you keep the page</h3><p>If you want, I find your reason and put it into words, with the guarantee. You decide if and when. Otherwise the page is yours to keep.</p></div></div>
+      <div class="tl"><div class="n">3</div><div><span class="when">Your call</span><h3>The analysis, or you keep the page</h3><p>If you want, I find your reason and put it into words, with the guarantee. You decide if and when. Otherwise the page is yours to keep.</p></div></div>
     </div>
   </div>
 </section>
@@ -575,8 +591,8 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <h2>The questions everyone asks me.</h2>
     </div>
     <div class="faq">
-      <details><summary>How much does it cost?</summary><div class="ans"><p>The comparison costs nothing: no contract, no paid second part to read the verdict. If you want to go further, <a href="/en/analysis/">the full analysis</a> has a clear price, €697 + VAT with the call and the review included, and a guarantee: if it doesn’t convince you, I refund everything and give you another €500.</p></div></details>
-      <details><summary>Why don’t you just give me a new line straight away?</summary><div class="ans"><p>Because a line written without reading the reviews and the competitors is just another hotel line. First you find the reason: that’s the job of the full analysis.</p></div></details>
+      <details><summary>How much does it cost?</summary><div class="ans"><p>The comparison costs nothing: no contract, no paid second part to read the verdict. If you want to go further, <a href="/en/analysis/">the analysis</a> has a clear price, €697 + VAT with the call and the review included, and a guarantee: if it doesn’t convince you, I refund everything and give you another €500.</p></div></details>
+      <details><summary>Why don’t you just give me a new line straight away?</summary><div class="ans"><p>Because a line written without reading the reviews and the competitors is just another hotel line. First you find the reason: that’s the job of the analysis.</p></div></details>
       <details><summary>Do you need access to the PMS, the booking engine or Analytics?</summary><div class="ans"><p>No. I work on what guests see: your website, your competitors’ websites, the reviews.</p></div></details>
       <details><summary>How much of my time does it take?</summary><div class="ans"><p>One minute for the request. I do the rest: you receive the comparison within 3 working days.</p></div></details>
       <details><summary>Why only 6 a month?</summary><div class="ans"><p>Because I do them myself, by hand, site by site. More than that, done properly, isn’t possible.</p></div></details>
@@ -584,7 +600,7 @@ window.HP_TRACKING = { gtm: 'GTM-WPD3MZLM', ga4: '', metaPixel: '' };</script>
       <details><summary>Does it work for a boutique hotel with few rooms?</summary><div class="ans"><p>Yes, if it’s a 4 or 5-star. What counts is the level, not the number of rooms.</p></div></details>
       <details><summary>Does it work for a city hotel that lives on corporate business and events?</summary><div class="ans"><p>Yes. At Tocq Hotel in Milan the acquisition cost is 7%.</p></div></details>
       <details><summary>Do you work in English?</summary><div class="ans"><p>Yes. I deliver the comparison and the analysis in English too, for international owners and management.</p></div></details>
-      <details><summary>What if I don’t want to go any further?</summary><div class="ans"><p>The page is yours to keep. I won’t chase you: if you want the full analysis, you tell me.</p></div></details>
+      <details><summary>What if I don’t want to go any further?</summary><div class="ans"><p>The page is yours to keep. I won’t chase you: if you want the analysis, you tell me.</p></div></details>
     </div>
   </div>
 </section>

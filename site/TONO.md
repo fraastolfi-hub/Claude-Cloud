@@ -1,5 +1,7 @@
 # Hotel Positioning · guida di tono
 
+> **Aggiornamento 30 dicembre 2026: confronto e analisi sono due cose diverse.** Il confronto dice se hai un problema, l'analisi scrive cosa dire per risolverlo. Nomi: «il confronto gratuito» e «l'analisi» (Hotel Positioning Analysis). Mai «analisi completa», mai «lettura» o «smontaggio». In /analisi/ il bottone nero acquista su Stripe (697 € + IVA), quello chiaro è «Scrivimi per l'analisi», il confronto è un link sotto. Nelle altre pagine il bottone principale resta il confronto.
+>
 > **Aggiornamento 30 dicembre 2026: il nome dell'analisi.** Si chiama **Hotel Positioning Analysis**, in italiano e in inglese. Il nome va in titoli, etichette, menu e scontrino, con «analisi di posizionamento» o «l'analisi completa» vicino. Nelle frasi si scrive «l'analisi». Mai la sigla HPA in pagina.
 >
 > **Aggiornamento 30 dicembre 2026: l'offerta dell'analisi.** Nei €697 + IVA ci sono anche una chiamata di 45 minuti (con il titolare e chi risponde agli ospiti) e una rilettura della nuova homepage dopo 30 giorni. Promessa in /analisi/: «Dai all'ospite un motivo per pagare di più. Te lo scrivo in 2 giorni.» Il conto delle notti (697 diviso l'aumento) è un conto, mai una promessa di risultato. 85 e 140 € sono un esempio.
