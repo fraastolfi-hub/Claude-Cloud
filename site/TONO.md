@@ -1,5 +1,7 @@
 # Hotel Positioning · guida di tono
 
+> **Aggiornamento 30 dicembre 2026: il nome dell'analisi.** Si chiama **Hotel Positioning Analysis**, in italiano e in inglese. Il nome va in titoli, etichette, menu e scontrino, con «analisi di posizionamento» o «l'analisi completa» vicino. Nelle frasi si scrive «l'analisi». Mai la sigla HPA in pagina.
+>
 > **Aggiornamento 30 dicembre 2026: l'offerta dell'analisi.** Nei €697 + IVA ci sono anche una chiamata di 45 minuti (con il titolare e chi risponde agli ospiti) e una rilettura della nuova homepage dopo 30 giorni. Promessa in /analisi/: «Dai all'ospite un motivo per pagare di più. Te lo scrivo in 2 giorni.» Il conto delle notti (697 diviso l'aumento) è un conto, mai una promessa di risultato. 85 e 140 € sono un esempio.
 >
 > **Aggiornamento 30 dicembre 2026: «Sei unico o uguale agli altri?».** La «lettura del posizionamento» si chiama così; nel testo corrente è «il confronto» (gratuito, con i concorrenti). Bottoni: «Comincia da qui» dove la domanda è già sopra, altrimenti «Unico o uguale? Comincia da qui»; menu «Sei unico o uguale?»; modulo «Mandami il confronto, gratis». In inglese «Do you stand out or blend in?» e «the comparison». La pagina consegnata risponde anche a: ha senso investire in marketing adesso? C'è un motivo per alzare i prezzi? /hday/ resta com'era. Gli indirizzi non cambiano.
