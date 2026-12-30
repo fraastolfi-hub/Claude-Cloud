@@ -178,3 +178,28 @@
 .sc-car__l{margin-right:calc(50% - 50vw);padding-right:18px}}
 @media (max-width:480px){.sc-m{aspect-ratio:1/1}}
 @media (max-width:360px){.sc-m{aspect-ratio:auto;min-height:300px}.sc-ad .sc-m img{height:300px}}
+/* guida ai preventivi senza risposta */
+.pv-inizio{margin-bottom:clamp(20px,3vw,36px)}
+.pv-nota{font-size:16px;line-height:1.5;color:var(--ink-2);margin:14px 0 0}
+.pv-riga{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(36px,6vw,88px);align-items:center;padding:clamp(36px,4.5vw,60px) 0;border-top:1px solid var(--line)}
+.pv-mail{background:var(--e-foglio);color:var(--e-inchiostro);border:1px solid var(--e-linea-forte);border-radius:8px;padding:0 clamp(20px,2.4vw,30px) clamp(20px,2.4vw,28px)}
+.pv-mail p{margin:0;font-size:17px;line-height:1.55;color:var(--e-inchiostro)}
+.pv-mail p + p,.pv-testo{margin-top:12px}
+.pv-mail .pv-ogg{padding:16px 0 14px;margin-bottom:18px;border-bottom:1px solid var(--e-linea-forte);font-weight:600}
+.pv-ogg span{font-weight:400;color:var(--e-grafite);margin-right:8px}
+.pv-g{display:inline-block;margin:0 0 14px;padding:4px 10px;border-radius:4px;background:var(--e-giallo);color:#15181c;font-size:15.5px;font-weight:600;line-height:1.35}
+.pv-perche h3{margin:0 0 12px;font-size:clamp(24px,2.3vw,31px);line-height:1.18}
+.pv-perche p:not(.pv-g){margin:0;font-size:17.5px;line-height:1.58;color:var(--ink-2)}
+.pv-perche p:not(.pv-g) + p{margin-top:12px}
+.pv-perche strong{color:var(--ink)}
+.pv-copie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,52px) 28px}
+.pv-copie article{display:flex;flex-direction:column}
+.pv-copie h3{margin:0 0 14px;font-size:clamp(21px,1.9vw,26px);line-height:1.2}
+.pv-copie .pv-mail{flex:1;display:flex;flex-direction:column}
+.pv-copie .pv-testo{flex:1;margin-top:0}
+.pv-ai{background:var(--e-sabbia)}
+.pv-copia{align-self:flex-start;margin-top:22px;min-height:46px;padding:10px 18px;border:1px solid var(--e-inchiostro);border-radius:4px;background:transparent;color:var(--e-inchiostro);font:600 16px/1.2 var(--text);cursor:pointer}
+.pv-copia:hover{background:var(--e-inchiostro);color:var(--e-foglio)}
+.pv-copia:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.pv-stato{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){.pv-riga{grid-template-columns:minmax(0,1fr)}.pv-perche{order:-1}.pv-copie{grid-template-columns:minmax(0,1fr)}}
