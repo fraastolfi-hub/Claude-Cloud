@@ -287,6 +287,7 @@ def page(p):
         <h2>Sei unico<br><em>o uguale agli altri?</em></h2>
         <p class="lead">{p["cand_lead"]}</p>
       </div>
+      <!-- @include unico-uguale -->
       <ul class="check-list">
         <li>Una pagina: la tua prima riga accanto a quella di 2-3 concorrenti, con il logo coperto. Un verdetto e un indizio su dove sta il tuo motivo.</li>
         <li>Hotel e resort 4 e 5 stelle indipendenti.</li>
