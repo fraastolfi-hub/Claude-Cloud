@@ -184,3 +184,17 @@ HOTEL = {
  'Club Family Hotel': ("Riviera Romagnola", "Circa 13 hotel tutto incluso per famiglie con bambini. Bar, spiaggia e piscina sono compresi e i ragazzi fino a 18 anni non pagano."),
 }
 NOTA = {'DA VERIFICARE': "Un dato di questo hotel è da ricontrollare."}
+
+QUANTI = {'Consolidato': "Lo fanno già diversi hotel. Funziona, ma non sei il primo.", 'Maturo': "Esiste da tempo e ci sono già molti hotel così.",
+          'Emergente': "Lo fanno ancora in pochi. C'è spazio.", 'Nascente': "Non lo fa quasi nessuno. C'è spazio, ma mancano ancora le prove che funzioni."}
+
+# le parole che gen.py mette nelle schede (in inglese: testi_en.py)
+P = {'alt': 'La home page di ', 'sito': "Vai al sito dell'hotel ↗", 'stesso': 'Lo stesso hotel fa anche:', 'tipi': 'Tipi di hotel',
+     'nessuno': 'Nessun esempio, per ora', 'esempio': 'Per esempio: ', 'altri': ' e altri %d', 'altro': ' e un altro',
+     'guarda': 'Guarda come fanno →', 'apri': 'Apri la scheda →', 'chi': 'Chi lo fa', 'uno': "L'hotel da guardare",
+     'primo': 'Non ho ancora trovato un hotel che lo faccia in modo convincente. Potresti essere il primo, ma senza un esempio da cui imparare.',
+     'diffuso': 'Quanto è diffuso', 'insieme': 'Da guardare insieme', 'tutte': 'Tutte le schede insieme'}
+DESC = "69 modi per distinguere un hotel e 19 tipi di hotel da conoscere, con esempi veri: chi sono, dove sono, cosa fanno. Gratis, senza iscrizione."
+NOME = "69 modi per distinguere il tuo hotel, con esempi veri"
+TEMA = "Posizionamento per hotel indipendenti"
+PAGINA = []
