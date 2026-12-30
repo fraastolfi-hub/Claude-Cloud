@@ -43,7 +43,7 @@ def scheda(d):
     if not hs: sotto = 'Nessun esempio, per ora'
     else: sotto = ('Per esempio: ' if len(hs) > 2 else '') + ', '.join(hs[:2]) + ('' if len(hs) <= 2 else ' e altri %d' % (len(hs) - 2) if len(hs) > 3 else ' e un altro')
     ita = any(h in ITA for h in hs)
-    s = '<article class="lc" id="%s" data-g="%s"%s>%s<h3><a href="#%s" data-apri="%s">%s</a></h3><p class="lc-d">%s</p>' % (i, d.get('fam', 'T'), ' data-ita' if ita else '', '<div class="lc-f">%s%s</div>' % (img(hs[0], ''), ico(i)) if hs and foto(hs[0]) else ico(i), i, i, e(t), e(sp))
+    s = '<article class="lc" id="%s" data-g="%s"%s>%s<h3><a href="#%s" data-apri="%s">%s</a></h3><p class="lc-d">%s</p>' % (i, d.get('fam', 'T'), ' data-ita' if ita else '', '<div class="lc-f">%s</div>' % img(hs[0], '') if hs and foto(hs[0]) else ico(i), i, i, e(t), e(sp))
     s += '<p class="lc-h">%s%s</p><span class="lc-v" aria-hidden="true">%s</span>' % ('🇮🇹\u00a0 ' if ita else '', e(sotto), 'Guarda come fanno →' if hs else 'Apri la scheda →')
     s += '<div class="lc-piu"><p class="gr">%s</p>' % e(gruppo)
     if hs: s += '<h3>%s</h3><ul class="ho">%s</ul>' % ('Chi lo fa' if len(hs) > 1 else "L'hotel da guardare", ''.join(hotel(n, i) for n in hs))
@@ -53,12 +53,11 @@ def scheda(d):
     return s + '</div></article>'
 gruppi = [(k, v) for k, v in T.FAM.items()] + [('T', T.TIPI)]
 corpo, voci, temi = '', '', ''
-def altre(n): return '' if n < 1 else '<button type="button" class="btn sm ghost altre">%s</button>' % ('Vedi le altre %d' % n if n > 1 else "Vedi l'altra")
 for k, (nome, sp) in gruppi:
     # chi non ha ancora un esempio va in fondo al gruppo
     ds = sorted((d for d in D if d.get('fam', 'T') == k), key=lambda d: not (d.get('examples') or d.get('example')))
-    corpo += '<section class="lg" data-gruppo="%s" aria-labelledby="g-%s"><div class="lg-t">%s<h2 id="g-%s">%s</h2><p>%s</p></div><div class="lgrid">\n%s\n</div>%s</section>\n' % (k, k, ico(k), k, e(nome), e(sp), '\n'.join(map(scheda, ds)), altre(len(ds) - 3))
-    temi += '<button type="button" data-g="%s" aria-pressed="false">%s<b>%s</b></button>' % (k, ico(k), e(nome))
+    corpo += '<section class="lg" data-gruppo="%s" aria-labelledby="g-%s"><div class="lg-t">%s<h2 id="g-%s">%s</h2><p>%s</p></div><div class="lgrid">\n%s\n</div></section>\n' % (k, k, ico(k), k, e(nome), e(sp), '\n'.join(map(scheda, ds)))
+    temi += '<button type="button" data-g="%s" aria-pressed="false">%s<small>%d</small></button>' % (k, 'Tipi di hotel' if k == 'T' else e(nome), len(ds))
     voci += '<option value="%s">%s</option>' % (k, e(nome) + ('' if k == 'T' else ' (%d)' % len(ds)))
 desc = "69 modi per distinguere un hotel e 19 tipi di hotel da conoscere, con esempi veri: chi sono, dove sono, cosa fanno. Gratis, senza iscrizione."
 ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "69 modi per distinguere il tuo hotel, con esempi veri", "description": desc,

@@ -14,23 +14,20 @@
 </script>
 <style>
 .lib-hero .lead{max-width:42ch}
-.es{background:var(--e-foglio);border:1px solid var(--e-linea-forte);border-radius:6px;padding:clamp(22px,2.8vw,34px)}
-.es h2{font-size:clamp(25px,2.4vw,32px);margin:0}
-.es .dove{font:400 15px/1.4 var(--text);color:var(--ink-2);margin:4px 0 18px}
-.es ul{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--e-linea)}
-.es li a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--e-linea);font:600 17px/1.3 var(--display);color:var(--ink)}
-.es li a:hover{text-decoration:underline;text-underline-offset:4px}
-.es p:last-child{font-size:16px;line-height:1.5;color:var(--ink-2);margin:0}
+.uniti{margin:36px 0 0;padding-top:26px;border-top:1px solid var(--e-linea);font-size:18px;line-height:1.6;max-width:70ch}
+.uniti a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
-/* barra: cerca, argomento, solo italiani */
-.tools{position:sticky;top:56px;z-index:20;background:var(--e-foglio);border-bottom:1px solid var(--e-linea);padding:14px 0 12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:10px 14px;align-items:center}
-.tools input[type=search],.tools select{width:100%;box-sizing:border-box;height:48px;font:400 16px/1.2 var(--text);color:var(--ink);background-color:var(--e-foglio);border:1px solid var(--e-nebbia);border-radius:4px;padding:0 14px;margin:0}
-.tools select{appearance:none;-webkit-appearance:none;padding-right:40px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2315181c' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
-.tools input:focus-visible,.tools select:focus-visible{outline:3px solid var(--e-giallo);outline-offset:1px}
-.tools .ita{display:flex;align-items:center;gap:10px;min-height:48px;font:500 16px/1.2 var(--text);cursor:pointer;white-space:nowrap}
-.tools .ita input{width:22px;height:22px;margin:0;accent-color:var(--e-inchiostro)}
-.quanti{grid-column:1/-1;display:flex;gap:14px;align-items:center;font:400 15px/1.3 var(--text);color:var(--ink-2);margin:0}
-.quanti button{font:600 15px/1.3 var(--text);background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* a sinistra gli argomenti, a destra le schede di quello scelto. Sul telefono gli argomenti sono un menu a tendina */
+.lib{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(28px,3.6vw,52px);align-items:start}
+.scegli{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;padding:3px}
+.scegli input[type=search],.scegli select{width:100%;box-sizing:border-box;height:48px;font:400 16px/1.2 var(--text);color:var(--ink);background-color:var(--e-foglio);border:1px solid var(--e-nebbia);border-radius:4px;padding:0 14px;margin:0}
+.scegli select{display:none;appearance:none;-webkit-appearance:none;font-weight:600;padding-right:40px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2315181c' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
+.scegli input:focus-visible,.scegli select:focus-visible{outline:3px solid var(--e-giallo);outline-offset:1px}
+.scegli .ita{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.2 var(--text);cursor:pointer}
+.scegli .ita input{width:20px;height:20px;margin:0;accent-color:var(--e-inchiostro)}
+.quanti{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:400 17px/1.4 var(--text);margin:0 0 20px}
+.quanti[hidden]{display:none}
+.quanti button{font:600 16px/1.3 var(--text);background:none;border:0;padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* icone (Lucide, licenza ISC: tools/library/icone.json) e un colore per argomento */
@@ -41,21 +38,28 @@
 [data-g=E],[data-gruppo=E],[data-g=J],[data-gruppo=J]{--t:#d3c5e6}
 .ic{display:grid;place-items:center;flex:none;background:var(--t);color:#15181c}
 .ic svg{width:50%;height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.temi{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:22px}
-.temi button{display:flex;align-items:center;gap:14px;text-align:left;min-height:64px;padding:0 14px 0 0;border:1px solid var(--e-linea);border-radius:6px;background:var(--e-foglio);color:var(--ink);font:600 16px/1.25 var(--text);cursor:pointer;overflow:hidden;transition:border-color .15s,background-color .15s}
-.temi b{font-weight:600}
-@media (min-width:641px){.temi button:last-child{grid-column:1/-1}}
-.temi .ic{width:64px;align-self:stretch}
-.temi button:hover{border-color:var(--e-inchiostro)}
-.temi button[aria-pressed=true]{background:var(--t);border-color:var(--e-inchiostro)}
-.temi button:focus-visible{outline:3px solid var(--e-inchiostro);outline-offset:2px}
+.temi{display:grid;border-top:1px solid var(--e-linea);margin-top:6px}
+.temi button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:42px;padding:7px 12px;border:0;border-bottom:1px solid var(--e-linea);background:none;color:var(--ink);font:500 16px/1.25 var(--text);cursor:pointer;transition:background-color .15s}
+.temi small{font:400 14px/1 var(--text);color:var(--ink-2)}
+.temi button:hover{background:var(--e-sabbia)}
+.temi button[aria-pressed=true]{background:var(--t,var(--e-sabbia));font-weight:600}
+.temi button[aria-pressed=true] small{color:var(--ink)}
+.temi button:focus-visible{outline:3px solid var(--e-inchiostro);outline-offset:-3px}
 
-.lg{padding-top:clamp(44px,5vw,68px)}
+.lg+.lg:not([hidden]){padding-top:clamp(44px,5vw,68px)}
+.lg[hidden]+.lg{padding-top:0}
+/* con la ricerca: una griglia sola, senza i titoli degli argomenti */
+.trovate{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.trovate>.quanti,.trovate>.vuoto,.trovate>.avanti{grid-column:1/-1;margin:0}
+.trovate>.lg:not([hidden]),.trovate .lgrid{display:contents}
+.trovate .lg-t{display:none}
+.avanti{margin:28px 0 0}
+.avanti[hidden]{display:none}
 .lg-t{max-width:760px;margin-bottom:24px;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:20px;align-items:center}
 .lg-t .ic{width:72px;height:72px;border-radius:6px;grid-row:1/3}
 .lg-t h2{font-size:clamp(28px,3vw,40px);margin:0 0 8px}
 .lg-t p{font-size:18px;line-height:1.5;color:var(--ink-2);margin:0}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
 .lc{position:relative;display:flex;flex-direction:column;gap:9px;background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:6px;padding:22px 22px 20px;scroll-margin-top:190px;transition:border-color .15s}
 .lc:hover{border-color:var(--e-inchiostro)}
 .lc>.ic{height:112px;margin:-22px -22px 10px;border-radius:5px 5px 0 0}
@@ -65,7 +69,6 @@
 .lc-f img,.ho-f img{display:block;width:100%;height:100%;object-fit:cover}
 .ho-f img{object-position:50% 0}
 .fonte-foto{font-size:15px;color:var(--ink-2);margin:44px 0 0}
-.lc-f .ic{position:absolute;left:0;bottom:0;width:56px;height:56px;border-radius:0 6px 0 0}
 .ho-f{display:block;margin:-20px -22px 18px;aspect-ratio:2/1;overflow:hidden;border-radius:5px 5px 0 0;border-bottom:1px solid var(--e-linea)}
 .ho-f:focus-visible{outline:3px solid var(--e-giallo);outline-offset:-3px}
 .lc[hidden],.lg[hidden]{display:none}
@@ -80,7 +83,6 @@
 .lc:hover .lc-v{text-decoration:underline;text-underline-offset:4px}
 .lc-piu{display:none}
 .vuoto{padding:56px 0}
-.altre{display:none}
 #library{padding-top:clamp(28px,4vw,48px)}
 
 /* scheda aperta */
@@ -115,30 +117,21 @@
 .sch-n a+a,.sch-n span+a{text-align:right;border-left:1px solid var(--e-linea)}
 .sch-n small{display:block;font:400 14px/1.3 var(--text);color:var(--ink-2);margin-bottom:4px}
 .sch-n a:hover{background:var(--e-sabbia)}
-@media (max-width:900px){.tools{grid-template-columns:1fr 1fr}.tools .cerca{grid-column:1/-1}}
+@media (max-width:900px){.lib{grid-template-columns:minmax(0,1fr);gap:26px}.scegli{position:static;max-height:none;overflow:visible;display:grid;gap:10px;padding:0}.scegli select{display:block;order:-1;height:54px;font-size:17px}.temi{display:none}}
 @media (max-width:640px){
-  .temi{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(50% - 50vw);padding:3px calc(50vw - 50%) 10px;gap:8px}
-  .temi button{flex:0 0 132px;flex-direction:column;align-items:stretch;gap:0;padding:0;scroll-snap-align:center;font-size:15px}
-  .temi .ic{width:auto;height:64px;align-self:auto}.temi .ic svg{width:32px}
-  .temi b{padding:10px 12px 12px}
   .lg-t{grid-template-columns:56px minmax(0,1fr);column-gap:14px}
   .lg-t .ic{width:56px;height:56px;grid-row:auto}
   .lg-t p{grid-column:1/-1;margin-top:8px}
   .lc{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:16px;padding:16px}
   .lc>.ic,.lc-f{width:128px;height:auto;aspect-ratio:4/3;margin:0;border-radius:6px;align-self:center}.lc>.ic svg{width:38px}
-  .lc-f .ic{width:34px;height:34px}
   .lc>h3{font-size:21px}
   .lc>h3{align-self:center}
   .lc-d,.lc-h,.lc-v{grid-column:1/-1}.lc-h{padding-top:4px}
   .sch-i{height:104px}.sch-i svg{width:52px}
-  .tools{position:static;grid-template-columns:1fr}
-  .js .breve .lg:not(.tutte) .lc:nth-child(n+4){display:none}
-  .js .breve .lg:not(.tutte) .altre{display:flex;width:100%;justify-content:center;margin-top:14px;min-height:48px}
-  .quanti{justify-content:space-between}
   .sch{width:100%;height:100%;max-height:none;border-radius:0}
 }
 </style>
-<noscript><style>.lc-piu{display:block;position:relative;z-index:1}.tools,.temi{display:none}</style></noscript>
+<noscript><style>.lc-piu{display:block;position:relative;z-index:1}.scegli,.avanti{display:none}.lib{display:block}</style></noscript>
 <!-- @include tema -->
 </head>
 <body>
@@ -146,48 +139,33 @@
 <main>
 <section class="hero lib-hero">
   <div class="wrap">
-    <div class="split">
-      <div>
-        <span class="eyebrow"><span class="dot"></span>Hotel veri da cui prendere spunto · gratis</span>
-        <h1>69 modi per <span class="hl or in">distinguere</span> il tuo hotel.</h1>
-        <p class="lead">Per ognuno trovi gli hotel che l'hanno fatto: chi sono, dove sono, cosa fanno di diverso. Dove non ho trovato un buon esempio, te lo dico.</p>
-        <div class="btn-row">
-          <a href="#library" class="btn">Guarda gli esempi ↓</a>
-        </div>
-        <p class="micro">Di <a href="/francesco/">Francesco Astolfi</a>. Aggiornata il <!-- @data -->.</p>
-      </div>
-      <div class="es">
-        <h2>Prendi Eremito.</h2>
-        <p class="dove">Un piccolo hotel a Parrano, in Umbria</p>
-        <ul>
-          <li><a href="#D03" data-apri="D03">Si viene per il silenzio <span aria-hidden="true">→</span></a></li>
-          <li><a href="#I03" data-apri="I03">Ritmi lenti, per tutti <span aria-hidden="true">→</span></a></li>
-          <li><a href="#K04" data-apri="K04">Cucina senza carne né pesce <span aria-hidden="true">→</span></a></li>
-        </ul>
-        <p>Una cosa sola te la copiano in fretta. Tre che stanno bene insieme, molto meno. Gli hotel più riconoscibili ne uniscono due o tre.</p>
-      </div>
-    </div>
+    <span class="eyebrow"><span class="dot"></span>Hotel veri da cui prendere spunto · gratis</span>
+    <h1>69 modi per <span class="hl or in">distinguere</span> il tuo hotel.</h1>
+    <p class="lead">Scegli un'idea e guarda chi la fa già: che hotel è, dov'è, cosa fa di diverso.</p>
+    <p class="micro">Di <a href="/francesco/">Francesco Astolfi</a>. Aggiornata il <!-- @data -->.</p>
   </div>
 </section>
 
 <section class="sec alt" id="library">
   <div class="wrap">
-    <div id="elenco" class="breve">
-    <div class="temi" role="group" aria-label="Scegli un argomento">%%TEMI%%</div>
-    <div class="tools" role="search">
-      <div class="cerca"><label class="sr" for="q">Cerca una parola o un hotel</label><input type="search" id="q" placeholder="Cerca: famiglie, silenzio, Berlino…" autocomplete="off"></div>
-      <div><label class="sr" for="arg">Scegli un argomento</label><select id="arg"><option value="">Tutti gli argomenti</option>%%VOCI%%</select></div>
-      <label class="ita"><input type="checkbox" id="ita"> Solo con hotel italiani</label>
-      <p class="quanti"><span id="count" aria-live="polite">88 schede. Tocca una scheda per aprirla.</span><button type="button" data-reset hidden>Mostra tutto</button></p>
-    </div>
+    <div class="lib">
+      <div class="scegli" role="search" aria-label="Scegli o cerca un'idea">
+        <div><label class="sr" for="q">Cerca una parola o un hotel</label><input type="search" id="q" placeholder="Cerca: famiglie, silenzio…" autocomplete="off"></div>
+        <label class="sr" for="arg">Scegli un argomento</label><select id="arg">%%VOCI%%<option value="*">Tutte le schede insieme</option></select>
+        <label class="ita"><input type="checkbox" id="ita"> Solo con hotel italiani</label>
+        <div class="temi" role="group" aria-label="Argomenti">%%TEMI%%<button type="button" data-g="*" aria-pressed="false">Tutte insieme<small>88</small></button></div>
+      </div>
+      <div id="elenco">
+        <p class="quanti" id="quanti" hidden><span id="count" aria-live="polite"></span><button type="button" data-reset>Torna agli argomenti</button></p>
 %%GRUPPI%%
+        <p class="avanti"><button type="button" class="btn ghost" id="avanti"></button></p>
+        <div class="vuoto" id="vuoto" hidden>
+          <h3>Qui non ho trovato niente.</h3>
+          <p>Prova con un'altra parola, oppure torna agli argomenti.</p>
+        </div>
+      </div>
     </div>
     <p class="fonte-foto">Le immagini sono schermate delle home page degli hotel, prese il 29 dicembre 2026. I diritti sono dei rispettivi hotel. Se una è tua e vuoi che la tolga, scrivimi.</p>
-    <div class="vuoto" id="vuoto" hidden>
-      <h3>Qui non ho trovato niente.</h3>
-      <p>Prova con un'altra parola, oppure riparti da tutte le schede.</p>
-      <button type="button" class="btn sm" data-reset>Mostra tutto</button>
-    </div>
   </div>
 </section>
 
@@ -199,6 +177,7 @@
       <div><h3>Guarda chi hai vicino.</h3><p>Se l'hotel accanto dice già la stessa cosa, per chi prenota siete uguali. Cercane un'altra.</p></div>
       <div><h3>Copiare non basta.</h3><p>Fare come Aman non rende il tuo hotel un Aman. Prendi l'idea e falla diventare tua.</p></div>
     </div>
+    <p class="uniti rv">Gli hotel più riconoscibili uniscono due o tre idee. Eremito, in Umbria, ne ha tre: <a href="#D03" data-apri="D03">si viene per il silenzio</a>, <a href="#I03" data-apri="I03">ritmi lenti per tutti</a>, <a href="#K04" data-apri="K04">cucina senza carne né pesce</a>. Una la copiano in fretta. Tre insieme, molto meno.</p>
   </div>
 </section>
 
@@ -234,37 +213,39 @@
     c.q = norm(c.id + ' ' + copia.textContent + ' ' + $('.lg-t', c.closest('.lg')).textContent);
   });
 
-  // sul telefono: tre schede per argomento, le altre con un tocco
-  document.documentElement.classList.add('js');
-  $$('.altre').forEach(function(b){ b.addEventListener('click', function(){ var g = b.closest('.lg'); g.classList.add('tutte'); $$('.lc h3 a', g)[3].focus({ preventScroll:true }); }); });
-
-  /* ---------- cerca e filtra ---------- */
-  var temi = $$('.temi button');
-  temi.forEach(function(b){ b.addEventListener('click', function(){ arg.value = arg.value === b.dataset.g ? '' : b.dataset.g; filtra(); }); });
+  /* ---------- si vede un argomento alla volta; la ricerca e «solo italiani» guardano in tutti ---------- */
+  var temi = $$('.temi button'), gruppi = $$('.lg'), avanti = $('#avanti'), scelto = 'A';
   function filtra(){
-    temi.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.g === arg.value); });
-    var parole = norm(q.value).split(/\s+/).filter(Boolean), n = 0;
+    var parole = norm(q.value).split(/\s+/).filter(Boolean), cerca = parole.length > 0 || ita.checked, n = 0;
     schede.forEach(function(c){
-      var ok = (!arg.value || c.dataset.g === arg.value) && (!ita.checked || c.hasAttribute('data-ita'))
-        && parole.every(function(p){ return c.q.indexOf(p) > -1; });
+      var ok = cerca ? (!ita.checked || c.hasAttribute('data-ita')) && parole.every(function(p){ return c.q.indexOf(p) > -1; })
+        : scelto === '*' || c.dataset.g === scelto;
       c.hidden = !ok; if (ok) n++;
     });
-    $$('.lg').forEach(function(g){ g.hidden = !$('.lc:not([hidden])', g); });
-    $('#elenco').classList.toggle('breve', !q.value.trim() && !arg.value && !ita.checked);
-    $('#count').textContent = n === 1 ? '1 scheda' : n + ' schede' + (n === schede.length ? '. Tocca una scheda per aprirla.' : '');
-    $('.quanti [data-reset]').hidden = n === schede.length; $('#vuoto').hidden = n > 0;
+    gruppi.forEach(function(g){ g.hidden = !$('.lc:not([hidden])', g); });
+    temi.forEach(function(b){ b.setAttribute('aria-pressed', !cerca && b.dataset.g === scelto); });
+    arg.value = scelto; $('#elenco').classList.toggle('trovate', cerca);
+    $('#quanti').hidden = !cerca; $('#vuoto').hidden = n > 0;
+    $('#count').textContent = cerca ? (n === 1 ? '1 scheda trovata.' : n + ' schede trovate.') : '';
+    var i = gruppi.findIndex(function(g){ return g.dataset.gruppo === scelto; }), dopo = gruppi[(i + 1) % gruppi.length];
+    avanti.parentNode.hidden = cerca || scelto === '*';
+    avanti.dataset.g = dopo.dataset.gruppo; avanti.textContent = 'Avanti: ' + $('h2', dopo).textContent + ' →';
   }
+  function scegli(g){ scelto = g; q.value = ''; ita.checked = false; filtra(); }
   function inCima(){ var t = $('#library'); if (t.getBoundingClientRect().top < 0) t.scrollIntoView(); }
+  temi.concat(avanti).forEach(function(b){ b.addEventListener('click', function(){ scegli(b.dataset.g); inCima(); }); });
+  arg.addEventListener('change', function(){ scegli(arg.value); });
   var tq; q.addEventListener('input', function(){ clearTimeout(tq); tq = setTimeout(function(){ filtra(); inCima(); }, 150); });
-  arg.addEventListener('change', function(){ filtra(); inCima(); });
   ita.addEventListener('change', function(){ filtra(); inCima(); });
-  $$('[data-reset]').forEach(function(b){ b.addEventListener('click', function(){ q.value = ''; arg.value = ''; ita.checked = false; filtra(); inCima(); q.focus({ preventScroll:true }); }); });
+  $('[data-reset]').addEventListener('click', function(){ scegli(scelto); inCima(); q.focus({ preventScroll:true }); });
+  filtra();
 
   /* ---------- la scheda si apre: l'indirizzo cambia (#A04), così si può mandare a un collega e «indietro» funziona ---------- */
   var dlg = $('#sch'), box = $('#schC'), da = null;
   function el(t, cls, testo){ var x = document.createElement(t); if (cls) x.className = cls; if (testo) x.textContent = testo; return x; }
   function mostra(id){
     var c = document.getElementById(id); if (!c || !c.classList.contains('lc')) return false;
+    if (c.hidden) scegli(c.dataset.g);
     var titolo = function(x){ return $('h3 a', x).textContent; };
     var corpo = el('div', 'sch-c'), piu = $('.lc-piu', c).cloneNode(true), h = el('h2', '', titolo(c));
     h.id = 'schT'; h.tabIndex = -1;
@@ -277,8 +258,8 @@
       if (i < 0 || !v[0]) { nav.appendChild(el('span')); return; }
       var l = el('a', '', ''); l.href = '#' + v[0].id; l.dataset.apri = v[0].id; l.appendChild(el('small', '', v[1])); l.appendChild(document.createTextNode(titolo(v[0]))); nav.appendChild(l);
     });
-    var fascia = $('.ic', c).cloneNode(true); fascia.classList.add('sch-i'); fascia.dataset.g = c.dataset.g;
-    box.innerHTML = ''; box.appendChild(fascia); box.appendChild(corpo); box.appendChild(nav);
+    var fascia = $('.ic', c); box.innerHTML = '';
+    if (fascia) { fascia = fascia.cloneNode(true); fascia.classList.add('sch-i'); fascia.dataset.g = c.dataset.g; box.appendChild(fascia); } box.appendChild(corpo); box.appendChild(nav);
     if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = 'hidden'; }
     dlg.scrollTop = 0; h.focus({ preventScroll:true });
     return true;

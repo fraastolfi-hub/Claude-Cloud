@@ -4,6 +4,7 @@
   Le parole stanno in `testi.py` (idee, argomenti, racconti degli hotel), gli abbinamenti in `data.json`,
   i siti e le idee vicine in `extra.json`. Dalla cartella `site/`: `python3 -B tools/library/gen.py`.
   Le icone (Lucide, licenza ISC) sono in `icone.json`: una per argomento e una per scheda, stesso codice della scheda. I colori per argomento sono in `template.html`.
+  La pagina mostra un argomento alla volta; la ricerca e «Solo con hotel italiani» guardano in tutte le 88 schede.
   Le miniature sono schermate delle home page (29-12-2026) in `src/assets/library/`: per toglierne una basta cancellare il file e rigenerare.
   La versione inglese (`en/`) ha ancora la struttura di prima.
 - `problemi/`: le sei pagine /problemi/*. Il modello comune è in `common.py`, i contenuti
