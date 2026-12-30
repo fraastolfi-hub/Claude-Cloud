@@ -119,3 +119,14 @@ Vedi [TONO.md](TONO.md), e prima di tutto gli aggiornamenti del 7 e 9 ottobre 20
 - Quattro schede: Il mese (la lista Da fare, Fatto, Non si fa, uguale alla Panoramica, su `/api/moko-registro`), Social (le idee per i post, come prima), Raccolta (apre la pagina `/clienti/moko/raccolta/` senza chiedere di nuovo la password, con la pillola «Torna all'app») e Decidere (la lista di `/api/moko-decisioni`).
 - La chiave resta in `sessionStorage` (`mk-moko-key`), la stessa dell'area: le pagine dell'area aperte dall'app non chiedono la password. `mk-da-app` mostra la pillola di ritorno.
 - Il nome di chi segna dal telefono arriva dai dati cifrati (`chi` nel payload), non dal file pubblico. In locale, senza funzioni, l'app va in modalità prova e salva in `localStorage` (`mk-idee-prova`, `-rg`, `-dd`).
+
+## Una pagina per ogni idea a 5 stelle
+
+`/marketing-ideas/<slug>/` nasce da `src/modelli/idea.html` e `src/dati/idee-pagine.json`; la costruisce `build.py` (testi e dati strutturati in `seo.py`).
+Per aggiornarle: `python3 tools/aggiorna-idee.py && python3 build.py`. Un'idea nuova a 5 stelle riceve slug e titolo per Google dal titolo: si correggono a mano nel JSON prima di pubblicare, poi lo slug non si cambia più (se serve, redirect in `build.py`).
+Il testo originale delle pubblicità non va in queste pagine.
+
+## Marketing ideas: tipo di hotel e condivisione
+
+Il menu «Che hotel hai?» usa le etichette `settore:` (elenco in `TIPI_HOTEL`, nella pagina). Una voce compare solo da 8 idee pubblicate in su (`MIN_TIPO`): «Lusso» è già previsto e si accende da solo quando le idee vengono etichettate.
+Il bottone per condividere è `[data-condividi="url"]` in `site.js`: apre il menu di condivisione su telefono e tablet, copia il link su computer.

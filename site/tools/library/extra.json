@@ -1,0 +1,263 @@
+{
+"siti": {
+"Sextantio": "https://www.sextantio.it",
+"Borgo Egnazia": "https://www.borgoegnazia.com",
+"Eremito": "https://www.eremito.com",
+"Borgo Pignano": "https://www.borgopignano.com",
+"Hotel Castello di Reschio": "https://www.reschio.com",
+"Hotel Caruso (Belmond)": "https://www.belmond.com",
+"Splendido (Belmond)": "https://www.belmond.com/hotels/europe/italy/portofino/belmond-hotel-splendido/",
+"Casa Cipriani": "https://www.casacipriani.com",
+"Monastero Santa Rosa": "https://www.monasterosantarosa.com",
+"Aman": "https://www.aman.com",
+"Aman Kyoto": "https://www.aman.com/resorts/aman-kyoto",
+"The Pig Hotels": "https://www.thepighotel.com",
+"Babylonstoren": "https://www.babylonstoren.com",
+"Lanserhof Tegernsee": "https://lanserhof.com",
+"Vivamayr": "https://www.vivamayr.com",
+"SHA Wellness Clinic": "https://shawellness.com",
+"COMO Shambhala Estate": "https://www.comohotels.com/bali/como-shambhala-estate/",
+"Kamalaya": "https://kamalaya.com",
+"Six Senses": "https://www.sixsenses.com",
+"Equinox Hotel New York": "https://equinox-hotels.com",
+"SingleThread": "https://www.singlethreadfarms.com",
+"The Inn at Little Washington": "https://www.theinnatlittlewashington.com",
+"The Lost Kitchen": "https://findthelostkitchen.com",
+"citizenM": "https://www.citizenm.com",
+"YOTEL": "https://www.yotel.com",
+"The Hoxton": "https://thehoxton.com",
+"Ace Hotel": "https://www.acehotel.com",
+"Public Hotel": "https://www.publichotels.com",
+"Selina": "https://www.selina.com",
+"Generator": "https://staygenerator.com",
+"Falkensteiner Family Hotels": "https://www.falkensteiner.com",
+"Beaches Resorts": "https://www.beaches.com",
+"Sandals Resorts": "https://www.sandals.com",
+"Bucuti & Tara Beach Resort": "https://www.bucuti.com",
+"Hostelle": "https://www.hostelle.com",
+"Axel Hotels": "https://www.axelhotels.com",
+"Kimpton Hotels": "https://www.kimptonhotels.com",
+"D Pet Hotels": "https://dpethotels.com",
+"Soho House": "https://www.sohohouse.com",
+"The Connaught": "https://www.the-connaught.co.uk",
+"21c Museum Hotels": "https://www.21cmuseumhotels.com",
+"Casa Wabi": "https://casawabi.org",
+"Longitude 131°": "https://longitude131.com.au",
+"La Manga Club": "https://www.lamangaclub.com",
+"1 Hotels": "https://www.1hotels.com",
+"Bambu Indah": "https://www.bambuindah.com",
+"Singita": "https://singita.com",
+"Jill Hotel": "https://www.jillhotel.com/en/",
+"The Stromness Hotel": "https://thestromnesshotel.com/",
+"Atelier sul Mare": "https://www.ateliersulmare.com/",
+"The Ned": "https://www.thened.com/london",
+"TWA Hotel": "https://www.twahotel.com",
+"Zoku": "https://livezoku.com",
+"MUJI Hotel": "https://hotel.muji.com/en/",
+"Janu": "https://www.janu.com/janu-tokyo/",
+"Scandic GO": "https://www.scandichotels.com/en/about/scandic-go",
+"Stay KooooK": "https://www.staykooook.com/en/",
+"Postcard Cabins (ex Getaway)": "https://postcardcabins.com",
+"Civilian Hotel": "https://www.civilianhotel.com",
+"Hotel Oderberger": "https://www.hotel-oderberger.berlin/en/",
+"French Theory": "https://frtheory.com/en/",
+"La Valise Tulum": "https://www.lavalisetulum.com",
+"sly Berlin": "https://www.sly-berlin.com/en/",
+"AVIVA make friends": "https://www.hotel-aviva.at",
+"Now Now NoHo": "https://www.dovetailandco.com/a-bowery-hotel",
+"YellowSquare": "https://yellowsquare.it",
+"Hotel Bardo": "https://www.staybardo.com",
+"A-STAY": "https://a-stay.com",
+"Bob W": "https://bobw.co",
+"MM:NT Berlin Lab": "https://mmnt-intime.com/",
+"Club Family Hotel": "https://www.clubfamilyhotel.it/"
+},
+"vicine": {
+"A01": [
+"H04"
+],
+"A02": [
+"G03"
+],
+"A03": [
+"H01"
+],
+"A04": [
+"J04",
+"I03"
+],
+"A05": [
+"J01"
+],
+"B01": [
+"D01"
+],
+"B02": [
+"D01"
+],
+"B03": [
+"I01"
+],
+"B04": [
+"D05"
+],
+"B05": [
+"F03"
+],
+"C01": [
+"L02"
+],
+"C02": [
+"L07"
+],
+"C03": [],
+"C04": [
+"L04"
+],
+"C05": [
+"L03"
+],
+"C06": [
+"L06"
+],
+"C07": [],
+"C08": [
+"D04"
+],
+"D01": [
+"B01",
+"G01"
+],
+"D02": [
+"J03"
+],
+"D03": [
+"I03"
+],
+"D04": [
+"C08"
+],
+"D05": [
+"B04",
+"J03"
+],
+"D06": [],
+"D07": [
+"A03",
+"D04"
+],
+"E01": [
+"E04"
+],
+"E02": [
+"E03"
+],
+"E03": [
+"E02",
+"G03"
+],
+"E04": [
+"K02"
+],
+"E05": [
+"E04"
+],
+"E06": [
+"J01"
+],
+"F01": [
+"J01"
+],
+"F02": [
+"G02"
+],
+"F03": [
+"B05"
+],
+"F04": [],
+"F05": [
+"J04"
+],
+"G01": [],
+"G02": [
+"F02"
+],
+"G03": [
+"A02"
+],
+"G04": [],
+"H01": [
+"A03"
+],
+"H02": [
+"G04"
+],
+"H03": [],
+"H04": [
+"A01"
+],
+"H05": [],
+"H06": [
+"H01",
+"H03"
+],
+"H07": [
+"H01"
+],
+"I01": [
+"B03"
+],
+"I02": [],
+"I03": [
+"D03",
+"A04"
+],
+"J01": [
+"A05",
+"F01"
+],
+"J02": [],
+"J03": [
+"D05"
+],
+"J04": [
+"A04",
+"F05"
+],
+"K01": [],
+"K02": [
+"E04"
+],
+"K03": [
+"K05"
+],
+"K04": [],
+"K05": [
+"K03"
+],
+"K06": [],
+"K07": [
+"K01"
+],
+"L01": [],
+"L02": [
+"C01"
+],
+"L03": [
+"C05"
+],
+"L04": [
+"C04"
+],
+"L05": [
+"G03"
+],
+"L06": [
+"C06"
+],
+"L07": [
+"C02"
+],
+"L08": []
+}
+}

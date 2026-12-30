@@ -2,7 +2,7 @@ from common import memo, rng, RANGE_JS
 
 P = dict(
     slug="valore",
-    title="Quanto vale un hotel? Il brand nella valutazione",
+    title="Quanto vale un hotel: il calcolo e il peso del brand",
     og_title="Il valore del tuo hotel oltre l'immobile: la riga che manca nella perizia.",
     desc="Il perito valuta posizione, metri quadri, stato dell'immobile ed EBITDA. Il nome del tuo hotel non compare. Calcola quanto vale la riga che manca: il brand.",
     eyebrow="Il problema · Il valore del brand",
@@ -81,7 +81,7 @@ P = dict(
         <p>E può cambiare il multiplo: da immobiliare ad aziendale.</p>
         <p><strong>È l'unica riga che dipende solo da te.</strong> E puoi iniziare a costruirla subito.</p>''',
     br_quote="Un'estetica si ammortizza. Un'identità si rivaluta.",
-    offer_lead="L'analisi completa è il primo documento della riga 5: il posizionamento del tuo hotel, messo per iscritto.",
+    offer_lead="L'analisi è il primo documento della riga 5: il posizionamento del tuo hotel, messo per iscritto.",
     cand_lead="Un minuto. Leggo la tua homepage come farebbe un acquirente: c'è un motivo oltre l'immobile?",
     faq=[
         ("Il perito sbaglia a non considerare il brand?", "No. Valuta ciò che si può trasferire. Il lavoro è rendere il brand trasferibile: scritto, applicato dalla squadra, visibile nelle prenotazioni dirette."),

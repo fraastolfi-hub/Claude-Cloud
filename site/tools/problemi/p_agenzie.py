@@ -3,7 +3,7 @@ from p_sostituibili import WORDS_JS
 
 P = dict(
     slug="agenzie",
-    title="Agenzie marketing per hotel: perché cambiarle non basta",
+    title="Agenzia di marketing per hotel: perché cambiarla non basta",
     og_title="Agenzie diverse, risultati simili. La causa è nelle istruzioni.",
     desc="Hai cambiato più agenzie e i risultati sono simili? Quando cambia chi esegue e il risultato no, la causa è nelle istruzioni. Fai il test del tuo brief.",
     eyebrow="Il problema · Agenzie che non bastano",
@@ -95,12 +95,12 @@ P = dict(
         <p>Con quelle in mano, la prossima agenzia, o una delle precedenti, lavora in modo diverso.</p>
         <p><strong>Non serve cambiare chi esegue. Serve dargli cosa eseguire.</strong></p>''',
     br_quote="Quando cambia chi esegue e il risultato resta lo stesso, la causa è nelle istruzioni.",
-    offer_lead="La lettura ti dice se la tua homepage è sostituibile. L'analisi completa è il brief che serve a un'agenzia: puoi girarla alla tua il giorno dopo la consegna.",
+    offer_lead="Il confronto ti dice se la tua homepage è sostituibile. L'analisi è il brief che serve a un'agenzia: puoi girarla alla tua il giorno dopo la consegna.",
     cand_lead="Un minuto. Leggo la prima riga della tua homepage come farebbe un'agenzia attenta, accanto a quella dei tuoi concorrenti.",
     faq=[
         ("Devo cambiare agenzia?", "Non per forza. Devi darle istruzioni chiare. Il posizionamento è il brief che le serve, e molte agenzie, con quello in mano, lavorano molto meglio."),
         ("Come capisco se l'agenzia è davvero inadeguata?", "Da un segnale: non fa domande. Se le fa e mancano le risposte, cambiarla non serve. Servono le risposte."),
-        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori, con una direzione chiara. Io do il posizionamento, i testi chiave e gli script; loro eseguono."),
+        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori, con una direzione chiara. Io do il posizionamento, i testi chiave e gli script; loro eseguono. Con l'analisi ne parliamo anche in una chiamata di 45 minuti, e dopo 30 giorni rileggo la nuova homepage."),
         ("Devo rifare il sito?", "Quasi mai da zero. Va rivisto ciò che dice: costa meno e conta di più."),
     ],
 )

@@ -2,7 +2,7 @@ from common import memo, rng, RANGE_JS
 
 P = dict(
     slug="prezzi",
-    title="Alzare le tariffe senza perdere prenotazioni",
+    title="Come alzare i prezzi dell'hotel senza perdere prenotazioni",
     og_title="Il prodotto migliora ogni anno. La tariffa no.",
     desc="Il tuo hotel migliora, ma la tariffa resta ferma? Il prezzo segue il motivo per cui l'ospite sceglie, non il prodotto. Fai il calcolo con i tuoi numeri.",
     eyebrow="Il problema · Tariffe che non salgono",
@@ -71,12 +71,12 @@ P = dict(
     br_quote="Il mercato paga i motivi che riconosce. Non le camere.",
     proof_k="Tariffa media",
     proof_big="circa ×2",
-    offer_lead="Uno dei sei documenti dell'analisi completa si chiama «Come vendere senza svendere». Si parte sempre dal motivo.",
+    offer_lead="Uno dei sei documenti dell'analisi si chiama «Come vendere senza svendere». Si parte sempre dal motivo.",
     cand_lead="Un minuto. Metto la prima riga della tua homepage accanto a quella dei vicini. Se l'ospite non vede la differenza, non la paga.",
     faq=[
         ("Nella mia zona il mercato non accetta tariffe più alte.", "Spesso nella stessa zona c'è un hotel simile che chiede di più e resta pieno. Il prezzo che regge dipende dal motivo che l'ospite riconosce, più che dalle camere."),
         ("Se alzo le tariffe, perdo prenotazioni?", "Con un motivo chiaro perdi soprattutto quelle meno adatte al tuo hotel. Senza, le perdi e basta. Per questo il posizionamento viene prima del listino."),
         ("Non basta un revenue manager?", "Il revenue manager lavora sul prezzo che il mercato accetta. Il posizionamento cambia il prezzo che il mercato considera giusto. Prima la bussola, poi la regolazione fine."),
-        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori. Io do la direzione, i testi e gli script. Nell'analisi completa c'è anche come gestire l'obiezione sul prezzo."),
+        ("Chi mette in pratica?", "La tua squadra o i tuoi fornitori. Io do la direzione, i testi e gli script. Nell'analisi c'è anche come gestire l'obiezione sul prezzo. Ne parliamo in una chiamata di 45 minuti e dopo 30 giorni rileggo la nuova homepage."),
     ],
 )

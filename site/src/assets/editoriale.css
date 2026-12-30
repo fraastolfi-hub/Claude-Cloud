@@ -59,7 +59,8 @@ h1 em,h2 em,h3 em,.pmband h2 em,.sec.dark h1 em,.sec.dark h2 em,.hl,.hl.or{
 .photo-wrap .sticker{background-color:var(--e-foglio)!important;padding:8px 12px 8px 44px!important;background-position:12px 50%!important}
 .chip,.chip.y{font:600 12px/1 var(--display);letter-spacing:.1em;background:transparent!important;border:1px solid var(--e-linea-forte);border-radius:3px;color:var(--e-grafite)}
 .stamp-tag{font:600 12px/1 var(--display);letter-spacing:.1em;background:var(--e-foglio);border:1px solid var(--e-inchiostro);border-radius:3px;box-shadow:none}
-.micro,.form-foot,.proof-note,figcaption,.foot .legal{color:var(--e-nebbia)}
+.micro,.form-foot,.proof-note,figcaption{color:var(--e-nebbia)}
+.foot .legal{color:#8f99a3}
 
 /* ---------------------------------------------------------------- bottoni */
 .btn,.btn.dark,.form .btn[type=submit],.sec.dark .btn,.sec.dark .btn.dark{
@@ -362,3 +363,14 @@ mark.gen{background:linear-gradient(transparent 88%,var(--e-giallo) 88%)!importa
 .hp-news:hover .hp-news-a{transform:translateX(3px)}
 @media (max-width:640px){.hp-news{font-size:13.5px;gap:8px;justify-content:flex-start;text-align:left}.hp-news-l{display:none}}
 @media (prefers-reduced-motion:reduce){.hp-news-a{transition:none}}
+
+/* ---- unico o uguale: cosa cambia, accanto al modulo ---- */
+.uu{margin:22px 0 26px;max-width:560px}
+.uu p{margin:0 0 14px}
+.uu table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}
+.uu th,.uu td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--e-linea)}
+.uu tr>:first-child{padding-left:0;width:24%}
+.uu thead th{font-weight:600}
+.uu tbody th{font-weight:400;color:var(--e-grafite)}
+.uu tr>:last-child{background:var(--e-sabbia);font-weight:600}
+@media (max-width:480px){.uu table{font-size:15px}.uu th,.uu td{padding:10px 8px}.uu tr>:first-child{padding-left:0}}

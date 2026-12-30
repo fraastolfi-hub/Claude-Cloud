@@ -5,7 +5,7 @@ export const API = 'https://api.brevo.com/v3';
 
 export const FORMS = {
   'candidatura': { label: 'Richiesta analisi (vecchio modulo)', list: 'BREVO_LIST_CANDIDATURA' },
-  'revisione-homepage': { label: 'Lettura del posizionamento', list: 'BREVO_LIST_REVISIONE' },
+  'revisione-homepage': { label: 'Unico o uguale? (confronto gratuito)', list: 'BREVO_LIST_REVISIONE' },
   'test-posizionamento': { label: 'Test di posizionamento', list: 'BREVO_LIST_TEST' },
   'strumenti-libro': { label: 'Strumenti del libro', list: 'BREVO_LIST_BONUS' },
   'questionario': { label: 'Questionario di posizionamento', list: 'BREVO_LIST_QUESTIONARIO' },
@@ -29,6 +29,8 @@ export const FORMS = {
   'corso': { label: "Lista d'attesa corso AI (/corso-ai/)", list: 'BREVO_LIST_CORSO' },
   // secondo passo facoltativo, nella pagina di conferma: chi fa il marketing oggi, sullo stesso contatto (nessuna mail)
   'corso-dettagli': { label: 'Corso AI: dettagli dell\'hotel', list: 'BREVO_LIST_CORSO' },
+  // bonus per chi ha comprato il libro (/libro/analisi/): l'analisi di posizionamento completa in regalo. Nessuna recensione richiesta in cambio
+  'analisi-libro': { label: 'Analisi in regalo (bonus libro)', list: 'BREVO_LIST_ANALISI_LIBRO' },
 };
 
 // etichette leggibili per l'email di notifica
@@ -50,7 +52,7 @@ export const LABELS = {
   obiettivo_12_mesi: 'Obiettivo a 12 mesi', chi_comunica: 'Chi comunica, con che tono',
   link_tripadvisor: 'Recensioni TripAdvisor', link_booking: 'Recensioni Booking', link_google: 'Recensioni Google',
   note_materiali: 'Note e materiali', nome_referente: 'Referente',
-  consenso_email: 'Mail successive (consenso)', sconto_anno: 'Sconto stimato (€/anno, dal calcolatore)',
+  consenso_email: 'Mail successive (consenso)', ordine: 'Ordine Amazon', attesa: "Lista d'attesa (posti finiti)", domanda: 'Cosa vuole capire', sconto_anno: 'Sconto stimato (€/anno, dal calcolatore)',
 };
 export const SKIP = new Set(['form-name', 'bot-field', 'ip', 'user_agent', 'referrer', 'inviato', 'evento', 'mkt', 'fbp', 'fbc']);
 
@@ -117,7 +119,7 @@ export async function saveContact(d, formName, form) {
   throw last;
 }
 
-// Mail di conferma a chi richiede la lettura. Testo approvato da Francesco il 9 ottobre 2026.
+// Mail di conferma a chi richiede il confronto (prima «lettura»). Testo approvato da Francesco il 9 ottobre 2026.
 // Versione /hday: in più il paragrafo sull'offerta dell'Hospitality Day.
 export function confirmation(d) {
   if (/^\/en\//.test(d.pagina || '')) return confirmationEn(d);
@@ -126,7 +128,7 @@ export function confirmation(d) {
   const hday = /\/hday/.test(d.pagina || '');
   const p = [
     `Ciao${nome ? ' ' + nome : ''},`,
-    `ho ricevuto la richiesta di lettura per ${hotel}.`,
+    `ho ricevuto la richiesta di confronto per ${hotel}.`,
     'Nei prossimi 3 giorni lavorativi metto la prima riga della tua homepage accanto a quella dei concorrenti che mi hai indicato, con il logo coperto. Ti mando una pagina con il verdetto (posizionato, sostituibile o invisibile) e un indizio su dove cercare il tuo motivo.',
     'Nel frattempo prova tu: copri il logo sulla tua homepage e su quella di un concorrente, e leggi le due prime frasi. Se si possono scambiare, sai già da dove partiamo.',
     'Se hai qualcosa da aggiungere, rispondi a questa mail.',
@@ -143,13 +145,13 @@ export function confirmation(d) {
   };
 }
 
-// Versione inglese della conferma (richieste da /en/...): la lettura si consegna in inglese.
+// Versione inglese della conferma (richieste da /en/...): il confronto si consegna in inglese.
 function confirmationEn(d) {
   const nome = ((d.nome_ruolo || d.nome || '').split(',')[0].trim().split(/\s+/)[0]) || '';
   const hotel = (d.hotel || '').trim() || 'your hotel';
   const p = [
     `Hi${nome ? ' ' + nome : ''},`,
-    `I've received the positioning read request for ${hotel}.`,
+    `I've received the comparison request for ${hotel}.`,
     'Within the next 3 working days I will put the first line of your homepage next to the first line of the competitors you named, with the logo covered. I will send you one page with the verdict (positioned, replaceable or invisible) and a clue about where to look for your reason.',
     'In the meantime, try it yourself: cover the logo on your homepage and on a competitor\'s, and read the first two sentences. If they can be swapped, you already know where we start.',
     'If you want to add anything, just reply to this email.',
@@ -336,6 +338,31 @@ export function corsoMail(d) {
     tags: ['corso-email-1'],
     textContent: [...prima, `Apri la scheda → ${scheda}`, ...dopo, `P.S. ${ps}`].join('\n\n'),
     htmlContent: `<div style="display:none;max-height:0;overflow:hidden;opacity:0">Dieci domande, mezz'ora. Stasera la provi.</div><div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${prima.map(para).join('')}<p style="margin:6px 0 22px"><a href="${scheda}" style="display:inline-block;background:#ffd22e;color:#0a0a0a;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;border:2px solid #0a0a0a">Apri la scheda →</a></p>${dopo.map(para).join('')}<p style="margin:0 0 14px"><strong>P.S.</strong> ${esc(ps)}</p></div>`,
+  };
+}
+
+// Mail dell'analisi in regalo (bonus per chi ha il libro): conferma, il questionario si manda a mano dopo aver controllato l'ordine o la foto del libro.
+export function analisiLibroMail(d) {
+  const nome = ((d.nome || '').trim().split(/\s+/)[0]) || '';
+  const testo = d.attesa ? [
+    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la tua richiesta${d.hotel ? ' per ' + d.hotel : ''}. I 3 posti per l'analisi in regalo sono presi: ti ho messo in lista d'attesa.`,
+    'Se si libera un posto, ti scrivo io.',
+    'Francesco',
+  ] : [
+    `Ciao${nome ? ' ' + nome : ''},\nho ricevuto la richiesta per il tuo regalo di Natale: l'analisi di posizionamento${d.hotel ? ' di ' + d.hotel : ''}.`,
+    `Il posto non è ancora confermato. ${(d.ordine || '').trim() ? 'Controllo l\'ordine' : 'Il numero d\'ordine non serve: mi fido di te. Guardo la richiesta'} e ti mando il questionario entro 2 giorni lavorativi: ti prende dieci minuti. Dal questionario compilato, in 2 giorni ricevi i due documenti: l\'analisi di posizionamento e il piano marketing.`,
+    'Se intanto vuoi prepararti, rileggi il primo passaggio del libro e prova a rispondere in una riga: perché un ospite dovrebbe scegliere il tuo hotel e non quello vicino? Partiamo da lì.',
+    'Francesco',
+  ];
+  const para = (x) => `<p style="margin:0 0 14px">${esc(x).replace(/\n/g, '<br>')}</p>`;
+  return {
+    sender: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
+    to: [{ email: d.email, ...(nome ? { name: nome } : {}) }],
+    replyTo: { email: process.env.BREVO_SENDER_EMAIL, name: 'Francesco Astolfi' },
+    subject: d.attesa ? 'Sei in lista d\'attesa per l\'analisi' : 'Il tuo regalo di Natale: l\'analisi di posizionamento',
+    tags: ['analisi-libro-email-1'],
+    textContent: testo.join('\n\n'),
+    htmlContent: `<div style="font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#0a0a0a;max-width:560px">${testo.map(para).join('')}</div>`,
   };
 }
 

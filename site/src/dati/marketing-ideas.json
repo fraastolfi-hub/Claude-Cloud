@@ -1,0 +1,184 @@
+{
+ "idee": [
+  {
+   "id": "513e987a-3a96-441a-906f-3b96330231a4",
+   "titolo": "Noi o la zona accanto? Il confronto onesto",
+   "brand": "Edgecamp Sporting Club",
+   "perche": "La domanda «qui o là?» gli sposi se la fanno comunque. Edgecamp risponde per primo e comincia dai pregi degli altri: «per molte coppie il nord è la risposta giusta». Dopo una frase così ti fidi anche di quello che dice di sé."
+  },
+  {
+   "id": "f98a5670-c56e-45be-b36d-8ff2680f5a79",
+   "titolo": "Il meccanico personale, dall'arrivo alla partenza",
+   "brand": "Rocacorba Cycling",
+   "perche": "Chi viaggia con la bici ha un pensiero fisso: montarla, pulirla, rismontarla. L'hotel prende quel fastidio e se lo carica lui, dal primo minuto all'ultimo. Il nome fa la differenza: non «officina a disposizione» ma «il tuo meccanico personale»."
+  },
+  {
+   "id": "360871c7-b3e9-4d8a-9f3f-c16b89dee225",
+   "titolo": "Due modi di farlo, noi il secondo",
+   "brand": "Nessie Viaggi",
+   "perche": "Mette sul tavolo solo due scelte e dice con onestà che quella più economica va bene per molti. Così chi legge si fida e si riconosce da solo nel secondo gruppo. Il prezzo alto arriva dopo, quando è già chiaro perché costa di più. Chiude con prove concrete: 30 anni, sede, garanzie, richiamata in 24 ore."
+  },
+  {
+   "id": "e72913a0-e3d3-49ec-897f-55bd910fb47e",
+   "titolo": "La piscina tutta per due, dalle 22",
+   "brand": "Hotel Oderberger Berlin",
+   "perche": "Due ore di sera, dalle 22 a mezzanotte, diventano un prodotto da 299 € con un nome proprio. Non si vende l'ingresso in piscina ma il fatto di averla tutta per sé. I dettagli tengono su il prezzo: le luci del colore che scegli, gli accappatoi, uno spumante imbottigliato apposta per l'hotel."
+  },
+  {
+   "id": "23a7246a-2dc3-4b1e-823a-b6c1e60ae6da",
+   "titolo": "Il Wi-Fi è lento, e lo scrivono loro",
+   "brand": "The Lost Kitchen",
+   "perche": "Il difetto che di solito finisce nelle recensioni qui sta nella pagina, detto dal padrone di casa: Wi-Fi lento, telefono che prende poco. Chi cerca silenzio lo legge come un pregio, chi deve lavorare capisce che non è il posto per lui."
+  },
+  {
+   "id": "05ccc256-e74e-4ea7-bf4c-b03d294036f2",
+   "titolo": "Domenica alle 19, aperitivo in cucina coi padroni di casa",
+   "brand": "Hotel La Perla, Corvara",
+   "perche": "Molti hotel scrivono «gestione familiare» e si fermano lì. Qui la famiglia ha un appuntamento: ogni domenica, dalle 19 alle 20, in cucina. Un orario fisso trasforma una promessa vaga in qualcosa che l'ospite può mettere in agenda e raccontare a casa."
+  },
+  {
+   "id": "71b1a0b8-474b-4023-888e-458592ff7dd5",
+   "titolo": "Come staccare un quindicenne dal telefono",
+   "brand": "Familienhotels Südtirol",
+   "perche": "Parla ai genitori di adolescenti, il cliente più difficile di un family hotel, e sceglie un nemico che conoscono bene: il telefono in camera, con la porta chiusa. L'apertura imita il ritmo dello scroll (swipe, swipe) e poi lo ribalta: l'inverno vero dura 7 giorni."
+  },
+  {
+   "id": "42f1bdce-7036-4ff1-8e87-589a19910aa3",
+   "titolo": "L'hotel dove il supplemento singola non esiste",
+   "brand": "Eremito",
+   "perche": "Eremito trasforma il listino in un argomento di vendita: una pagina intera solo per dire che dopo l'arrivo non si paga più niente. L'elenco puntuale di cosa è incluso, fino alla jeep dal parcheggio e alla tassa di soggiorno di 1 euro, toglie il sospetto dei costi nascosti."
+  },
+  {
+   "id": "1e6908c7-d519-462b-b62e-76cf1a40fbb5",
+   "titolo": "Yoga gratis ogni giorno, per chi dorme qui",
+   "brand": "SCHLOSS Zermatt (ex SchlossHotel Zermatt)",
+   "perche": "Si presentano come i primi in una nicchia («Switzerland's first CBD spa»). Il cambio di rotta non è uno slogan: hanno cambiato il prodotto prima del logo, con lezioni di yoga e fitness gratuite ogni giorno che danno a chi dorme un motivo per restare più notti."
+  },
+  {
+   "id": "48cbf98d-5d33-4a78-ac30-63d6da228354",
+   "titolo": "Il cenone dove non sparecchi tu",
+   "brand": "Antica Locanda dell'Angelo (Lucca)",
+   "perche": "La scarsità è concreta: 30 voucher, scadenza 15 dicembre, posti quasi esauriti. Niente è vago. Prima però costruisce il nemico comune: «un cenone qualunque, un bicchiere di spumante e poi via, a sparecchiare». Poi tre ragioni specifiche: dal 1414, vini con nome e annata, nessuno apparecchia e nessuno pulisce."
+  },
+  {
+   "id": "cb12b77f-020c-488a-b64e-b28fe20016a1",
+   "titolo": "Il buono regalo scritto come una ricetta medica",
+   "brand": "Unyoked",
+   "perche": "Il buono regalo è l'oggetto più anonimo che un hotel possa vendere; Unyoked lo trasforma in una «ricetta medica per la natura», con il design stampabile a forma di prescrizione e un copy che gioca sul farmaco."
+  },
+  {
+   "id": "43e780a5-9a41-4a9e-aa19-c863ded88b1d",
+   "titolo": "Tutti alle Olimpiadi. Loro vendono il silenzio",
+   "brand": "Hotel La Perla, Corvara",
+   "perche": "Mentre tutti cavalcano le Olimpiadi di Milano-Cortina, l’hotel si mette contro la folla che le Olimpiadi portano: «silenzio e spazio» diventano il lusso, e Corvara (fuori dal circuito olimpico) un vantaggio."
+  },
+  {
+   "id": "ae2f5283-0adb-4e4a-bfb4-79664e5c80c0",
+   "titolo": "La libreria che prende in giro Amazon senza nominarlo",
+   "brand": "Greenlight Bookstore",
+   "perche": "Non chiede di sostenere la libreria di quartiere: ribalta la scelta in una questione di identità. Amazon non è nominato ma è ovvio. Il lettore si sente dalla parte giusta e compra per quello."
+  },
+  {
+   "id": "2ea7bfb8-c8f1-4730-be56-3f598c4c3aac",
+   "titolo": "Il rumore più forte? L'orologio",
+   "brand": "Rolls-Royce",
+   "perche": "Il titolo dell'annuncio non dice «silenziosa»: dà un fatto che il lettore può immaginare e verificare. Un dettaglio piccolo e preciso vale più di qualunque aggettivo, perché fa fare il lavoro di convincersi a chi legge."
+  },
+  {
+   "id": "842d7c39-87d4-45e5-9ddd-4c01ec4e098b",
+   "titolo": "Niente disegnini sul latte. E costa meno",
+   "brand": "McCafé (McDonald's)",
+   "perche": "Tutti riconoscono Starbucks senza che venga scritto. La frase trasforma un difetto (niente latte art) in una scelta a favore del cliente, e il prezzo basso diventa un principio, non uno sconto. Una riga, un nemico, una posizione."
+  },
+  {
+   "id": "59c235d6-7692-4700-b42f-967f3a83da93",
+   "titolo": "La pagina che elenca tutto quello che l'hotel non è",
+   "brand": "Bucuti & Tara Beach Resort",
+   "perche": "Una pagina intera di rinunce, e ogni rinuncia è una promessa per il cliente giusto. Niente bambini, niente gruppi, niente room service, niente rimborsi, niente plastica, nemmeno cinque stelle: dichiararlo prima seleziona chi prenota e azzera le recensioni deluse."
+  },
+  {
+   "id": "17fa5661-6e27-4f14-88fa-9361f061d3e1",
+   "titolo": "«Esistono anche bistecche più sottili»",
+   "brand": "Wild Turkey",
+   "perche": "Ammette il prezzo alto nella prima riga, così toglie l'obiezione prima che arrivi. Poi lo difende con due paragoni che il lettore accetta già: nessuno vuole la bistecca sottile. Il prodotto non viene descritto: la qualità è implicita nel confronto."
+  },
+  {
+   "id": "29d0904e-96b1-4b3c-bfc5-89634a7a7672",
+   "titolo": "La prima catena di hotel al mondo per la comunità LGBTQIA+",
+   "brand": "Axel Hotels",
+   "perche": "La headline è un primato verificabile (la prima catena al mondo per la comunità LGBTQIA+): dice il segmento e la leadership in una frase. Tutto il resto parla la lingua di quel pubblico, anche il prenota diretto («prenotare qui è da belle») e l'iscrizione alla newsletter («spammatemi»)."
+  },
+  {
+   "id": "371fc2d8-b314-4246-8c93-afbe0fbfeff8",
+   "titolo": "Niente Wi-Fi e cena in silenzio",
+   "brand": "Eremito",
+   "perche": "La headline dice in sette parole cosa sei e per chi: un eremo, per chi cerca il silenzio. Poi la pagina fa due cose che quasi nessun hotel ha il coraggio di fare: spiega la tariffa unica fino alla tassa di soggiorno (zero sorprese, zero extra) e dedica un blocco intero a respingere l'ospite sbagliato."
+  },
+  {
+   "id": "7fb5e561-a6ab-4b79-be27-de0736e518fd",
+   "titolo": "Un biscotto caldo al check-in, 30 milioni l'anno",
+   "brand": "DoubleTree by Hilton",
+   "perche": "Un biscotto caldo in mano al check-in costa centesimi e crea un debito di gratitudine nel primo minuto, quando l'ospite è più stanco e più critico."
+  },
+  {
+   "id": "ca125957-8a37-482f-9151-c66efec73f74",
+   "titolo": "«Perché prenotare da noi?» Una pagina che risponde",
+   "brand": "The Hoxton (Lloyd Amsterdam)",
+   "perche": "È la pagina che quasi nessun hotel ha: una risposta diretta alla domanda «perché dovrei prenotare dal tuo sito?». Ogni motivo è un meccanismo con un nome proprio (Flexy Time, The Good Rate, Dis-loyalty, Hox Kids) e un numero (2pm, 20€, 15%, 365 caffè)."
+  },
+  {
+   "id": "6c88df16-1e75-4dad-aad4-f6f6e6abcb68",
+   "titolo": "Vietato alle coppie",
+   "brand": "AVIVA make friends",
+   "perche": "Si presenta escludendo: garantito senza coppie e senza bambini. Chi è il cliente lo capisce in una riga, e chi non lo è se ne va, che è il punto. «Alleine anreisen, gemeinsam urlauben» risolve la paura vera (arrivare da soli) con una soluzione fisica: tavoli grandi, attività insieme."
+  },
+  {
+   "id": "16d5f528-38cf-4d01-b846-605913eb3d8d",
+   "titolo": "Un cinema in ogni camera",
+   "brand": "mk2 hotel paradiso",
+   "perche": "La promessa è una sola e si capisce senza foto: un cinema in ogni camera. Tutto il sito la declina: 34 camere e 2 suite cinema, proiezione laser, suono 3D."
+  },
+  {
+   "id": "5dfd0617-7137-4f60-8e39-2bfe414a57bd",
+   "titolo": "Black Friday al contrario: il silenzio come offerta",
+   "brand": "Telegraphenamt",
+   "perche": "Due frasi e hai il posizionamento: il Black Friday è rumore, l'hotel è il contrario. Usa il nemico comune (il frastuono delle promo) per fare la promo. Poi la meccanica è pulita: 30%, prenota entro il 3 dicembre, viaggia fino al 31 marzo. La finestra di viaggio lunga riempie proprio i mesi vuoti."
+  },
+  {
+   "id": "a79c2a9e-2401-4987-a036-5c556f2856fa",
+   "titolo": "Dieci cose su cui l'hotel non tratta",
+   "brand": "Axel Hotels",
+   "perche": "Quasi tutti gli hotel hanno una pagina «i nostri valori» che nessuno legge. Axel, catena nata per la comunità LGBTQIA+, la trasforma in dieci regole corte su cui non tratta. La parola «non trattiamo» cambia tutto: dice chi è il benvenuto e anche chi farebbe meglio a scegliere un altro posto."
+  },
+  {
+   "id": "d8850b0a-100b-4034-b853-7d261cdd7d19",
+   "titolo": "Vendere l'apertura con il primo tuffo dell'anno",
+   "brand": "Verdelago Resort",
+   "perche": "È un annuncio di dicembre che dice una cosa semplice: riapriamo a marzo. Ma non lo dice così. Parla dei «primi bagni del 2027», e la data di apertura diventa un momento che vuoi vivere. Chi legge in pieno inverno si vede già in acqua, prima di tutti gli altri."
+  },
+  {
+   "id": "ed61fffc-a40d-4507-b5f4-9ea43c9a14d8",
+   "titolo": "Vendere il racconto che farai al ritorno",
+   "brand": "Eleven",
+   "perche": "«Nessuno ti crederà, e va bene così». Non parla di camere, né di lusso, né di natura: parla di te, a cena con gli amici, che racconti una cosa incredibile. Porta chi legge a dopo la vacanza, quando resta solo il ricordo. Il video dietro fa il resto e la frase non ha bisogno di spiegare."
+  },
+  {
+   "id": "3528a30f-a3db-4185-a3e6-8a63c14a8b07",
+   "titolo": "Il check-in si fa in sella alla bici",
+   "brand": "Onomichi U2 · Hotel Cycle",
+   "perche": "Tanti hotel si dicono «amici dei ciclisti». Qui basta un gesto per crederci: arrivi al banco senza scendere dalla sella. È una scena che si ricorda, si fotografa e si racconta, e l'hotel dice di essere stato il primo in Giappone a farla."
+  },
+  {
+   "id": "3fc30fc1-dc6b-4eae-8dc5-31b7cb097193",
+   "titolo": "Più sconto a chi prova un posto nuovo",
+   "brand": "SO/ Hotels & Resorts",
+   "perche": "Rovescia il solito programma fedeltà già dal nome. Niente punti da accumulare: paghi 15 euro al mese e lo sconto è subito tuo. Lo sconto più alto va a chi prova un hotel nuovo, quello più basso a chi torna. Il caffè gratis ogni giorno, anche nella tua città, ti fa entrare in hotel quando non sei in viaggio."
+  },
+  {
+   "id": "2f2ce10f-13d8-4a9d-9e39-b058b3ad4142",
+   "titolo": "La pagina firmata dal proprietario",
+   "brand": "Gstaad Palace",
+   "perche": "Un cinque stelle svizzero si presenta con la lettera del proprietario, la sua foto in bianco e nero e la sua firma. La prova che l'hotel funziona è una sola e molto forte: ospiti venuti da bambini che ora tornano con figli e nipoti."
+  }
+ ]
+}

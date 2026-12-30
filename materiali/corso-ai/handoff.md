@@ -2,6 +2,8 @@
 
 Aggiornato al 17 dicembre 2026. Sostituisce la versione del 16 dicembre (quella dell'artifact).
 
+> **17 dicembre, tarda sera.** La pagina `/corso-ai/` è stata rifatta e pubblicata di nuovo: impostazione del 16 dicembre, parole semplici, modulo con la sola email in apertura, mail di Pasqua e annuncio in vista. Da sistemare: sul telefono il banner dei cookie copre il modulo in apertura.
+>
 > **17 dicembre, sera. ONLINE** dalle 18:55 la nuova pagina di pre-lancio (approvata), con `/corso-ai/scheda/`, la nuova `/corso-ai/grazie/` e la nuova `corsoMail()`. Online anche la privacy policy aggiornata. Manca la lista Brevo del corso (`BREVO_LIST_CORSO` su Netlify): finché non c'è, gli iscritti si salvano senza lista dedicata. Prossime modifiche online solo su «pubblica». Date: iscrizioni dal 21 gennaio, corso il 17 e 24 febbraio 2027. In aula si usa solo Claude. Dove il testo qui sotto dice altro, vale questa nota. Dettagli tecnici in `site/MODULI.md`.
 
 ## In una riga

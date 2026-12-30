@@ -8,11 +8,14 @@ Poi copia src/assets, segna la voce di menu attiva, scrive sitemap.xml e _redire
 Uso:  python3 build.py            (build)
       python3 build.py --serve    (build + anteprima su http://localhost:8000)
 """
+import json
 import os
 import re
 import shutil
 import sys
 from pathlib import Path
+
+import seo
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -22,6 +25,7 @@ INCLUDE = re.compile(r"<!--\s*@include\s+([\w-]+)\s*-->")
 
 # vecchi URL -> nuovi (le querystring UTM passano da sole con lo status 301 di Netlify/Cloudflare)
 REDIRECTS = {
+    "/libro/check/": "/libro/analisi/",
     "/bonus-worksheet": "/bonus/worksheet/",
     "/bonus-matrice": "/bonus/matrice/",
     "/bonus-attributi": "/bonus/attributi/",
@@ -67,7 +71,7 @@ REDIRECTS = {
 
 # versione inglese: pagina italiana -> pagina inglese (selettore IT/EN e tag hreflang)
 IT2EN = {
-    "/": "/en/", "/metodo/": "/en/method/", "/analisi/": "/en/analysis/", "/casi/": "/en/cases/",
+    "/": "/en/", "/metodo/": "/en/method/", "/analisi/": "/en/analysis/", "/casi/": "/en/cases/", "/domande/": "/en/questions/",
     "/libro/": "/en/book/", "/risorse/": "/en/resources/", "/quiz/": "/en/quiz/", "/smontaggio/": "/en/teardown/",
     "/tagliando/": "/en/tagliando/", "/library/": "/en/library/", "/francesco/": "/en/francesco/",
     "/privacy-policy/": "/en/privacy-policy/", "/bonus/": "/en/tools/",
@@ -148,28 +152,37 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
-    urls = []
+    urls, pagine, date = [], {}, seo.Date()
     versions = asset_versions()
     esistenti = {url_for(p.relative_to(SRC / "pages")) for p in (SRC / "pages").rglob("*.html")}
-    for page in sorted((SRC / "pages").rglob("*.html")):
-        rel = page.relative_to(SRC / "pages")
+    da_fare = [(p.relative_to(SRC / "pages"), p.read_text()) for p in (SRC / "pages").rglob("*.html")]
+    idee, modello = seo.pagine_idee(), (SRC / "modelli" / "idea.html").read_text()  # una pagina per ogni idea a 5 stelle
+    da_fare += [(Path(p["url"].strip("/")) / "index.html", seo.pagina_idea(modello, p, idee)) for p in idee]
+    for rel, sorgente in sorted(da_fare):
         url = url_for(rel)
-        html = render(page.read_text(), partials, url)
+        html = render(sorgente, partials, url)
         html = bust(social_image(lingue(html, url, esistenti)), versions)
+        if 'name="robots" content="noindex' not in html:  # pagine per i motori: date, dati strutturati, indice per le AI (seo.py)
+            data = date.di(url, sorgente)
+            html = html.replace("<!-- @data -->", seo.a_parole(data, url.startswith("/en/"))).replace("<!-- @idee -->", seo.schede())
+            html = html.replace("<!-- @idee-pagine -->", seo.link_idee(idee)).replace("/*@slug*/{}", json.dumps({p["id"]: p["slug"] for p in idee}))
+            html = seo.arricchisci(html, url, data)
+            urls.append((url, data))
+            pagine[url] = html
         missing = INCLUDE.findall(html)
         if missing:
             sys.exit(f"{rel}: include mancanti {missing}")
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html)
-        if 'name="robots" content="noindex' not in html:
-            urls.append(url)
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls)
+        + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
         + "</urlset>\n"
     )
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    (OUT / "llms.txt").write_text(seo.llms(pagine))
+    date.salva()
     # /vai/amazon: passaggio che conta i clic verso Amazon (funzione netlify/functions/amazon.mjs)
     # /marketing-ideas/i/<id>: link di condivisione di una scheda (anteprima social, poi la pagina; netlify/functions/swipe-condividi.mjs)
     (OUT / "_redirects").write_text("/vai/amazon  /.netlify/functions/amazon  200\n"

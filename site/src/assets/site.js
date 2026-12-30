@@ -92,6 +92,7 @@
       if (missing(el)) return true;
       if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) return true;
       if (el.type === 'number') { var n = parseFloat(el.value); if (isNaN(n) || (el.min !== '' && n < +el.min) || (el.max !== '' && n > +el.max)) return true; }
+      if (el.dataset.formato && !new RegExp('^(?:' + el.dataset.formato + ')$').test(el.value.trim())) return true;
       return false;
     }
     // gruppi «almeno uno»: <div data-any="id-del-campo-nascosto"> con più campi; il campo nascosto (required) si riempie se almeno uno è compilato
@@ -104,9 +105,26 @@
     var SAVE = f.dataset.save, saveReady = false;
     function save(){ if (!SAVE) return; try { var o = { step: cur, v: {} }; $$('[name]', f).forEach(function(el){ if (el.type === 'hidden' || el.name === 'bot-field') return; o.v[el.name] = (el.type === 'checkbox' || el.type === 'radio') ? (el.checked ? el.value || 'on' : (o.v[el.name] || '')) : el.value; }); localStorage.setItem(SAVE, JSON.stringify(o)); } catch (e) {} }
     function wrap(el){ return el.type === 'radio' ? el.closest('fieldset') : el.closest('.field,.check'); }
+    // errori leggibili anche con un lettore di schermo: il messaggio .em è collegato al campo solo mentre è visibile
+    function segna(el, w, b){
+      if (el.type === 'hidden') return;
+      var em = w && w.querySelector('.em');
+      var descr = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean); // può esserci già un testo di aiuto
+      if (b) {
+        el.setAttribute('aria-invalid', 'true');
+        if (em) { if (!em.id) em.id = 'em-' + (++segna.n) + '-' + Math.random().toString(36).slice(2, 7); if (descr.indexOf(em.id) < 0) el.setAttribute('aria-describedby', descr.concat(em.id).join(' ')); }
+      } else {
+        el.removeAttribute('aria-invalid');
+        if (em && em.id && descr.indexOf(em.id) > -1) {
+          descr = descr.filter(function(id){ return id !== em.id; });
+          if (descr.length) el.setAttribute('aria-describedby', descr.join(' ')); else el.removeAttribute('aria-describedby');
+        }
+      }
+    }
+    segna.n = 0;
     function check(list){
       var first = null;
-      list.forEach(function(el){ var b = bad(el), w = wrap(el); if (w) w.classList.toggle('err', b); if (b && !first) first = el; });
+      list.forEach(function(el){ var b = bad(el), w = wrap(el); if (w) w.classList.toggle('err', b); segna(el, w, b); if (b && !first) first = el; });
       return first;
     }
     // passi: <div class="fstep"> uno alla volta, «Avanti» controlla solo il passo corrente
@@ -156,7 +174,7 @@
       if (started || !e.target.matches('input:not([type=hidden]),select,textarea')) return;
       started = true; if (window.HPtrack) HPtrack('form_start', { form: f.getAttribute('name') || f.id, posizione: f.dataset.pos || (f.closest('#exit') ? 'popup' : 'pagina') });
     });
-    f.addEventListener('input', function(e){ progress(); var w = e.target.closest('fieldset,.field,.check'); if (w) w.classList.remove('err'); });
+    f.addEventListener('input', function(e){ progress(); var w = e.target.closest('fieldset,.field,.check'); if (w) { w.classList.remove('err'); $$('[aria-invalid]', w).forEach(function(el){ segna(el, w, false); }); } });
     f.addEventListener('change', progress);
     f.addEventListener('submit', function(e){
       if (steps.length && cur < steps.length - 1) { e.preventDefault(); next(); return; }
@@ -183,6 +201,8 @@
         }
         $$('[data-echo]', f).forEach(function(o){ var src = f.querySelector(o.dataset.echo); if (src && src.value.trim()) o.textContent = src.value.trim(); });
         if (bar) bar.style.width = '100%'; if (f.dataset.save) { try { localStorage.removeItem(f.dataset.save); } catch (e) {} } f.classList.add('sent'); f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        // il pulsante appena premuto sparisce: il fuoco passa alla conferma
+        var okBox = f.querySelector('.ok'); if (okBox) { okBox.setAttribute('tabindex', '-1'); okBox.style.outline = 'none'; okBox.focus({ preventScroll: true }); }
         // data-nolead: completamento di un contatto già contato (es. secondo passo del corso), niente evento Lead
         if (window.HPtrack && !f.hasAttribute('data-nolead')) HPtrack('lead', { form: f.getAttribute('name') || f.id });
       };
@@ -211,17 +231,17 @@
   });
   // exit intent: un messaggio per pagina, al massimo una volta per visita, mai per 3 giorni dopo una chiusura
   var EXIT = {
-    '/': ['Prima di andare', 'Ti basta un minuto per richiederla.', 'La lettura gratuita del posizionamento, accanto ai concorrenti. Fatta a mano da me, massimo 6 al mese.', 'Richiedi la lettura', '#richiedi', 'No, grazie'],
-    '/metodo/': ['Prima di andare', 'Il primo passo è sulla tua homepage.', 'La lettura gratuita: la tua prima riga accanto ai concorrenti, con il logo coperto. In 3 giorni lavorativi.', 'Richiedi la lettura', '/#richiedi', 'No, grazie'],
-    '/analisi/': ['Prima di andare', 'Comincia dalla lettura, gratis.', 'La tua homepage accanto ai concorrenti, un verdetto e dove cercare il motivo. In 3 giorni lavorativi.', 'Richiedi la lettura', '/#richiedi', 'Ci penso'],
-    '/problemi/booking/': ['Prima di andare', 'Meno OTA parte dal posizionamento.', 'Lettura gratuita del posizionamento, accanto ai concorrenti. In 3 giorni lavorativi.', 'Richiedi la lettura', '#richiedi', 'Ci penso'],
+    '/': ['Prima di andare', 'Sei unico o uguale agli altri?', 'Metto la tua homepage accanto a quella dei concorrenti e te lo dico. Gratis, a mano, massimo 6 al mese.', 'Comincia da qui', '#richiedi', 'No, grazie'],
+    '/metodo/': ['Prima di andare', 'Il primo passo è sulla tua homepage.', 'Il confronto gratuito: la tua prima riga accanto ai concorrenti, con il logo coperto. In 3 giorni lavorativi.', 'Comincia da qui', '/#richiedi', 'No, grazie'],
+    '/analisi/': ['Prima di andare', 'Comincia dal confronto, gratis.', 'La tua homepage accanto ai concorrenti, un verdetto e dove cercare il motivo. In 3 giorni lavorativi.', 'Comincia da qui', '/#richiedi', 'Ci penso'],
+    '/problemi/booking/': ['Prima di andare', 'Meno OTA parte dal posizionamento.', 'Confronto gratuito con i concorrenti. In 3 giorni lavorativi.', 'Comincia da qui', '#richiedi', 'Ci penso'],
     '/problemi/prezzi/': ['Prima di andare', 'Sette domande sul tuo posizionamento.', 'Due minuti per capire se il limite al prezzo è il mercato o il tuo hotel.', 'Fai il test', '/quiz/', 'No, grazie'],
-    '/problemi/sostituibili/': ['Prima di andare', 'Copri il logo: si capisce chi sei?', 'La lettura gratuita mette la tua prima riga accanto ai concorrenti. In 3 giorni lavorativi.', 'Richiedi la lettura', '/smontaggio/', 'No, grazie'],
-    '/problemi/agenzie/': ['Prima di andare', 'Un brief chiaro parte dalla homepage.', 'La lettura gratuita ti dice se la tua prima riga si distingue dai concorrenti: il primo pezzo di un buon brief.', 'Richiedi la lettura', '/smontaggio/', 'No, grazie'],
-    '/problemi/valore/': ['Prima di andare', 'Il valore del brand si costruisce.', 'Comincia dalla lettura gratuita del posizionamento. In 3 giorni lavorativi.', 'Richiedi la lettura', '#richiedi', 'Ci penso'],
-    '/problemi/apertura/': ['Prima di andare', 'Il posizionamento si decide prima di aprire.', 'Dopo, cambiarlo costa molto di più. Comincia dalla lettura gratuita.', 'Richiedi la lettura', '#richiedi', 'Ci penso'],
-    '/casi/': ['Prima di andare', 'Il prossimo caso può essere il tuo hotel.', 'Comincia dalla lettura gratuita del posizionamento. Massimo 6 al mese.', 'Richiedi la lettura', '/#richiedi', 'Ci penso'],
-    '/francesco/': ['Prima di andare', 'La lettura gratuita del posizionamento.', 'In tre giorni lavorativi ti dico se l\'ospite riesce a distinguerti dai concorrenti.', 'Richiedi la lettura', '/smontaggio/', 'No, grazie'],
+    '/problemi/sostituibili/': ['Prima di andare', 'Copri il logo: si capisce chi sei?', 'Il confronto gratuito mette la tua prima riga accanto ai concorrenti. In 3 giorni lavorativi.', 'Comincia da qui', '/smontaggio/', 'No, grazie'],
+    '/problemi/agenzie/': ['Prima di andare', 'Un brief chiaro parte dalla homepage.', 'Il confronto gratuito ti dice se la tua prima riga si distingue dai concorrenti: il primo pezzo di un buon brief.', 'Comincia da qui', '/smontaggio/', 'No, grazie'],
+    '/problemi/valore/': ['Prima di andare', 'Il valore del brand si costruisce.', 'Comincia dal confronto gratuito con i concorrenti. In 3 giorni lavorativi.', 'Comincia da qui', '#richiedi', 'Ci penso'],
+    '/problemi/apertura/': ['Prima di andare', 'Il posizionamento si decide prima di aprire.', 'Dopo, cambiarlo costa molto di più. Comincia dal confronto gratuito.', 'Comincia da qui', '#richiedi', 'Ci penso'],
+    '/casi/': ['Prima di andare', 'Il prossimo caso può essere il tuo hotel.', 'Comincia dal confronto gratuito con i concorrenti. Massimo 6 al mese.', 'Comincia da qui', '/#richiedi', 'Ci penso'],
+    '/francesco/': ['Prima di andare', 'Sei unico o uguale agli altri?', 'In tre giorni lavorativi ti dico se l\'ospite riesce a distinguerti dai concorrenti.', 'Comincia da qui', '/smontaggio/', 'No, grazie'],
     '/libro/': ['Prima di andare', 'I bonus del libro, gratis.', 'Gli otto fogli di lavoro che uso con gli hotel che seguo, via email.', 'Scarica i bonus', '/bonus/', 'No, grazie'],
     '/library/': ['Prima di andare', 'E il tuo hotel, dove si trova?', 'Sette domande per capire se oggi è invisibile, sostituibile o posizionato. Due minuti.', 'Fai il test', '/quiz/', 'No, grazie'],
     '/risorse/': ['Prima di andare', 'Il punto di partenza più semplice.', 'Sette domande, due minuti, nessuna email obbligatoria.', 'Fai il test', '/quiz/', 'No, grazie'],
@@ -230,31 +250,31 @@
     '/guida-hotel-romagna/': ['Prima di andare', 'Te ne vai senza la formula?', 'Va bene. Ma domani il vicino di viale abbassa ancora.', '', '', 'No, grazie'],
     '/corso-ai/': ['Prima di andare', 'Portati via almeno la scheda.', 'Dieci domande sul tuo hotel. La compili, la incolli in ChatGPT, e smette di scrivere «oasi di relax».', '', '', 'No, grazie'],
     '/capitolo/': ['Prima di andare', 'Il test dei dieci secondi è nel primo capitolo.', '13 pagine in PDF, gratis nella tua email.', '', '', 'No, grazie'],
-    '/smontaggio/': ['Prima di andare', 'Bastano pochi campi.', 'Nessuna chiamata. Ricevi la lettura entro tre giorni lavorativi.', 'Richiedi la lettura', '#form', 'No, grazie'],
+    '/smontaggio/': ['Prima di andare', 'Bastano pochi campi.', 'Nessuna chiamata. Ricevi il confronto entro tre giorni lavorativi.', 'Comincia da qui', '#form', 'No, grazie'],
     // versione inglese: chiavi con /en/ (più lunghe, quindi vincono sulle italiane con lo stesso finale)
-    '/en/': ['Before you go', 'It takes a minute to request it.', 'The free positioning read of your homepage, next to your competitors. Done by hand by me, up to 6 a month.', 'Request the positioning read', '#richiedi', 'No, thanks'],
-    '/en/method/': ['Before you go', 'The first step is on your homepage.', 'The free positioning read: your first line next to your competitors, with the logo covered. Within 3 working days.', 'Request the positioning read', '/en/#richiedi', 'No, thanks'],
-    '/en/analysis/': ['Before you go', 'Start with the positioning read, free.', 'Your homepage next to your competitors, a verdict and where to look for your reason. Within 3 working days.', 'Request the positioning read', '/en/#richiedi', 'Let me think'],
-    '/en/problems/booking/': ['Before you go', 'Fewer OTAs starts with positioning.', 'A free positioning read of your homepage, next to your competitors. Within 3 working days.', 'Request the positioning read', '#richiedi', 'Let me think'],
+    '/en/': ['Before you go', 'Do you stand out or blend in?', 'I put your homepage next to your competitors and tell you. Free, done by hand, up to 6 a month.', 'Start here', '#richiedi', 'No, thanks'],
+    '/en/method/': ['Before you go', 'The first step is on your homepage.', 'The free comparison: your first line next to your competitors, with the logo covered. Within 3 working days.', 'Start here', '/en/#richiedi', 'No, thanks'],
+    '/en/analysis/': ['Before you go', 'Start with the comparison, free.', 'Your homepage next to your competitors, a verdict and where to look for your reason. Within 3 working days.', 'Start here', '/en/#richiedi', 'Let me think'],
+    '/en/problems/booking/': ['Before you go', 'Fewer OTAs starts with positioning.', 'A free comparison with your competitors. Within 3 working days.', 'Start here', '#richiedi', 'Let me think'],
     '/en/problems/prices/': ['Before you go', 'Seven questions on your positioning.', 'Two minutes to see whether the ceiling on your rate is the market or your hotel.', 'Take the test', '/en/quiz/', 'No, thanks'],
-    '/en/problems/replaceable/': ['Before you go', 'Cover the logo: can guests tell who you are?', 'The free positioning read puts your first line next to your competitors. Within 3 working days.', 'Request the positioning read', '/en/teardown/', 'No, thanks'],
-    '/en/problems/agencies/': ['Before you go', 'A clear brief starts from the homepage.', 'The free positioning read tells you whether your first line stands out from your competitors: the first piece of a good brief.', 'Request the positioning read', '/en/teardown/', 'No, thanks'],
-    '/en/problems/value/': ['Before you go', 'Brand value is built.', 'Start with the free positioning read of your homepage. Within 3 working days.', 'Request the positioning read', '#richiedi', 'Let me think'],
-    '/en/problems/opening/': ['Before you go', 'Positioning is decided before you open.', 'Changing it afterwards costs far more. Start with the free teardown.', 'Request the positioning read', '#richiedi', 'Let me think'],
-    '/en/cases/': ['Before you go', 'The next case could be your hotel.', 'Start with the free positioning read. Up to 6 a month.', 'Request the positioning read', '/en/#richiedi', 'Let me think'],
-    '/en/francesco/': ['Before you go', 'The free positioning read of your homepage.', 'Within three working days I tell you whether guests can tell you apart from your competitors.', 'Request the positioning read', '/en/teardown/', 'No, thanks'],
+    '/en/problems/replaceable/': ['Before you go', 'Cover the logo: can guests tell who you are?', 'The free comparison puts your first line next to your competitors. Within 3 working days.', 'Start here', '/en/teardown/', 'No, thanks'],
+    '/en/problems/agencies/': ['Before you go', 'A clear brief starts from the homepage.', 'The free comparison tells you whether your first line stands out from your competitors: the first piece of a good brief.', 'Start here', '/en/teardown/', 'No, thanks'],
+    '/en/problems/value/': ['Before you go', 'Brand value is built.', 'Start with the free comparison of your homepage. Within 3 working days.', 'Start here', '#richiedi', 'Let me think'],
+    '/en/problems/opening/': ['Before you go', 'Positioning is decided before you open.', 'Changing it afterwards costs far more. Start with the free comparison.', 'Start here', '#richiedi', 'Let me think'],
+    '/en/cases/': ['Before you go', 'The next case could be your hotel.', 'Start with the free comparison. Up to 6 a month.', 'Start here', '/en/#richiedi', 'Let me think'],
+    '/en/francesco/': ['Before you go', 'Do you stand out or blend in?', 'Within three working days I tell you whether guests can tell you apart from your competitors.', 'Start here', '/en/teardown/', 'No, thanks'],
     '/en/book/': ['Before you go', 'The book’s tools, free.', 'The eight worksheets I use with the hotels I work with, in English, by email.', 'Get the tools', '/en/tools/', 'No, thanks'],
     '/en/library/': ['Before you go', 'And your hotel, where does it stand?', 'Seven questions to see whether today it is invisible, replaceable or positioned. Two minutes.', 'Take the test', '/en/quiz/', 'No, thanks'],
     '/en/resources/': ['Before you go', 'The simplest place to start.', 'Seven questions, two minutes, no email required.', 'Take the test', '/en/quiz/', 'No, thanks'],
     '/en/quiz/': ['Two minutes left', 'The result comes at the end of the test.', 'Answer the questions to see your hotel’s profile.', 'Finish the test', '#close', 'Leave'],
-    '/en/teardown/': ['Before you go', 'Just a few fields.', 'You get the positioning read within three working days.', 'Request the positioning read', '#form', 'No, thanks']
+    '/en/teardown/': ['Before you go', 'Just a few fields.', 'You get the comparison within three working days.', 'Start here', '#form', 'No, thanks']
   };
   var exitEl = document.getElementById('exit'), path = location.pathname.replace(/index\.html$/, '');
   // confronto sulla parte finale dell'indirizzo: funziona anche se il sito sta in una sottocartella
   var key = Object.keys(EXIT).filter(function(k){ return k !== '/' && path.slice(-k.length) === k; })
     .sort(function(x, y){ return y.length - x.length; })[0];
   if (!key && document.querySelector('.hero-c') && document.getElementById('richiedi')) key = EN ? '/en/' : '/';
-  var cfg = EXIT[key];
+  var cfg = window.HPexit || EXIT[key]; // una pagina può portare i suoi testi (es. /libro/analisi/)
   function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function sstore(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   if (exitEl && cfg) {
@@ -272,11 +292,16 @@
       if (Date.now() < armedAt || sstore('hp-exit') || $$('form.sent').length) return true;
       var snooze = parseInt(store('hp-exit-snooze') || '0', 10); if (snooze > Date.now()) return true;
       // non disturbare chi sta compilando un form
-      var a = document.activeElement; if (a && a.closest && a.closest('form')) return true;
+      // (con testi propri, HPexit, conta solo se ha già scritto: lì il cursore entra da solo nel primo campo)
+      var a = document.activeElement, m = a && a.closest && a.closest('form');
+      if (m && (!window.HPexit || $$('input:not([type=hidden]),textarea', m).some(function(i){ return i.value.trim(); }))) return true;
       return false;
     };
+    // un clic su un link interno (#form) fa scorrere la pagina in fretta: non è qualcuno che se ne va
+    var quiet = 0;
+    document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('a[href^="#"]')) quiet = Date.now() + 2500; });
     var open = function(){
-      if (blocked()) return;
+      if (blocked() || Date.now() < quiet || !exitEl.hidden) return;
       sstore('hp-exit', '1'); lastFocus = document.activeElement;
       exitEl.hidden = false;
       if (cfg[3]) cta.focus(); else { card.setAttribute('tabindex', '-1'); card.focus(); }
@@ -345,4 +370,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener('load', fit);
   window.addEventListener('resize', later);
+})();
+
+/* [data-condividi="url"]: da telefono e tablet apre il menu di condivisione (WhatsApp, email…), altrimenti copia il link */
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-condividi]'); if (!b) return;
+    var url = b.getAttribute('data-condividi'), testo = b.getAttribute('data-testo') || '', s = b.querySelector('span') || b;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: document.title, text: testo, url: url }).catch(function(){}); return; }
+    var prima = b.dataset.prima || (b.dataset.prima = s.textContent);
+    function dico(t){ s.textContent = t; clearTimeout(b._t); b._t = setTimeout(function(){ s.textContent = prima; }, 3000); }
+    try { navigator.clipboard.writeText(url).then(function(){ dico('Link copiato, incollalo dove vuoi'); }, function(){ prompt('Copia il link:', url); }); }
+    catch (x) { prompt('Copia il link:', url); }
+  });
 })();
