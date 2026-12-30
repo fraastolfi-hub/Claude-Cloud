@@ -209,10 +209,10 @@
       <p class="lead">Metto la tua homepage accanto a quella dei tuoi concorrenti e ti dico se dite le stesse cose, e dove cercare il motivo per scegliere te.</p>
     </div>
     <div class="btn-row">
-      <a href="/#richiedi" class="btn dark">Richiedi la lettura gratuita <span class="arr">→</span></a>
+      <a href="/#richiedi" class="btn dark">Unico o uguale? Comincia da qui <span class="arr">→</span></a>
       <a href="/libro/" class="btn ghost">Il metodo completo è nel libro <span class="arr">→</span></a>
     </div>
-    <p class="micro" style="color:var(--ink)"><b>Gratis, fatta a mano da me.</b> Massimo 6 al mese, per hotel e resort 4 e 5 stelle. La ricevi in 3 giorni lavorativi.</p>
+    <p class="micro" style="color:var(--ink)"><b>Gratis, fatto a mano da me.</b> Massimo 6 al mese, per hotel e resort 4 e 5 stelle. Lo ricevi in 3 giorni lavorativi.</p>
   </div>
 </section>
 </main>
@@ -270,7 +270,7 @@
     h.id = 'schT'; h.tabIndex = -1;
     corpo.appendChild($('.gr', piu)); corpo.appendChild(h); corpo.appendChild(el('p', 'sp', $('.lc-d', c).textContent));
     while (piu.firstChild) corpo.appendChild(piu.firstChild);
-    var f = el('div', 'sch-f'), a = el('a', 'btn', 'Richiedi la lettura gratuita →'); a.href = '/#richiedi';
+    var f = el('div', 'sch-f'), a = el('a', 'btn', 'Unico o uguale? Comincia da qui →'); a.href = '/#richiedi';
     f.appendChild(el('p', '', 'Va bene per il tuo hotel? Guardo la tua homepage e quelle dei tuoi concorrenti, e te lo dico io.')); f.appendChild(a); corpo.appendChild(f);
     var vis = schede.filter(function(x){ return !x.hidden; }), i = vis.indexOf(c), nav = el('div', 'sch-n');
     [[vis[i-1], '← Prima'], [vis[i+1], 'Dopo →']].forEach(function(v){

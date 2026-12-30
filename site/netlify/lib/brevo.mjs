@@ -5,7 +5,7 @@ export const API = 'https://api.brevo.com/v3';
 
 export const FORMS = {
   'candidatura': { label: 'Richiesta analisi (vecchio modulo)', list: 'BREVO_LIST_CANDIDATURA' },
-  'revisione-homepage': { label: 'Lettura del posizionamento', list: 'BREVO_LIST_REVISIONE' },
+  'revisione-homepage': { label: 'Unico o uguale? (confronto gratuito)', list: 'BREVO_LIST_REVISIONE' },
   'test-posizionamento': { label: 'Test di posizionamento', list: 'BREVO_LIST_TEST' },
   'strumenti-libro': { label: 'Strumenti del libro', list: 'BREVO_LIST_BONUS' },
   'questionario': { label: 'Questionario di posizionamento', list: 'BREVO_LIST_QUESTIONARIO' },
@@ -119,7 +119,7 @@ export async function saveContact(d, formName, form) {
   throw last;
 }
 
-// Mail di conferma a chi richiede la lettura. Testo approvato da Francesco il 9 ottobre 2026.
+// Mail di conferma a chi richiede il confronto (prima «lettura»). Testo approvato da Francesco il 9 ottobre 2026.
 // Versione /hday: in più il paragrafo sull'offerta dell'Hospitality Day.
 export function confirmation(d) {
   if (/^\/en\//.test(d.pagina || '')) return confirmationEn(d);
@@ -128,7 +128,7 @@ export function confirmation(d) {
   const hday = /\/hday/.test(d.pagina || '');
   const p = [
     `Ciao${nome ? ' ' + nome : ''},`,
-    `ho ricevuto la richiesta di lettura per ${hotel}.`,
+    `ho ricevuto la richiesta di confronto per ${hotel}.`,
     'Nei prossimi 3 giorni lavorativi metto la prima riga della tua homepage accanto a quella dei concorrenti che mi hai indicato, con il logo coperto. Ti mando una pagina con il verdetto (posizionato, sostituibile o invisibile) e un indizio su dove cercare il tuo motivo.',
     'Nel frattempo prova tu: copri il logo sulla tua homepage e su quella di un concorrente, e leggi le due prime frasi. Se si possono scambiare, sai già da dove partiamo.',
     'Se hai qualcosa da aggiungere, rispondi a questa mail.',
@@ -145,13 +145,13 @@ export function confirmation(d) {
   };
 }
 
-// Versione inglese della conferma (richieste da /en/...): la lettura si consegna in inglese.
+// Versione inglese della conferma (richieste da /en/...): il confronto si consegna in inglese.
 function confirmationEn(d) {
   const nome = ((d.nome_ruolo || d.nome || '').split(',')[0].trim().split(/\s+/)[0]) || '';
   const hotel = (d.hotel || '').trim() || 'your hotel';
   const p = [
     `Hi${nome ? ' ' + nome : ''},`,
-    `I've received the positioning read request for ${hotel}.`,
+    `I've received the comparison request for ${hotel}.`,
     'Within the next 3 working days I will put the first line of your homepage next to the first line of the competitors you named, with the logo covered. I will send you one page with the verdict (positioned, replaceable or invisible) and a clue about where to look for your reason.',
     'In the meantime, try it yourself: cover the logo on your homepage and on a competitor\'s, and read the first two sentences. If they can be swapped, you already know where we start.',
     'If you want to add anything, just reply to this email.',
