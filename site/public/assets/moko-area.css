@@ -2888,3 +2888,12 @@ body:has(.mk-pan[open]) .hd-tab,body:has(.mk-pan[open]) .mk-up{display:none!impo
 .iv-fr{font-size:14px;color:rgba(48,22,18,.78)}.iv-fr small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .iv-ch{font-weight:600}
 @media (max-width:760px){.iv-ops{grid-template-columns:1fr;gap:28px}.iv-img{max-width:420px}}
+
+/* 31-12-2026: gli annunci per stadio di consapevolezza in «Da approvare» */
+.as-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.as-ad{display:flex;flex-direction:column;gap:10px}
+.as-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}.as-h small{flex-basis:100%;color:rgba(48,22,18,.7)}
+.as-l{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(48,22,18,.7)}
+.as-vs{display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(48,22,18,.15);padding-top:10px}
+.as-v small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(48,22,18,.7)}.as-v p{margin:2px 0 0;font-size:14px;line-height:1.45}
+@media (max-width:760px){.as-grid{grid-template-columns:1fr}}
