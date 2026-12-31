@@ -74,7 +74,6 @@ main .hero .btn-row{margin-top:28px}
 main .final-q{max-width:24ch}
 #quando .quando-t{font-size:clamp(26px,2.6vw,34px);margin:clamp(40px,5vw,64px) 0 18px}
 #quando .filters h3{font-size:clamp(22px,2vw,27px);margin-top:0}
-.conto h3{margin-bottom:0;font-size:clamp(32px,3.2vw,44px)}
 .filters .when{font:700 12px var(--mono);letter-spacing:0;color:var(--muted)}
 .filters h3{font-size:clamp(26px,2.6vw,34px);margin:8px 0 10px}
 .mirror{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
@@ -361,6 +360,59 @@ main .final-q{max-width:24ch}
 .doc.total .kicker{flex:0 0 100%}
 .seal span{display:block}
 .seal span::before{display:inline-block;vertical-align:.1em;margin-right:7px}
+/* --- 31 dicembre 2026: mappa, pagine d'esempio, conto, icone --- */
+.mappa{margin:0;background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:6px;padding:clamp(14px,1.8vw,22px)}
+.mappa svg{display:block;width:100%;height:auto;overflow:visible}
+.mappa text{font-family:var(--display);fill:var(--e-grafite);font-size:15px}
+.mappa .t-sm{font-size:14px;fill:var(--e-nebbia)}
+.mappa .t-b{font-weight:600;fill:var(--e-inchiostro);font-size:16px}
+.mappa .t-p{font-family:var(--serif-t);font-weight:500;fill:var(--e-inchiostro);font-size:26px}
+@media (max-width:560px){.mappa text{font-size:19px}.mappa .t-sm{font-size:18px}.mappa .t-b{font-size:19px}.mappa .t-p{font-size:30px}}
+.mappa figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--e-linea);font:400 14px/1.5 var(--display);color:var(--e-nebbia)}
+.mappa figcaption b{color:var(--e-inchiostro);font-weight:600}
+.mappa .tu{animation:tu-va 1.5s cubic-bezier(.22,.8,.3,1) .7s backwards}
+@keyframes tu-va{from{transform:translate(-150px,176px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.mappa .tu{animation:none}}
+.ico{display:block;width:30px;height:30px;margin-bottom:14px;fill:none;stroke:var(--e-inchiostro);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico .g{fill:var(--e-giallo)}
+.fogli{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 clamp(28px,4vw,48px)}
+@media (max-width:860px){.fogli{grid-template-columns:1fr}}
+.report-fig{margin-bottom:18px}
+.foglio{margin:0;background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:6px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.foglio .f-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 13px/1.4 var(--display);color:var(--e-nebbia);border-bottom:1px solid var(--e-linea);padding-bottom:12px}
+.foglio .f-t{font:500 clamp(23px,2.1vw,28px)/1.18 var(--serif-t);letter-spacing:-.012em;color:var(--e-inchiostro);margin:0}
+.barre{display:grid;gap:10px}
+.barre div{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;font:400 14px/1.3 var(--display);color:var(--e-grafite)}
+.barre i{display:flex;align-items:center;justify-content:flex-end;height:38px;padding-right:12px;border-radius:3px;background:#dcd8ce;font:600 16px/1 var(--display);color:var(--e-inchiostro);width:var(--w);box-sizing:border-box}
+.barre div:last-child i{background:var(--e-giallo)}
+.regge{list-style:none;display:grid;margin:0;padding:0}
+.regge li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--e-linea);font-size:15.5px;line-height:1.4}
+.regge em{font:500 13px/1.3 var(--display);font-style:normal;color:var(--e-nebbia);white-space:nowrap}
+.foglio .f-n{font-size:15px;line-height:1.5;color:var(--e-grafite);margin:auto 0 0}
+.foglio .f-n b{color:var(--e-inchiostro)}
+.cal{display:grid;gap:9px}
+.cal > div{display:grid;grid-template-columns:minmax(112px,38%) 1fr;gap:12px;align-items:center;font:400 14px/1.3 var(--display);color:var(--e-inchiostro)}
+.cal .mesi{color:var(--e-nebbia);font-size:13px}
+.cal .mesi > span:last-child{white-space:nowrap;display:grid;grid-template-columns:repeat(3,1fr)}
+.cal .riga{position:relative;height:22px;border-radius:3px;background:linear-gradient(90deg,transparent calc(33.33% - 1px),var(--e-linea-forte) calc(33.33% - 1px),var(--e-linea-forte) 33.33%,transparent 33.33%,transparent calc(66.66% - 1px),var(--e-linea-forte) calc(66.66% - 1px),var(--e-linea-forte) 66.66%,transparent 66.66%) var(--e-sabbia)}
+.cal .riga i{position:absolute;top:4px;bottom:4px;left:calc((var(--a) - 1)*100%/12);width:calc(var(--d)*100%/12);background:var(--e-inchiostro);border-radius:2px}
+.cal .riga i.g{background:var(--e-giallo)}
+.conto2{display:grid;grid-template-columns:1.25fr .95fr;gap:18px;align-items:start}
+@media (max-width:900px){.conto2{grid-template-columns:1fr}.conto2 .receipt{margin-top:14px}}
+.calc{background:var(--e-foglio);border:1px solid var(--e-linea);border-radius:6px;padding:clamp(20px,2.6vw,34px);display:grid;gap:18px;min-width:0}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 16px/1.35 var(--display);color:var(--e-grafite)}
+.calc output{font:600 19px/1 var(--display);color:var(--e-inchiostro);white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc .esito{border-top:1px solid var(--e-linea);padding-top:20px;display:grid;gap:8px}
+.calc .esito b.n{font:500 clamp(42px,5vw,64px)/1 var(--serif-t);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc .esito p{font-size:16.5px;line-height:1.5;color:var(--e-grafite);margin:0;max-width:52ch}
+.calc .esito p b{color:var(--e-inchiostro)}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:2px 0 0;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(var(--e-giallo),var(--e-giallo)) 0/var(--p,50%) 100% no-repeat,#e3ded2}
+.rng::-moz-range-track{height:6px;border-radius:99px;background:#e3ded2}
+.rng::-moz-range-progress{height:6px;border-radius:99px;background:var(--e-giallo)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--e-inchiostro);border:0}
+.rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--e-inchiostro);border:0}
+.rng:focus-visible{outline:2px solid var(--e-inchiostro);outline-offset:-2px;border-radius:4px}
 </style>
 <link rel="stylesheet" href="/assets/soft.css?v=3d102e34">
 <link rel="stylesheet" href="/assets/editoriale.css?v=889195ab">
@@ -420,7 +472,7 @@ main .final-q{max-width:24ch}
         <span class="line"><span><span class="hl or in">E fatti pagare di più.</span></span></span>
       </h1>
       <p class="lead">Due hotel, stesse stelle, stessa via. Uno chiede 85 €, l'altro 140. L'ospite ne paga 140 solo se capisce perché.</p>
-      <p style="margin-top:16px;font-size:18px;line-height:1.6;max-width:56ch">Io cerco quello che gli ospiti chiedono e nessuno, nella tua zona, offre. Lo trovo in almeno 1.500 recensioni dei tuoi concorrenti e nei fatti del tuo hotel. In 2 giorni sai dove puoi vincere, come difendere un prezzo più alto e come farlo sapere.</p>
+      <p style="margin-top:16px;font-size:18px;line-height:1.6;max-width:56ch">Io cerco quello che gli ospiti chiedono e nessuno, nella tua zona, offre. In 2 giorni sai dove puoi vincere e come difendere un prezzo più alto.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.6;max-width:56ch"><strong>697 € + IVA. Se non ti convince, ti rendo tutto e ti do altri 500 €.</strong></p>
       <div class="btn-row">
         <a href="https://buy.stripe.com/aFa8wI5uaduM6LM3fr3AY00" class="btn">Acquista l'analisi <span class="arr">→</span></a>
@@ -429,20 +481,27 @@ main .final-q{max-width:24ch}
       <p class="micro">Paghi con Stripe, poi ricevi il questionario. <b>Non sei sicuro?</b> <a href="/#richiedi">Parti dal confronto gratuito</a>: una pagina ti dice se hai un problema. Poi decidi tu, io non insisto.</p>
     </div>
 
-    <aside class="receipt rv d1" aria-label="Cosa comprende l'analisi di posizionamento">
-      <span class="stamp-tag">O ti pago io</span>
-      <div class="r-head"><span>Cosa ricevi</span><span style="text-align:right"><b>Hotel Positioning Analysis</b><br><small style="font-size:12px;opacity:.8">L'analisi di posizionamento del tuo hotel</small></span></div>
-      <ul>
-        <li><div><b>1. L'opportunità</b><span>Cosa cercano gli ospiti e nessuno, in zona, offre</span></div><em>il mercato</em></li>
-        <li><div><b>2. Prezzo e margini</b><span>Come chiedere di più, e cosa smettere di regalare</span></div><em>i conti</em></li>
-        <li><div><b>3. Il marketing</b><span>Il motivo per sceglierti, i testi e cosa fare, in ordine</span></div><em>90 giorni</em></li>
-        <li><div><b>Consegna</b><span>Dal questionario compilato</span></div><em>2 giorni</em></li>
-        <li><div><b>Una chiamata e una rilettura</b><span>Ne parliamo 45 minuti. Dopo 30 giorni ricontrollo la homepage</span></div><em>comprese</em></li>
-        <li><div><b>Garanzia</b><span>Se non ti convince, rimborso + €500</span></div><em>30 gg</em></li>
-      </ul>
-      <div class="tot"><small>Prezzo</small><b>€697 <small>+ IVA</small></b></div>
-      <p class="or"><strong>Il confronto gratuito è un'altra cosa.</strong> Ti dice se hai un problema: la tua prima riga accanto a quella di 2-3 concorrenti e un verdetto. L'analisi ti dice come risolverlo.</p>
-    </aside>
+    <figure class="mappa rv d1">
+      <svg viewBox="0 0 480 426" role="img" aria-label="Mappa d'esempio: sette hotel quasi uguali si contendono l'ospite sul prezzo, a circa 85 euro. Uno spazio è libero: chi viaggia in bici, a 140 euro. Il tuo hotel si sposta lì.">
+        <defs><marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#15181c" stroke-width="1.6"/></marker></defs>
+        <rect x="42" y="236" width="258" height="150" fill="#f2efe8"/>
+        <ellipse cx="372" cy="106" rx="102" ry="88" fill="#fff3bf" stroke="#15181c" stroke-width="1.3" stroke-dasharray="5 5"/>
+        <path d="M42 386V12M42 386H470" fill="none" stroke="#15181c" stroke-width="1.3" marker-end="url(#fr)"/>
+        <path d="M42 386V14" fill="none" stroke="#15181c" stroke-width="1.3" marker-end="url(#fr)"/>
+        <text x="54" y="259" class="t-sm">Tutti simili, 85 €</text><circle cx="84" cy="296" r="7" fill="#fff" stroke="#8d8a82" stroke-width="1.6"/><circle cx="126" cy="344" r="7" fill="#fff" stroke="#8d8a82" stroke-width="1.6"/><circle cx="160" cy="292" r="7" fill="#fff" stroke="#8d8a82" stroke-width="1.6"/><circle cx="196" cy="360" r="7" fill="#fff" stroke="#8d8a82" stroke-width="1.6"/><circle cx="258" cy="352" r="7" fill="#fff" stroke="#8d8a82" stroke-width="1.6"/><circle cx="278" cy="314" r="7" fill="#fff" stroke="#8d8a82" stroke-width="1.6"/>
+        <circle cx="68" cy="96" r="7" fill="#15181c"/><text x="83" y="101">Hotel per famiglie</text>
+        <circle cx="98" cy="168" r="7" fill="#15181c"/><text x="113" y="173">Hotel per coppie</text>
+        <circle cx="222" cy="308" r="10" fill="none" stroke="#15181c" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <path d="M231 299C268 268 306 232 336 188" fill="none" stroke="#15181c" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#fr)"/>
+        <text x="372" y="54" text-anchor="middle" class="t-sm">Spazio libero</text>
+        <text x="372" y="76" text-anchor="middle" class="t-b">Chi viaggia in bici</text>
+        <text x="372" y="108" text-anchor="middle" class="t-p">140 €</text>
+        <g class="tu"><circle cx="372" cy="132" r="11" fill="#ffd22e" stroke="#15181c" stroke-width="2"/></g>
+        <text x="42" y="412" class="t-sm">Prezzo più basso</text><text x="470" y="412" class="t-sm" text-anchor="end">Prezzo più alto</text>
+        <text transform="translate(28 386) rotate(-90)" class="t-sm">Uguale agli altri</text><text transform="translate(28 14) rotate(-90)" class="t-sm" text-anchor="end">Riconoscibile</text>
+      </svg>
+      <figcaption><b>Il punto giallo è il tuo hotel.</b> Esempio con dati di fantasia: nella tua analisi ci sono i tuoi concorrenti veri.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -455,15 +514,15 @@ main .final-q{max-width:24ch}
       <p class="lead">Quando offri una cosa che in zona manca, l'ospite smette di confrontarti solo sul prezzo.</p>
     </div>
     <div class="filters">
-      <article class="card rv"><h3>Puoi alzare i prezzi</h3><p>L'ospite paga di più se da te trova quello che gli altri non gli danno.</p></article>
-      <article class="card rv d1"><h3>Ti resta più margine</h3><p>Se vendi 8.000 notti l'anno e tieni le stesse notti, 10 € in più a notte fanno 80.000 €. È un conto, non una promessa: se ne vendi meno, il guadagno scende.</p></article>
-      <article class="card rv d2"><h3>Il marketing rende di più</h3><p>Spendi lo stesso, ma hai una cosa precisa da dire. Finché dici quello che dicono tutti, paghi annunci e agenzia per somigliare agli altri.</p></article>
+      <article class="card rv"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 13.5V5h8.5L26 18.5 17.5 27z" class="g"/><circle cx="9.5" cy="10.5" r="1.6" fill="#fff"/></svg><h3>Puoi alzare i prezzi</h3><p>L'ospite paga di più se da te trova quello che gli altri non gli danno.</p></article>
+      <article class="card rv d1"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="18" width="5.5" height="8"/><rect x="12.2" y="12" width="5.5" height="14"/><rect x="20.5" y="5" width="5.5" height="21" class="g"/></svg><h3>Ti resta più margine</h3><p>Se vendi 8.000 notti l'anno e tieni le stesse notti, 10 € in più a notte fanno 80.000 €. È un conto, non una promessa: se ne vendi meno, il guadagno scende.</p></article>
+      <article class="card rv d2"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 12h5l11-6v18l-11-6H5z" class="g"/><path d="M10 18l2 7h3l-1.6-5.5M25 12.5v5"/></svg><h3>Il marketing rende di più</h3><p>Spendi lo stesso, ma hai una cosa precisa da dire. Finché dici quello che dicono tutti, paghi annunci e agenzia per somigliare agli altri.</p></article>
     </div>
     <h3 class="quando-t">Quando conviene farla</h3>
     <div class="filters">
-      <article class="card rv"><h3>Stai per ristrutturare?</h3><p>Scopri prima quali lavori l'ospite noterà e pagherà.</p></article>
-      <article class="card rv d1"><h3>Stai per fissare i prezzi del 2027?</h3><p>Scopri quale prezzo puoi difendere, e come.</p></article>
-      <article class="card rv d2"><h3>Stai per rifare il sito o cambiare agenzia?</h3><p>Decidi prima su cosa puntare. Poi spendi.</p></article>
+      <article class="card rv"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="5" width="17" height="7" rx="1" class="g"/><path d="M22 8.5h4v7H15v4"/><rect x="13" y="19.5" width="4" height="7"/></svg><h3>Stai per ristrutturare?</h3><p>Scopri prima quali lavori l'ospite noterà e pagherà.</p></article>
+      <article class="card rv d1"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="6" width="22" height="20" rx="1.5"/><path d="M4 12h22M10 3.5v5M20 3.5v5"/><rect x="16.5" y="16.5" width="5.5" height="5.5" class="g"/></svg><h3>Stai per fissare i prezzi del 2027?</h3><p>Scopri quale prezzo puoi difendere, e come.</p></article>
+      <article class="card rv d2"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><rect x="3.5" y="5" width="23" height="20" rx="1.5"/><path d="M3.5 10.5h23"/><rect x="7.5" y="14" width="9" height="7" class="g"/><path d="M20 14.5h3M20 18h3"/></svg><h3>Stai per rifare il sito o cambiare agenzia?</h3><p>Decidi prima su cosa puntare. Poi spendi.</p></article>
     </div>
   </div>
 </section>
@@ -559,17 +618,8 @@ main .final-q{max-width:24ch}
       <div class="card rv d1"><span class="when">Il filtro di oggi</span><h3>Booking</h3><p>Una lista di cento hotel. L'ospite fatica a distinguerli e spesso sceglie il più economico. Ma il tuo hotel, almeno, è nella lista.</p></div>
       <div class="card o rv d2"><span class="when">Il filtro nuovo</span><h3>L'AI</h3><p>Non una lista, una scelta: uno o due hotel. Gli altri, per quell'ospite e in quel momento, non compaiono.</p></div>
     </div>
-    <div class="grid-2" style="margin-top:56px;align-items:center">
-      <div class="prose rv">
-        <p class="pull">Un assistente AI racconta bene solo ciò che è già chiaro.</p>
-        <p style="margin-top:18px">Molti hotel scrivono già le descrizioni con l'AI. Risultato: scrivono tutti bene e dicono tutti le stesse cose. <strong>Scrivere bene non basta più.</strong></p>
-        <p>L'AI può scrivere i testi al posto tuo. Non può decidere chi sei.</p>
-      </div>
-      <div class="mirror rv d1" style="margin-top:0">
-        <div class="card m"><h3>Hotel posizionato</h3><ul><li>L'AI lo trova.</li><li>L'AI lo descrive con precisione.</li><li>L'AI lo consiglia.</li><li>L'ospite arriva già convinto.</li></ul></div>
-        <div class="card p"><h3>Hotel generico</h3><ul><li>L'AI lo confonde con altri.</li><li>L'AI lo scarta.</li><li>L'AI propone un'alternativa.</li><li>Oppure la più economica.</li></ul></div>
-      </div>
-    </div>
+    <p class="pull rv" style="margin-top:44px;max-width:34ch">Un assistente AI racconta bene solo ciò che è già chiaro.</p>
+    <p class="lead rv" style="margin-top:14px;max-width:56ch">L'AI può scrivere i testi al posto tuo. Non può decidere chi sei.</p>
   </div>
 </section>
 
@@ -585,6 +635,10 @@ main .final-q{max-width:24ch}
       <img src="/assets/img/report-dove-colpire.webp" srcset="/assets/img/report-dove-colpire.webp 1600w, /assets/img/report-dove-colpire@2x.webp 2400w" sizes="(max-width:1240px) 100vw, 1180px" width="1600" height="900" loading="lazy" alt="Esempio di pagina del report: la mappa dei tuoi concorrenti con la posizione libera e le prime tre mosse">
       <figcaption><span class="chip y">Pagina d'esempio</span> «Dove posizionarsi»: i tuoi concorrenti come li vede l'ospite, la posizione libera, le prime tre mosse. Hotel e dati di fantasia.</figcaption>
     </figure>
+    <div class="fogli">
+      <figure class="foglio rv"><div class="f-h"><span>Hotel Esempio, Riviera</span><span>Dati di fantasia · pagina 17 di 24</span></div><p class="f-t">Come reggere 110 € quando il vicino ne chiede 85</p><div class="barre"><div><span>Il vicino</span><i style="--w:77%">85 €</i></div><div><span>Il tuo hotel</span><i style="--w:100%">110 €</i></div></div><ul class="regge"><li><span>Colazione alle sei: nessun vicino la offre</span><em>misurato</em></li><li><span>Officina e deposito bici, citati nelle recensioni</span><em>misurato</em></li><li><span>Chi viaggia in bici si ferma più notti</span><em>dedotto</em></li><li><span>Uscite guidate il sabato</span><em>da confermare</em></li></ul><p class="f-n"><b>Il conto:</b> 8 camere a 110 € incassano 880 €. 10 camere a 85 € ne incassano 850.</p></figure>
+      <figure class="foglio rv d1"><div class="f-h"><span>Hotel Esempio, Riviera</span><span>Dati di fantasia · pagina 22 di 24</span></div><p class="f-t">I primi 90 giorni, in ordine</p><div class="cal"><div class="mesi"><span></span><span><span>Mese 1</span><span>Mese 2</span><span>Mese 3</span></span></div><div><span>Homepage e Booking</span><span class="riga"><i style="--a:1;--d:2"></i></span></div><div><span>Scheda Google</span><span class="riga"><i style="--a:2;--d:2"></i></span></div><div><span>Prove con la reception</span><span class="riga"><i style="--a:3;--d:2"></i></span></div><div><span>Rilettura con me</span><span class="riga"><i class=g style="--a:5;--d:1"></i></span></div><div><span>Email ai vecchi ospiti</span><span class="riga"><i style="--a:5;--d:2"></i></span></div><div><span>Pacchetto «In sella»</span><span class="riga"><i style="--a:6;--d:3"></i></span></div><div><span>Annunci</span><span class="riga"><i style="--a:8;--d:5"></i></span></div></div><p class="f-n"><b>In giallo</b> la rilettura della nuova homepage, compresa nel prezzo.</p></figure>
+    </div>
     <div class="docs">
       <article class="doc rv"><span class="dn">1</span><h3>L'opportunità</h3><p>Dove puoi vincere nella tua zona. Nell'esempio qui sopra, nessuno è l'hotel dei ciclisti fuori stagione.</p>
         <ul><li>I tuoi concorrenti, come li vede l'ospite</li><li>Almeno 1.500 loro recensioni, lette e citate: cosa cercano gli ospiti e cosa non trovano</li><li>La posizione libera che il tuo hotel può prendere, con i fatti che la reggono</li><li>L'ospite che paga volentieri per averla, e dove trovarlo</li><li>L'ospite che puoi smettere di rincorrere</li></ul></article>
@@ -597,34 +651,33 @@ main .final-q{max-width:24ch}
   </div>
 </section>
 
-<!-- ================= IN PRATICA ================= -->
-<section class="sec" id="in-pratica">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="num-tag">N°06</span>
-      <h2>Poi la mettiamo <em>in pratica.</em></h2>
-    </div>
-    <div class="who" style="margin-top:0">
-      <div class="card rv"><h3>Una chiamata di 45 minuti</h3><p style="margin-top:10px">Con te e con chi risponde agli ospiti. Proviamo le parole nuove sulle domande che vi fanno ogni giorno.</p></div>
-      <div class="card rv d1"><h3>Una rilettura dopo 30 giorni</h3><p style="margin-top:10px">Mi mandi la nuova homepage e ti segno, riga per riga, cosa cambiare ancora.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PREZZO ================= -->
 <section class="sec alt" id="prezzo">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num-tag">N°07</span>
+      <span class="num-tag">N°06</span>
       <h2>697 € + IVA. <em>Fai il conto sul tuo hotel.</em></h2>
-      <p class="lead">Con 10 € in più a notte, l'analisi si ripaga in 70 notti vendute. Se hai 40 camere, sono meno di due notti al completo.</p>
+      <p class="lead">Sposta i cursori. L'ultimo risponde alla domanda che ti stai facendo: e se alzo il prezzo e vendo meno notti?</p>
     </div>
-    <div class="filters conto">
-      <div class="card rv"><p class="when">5 € in più a notte</p><h3>140 notti</h3></div>
-      <div class="card y rv d1"><p class="when">10 € in più a notte</p><h3>70 notti</h3></div>
-      <div class="card rv d2"><p class="when">20 € in più a notte</p><h3>35 notti</h3></div>
+    <div class="conto2">
+      <div class="calc rv"><div><label for="cN">Notti vendute in un anno <output id="cNo" for="cN"></output></label><input class="rng" type="range" id="cN" min="500" max="30000" step="100" value="8000"></div><div><label for="cP">Prezzo medio di oggi <output id="cPo" for="cP"></output></label><input class="rng" type="range" id="cP" min="50" max="400" step="5" value="100"></div><div><label for="cD">Euro in più a notte <output id="cDo" for="cD"></output></label><input class="rng" type="range" id="cD" min="1" max="50" step="1" value="10"></div><div><label for="cL">Notti che perderesti <output id="cLo" for="cL"></output></label><input class="rng" type="range" id="cL" min="0" max="30" step="1" value="5"></div>
+        <div class="esito" aria-live="polite"><b class="n" id="cOut">+36.000 €</b><p id="cTxt">di incasso in un anno, anche vendendo 400 notti in meno. Puoi perderne fino a 727 prima di incassare meno di oggi.</p></div>
+      </div>
+      <aside class="receipt rv d1" aria-label="Cosa comprende l'analisi di posizionamento">
+        <span class="stamp-tag">O ti pago io</span>
+        <div class="r-head"><span>Cosa ricevi</span><span style="text-align:right"><b>Hotel Positioning Analysis</b><br><small style="font-size:12px;opacity:.8">L'analisi di posizionamento del tuo hotel</small></span></div>
+        <ul>
+          <li><div><b>1. L'opportunità</b><span>Cosa cercano gli ospiti e nessuno, in zona, offre</span></div><em>il mercato</em></li>
+          <li><div><b>2. Prezzo e margini</b><span>Come chiedere di più, e cosa smettere di regalare</span></div><em>i conti</em></li>
+          <li><div><b>3. Il marketing</b><span>Il motivo per sceglierti, i testi e cosa fare, in ordine</span></div><em>90 giorni</em></li>
+          <li><div><b>Consegna</b><span>Dal questionario compilato</span></div><em>2 giorni</em></li>
+          <li><div><b>Una chiamata e una rilettura</b><span>Ne parliamo 45 minuti. Dopo 30 giorni ricontrollo la homepage</span></div><em>comprese</em></li>
+          <li><div><b>Garanzia</b><span>Se non ti convince, rimborso + €500</span></div><em>30 gg</em></li>
+        </ul>
+        <div class="tot"><small>Prezzo</small><b>€697 <small>+ IVA</small></b></div>
+      </aside>
     </div>
-    <p class="micro" style="margin-top:18px">Notti vendute per coprire 697 €. È un conto, non una promessa: quanto alzare il prezzo lo decidi tu.</p>
+    <p class="micro" style="margin-top:18px">È un conto sugli incassi, prima dei costi, non una promessa: quanto alzare il prezzo lo decidi tu.</p>
     <p class="rv" style="margin-top:32px;font-size:19px;line-height:1.6;max-width:62ch"><strong>Chi la scrive.</strong> Ho guidato il marketing di TUI.it e di Atahotels, e ho aperto dieci locali con soldi miei. So cosa vuol dire rischiare del proprio.</p>
     <div class="btn-row rv" style="margin-top:28px">
       <a href="https://buy.stripe.com/aFa8wI5uaduM6LM3fr3AY00" class="btn">Acquista l'analisi <span class="arr">→</span></a>
@@ -637,7 +690,7 @@ main .final-q{max-width:24ch}
 <section class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num-tag">N°08</span>
+      <span class="num-tag">N°07</span>
       <h2>Il caso Silva Splendid, <em>con ciò che non dimostra.</em></h2>
       <p class="lead">Fiuggi. 118 camere. Una SPA da 1.600 m², la più grande del Lazio. E una comunicazione che parlava a tutti.</p>
     </div>
@@ -708,7 +761,7 @@ main .final-q{max-width:24ch}
     </div>
     <div>
       <div class="sec-head" style="margin-bottom:28px">
-        <span class="num-tag">N°09</span>
+        <span class="num-tag">N°08</span>
         <h2>Chi fa l'analisi. <em>Vent'anni tra ospitalità e viaggi.</em></h2>
         <p class="lead">Più dei titoli contano gli anni da operatore, e cosa mi hanno insegnato.</p>
       </div>
@@ -729,7 +782,7 @@ main .final-q{max-width:24ch}
 <section class="sec white" id="due-passi">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num-tag">N°10</span>
+      <span class="num-tag">N°09</span>
       <h2>Vedere il problema è gratis. <em>Risolverlo si paga.</em></h2>
       <p class="lead">Il confronto ti dice se il problema c'è. L'analisi ti dice su cosa puntare e come farti pagare di più. Se sai già di averlo, vai dritto all'analisi.</p>
     </div>
@@ -768,7 +821,7 @@ main .final-q{max-width:24ch}
     <div class="guar">
       <div class="seal rv" aria-hidden="true"><div><b>O ti<br>pago io</b><span>30 giorni · per iscritto</span></div></div>
       <div class="sec-head" style="margin-bottom:0">
-        <span class="num-tag">N°11</span>
+        <span class="num-tag">N°10</span>
         <h2>Se non ti convince, <em>ti pago io.</em></h2>
         <p class="lead">Garantisco il mio lavoro: l'opportunità con le prove, come difendere il prezzo, il marketing dei primi 90 giorni. I risultati dipendono da come lo usi.</p>
       </div>
@@ -797,7 +850,7 @@ main .final-q{max-width:24ch}
 <section class="sec dark">
   <div class="wrap narrow">
     <div class="sec-head">
-      <span class="num-tag">N°12</span>
+      <span class="num-tag">N°11</span>
       <h2>Quando l'analisi <em>non fa per te.</em></h2>
       <p class="lead">Lo dico prima, per non farti perdere tempo.</p>
     </div>
@@ -817,7 +870,7 @@ main .final-q{max-width:24ch}
   <div class="wrap grid-2">
     <div class="side">
       <div class="sec-head" style="margin-bottom:22px">
-        <span class="num-tag">N°13</span>
+        <span class="num-tag">N°12</span>
         <h2>Non sei sicuro? <em>Parti dal confronto.</em></h2>
         <p class="lead">Ti mostro come ti legge un ospite, gratis. Se il problema c'è, poi decidi tu se risolverlo.</p>
       </div>
@@ -851,7 +904,7 @@ main .final-q{max-width:24ch}
 <section class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num-tag">N°14</span>
+      <span class="num-tag">N°13</span>
       <h2>Le domande <em>prima di partire.</em></h2>
     </div>
     <div class="faq">
@@ -876,7 +929,7 @@ main .final-q{max-width:24ch}
 <section class="sec white">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num-tag">N°15</span>
+      <span class="num-tag">N°14</span>
       <h2>Tre strade possibili. <em>La scelta è tua.</em></h2>
     </div>
     <div class="roads">
@@ -1000,6 +1053,23 @@ main .final-q{max-width:24ch}
   p.addEventListener('click',function(){ set(false); });
   d.addEventListener('click',function(){ set(true); });
   set(false);
+})();
+</script>
+<script>
+/* il conto: ricavi con il nuovo prezzo meno ricavi di oggi */
+(function(){
+  var $=function(i){return document.getElementById(i);}, T={loc:'it-IT',pre:'',suf:' €',zero:"di incasso in un anno, a parità di notti. E puoi perderne fino a <b>{l}</b> prima di incassare meno di oggi. L'analisi si ripaga in {r} notti vendute al nuovo prezzo.",piu:"di incasso in un anno, anche vendendo <b>{p} notti in meno</b>. Puoi perderne fino a <b>{l}</b> prima di incassare meno di oggi. L'analisi si ripaga in {r} notti vendute al nuovo prezzo.",meno:"Con {p} notti in meno incassi meno di oggi. Il limite è <b>{l} notti</b>: oltre, l'aumento non conviene."};
+  var nf=new Intl.NumberFormat(T.loc,{maximumFractionDigits:0,useGrouping:'always'});
+  function eur(x){ return T.pre+nf.format(Math.round(x))+T.suf; }
+  function upd(){
+    var N=+$('cN').value,P=+$('cP').value,D=+$('cD').value,L=+$('cL').value;
+    $('cNo').textContent=nf.format(N); $('cPo').textContent=eur(P); $('cDo').textContent='+'+eur(D); $('cLo').textContent=L+'%';
+    ['cN','cP','cD','cL'].forEach(function(i){var e=$(i);e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%');});
+    var perse=Math.round(N*L/100), g=(N-perse)*(P+D)-N*P, lim=Math.floor(N*D/(P+D));
+    $('cOut').textContent=(g<0?'\u2212':'+')+eur(Math.abs(g));
+    $('cTxt').innerHTML=(g<0?T.meno:perse?T.piu:T.zero).replace('{p}',nf.format(perse)).replace('{l}',nf.format(lim)).replace('{r}',nf.format(Math.ceil(697/D)));
+  }
+  ['cN','cP','cD','cL'].forEach(function(i){$(i).addEventListener('input',upd);}); upd();
 })();
 </script>
 </body>
