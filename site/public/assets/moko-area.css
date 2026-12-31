@@ -2897,3 +2897,7 @@ body:has(.mk-pan[open]) .hd-tab,body:has(.mk-pan[open]) .mk-up{display:none!impo
 .as-vs{display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(48,22,18,.15);padding-top:10px}
 .as-v small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(48,22,18,.7)}.as-v p{margin:2px 0 0;font-size:14px;line-height:1.45}
 @media (max-width:760px){.as-grid{grid-template-columns:1fr}}
+
+/* 31-12-2026: «Le idee delle campagne», a parte e prima di tutto */
+.ic-dopo{margin:32px 0 0;font-size:15px}
+.df-prima{margin:0 0 32px}

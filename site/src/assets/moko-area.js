@@ -284,6 +284,9 @@
      compare la conferma. Dalla sera del 9-12-2026 c'è una vista sola: tutte le voci in fila nei tre contenitori. */
   async function decisioni(raw) {
     var bar = main.querySelector("[data-decisioni]");
+    /* 31-12-2026: le idee per le immagini stanno in «Le idee delle campagne»; un link vecchio a «Da approvare» (email, notifiche) porta lì */
+    var vh = location.hash.match(/^#dd-(iv-[\w-]+)$/);
+    if (vh && !main.querySelector('[data-dd="' + vh[1] + '"]') && /\/approva\/$/.test(location.pathname)) { location.replace("../idee-campagne/" + location.hash); return; }
     var status = bar.querySelector(".dd-status"), sel = bar.querySelector(".dd-chi");
     var items = Array.prototype.slice.call(main.querySelectorAll("[data-dd]"));
     var wrap = main.querySelector(".dd-wrap"), fine = main.querySelector(".dd-fine");
@@ -479,7 +482,7 @@
     }
     items.forEach(function (li, k) {
       var form = li.querySelector(".dd-form"), ta = form.querySelector("textarea"), lab = form.querySelector(".dd-lab"), scelta = "";
-      var DOM = { no: "Perché no? Si può lasciare vuoto.", cambia: "Cosa cambiare? Due righe bastano.", risposta: "La risposta" };
+      var DOM = { no: "Perché no? Si può lasciare vuoto.", cambia: li.dataset.labCambia || "Cosa cambiare? Due righe bastano.", risposta: "La risposta" };
       function apri(s) {
         scelta = s; lab.textContent = DOM[s]; form.hidden = false;
         var st = stati[li.dataset.dd]; ta.value = st && st.s === s ? st.nota || "" : "";
