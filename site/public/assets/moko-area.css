@@ -2878,3 +2878,13 @@ body:has(.mk-pan[open]) .hd-tab,body:has(.mk-pan[open]) .mk-up{display:none!impo
 .dd-meta .dd-leggi{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-left:-6px}
 .rg-again{display:inline-flex;align-items:center;min-height:44px}
 .pi-forte>p,ul.hard>li{max-width:56ch}
+
+/* 31-12-2026: le idee per le immagini, tre bozzetti per stagionale in «Da approvare» */
+.iv-camp{margin:0 0 14px;max-width:68ch}.iv-camp small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#8A6A5C);margin-bottom:4px}
+.iv-ops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.iv-op{display:flex;flex-direction:column;gap:6px}.iv-op p{margin:0}
+.iv-img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:12px;background:rgba(48,22,18,.08);object-fit:cover;margin-bottom:6px}
+.iv-tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E49B68;color:var(--ink)}
+.iv-fr{font-size:14px;color:rgba(48,22,18,.78)}.iv-fr small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.iv-ch{font-weight:600}
+@media (max-width:760px){.iv-ops{grid-template-columns:1fr;gap:28px}.iv-img{max-width:420px}}
