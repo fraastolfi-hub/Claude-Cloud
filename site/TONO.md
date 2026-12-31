@@ -1,5 +1,7 @@
 # Hotel Positioning · guida di tono
 
+> **Aggiornamento 31 dicembre 2026: l'analisi si presenta come tre cose.** La frase, le parole, il piano. I sei documenti restano, ma si nominano solo come dettaglio. Titolo in /analisi/: «La frase per farti scegliere. E le parole per usarla da lunedì.» Nome, prezzo, contenuto e garanzia non cambiano.
+>
 > **Aggiornamento 30 dicembre 2026: confronto e analisi sono due cose diverse.** Il confronto dice se hai un problema, l'analisi scrive cosa dire per risolverlo. Nomi: «il confronto gratuito» e «l'analisi» (Hotel Positioning Analysis). Mai «analisi completa», mai «lettura» o «smontaggio». In /analisi/ il bottone nero acquista su Stripe (697 € + IVA), quello chiaro è «Scrivimi per l'analisi», il confronto è un link sotto. Nelle altre pagine il bottone principale resta il confronto.
 >
 > **Aggiornamento 30 dicembre 2026: il nome dell'analisi.** Si chiama **Hotel Positioning Analysis**, in italiano e in inglese. Il nome va in titoli, etichette, menu e scontrino, con «analisi di posizionamento» o «l'analisi completa» vicino. Nelle frasi si scrive «l'analisi». Mai la sigla HPA in pagina.
